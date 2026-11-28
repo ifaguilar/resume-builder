@@ -9,6 +9,7 @@ import type {
   Skill,
   WorkEntry,
 } from "#/features/resume/resume-schema";
+import { m } from "#/paraglide/messages.js";
 
 export const EMPTY_RESUME: Resume = {};
 
@@ -35,15 +36,10 @@ export const MONTH_DIGITS = 2;
 // The years PARTIAL_DATE_PATTERN accepts.
 export const MIN_PICKER_YEAR = 1000;
 export const MAX_PICKER_YEAR = 2999;
-export const DISPLAY_LOCALE = "en";
 // Any Gregorian year works: month names don't depend on it.
 export const MONTH_NAMES_REFERENCE_YEAR = 2000;
 
 export const POPUP_SIDE_OFFSET_PX = 6;
-
-export function example(text: string): string {
-  return `e.g. ${text}`;
-}
 
 // Path lengths of the inputs the form binds: basics.email,
 // work[0].startDate or basics.location.city, basics.profiles[0].url.
@@ -116,3 +112,76 @@ export const EDITED_ENTRY_KEYS = {
 } as const;
 
 export type EntrySectionId = keyof typeof EDITED_ENTRY_KEYS;
+
+export const YEARS_PER_PAGE = 12;
+export const YEAR_GRID_COLUMNS = 3;
+export const YEAR_RANGE_SEPARATOR = " – ";
+
+// Entry kinds get whole sentences of their own: other languages inflect the
+// words around the entry's name.
+export type EntryMessages = {
+  empty: () => string;
+  add: () => string;
+  untitled: () => string;
+  reorder: () => string;
+  remove: () => string;
+  removeTitle: () => string;
+  moved: (inputs: { position: number; count: number }) => string;
+};
+
+export const ENTRY_MESSAGES = {
+  profile: {
+    empty: m.form_profile_empty,
+    add: m.form_profile_add,
+    untitled: m.form_profile_untitled,
+    reorder: m.form_profile_reorder,
+    remove: m.form_profile_remove,
+    removeTitle: m.form_profile_remove_title,
+    moved: m.form_profile_moved,
+  },
+  category: {
+    empty: m.form_category_empty,
+    add: m.form_category_add,
+    untitled: m.form_category_untitled,
+    reorder: m.form_category_reorder,
+    remove: m.form_category_remove,
+    removeTitle: m.form_category_remove_title,
+    moved: m.form_category_moved,
+  },
+  language: {
+    empty: m.form_language_empty,
+    add: m.form_language_add,
+    untitled: m.form_language_untitled,
+    reorder: m.form_language_reorder,
+    remove: m.form_language_remove,
+    removeTitle: m.form_language_remove_title,
+    moved: m.form_language_moved,
+  },
+  work: {
+    empty: m.form_work_empty,
+    add: m.form_work_add,
+    untitled: m.form_work_untitled,
+    reorder: m.form_work_reorder,
+    remove: m.form_work_remove,
+    removeTitle: m.form_work_remove_title,
+    moved: m.form_work_moved,
+  },
+  project: {
+    empty: m.form_project_empty,
+    add: m.form_project_add,
+    untitled: m.form_project_untitled,
+    reorder: m.form_project_reorder,
+    remove: m.form_project_remove,
+    removeTitle: m.form_project_remove_title,
+    moved: m.form_project_moved,
+  },
+  education: {
+    empty: m.form_education_empty,
+    add: m.form_education_add,
+    untitled: m.form_education_untitled,
+    reorder: m.form_education_reorder,
+    remove: m.form_education_remove,
+    removeTitle: m.form_education_remove_title,
+    moved: m.form_education_moved,
+  },
+} as const satisfies Record<string, EntryMessages>;

@@ -4,6 +4,7 @@ import {
   moveSection,
   sectionSetting,
   sectionTitleSetting,
+  updateSection,
 } from "#/features/design/section-settings";
 import {
   DEFAULT_SETTINGS,
@@ -24,6 +25,26 @@ describe("parseSettings", () => {
     expect(
       parseSettings({ pageSize: "A4", templateId: "fancy", sections: 3 }),
     ).toEqual({ ...DEFAULT_SETTINGS, pageSize: "A4" });
+  });
+
+  it.each([["red"], ["#abc"], [12], [null]])(
+    "falls back to the default accent color for %j",
+    (accentColor) => {
+      expect(parseSettings({ pageSize: "A4", accentColor })).toEqual({
+        ...DEFAULT_SETTINGS,
+        pageSize: "A4",
+      });
+    },
+  );
+
+  it("stores the accent color in lowercase", () => {
+    expect(parseSettings({ accentColor: "#C0392B" }).accentColor).toBe(
+      "#c0392b",
+    );
+  });
+
+  it("drops the old themeId", () => {
+    expect(parseSettings({ themeId: "default" })).toEqual(DEFAULT_SETTINGS);
   });
 });
 
@@ -125,5 +146,31 @@ describe("section helpers", () => {
       "experience",
       "projects",
     ]);
+  });
+
+  it("keeps the same list when a change leaves the section as it was", () => {
+    const sections = DEFAULT_SETTINGS.sections;
+    expect(
+      updateSection(sections, "skills", (section) =>
+        sectionSetting(section.id, section.visible, undefined),
+      ),
+    ).toBe(sections);
+  });
+
+  it("returns a new list with the changed section", () => {
+    const sections = DEFAULT_SETTINGS.sections;
+    const next = updateSection(sections, "skills", (section) =>
+      sectionSetting(section.id, false, "Tools"),
+    );
+    expect(next).not.toBe(sections);
+    expect(next.find(({ id }) => id === "skills")).toEqual({
+      id: "skills",
+      visible: false,
+      title: "Tools",
+    });
+    expect(sections.find(({ id }) => id === "skills")).toEqual({
+      id: "skills",
+      visible: true,
+    });
   });
 });

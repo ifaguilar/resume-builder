@@ -1,3 +1,7 @@
+import { TriangleAlertIcon } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { EducationSection } from "#/features/resume-form/components/education-section";
 import { LanguagesSection } from "#/features/resume-form/components/languages-section";
@@ -12,6 +16,7 @@ import {
 } from "#/features/resume-form/sections";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { sectionOf } from "#/features/resume-form/warning-paths";
+import { m } from "#/paraglide/messages.js";
 import { LiveAnnouncer } from "#/shared/components/live-announcer";
 import {
   Accordion,
@@ -21,6 +26,7 @@ import {
 } from "#/shared/components/ui/accordion";
 import { Badge } from "#/shared/components/ui/badge";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
+import { popInOut } from "#/shared/lib/motion-transitions";
 
 const SECTION_COMPONENTS = {
   basics: BasicsSection,
@@ -42,6 +48,9 @@ export function FormPanel({ form }: { form: ResumeForm }) {
         <div className="flex flex-col p-2 @lg/form:p-4">
           <Accordion
             multiple
+            // A closed panel would unmount its fields, and TanStack Form clears
+            // an unmounted field's warnings.
+            keepMounted
             defaultValue={[...DEFAULT_OPEN_SECTIONS]}
             // shadcn's AccordionContent pads its panel element, which its
             // className doesn't reach.
@@ -58,22 +67,28 @@ export function FormPanel({ form }: { form: ResumeForm }) {
                     <span className="flex flex-col gap-1">
                       <span className="flex items-center gap-2">
                         <span className="text-base font-semibold">
-                          {section.title}
+                          {section.title()}
                         </span>
-                        {count > 0 ? (
-                          <Badge
-                            variant="outline"
-                            className="border-warning/40 bg-warning/10 text-warning"
-                          >
-                            {count}
-                            <span className="sr-only">
-                              {count === 1 ? " warning" : " warnings"}
-                            </span>
-                          </Badge>
-                        ) : null}
+                        <AnimatePresence initial={false}>
+                          {count > 0 ? (
+                            <motion.span
+                              key="warnings"
+                              className="inline-flex"
+                              {...popInOut}
+                            >
+                              <Badge
+                                variant="outline"
+                                className="border-warning/40 bg-warning/10 text-warning"
+                              >
+                                <TriangleAlertIcon aria-hidden />
+                                {m.form_warning_count({ count })}
+                              </Badge>
+                            </motion.span>
+                          ) : null}
+                        </AnimatePresence>
                       </span>
                       <span className="text-sm font-normal text-muted-foreground">
-                        {section.intro}
+                        {section.intro()}
                       </span>
                     </span>
                   </AccordionTrigger>

@@ -1,3 +1,5 @@
+import { m } from "#/paraglide/messages.js";
+
 export const JSON_RESUME_SCHEMA_VERSION = "1.11.0";
 
 // The official "iso8601" definition: YYYY, YYYY-MM or YYYY-MM-DD.
@@ -10,19 +12,24 @@ export const DATE_PART_SEPARATOR = "-";
 export const DATE_RANGE_YEARS = 100;
 
 export const WARNING_MESSAGES = {
-  email: "Enter a valid email address, like name@example.com",
-  url: "Use a full web address starting with https://",
-  date: "Use YYYY, YYYY-MM or YYYY-MM-DD",
-  nonexistentDate: "This date doesn't exist",
-  futureDate: "This date is in the future",
-  endBeforeStart: "The end date is before the start date",
-  dateTooOld: `This date is more than ${DATE_RANGE_YEARS} years ago`,
-  dateTooFar: `This date is more than ${DATE_RANGE_YEARS} years from now`,
-  location: "Use text or an address",
-  notAnObject: "A resume must be a JSON object",
-  unknownKey: (key: string) =>
-    `"${key}" is not part of JSON Resume. It will be kept; consider moving it under "custom".`,
+  email: () => m.resume_warning_email(),
+  url: () => m.resume_warning_url(),
+  date: () => m.resume_warning_date(),
+  nonexistentDate: () => m.resume_warning_nonexistent_date(),
+  futureDate: () => m.resume_warning_future_date(),
+  endBeforeStart: () => m.resume_warning_end_before_start(),
+  dateTooOld: () => m.resume_warning_date_too_old({ years: DATE_RANGE_YEARS }),
+  dateTooFar: () => m.resume_warning_date_too_far({ years: DATE_RANGE_YEARS }),
+  location: () => m.resume_warning_location(),
+  markdownBlock: () => m.resume_warning_markdown_block(),
+  notAnObject: () => m.resume_warning_not_an_object(),
+  unknownKey: (key: string) => m.resume_warning_unknown_key({ key }),
 } as const;
+
+// A line the CV prints as typed because it starts like a Markdown heading,
+// list item or table row.
+export const MARKDOWN_BLOCK_LINE =
+  /^ {0,3}(?:#{1,6}(?:\s|$)|[-*+]\s|\d{1,9}[.)]\s|\|)/m;
 
 export const LOCATION_PART_KEYS = [
   "address",
@@ -45,15 +52,13 @@ export type CvSectionId = (typeof CV_SECTION_IDS)[number];
 // Stays right under the header; the other sections can be reordered.
 export const FIXED_SECTION_ID = "summary" satisfies CvSectionId;
 
-// The languages a CV can be written in, as `meta.language` stores them.
-export const CV_LANGUAGES = ["en", "es"] as const;
-export type CvLanguage = (typeof CV_LANGUAGES)[number];
-export const DEFAULT_CV_LANGUAGE: CvLanguage = "en";
-
-export const TEMPLATE_IDS = ["classic"] as const;
-export const THEME_IDS = ["default"] as const;
+export const TEMPLATE_IDS = ["default"] as const;
 export const DEFAULT_TEMPLATE_ID = TEMPLATE_IDS[0];
-export const DEFAULT_THEME_ID = THEME_IDS[0];
+// The form `<input type="color">` gives its value in.
+export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
+// Tailwind's blue-600. Kept here, not in the template's tokens, so the
+// settings don't load the PDF styling library.
+export const DEFAULT_ACCENT_COLOR = "#2563eb";
 // react-pdf's own page size names.
 export const PAGE_SIZES = ["LETTER", "A4"] as const;
 export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];

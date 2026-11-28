@@ -1,39 +1,35 @@
-import { countryName } from "#/features/resume/countries";
+import type { CvWords } from "#/features/languages/constants";
+import { countryName } from "#/features/languages/countries";
 import { parsePartialDate } from "#/features/resume/partial-date";
 import type { Location } from "#/features/resume/resume-schema";
+import { cleanText } from "#/features/resume/stored-value";
 import {
-  type CvWords,
   DATE_RANGE_SEPARATOR,
   LIST_SEPARATOR,
   PLACE_SEPARATOR,
 } from "#/features/templates/constants";
+import { isRecord } from "#/shared/lib/is-record";
 
 const URL_SCHEME = /^https?:\/\//i;
 const TRAILING_SLASH = /\/$/;
 const FIRST_DAY = 1;
 
-// Imported drafts can hold values of the wrong type. Numbers (like a year
-// typed as 2030) render as typed; anything else renders as nothing instead of
-// breaking the whole preview.
-export function cleanText(value: unknown): string {
-  if (typeof value === "number") return String(value);
-  return typeof value === "string" ? value.trim() : "";
-}
+// Formatting a Temporal date through Intl is slow, so dates are cached.
+const monthDates = new Map<string, string>();
 
-// Formatting a Temporal date through Intl is slow, so names are cached.
-const monthNames = new Map<string, string>();
-
-function monthName(year: number, month: number, locale: string): string {
-  const key = `${locale}-${month}`;
-  const cached = monthNames.get(key);
+// Month and year together: a month alone gets its stand-alone form, which in
+// German is "Mär" and "Jun" instead of "März 2024" and "Juni 2024".
+function monthDate(year: number, month: number, locale: string): string {
+  const key = `${locale}-${year}-${month}`;
+  const cached = monthDates.get(key);
   if (cached !== undefined) return cached;
-  const name = Temporal.PlainDate.from({
+  const text = Temporal.PlainDate.from({
     year,
     month,
     day: FIRST_DAY,
-  }).toLocaleString(locale, { month: "short" });
-  monthNames.set(key, name);
-  return name;
+  }).toLocaleString(locale, { month: "short", year: "numeric" });
+  monthDates.set(key, text);
+  return text;
 }
 
 export function formatDate(value: unknown, locale: string): string {
@@ -41,7 +37,7 @@ export function formatDate(value: unknown, locale: string): string {
   const date = parsePartialDate(text);
   if (date === undefined) return text;
   if (date.month === undefined) return String(date.year);
-  return `${monthName(date.year, date.month, locale)} ${date.year}`;
+  return monthDate(date.year, date.month, locale);
 }
 
 export function formatYear(value: unknown): string {
@@ -66,8 +62,7 @@ export function formatPlace(
   location: Location | string | undefined,
   locale: string,
 ): string {
-  if (typeof location === "string") return location.trim();
-  if (typeof location !== "object") return "";
+  if (!isRecord(location)) return cleanText(location);
   const code = cleanText(location.countryCode);
   return [
     cleanText(location.city),

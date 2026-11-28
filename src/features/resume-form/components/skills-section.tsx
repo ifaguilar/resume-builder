@@ -4,13 +4,23 @@ import {
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
+import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
+import {
+  StoredValue,
+  StoredValueCard,
+} from "#/features/resume-form/fields/stored-value-card";
 import {
   resumeFormOptions,
   withFieldGroup,
   withForm,
 } from "#/features/resume-form/use-resume-form";
 import type { Skill } from "#/features/resume/resume-schema";
+import {
+  isListOrMissing,
+  isRecordOrMissing,
+} from "#/features/resume/stored-value";
+import { m } from "#/paraglide/messages.js";
 
 const EMPTY_SKILL: Skill = {};
 
@@ -21,15 +31,18 @@ const SkillFields = withFieldGroup({
       <>
         <group.AppField name="name">
           {(field) => (
-            <field.TextField label="Category" placeholder="e.g. Frontend" />
+            <field.TextField
+              label={m.form_category_label()}
+              placeholder={m.form_category_placeholder()}
+            />
           )}
         </group.AppField>
         <group.AppField name="keywords">
           {(field) => (
             <field.KeywordsField
-              label="Skills"
-              placeholder="e.g. React, TypeScript, CSS"
-              description="Use the same words as the job posting."
+              label={m.form_skills_label()}
+              placeholder={m.form_skills_placeholder()}
+              description={m.form_skills_tip()}
             />
           )}
         </group.AppField>
@@ -46,13 +59,20 @@ export const SkillsSection = withForm({
         <SectionWarnings store={form.store} section="skills" />
         <form.Field name="skills" mode="array">
           {(field) => {
+            const value: unknown = field.state.value;
+            if (!isListOrMissing(value)) {
+              return (
+                <StoredValueCard
+                  value={value}
+                  onClear={() => field.handleChange(undefined)}
+                />
+              );
+            }
             const entries = field.state.value ?? [];
             return (
               <EntryList
                 count={entries.length}
-                emptyText="No skills yet."
-                addLabel="Add skill"
-                entryLabel="skill"
+                messages={ENTRY_MESSAGES.category}
                 onAdd={() => field.pushValue({})}
                 onRemove={(index) => field.removeValue(index)}
                 onMove={(from, to) => field.moveValue(from, to)}
@@ -65,9 +85,12 @@ export const SkillsSection = withForm({
                       >
                         {(entry) => (
                           <EntryHeader
-                            title={entryTitle([entry?.name], "New skill")}
+                            title={entryTitle(
+                              [entry?.name],
+                              ENTRY_MESSAGES.category.untitled(),
+                            )}
                             entry={entry}
-                            entryLabel="skill"
+                            messages={ENTRY_MESSAGES.category}
                             onRemove={remove}
                           />
                         )}
@@ -75,11 +98,15 @@ export const SkillsSection = withForm({
                     }
                   >
                     {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
-                    <SkillFields
-                      key={index}
-                      form={form}
-                      fields={`skills[${index}]`}
-                    />
+                    {isRecordOrMissing(entries[index]) ? (
+                      <SkillFields
+                        key={index}
+                        form={form}
+                        fields={`skills[${index}]`}
+                      />
+                    ) : (
+                      <StoredValue value={entries[index]} />
+                    )}
                   </EntryCard>
                 )}
               </EntryList>

@@ -1,5 +1,6 @@
 import { Document, Page, Text, View } from "@react-pdf/renderer";
 
+import { documentWord } from "#/features/languages/cv-language";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
 import {
@@ -7,14 +8,14 @@ import {
   LABEL_SUFFIX,
 } from "#/features/templates/constants";
 import { withContentKeys } from "#/features/templates/content-keys";
-import { documentWord } from "#/features/templates/cv-language";
-import { BODY_LEADING, tw } from "#/features/templates/design-tokens";
+import { BODY_LEADING } from "#/features/templates/design-tokens";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 import {
   Bullet,
   BulletList,
 } from "#/features/templates/primitives/bullet-list";
 import { Entry } from "#/features/templates/primitives/entry";
+import { FormattedText } from "#/features/templates/primitives/formatted-text";
 import { Link } from "#/features/templates/primitives/link";
 import { Section } from "#/features/templates/primitives/section";
 import {
@@ -24,6 +25,7 @@ import {
   type ResumeSection,
   resumeContent,
 } from "#/features/templates/resume-content";
+import { TemplateTheme, useTw } from "#/features/templates/template-theme";
 
 // Letter is 50 pt shorter than A4, so it gets tighter margins and section
 // gaps to keep a one-page CV on one page.
@@ -33,6 +35,7 @@ const PAGE_LAYOUTS = {
 } satisfies Record<PageSize, { page: string; sectionGap: string }>;
 
 function LabeledItem({ label, value }: LabeledItemContent) {
+  const tw = useTw();
   return (
     <Bullet>
       {label && (
@@ -54,6 +57,7 @@ function Contact({ contact }: { contact: LinkedText }) {
 }
 
 function Aside({ aside }: { aside: LinkedText }) {
+  const tw = useTw();
   return aside.href ? (
     <Link href={aside.href}>{aside.text}</Link>
   ) : (
@@ -62,6 +66,7 @@ function Aside({ aside }: { aside: LinkedText }) {
 }
 
 function Header({ header }: { header: ResumeHeader }) {
+  const tw = useTw();
   return (
     <View>
       {header.name ? (
@@ -84,9 +89,14 @@ function Header({ header }: { header: ResumeHeader }) {
 }
 
 function SectionBody({ section }: { section: ResumeSection }) {
+  const tw = useTw();
   switch (section.id) {
     case "summary":
-      return <Text>{section.text}</Text>;
+      return (
+        <Text>
+          <FormattedText text={section.text} />
+        </Text>
+      );
     case "skills":
       return (
         <BulletList>
@@ -113,13 +123,18 @@ function SectionBody({ section }: { section: ResumeSection }) {
   }
 }
 
-export function ClassicTemplate({
-  resume,
-  settings,
-}: {
-  resume: Resume;
-  settings: Settings;
-}) {
+type TemplateProps = { resume: Resume; settings: Settings };
+
+export function DefaultTemplate(props: TemplateProps) {
+  return (
+    <TemplateTheme settings={props.settings}>
+      <DefaultDocument {...props} />
+    </TemplateTheme>
+  );
+}
+
+function DefaultDocument({ resume, settings }: TemplateProps) {
+  const tw = useTw();
   const layout = PAGE_LAYOUTS[settings.pageSize];
   const content = resumeContent(resume, settings);
   const { name } = content.header;

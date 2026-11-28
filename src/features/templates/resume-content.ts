@@ -1,22 +1,25 @@
-import type { CvLanguage, CvSectionId } from "#/features/resume/constants";
+import type { CvLanguage, CvWords } from "#/features/languages/constants";
+import { cvLanguage, cvWords } from "#/features/languages/cv-language";
+import type { CvSectionId } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
+import { cleanText, entriesOf } from "#/features/resume/stored-value";
 import {
-  type CvWords,
   LIST_SEPARATOR,
   MAILTO_PREFIX,
   TEL_PREFIX,
 } from "#/features/templates/constants";
-import { cvLanguage, cvWords } from "#/features/templates/cv-language";
 import {
   cleanList,
-  cleanText,
   displayUrl,
   formatDateRange,
   formatList,
   formatPlace,
   formatYear,
 } from "#/features/templates/format";
+import { inlineMarkdown } from "#/features/templates/inline-markdown";
+import { plainText, type RichText } from "#/features/templates/rich-text";
+import { isRecord } from "#/shared/lib/is-record";
 
 const PHONE_LINK_JUNK = /[^\d+]/g;
 
@@ -28,9 +31,9 @@ export type LabeledItem = { label: string; value: string };
 export type EntryContent = {
   title: string;
   date: string;
-  subtitle: string;
+  subtitle: RichText;
   aside?: LinkedText;
-  highlights: string[];
+  highlights: RichText[];
 };
 
 type EntrySectionId = Extract<
@@ -39,7 +42,7 @@ type EntrySectionId = Extract<
 >;
 
 export type ResumeSection =
-  | { id: "summary"; title: string; text: string }
+  | { id: "summary"; title: string; text: RichText }
   | { id: "skills"; title: string; items: LabeledItem[] }
   | { id: EntrySectionId; title: string; entries: EntryContent[] };
 
@@ -55,13 +58,17 @@ export type ResumeContent = {
   sections: ResumeSection[];
 };
 
+function basicsOf(resume: Resume): NonNullable<Resume["basics"]> {
+  return isRecord(resume.basics) ? resume.basics : {};
+}
+
 function header(resume: Resume, words: CvWords): ResumeHeader {
-  const basics = resume.basics ?? {};
+  const basics = basicsOf(resume);
   const place = formatPlace(basics.location, words.locale);
   const phone = cleanText(basics.phone);
   const email = cleanText(basics.email);
   const website = cleanText(basics.url);
-  const profileUrls = (basics.profiles ?? [])
+  const profileUrls = entriesOf(basics.profiles)
     .map((profile) => cleanText(profile.url))
     .filter((url) => url !== "");
 
@@ -85,11 +92,17 @@ function header(resume: Resume, words: CvWords): ResumeHeader {
   };
 }
 
+function markdownList(items: unknown): RichText[] {
+  return cleanList(items)
+    .map(inlineMarkdown)
+    .filter((runs) => runs.length > 0);
+}
+
 function hasContent(entry: EntryContent): boolean {
   return Boolean(
     entry.title ||
     entry.date ||
-    entry.subtitle ||
+    entry.subtitle.length > 0 ||
     entry.aside ||
     entry.highlights.length > 0,
   );
@@ -105,8 +118,8 @@ function entrySection(
 }
 
 function summary(resume: Resume, title: string): ResumeSection | null {
-  const text = cleanText(resume.basics?.summary);
-  return text ? { id: "summary", title, text } : null;
+  const text = inlineMarkdown(cleanText(basicsOf(resume).summary));
+  return text.length > 0 ? { id: "summary", title, text } : null;
 }
 
 function skills(
@@ -114,13 +127,13 @@ function skills(
   title: string,
   words: CvWords,
 ): ResumeSection | null {
-  const items = (resume.skills ?? [])
+  const items = entriesOf(resume.skills)
     .map((skill) => ({
       label: cleanText(skill.name),
       value: formatList(skill.keywords),
     }))
     .filter((item) => item.label || item.value);
-  const languages = (resume.languages ?? [])
+  const languages = entriesOf(resume.languages)
     .map((entry) => {
       const language = cleanText(entry.language);
       const fluency = cleanText(entry.fluency);
@@ -141,14 +154,14 @@ function experience(
   return entrySection(
     "experience",
     title,
-    (resume.work ?? []).map((work) => {
+    entriesOf(resume.work).map((work) => {
       const place = formatPlace(work.location, words.locale);
       return {
         title: cleanText(work.position),
         date: formatDateRange(work.startDate, work.endDate, words),
-        subtitle: cleanText(work.name),
+        subtitle: plainText(cleanText(work.name)),
         aside: place ? { text: place } : undefined,
-        highlights: cleanList(work.highlights),
+        highlights: markdownList(work.highlights),
       };
     }),
   );
@@ -162,14 +175,14 @@ function projects(
   return entrySection(
     "projects",
     title,
-    (resume.projects ?? []).map((project) => {
+    entriesOf(resume.projects).map((project) => {
       const url = cleanText(project.url);
       return {
         title: cleanText(project.name),
         date: formatDateRange(project.startDate, project.endDate, words),
-        subtitle: cleanText(project.description),
+        subtitle: inlineMarkdown(cleanText(project.description)),
         aside: url ? { text: displayUrl(url), href: url } : undefined,
-        highlights: cleanList(project.highlights),
+        highlights: markdownList(project.highlights),
       };
     }),
   );
@@ -183,12 +196,12 @@ function education(
   return entrySection(
     "education",
     title,
-    (resume.education ?? []).map((entry) => ({
+    entriesOf(resume.education).map((entry) => ({
       title: [cleanText(entry.studyType), cleanText(entry.area)]
         .filter((part) => part !== "")
         .join(words.degreeAreaJoiner),
       date: formatYear(entry.endDate),
-      subtitle: cleanText(entry.institution),
+      subtitle: plainText(cleanText(entry.institution)),
       highlights: [],
     })),
   );

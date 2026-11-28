@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import {
+  COUNTRY_CODES,
+  countryName,
+  listCountries,
+} from "#/features/languages/countries";
+import { ENTRY_TITLE_SEPARATOR } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import {
   filledBulletIndexes,
@@ -7,15 +13,21 @@ import {
   splitBullet,
   toBulletLines,
 } from "#/features/resume-form/fields/bullet-list";
+import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
 import {
   formatDisplayDate,
   formatLongMonthYear,
   formatShortMonth,
   initialFocusMonth,
   moveMonth,
+  moveYear,
   toMonthValue,
+  yearPageStart,
 } from "#/features/resume-form/fields/date-picker-utils";
-import { addKeywords } from "#/features/resume-form/fields/keyword-list";
+import {
+  addKeywords,
+  replaceKeyword,
+} from "#/features/resume-form/fields/keyword-list";
 import { hasContent } from "#/features/resume-form/has-content";
 import {
   createKeys,
@@ -26,20 +38,13 @@ import {
 } from "#/features/resume-form/list-keys";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
 import { toFieldName } from "#/features/resume-form/to-field-name";
-import {
-  toOptionalText,
-  toTrimmedText,
-} from "#/features/resume-form/to-optional-text";
+import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { hasInput, sectionOf } from "#/features/resume-form/warning-paths";
 import { withHttps } from "#/features/resume-form/with-https";
 import { WARNING_MESSAGES } from "#/features/resume/constants";
-import {
-  COUNTRY_CODES,
-  countryName,
-  listCountries,
-} from "#/features/resume/countries";
 import { formatLocation } from "#/features/resume/format-location";
 import type { Resume } from "#/features/resume/resume-schema";
+import { m } from "#/paraglide/messages.js";
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
   eager: true,
@@ -77,12 +82,12 @@ describe("resumeWarningsValidator", () => {
     const result = resumeWarningsValidator({ value });
 
     expect(result?.fields).toEqual({
-      "basics.email": [{ message: WARNING_MESSAGES.email }],
-      "work[1].startDate": [{ message: WARNING_MESSAGES.date }],
+      "basics.email": [{ message: WARNING_MESSAGES.email() }],
+      "work[1].startDate": [{ message: WARNING_MESSAGES.date() }],
     });
     expect(result?.form).toEqual([
-      { path: ["basics", "email"], message: WARNING_MESSAGES.email },
-      { path: ["work", 1, "startDate"], message: WARNING_MESSAGES.date },
+      { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
+      { path: ["work", 1, "startDate"], message: WARNING_MESSAGES.date() },
     ]);
   });
 
@@ -92,8 +97,8 @@ describe("resumeWarningsValidator", () => {
     const result = resumeWarningsValidator({ value });
 
     expect(result?.fields["work[0].startDate"]).toEqual([
-      { message: WARNING_MESSAGES.date },
-      { message: WARNING_MESSAGES.nonexistentDate },
+      { message: WARNING_MESSAGES.date() },
+      { message: WARNING_MESSAGES.nonexistentDate() },
     ]);
   });
 
@@ -230,6 +235,11 @@ describe("countries", () => {
     expect(countryName("QQ", "en")).toBe("QQ");
   });
 
+  it("keeps a code that isn't a region as typed", () => {
+    expect(countryName("Spain", "en")).toBe("Spain");
+    expect(countryName("34", "en")).toBe("34");
+  });
+
   it("sorts countries by name", () => {
     const names = listCountries("en").map((country) => country.name);
     expect(names).toEqual(names.toSorted((a, b) => a.localeCompare(b, "en")));
@@ -360,16 +370,133 @@ describe("keywords", () => {
       addKeywords(["React"], ["react", "REACT", " Vue ", "vue", ""]),
     ).toEqual(["React", "Vue"]);
   });
+
+  it.each([
+    ["an edit in place", 1, "Redis", ["Go", "Redis", "SQL"], 1],
+    ["a comma split in place", 1, "Rust, Zig", ["Go", "Rust", "Zig", "SQL"], 2],
+    ["a repeat of another keyword", 1, " sql ", ["Go", "SQL"], 0],
+    ["a cleared keyword", 1, "  ", ["Go", "SQL"], 0],
+    ["a new case of itself", 1, "RUST", ["Go", "RUST", "SQL"], 1],
+    [
+      "a split with a repeat",
+      0,
+      "Go, sql, Kotlin",
+      ["Go", "Kotlin", "Rust", "SQL"],
+      2,
+    ],
+  ])("replaces with %s", (_, index, text, items, count) => {
+    expect(replaceKeyword(["Go", "Rust", "SQL"], index, text)).toEqual({
+      items,
+      count,
+    });
+  });
 });
 
-describe("toTrimmedText", () => {
+describe("yearPageStart", () => {
   it.each([
-    ["  Ana  ", "Ana"],
-    ["   ", undefined],
-    ["", undefined],
-    [undefined, undefined],
-  ])("%j becomes %j", (value, expected) => {
-    expect(toTrimmedText(value)).toBe(expected);
+    [2026, 2015],
+    [2015, 2015],
+    [2014, 2003],
+    [2027, 2027],
+    [2038, 2027],
+    [1926, 1919],
+  ])("puts %i on the page starting at %i", (year, start) => {
+    expect(yearPageStart(year, 2026)).toBe(start);
+  });
+});
+
+describe("moveYear", () => {
+  const bounds = { anchorYear: 2026, minYear: 1926, maxYear: 2026 };
+
+  it.each([
+    [2020, "ArrowRight", 2021],
+    [2020, "ArrowLeft", 2019],
+    [2020, "ArrowDown", 2023],
+    [2020, "ArrowUp", 2017],
+    [2015, "ArrowLeft", 2014],
+    [2016, "ArrowUp", 2013],
+    [2020, "Home", 2015],
+    [2020, "End", 2026],
+    [2026, "ArrowRight", 2026],
+    [2025, "ArrowDown", 2026],
+    [1927, "ArrowUp", 1926],
+    [2020, "Tab", undefined],
+  ])("%i %s", (year, key, expected) => {
+    expect(moveYear(year, key, bounds)).toBe(expected);
+  });
+});
+
+// What a text field holds after leaving it, and whether anything was written.
+function leave(value: unknown, transform?: (text: string) => string) {
+  const field = {
+    state: { value },
+    handleChange(next: string | undefined) {
+      field.state.value = next;
+      writes += 1;
+    },
+  };
+  let writes = 0;
+  commitIfChanged(field, transform);
+  return { value: field.state.value, writes };
+}
+
+describe("commitIfChanged", () => {
+  it.each([
+    ["  Ana  ", "Ana", 1],
+    ["Ana", "Ana", 0],
+    ["   ", undefined, 1],
+    ["", undefined, 1],
+    [undefined, undefined, 0],
+  ])("%j becomes %j", (value, expected, writes) => {
+    expect(leave(value)).toEqual({ value: expected, writes });
+  });
+
+  it.each([42, { city: "Madrid" }, null, true])(
+    "keeps %j as stored",
+    (value) => {
+      expect(leave(value)).toEqual({ value, writes: 0 });
+    },
+  );
+
+  it("applies the transform to edited text only", () => {
+    expect(leave(" example.com ", withHttps).value).toBe("https://example.com");
+    expect(leave("   ", withHttps).value).toBeUndefined();
+    expect(leave(42, withHttps)).toEqual({ value: 42, writes: 0 });
+  });
+});
+
+describe("values of the wrong type in lists", () => {
+  // Read the way an imported file is read, so no type is asserted.
+  const items: string[] = JSON.parse('["Lead", 5, {}, null, "  ", ""]');
+
+  it("titles an entry with numbers as typed", () => {
+    expect(entryTitle([42, " Acme "], "Untitled")).toBe(
+      ["42", "Acme"].join(ENTRY_TITLE_SEPARATOR),
+    );
+    expect(entryTitle([{}, null], "Untitled")).toBe("Untitled");
+  });
+
+  it("drops only blank text bullets", () => {
+    expect(filledBulletIndexes(items)).toEqual([0, 1, 2, 3]);
+  });
+
+  it("splits a number bullet as text", () => {
+    const numbers: string[] = JSON.parse("[2030]");
+    expect(splitBullet(numbers, 0, 2)).toEqual(["20", "30"]);
+  });
+
+  it("adds keywords next to items of the wrong type, keeping them", () => {
+    const keywords: string[] = JSON.parse('[1, {}, "Git"]');
+    expect(addKeywords(keywords, ["1", "git", "Docker"])).toEqual([
+      1,
+      {},
+      "Git",
+      "Docker",
+    ]);
+    expect(replaceKeyword(keywords, 2, "Git, Docker")).toEqual({
+      items: [1, {}, "Git", "Docker"],
+      count: 2,
+    });
   });
 });
 
@@ -421,5 +548,15 @@ describe("list keys", () => {
     expect(splitBullet(items, 0, 3).length - items.length).toBe(1);
     const pasted = pasteBullets(items, 1, { start: 7, end: 7 }, "- One\n- Two");
     expect(pasted.items.length - items.length).toBe(2);
+  });
+});
+
+describe("form_warning_count", () => {
+  it.each([
+    [0, "0 warnings"],
+    [1, "1 warning"],
+    [2, "2 warnings"],
+  ])("writes %i as %s", (count, text) => {
+    expect(m.form_warning_count({ count })).toBe(text);
   });
 });

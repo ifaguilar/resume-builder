@@ -1,20 +1,29 @@
 import { useStore } from "@tanstack/react-form";
 
+import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import {
   EntryCard,
   EntryHeader,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
-import { example } from "#/features/resume-form/constants";
+import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
+import {
+  StoredValue,
+  StoredValueCard,
+} from "#/features/resume-form/fields/stored-value-card";
 import {
   resumeFormOptions,
   withFieldGroup,
   withForm,
 } from "#/features/resume-form/use-resume-form";
 import type { Language } from "#/features/resume/resume-schema";
-import { cvLanguage, cvWords } from "#/features/templates/cv-language";
+import {
+  isListOrMissing,
+  isRecordOrMissing,
+} from "#/features/resume/stored-value";
+import { m } from "#/paraglide/messages.js";
 
 const EMPTY_LANGUAGE: Language = {};
 
@@ -29,13 +38,16 @@ const LanguageFields = withFieldGroup({
       <div className="grid grid-cols-1 gap-x-4 gap-y-6 @2xl/form:grid-cols-[1fr_2fr]">
         <group.AppField name="language">
           {(field) => (
-            <field.TextField label="Language" placeholder="e.g. Spanish" />
+            <field.TextField
+              label={m.form_language_label()}
+              placeholder={m.form_language_placeholder()}
+            />
           )}
         </group.AppField>
         <group.AppField name="fluency">
           {(field) => (
             <field.AutocompleteField
-              label="Fluency"
+              label={m.form_fluency_label()}
               placeholder={placeholder}
               suggestions={suggestions}
             />
@@ -57,13 +69,20 @@ export const LanguagesSection = withForm({
         <SectionWarnings store={form.store} section="languages" />
         <form.Field name="languages" mode="array">
           {(field) => {
+            const value: unknown = field.state.value;
+            if (!isListOrMissing(value)) {
+              return (
+                <StoredValueCard
+                  value={value}
+                  onClear={() => field.handleChange(undefined)}
+                />
+              );
+            }
             const entries = field.state.value ?? [];
             return (
               <EntryList
                 count={entries.length}
-                emptyText="No languages yet."
-                addLabel="Add language"
-                entryLabel="language"
+                messages={ENTRY_MESSAGES.language}
                 onAdd={() => field.pushValue({})}
                 onRemove={(index) => field.removeValue(index)}
                 onMove={(from, to) => field.moveValue(from, to)}
@@ -78,10 +97,10 @@ export const LanguagesSection = withForm({
                           <EntryHeader
                             title={entryTitle(
                               [entry?.language],
-                              "New language",
+                              ENTRY_MESSAGES.language.untitled(),
                             )}
                             entry={entry}
-                            entryLabel="language"
+                            messages={ENTRY_MESSAGES.language}
                             onRemove={remove}
                           />
                         )}
@@ -89,13 +108,19 @@ export const LanguagesSection = withForm({
                     }
                   >
                     {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
-                    <LanguageFields
-                      key={index}
-                      form={form}
-                      fields={`languages[${index}]`}
-                      suggestions={words.fluencySuggestions}
-                      placeholder={example(words.fluencyExample)}
-                    />
+                    {isRecordOrMissing(entries[index]) ? (
+                      <LanguageFields
+                        key={index}
+                        form={form}
+                        fields={`languages[${index}]`}
+                        suggestions={words.fluencySuggestions}
+                        placeholder={m.form_example({
+                          text: words.fluencyExample,
+                        })}
+                      />
+                    ) : (
+                      <StoredValue value={entries[index]} />
+                    )}
                   </EntryCard>
                 )}
               </EntryList>
