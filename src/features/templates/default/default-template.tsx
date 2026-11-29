@@ -27,12 +27,13 @@ import {
 } from "#/features/templates/resume-content";
 import { TemplateTheme, useTw } from "#/features/templates/template-theme";
 
-// Letter is 50 pt shorter than A4, so it gets tighter margins and section
-// gaps to keep a one-page CV on one page.
-const PAGE_LAYOUTS = {
-  A4: { page: "p-14", sectionGap: "mt-5" },
-  LETTER: { page: "px-14 py-10", sectionGap: "mt-3" },
-} satisfies Record<PageSize, { page: string; sectionGap: string }>;
+// Letter is 50 pt shorter than A4, so it gets tighter top and bottom margins
+// to keep a one-page CV on one page.
+const PAGE_PADDING = {
+  A4: "p-14",
+  LETTER: "px-14 py-10",
+} satisfies Record<PageSize, string>;
+const SECTION_GAP = "mt-4";
 
 function LabeledItem({ label, value }: LabeledItemContent) {
   const tw = useTw();
@@ -107,7 +108,7 @@ function SectionBody({ section }: { section: ResumeSection }) {
       );
     default:
       return (
-        <View style={tw("gap-3.5")}>
+        <View style={tw("gap-2.5")}>
           {withContentKeys(section.entries).map(({ key, item: entry }) => (
             <Entry
               key={key}
@@ -135,7 +136,6 @@ export function DefaultTemplate(props: TemplateProps) {
 
 function DefaultDocument({ resume, settings }: TemplateProps) {
   const tw = useTw();
-  const layout = PAGE_LAYOUTS[settings.pageSize];
   const content = resumeContent(resume, settings);
   const { name } = content.header;
   const word = documentWord(content.language, settings.pageSize);
@@ -150,7 +150,7 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
         size={settings.pageSize}
         style={[
           tw(
-            `${layout.page} font-sans text-xs ${BODY_LEADING} text-foreground`,
+            `${PAGE_PADDING[settings.pageSize]} font-sans text-xs ${BODY_LEADING} text-foreground`,
           ),
           { fontFeatureSettings: PDF_FONT_FEATURES },
         ]}
@@ -160,7 +160,7 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
           <Section
             key={section.id}
             title={section.title}
-            topMargin={layout.sectionGap}
+            topMargin={SECTION_GAP}
           >
             <SectionBody section={section} />
           </Section>

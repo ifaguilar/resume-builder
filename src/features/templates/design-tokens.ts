@@ -32,7 +32,7 @@ export function createTemplateTw(accentColor: string): TemplateTw {
 
 export const DEFAULT_TEMPLATE_TW = createTemplateTw(DEFAULT_ACCENT_COLOR);
 
-export const BODY_LEADING = "leading-relaxed";
+export const BODY_LEADING = "leading-normal";
 export const KEEP_WITH_NEXT_PT =
   KEEP_WITH_NEXT_LINES *
   BODY_SIZE_PT *
