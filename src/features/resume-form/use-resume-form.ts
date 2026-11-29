@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { EMPTY_RESUME } from "#/features/resume-form/constants";
 import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-field";
+import { CefrLevelField } from "#/features/resume-form/fields/cefr-level-field";
 import { CountryField } from "#/features/resume-form/fields/country-field";
 import { DateField } from "#/features/resume-form/fields/date-field";
 import { HighlightsField } from "#/features/resume-form/fields/highlights-field";
@@ -26,6 +27,7 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
     KeywordsField,
     AutocompleteField,
     CountryField,
+    CefrLevelField,
   },
   formComponents: {},
 });

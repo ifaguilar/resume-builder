@@ -72,9 +72,11 @@ export const EDITED_PROFILE_KEYS = [
 const EDITED_WORK_KEYS = [
   "name",
   "position",
+  "type",
   "location",
   "startDate",
   "endDate",
+  "summary",
   "highlights",
 ] as const satisfies readonly (keyof WorkEntry)[];
 
@@ -101,6 +103,7 @@ const EDITED_PROJECT_KEYS = [
 const EDITED_LANGUAGE_KEYS = [
   "language",
   "fluency",
+  "scale",
 ] as const satisfies readonly (keyof Language)[];
 
 export const EDITED_ENTRY_KEYS = {

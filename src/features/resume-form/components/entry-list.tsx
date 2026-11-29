@@ -8,10 +8,14 @@ import { AnnounceContext } from "#/shared/components/announce-context";
 import { SortableItem, SortableList } from "#/shared/components/sortable-list";
 import { Button } from "#/shared/components/ui/button";
 
+// A second kind of entry the list can add, such as a career break in Work.
+type OtherAdd = { label: string; onAdd: () => void };
+
 type EntryListProps = {
   count: number;
   messages: EntryMessages;
   onAdd: () => void;
+  otherAdd?: OtherAdd;
   onRemove: (index: number) => void;
   onMove: (from: number, to: number) => void;
   children: (entry: { index: number; remove: () => void }) => ReactNode;
@@ -21,6 +25,7 @@ export function EntryList({
   count,
   messages,
   onAdd,
+  otherAdd,
   onRemove,
   onMove,
   children,
@@ -41,9 +46,9 @@ export function EntryList({
       ?.focus();
   });
 
-  function add() {
+  function add(addEntry: () => void) {
     focusNewEntry.current = true;
-    onAdd();
+    addEntry();
     keys.insert(count);
   }
 
@@ -78,16 +83,27 @@ export function EntryList({
             ))}
           </SortableList>
         )}
-        <Button
-          ref={addButtonRef}
-          variant="outline"
-          size="sm"
-          className="self-start"
-          onClick={add}
-        >
-          <PlusIcon data-icon="inline-start" />
-          {messages.add()}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            ref={addButtonRef}
+            variant="outline"
+            size="sm"
+            onClick={() => add(onAdd)}
+          >
+            <PlusIcon data-icon="inline-start" />
+            {messages.add()}
+          </Button>
+          {otherAdd && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => add(otherAdd.onAdd)}
+            >
+              <PlusIcon data-icon="inline-start" />
+              {otherAdd.label}
+            </Button>
+          )}
+        </div>
       </div>
     </AddEntryButtonContext>
   );
