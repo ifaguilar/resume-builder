@@ -17,18 +17,26 @@ export function createLatestRender<T, R>({
     running = true;
     try {
       const result = await render(value);
-      if (!disposed && queued === undefined) onResult(result);
+      if (!disposed && queued === undefined) {
+        onResult(result);
+      }
     } catch {
-      if (!disposed && queued === undefined) onError();
+      if (!disposed && queued === undefined) {
+        onError();
+      }
     }
     running = false;
     const next = queued;
     queued = undefined;
-    if (next && !disposed) void run(next.value);
+    if (next && !disposed) {
+      void run(next.value);
+    }
   }
 
   function request(value: T) {
-    if (disposed) return;
+    if (disposed) {
+      return;
+    }
     if (running) {
       queued = { value };
       return;

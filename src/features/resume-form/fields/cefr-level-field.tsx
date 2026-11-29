@@ -8,11 +8,8 @@ import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
-import {
-  CEFR_FRAMEWORK,
-  CEFR_LEVELS,
-  type CefrLevel,
-} from "#/features/resume/constants";
+import { CEFR_FRAMEWORK, CEFR_LEVELS } from "#/features/resume/constants";
+import type { CefrLevel } from "#/features/resume/constants";
 import { m } from "#/paraglide/messages.js";
 import {
   Combobox,

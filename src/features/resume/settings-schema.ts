@@ -48,11 +48,15 @@ function parseOr<T>(schema: z.ZodType<T>, value: unknown, fallback: T): T {
 
 function parseSection(value: unknown): SectionSetting | undefined {
   const result = sectionSettingSchema.safeParse(value);
-  if (!result.success) return undefined;
+  if (!result.success) {
+    return undefined;
+  }
   const { id, visible } = result.data;
   const section: SectionSetting = { id, visible };
   const title = result.data.title?.trim();
-  if (title) section.title = title;
+  if (title) {
+    section.title = title;
+  }
   return section;
 }
 
@@ -60,7 +64,9 @@ function parseSection(value: unknown): SectionSetting | undefined {
 // order (one added in a later version, say) goes back after the section it
 // follows by default. Summary always stays first, under the header.
 export function parseSections(value: unknown): SectionSetting[] {
-  if (!Array.isArray(value)) return defaultSections();
+  if (!Array.isArray(value)) {
+    return defaultSections();
+  }
   const sections: SectionSetting[] = [];
   for (const item of value) {
     const section = parseSection(item);
@@ -70,7 +76,9 @@ export function parseSections(value: unknown): SectionSetting[] {
   }
   const has = (id: string) => sections.some((section) => section.id === id);
   for (const [index, id] of CV_SECTION_IDS.entries()) {
-    if (has(id)) continue;
+    if (has(id)) {
+      continue;
+    }
     const previous = CV_SECTION_IDS.slice(0, index).findLast(has);
     const at =
       previous === undefined

@@ -28,7 +28,9 @@ export function ReorderMenu({ label }: { label: string }) {
   // stay open and follow the moving item.
   useDragDropMonitor({ onDragStart: () => setIsOpen(false) });
 
-  if (!item) return null;
+  if (!item) {
+    return null;
+  }
 
   // Still shown for a single item, so the title doesn't shift when a second
   // one is added.

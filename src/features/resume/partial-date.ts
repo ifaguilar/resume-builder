@@ -11,24 +11,33 @@ export type PartialDate = { year: number; month?: number; day?: number };
 // annotations, so the pattern decides the format and only the parts go in.
 export function isRealCalendarDate(value: string): boolean {
   const match = FULL_DATE_PATTERN.exec(value);
-  if (!match) return true;
-  const [, year, month, day] = match.map(Number);
-  if (year === undefined || month === undefined || day === undefined)
+  if (!match) {
     return true;
+  }
+  const [, year, month, day] = match.map(Number);
+  if (year === undefined || month === undefined || day === undefined) {
+    return true;
+  }
   try {
     Temporal.PlainDate.from({ year, month, day }, { overflow: "reject" });
     return true;
   } catch (error) {
-    if (error instanceof RangeError) return false;
+    if (error instanceof RangeError) {
+      return false;
+    }
     throw error;
   }
 }
 
 export function parsePartialDate(value: unknown): PartialDate | undefined {
   const text = textValue(value);
-  if (!PARTIAL_DATE_PATTERN.test(text)) return undefined;
+  if (!PARTIAL_DATE_PATTERN.test(text)) {
+    return undefined;
+  }
   const [year, month, day] = text.split(DATE_PART_SEPARATOR).map(Number);
-  if (year === undefined) return undefined;
+  if (year === undefined) {
+    return undefined;
+  }
   return { year, month, day };
 }
 

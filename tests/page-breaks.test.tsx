@@ -6,10 +6,8 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { PAGE_SIZES } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
-import {
-  DEFAULT_SETTINGS,
-  type Settings,
-} from "#/features/resume/settings-schema";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { resumeContent } from "#/features/templates/resume-content";
@@ -73,7 +71,9 @@ async function pageLines(pdf: Uint8Array): Promise<Line[][]> {
 function layoutProblems(pages: Line[][], headings: Set<string>): string[] {
   return pages.flatMap((items, index) => {
     const page = index + FIRST_PAGE;
-    if (items.length === 0) return [`page ${page} is empty`];
+    if (items.length === 0) {
+      return [`page ${page} is empty`];
+    }
     const ys = items.map((item) => item.y).toSorted((a, b) => b - a);
     const problems = ys.flatMap((y, at) => {
       const gap = (ys[at - 1] ?? y) - y;

@@ -1,6 +1,7 @@
 import { config } from "zod";
 
-import { getLocale, type Locale } from "#/paraglide/runtime.js";
+import { getLocale } from "#/paraglide/runtime.js";
+import type { Locale } from "#/paraglide/runtime.js";
 
 type ValidationLocale = { default: () => Parameters<typeof config>[0] };
 
@@ -19,5 +20,7 @@ export async function applyUiLanguage(): Promise<void> {
   const locale = getLocale();
   document.documentElement.lang = locale;
   const load = VALIDATION_LOCALES[locale];
-  if (load) config((await load()).default());
+  if (load) {
+    config((await load()).default());
+  }
 }

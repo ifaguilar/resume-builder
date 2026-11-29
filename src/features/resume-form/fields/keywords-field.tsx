@@ -1,14 +1,8 @@
 import { cn } from "cn";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 import * as motion from "motion/react-m";
-import {
-  type KeyboardEvent,
-  type Ref,
-  use,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { use, useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, Ref } from "react";
 
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
 import { RemoveButton } from "#/features/resume-form/components/remove-button";
@@ -60,7 +54,9 @@ export function KeywordsField(props: KeywordsFieldProps) {
   const field = useFieldContext<string[] | undefined>();
   const { warnings } = useVisibleWarnings(field);
   const value: unknown = field.state.value;
-  if (isListOrMissing(value)) return <KeywordList {...props} />;
+  if (isListOrMissing(value)) {
+    return <KeywordList {...props} />;
+  }
 
   const keywords =
     typeof value === "string"
@@ -96,7 +92,9 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
 
   useEffect(() => {
     const index = pendingFocus.current;
-    if (index === null) return;
+    if (index === null) {
+      return;
+    }
     pendingFocus.current = null;
     const target =
       index < items.length ? inputs.current[index] : addInput.current;
@@ -105,9 +103,13 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
 
   function add(candidates: string[]) {
     const existing = findExisting(items, candidates);
-    if (existing) announce(m.form_keyword_exists({ keyword: existing }));
+    if (existing) {
+      announce(m.form_keyword_exists({ keyword: existing }));
+    }
     const next = addKeywords(items, candidates);
-    if (next.length === items.length) return;
+    if (next.length === items.length) {
+      return;
+    }
     field.handleChange(next);
     keys.insert(items.length, next.length - items.length);
   }
@@ -115,28 +117,40 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
   function handleDraftChange(text: string) {
     const parts = text.split(KEYWORD_SEPARATOR);
     const last = parts.pop() ?? "";
-    if (parts.length > 0) add(parts);
+    if (parts.length > 0) {
+      add(parts);
+    }
     setDraft(last);
   }
 
   function handleDraftKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (!KEYWORD_COMMIT_KEYS.includes(event.key)) return;
+    if (!KEYWORD_COMMIT_KEYS.includes(event.key)) {
+      return;
+    }
     event.preventDefault();
     add([draft]);
     setDraft("");
   }
 
   function edit(index: number, text: string, refocus: boolean) {
-    if (text.trim() === textValue(items[index])) return;
+    if (text.trim() === textValue(items[index])) {
+      return;
+    }
     const { items: next, count } = replaceKeyword(items, index, text);
     if (count === 0 && text.trim() !== "") {
       announce(m.form_keyword_exists({ keyword: text.trim() }));
     }
     field.handleChange(next.length > 0 ? next : undefined);
-    if (count === 1) return;
-    if (refocus) pendingFocus.current = count > 1 ? index + count - 1 : index;
+    if (count === 1) {
+      return;
+    }
+    if (refocus) {
+      pendingFocus.current = count > 1 ? index + count - 1 : index;
+    }
     keys.remove(index);
-    if (count > 1) keys.insert(index, count);
+    if (count > 1) {
+      keys.insert(index, count);
+    }
   }
 
   function remove(index: number) {

@@ -22,12 +22,12 @@ import {
   Section,
   SectionHeading,
 } from "#/features/templates/primitives/section";
-import {
-  type LabeledItem as LabeledItemContent,
-  type LinkedText,
-  type ResumeHeader,
-  type ResumeSection,
-  resumeContent,
+import { resumeContent } from "#/features/templates/resume-content";
+import type {
+  LabeledItem as LabeledItemContent,
+  LinkedText,
+  ResumeHeader,
+  ResumeSection,
 } from "#/features/templates/resume-content";
 import { TemplateTheme, useTw } from "#/features/templates/template-theme";
 

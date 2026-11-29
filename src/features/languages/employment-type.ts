@@ -1,8 +1,6 @@
 import type { CvWords } from "#/features/languages/constants";
-import {
-  EMPLOYMENT_TYPES,
-  type EmploymentType,
-} from "#/features/resume/constants";
+import { EMPLOYMENT_TYPES } from "#/features/resume/constants";
+import type { EmploymentType } from "#/features/resume/constants";
 import { cleanText, textValue } from "#/features/resume/stored-value";
 
 function isEmploymentType(text: string): text is EmploymentType {

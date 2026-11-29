@@ -37,7 +37,9 @@ export function usePdfPreview(resume: Resume, settings: Settings) {
 
   useEffect(
     () => () => {
-      if (url) URL.revokeObjectURL(url);
+      if (url) {
+        URL.revokeObjectURL(url);
+      }
     },
     [url],
   );

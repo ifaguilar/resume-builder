@@ -11,9 +11,9 @@ import { useFormWarnings } from "#/features/resume-form/components/use-form-warn
 import { WorkSection } from "#/features/resume-form/components/work-section";
 import {
   DEFAULT_OPEN_SECTIONS,
-  type SectionId,
   sections,
 } from "#/features/resume-form/sections";
+import type { SectionId } from "#/features/resume-form/sections";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { sectionOf } from "#/features/resume-form/warning-paths";
 import { m } from "#/paraglide/messages.js";

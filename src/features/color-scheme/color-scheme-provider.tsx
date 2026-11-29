@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 
 import {
   applyColorScheme,
@@ -8,10 +9,10 @@ import {
 import { ColorSchemeContext } from "#/features/color-scheme/color-scheme-context";
 import {
   COLOR_SCHEME_STORAGE_KEY,
-  type ColorScheme,
   DARK_SCHEME_QUERY,
   DEFAULT_COLOR_SCHEME,
 } from "#/features/color-scheme/constants";
+import type { ColorScheme } from "#/features/color-scheme/constants";
 
 const listeners = new Set<() => void>();
 // Used when storage is blocked, so a choice still applies until reload.
@@ -48,7 +49,9 @@ function setScheme(scheme: ColorScheme) {
   } catch {
     // Blocked storage: unsavedScheme keeps the choice for this page.
   }
-  for (const listener of listeners) listener();
+  for (const listener of listeners) {
+    listener();
+  }
 }
 
 export function ColorSchemeProvider({ children }: { children: ReactNode }) {
@@ -59,12 +62,16 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    if (stored === null) return undefined;
+    if (stored === null) {
+      return undefined;
+    }
     const query = matchMedia(DARK_SCHEME_QUERY);
     const apply = () =>
       applyColorScheme(resolveColorScheme(stored, query.matches));
     apply();
-    if (stored !== "system") return undefined;
+    if (stored !== "system") {
+      return undefined;
+    }
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
   }, [stored]);

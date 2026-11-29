@@ -1,6 +1,7 @@
 import type { CvSectionId, EmploymentType } from "#/features/resume/constants";
 import type { PageSize } from "#/features/resume/settings-schema";
-import { baseLocale, type Locale, locales } from "#/paraglide/runtime.js";
+import { baseLocale, locales } from "#/paraglide/runtime.js";
+import type { Locale } from "#/paraglide/runtime.js";
 
 // One list for the CV and the UI: the locales in project.inlang/settings.json.
 // A CV language is stored in `meta.language` by its base subtag.

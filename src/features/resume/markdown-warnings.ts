@@ -33,7 +33,9 @@ function hasBlockLine(value: unknown): boolean {
 
 // One warning per field, on the whole bullet list, where the form shows it.
 export function markdownWarnings(input: unknown): ResumeWarning[] {
-  if (!isRecord(input)) return [];
+  if (!isRecord(input)) {
+    return [];
+  }
   const paths: WarningPath[] = [];
 
   const [basicsKey, summaryKey] = SUMMARY_PATH;
@@ -44,7 +46,9 @@ export function markdownWarnings(input: unknown): ResumeWarning[] {
 
   for (const { section, key, drawn } of ENTRY_MARKDOWN_FIELDS) {
     const entries = input[section];
-    if (!Array.isArray(entries)) continue;
+    if (!Array.isArray(entries)) {
+      continue;
+    }
     entries.forEach((entry: unknown, index) => {
       if (
         isRecord(entry) &&

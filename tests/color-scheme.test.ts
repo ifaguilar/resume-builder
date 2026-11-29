@@ -55,7 +55,9 @@ function runScript({
   runInNewContext(colorSchemeScript, {
     localStorage: {
       getItem: (key: string) => {
-        if (storageThrows) throw new Error("blocked");
+        if (storageThrows) {
+          throw new Error("blocked");
+        }
         return key === COLOR_SCHEME_STORAGE_KEY ? (stored ?? null) : null;
       },
     },

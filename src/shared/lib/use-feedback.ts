@@ -7,7 +7,9 @@ export function useFeedback(initiallyShown = false) {
   const [shown, setShown] = useState(initiallyShown);
 
   useEffect(() => {
-    if (!shown) return undefined;
+    if (!shown) {
+      return undefined;
+    }
     const timer = setTimeout(() => setShown(false), FEEDBACK_DURATION_MS);
     return () => clearTimeout(timer);
   }, [shown]);
