@@ -183,6 +183,8 @@
   "form_position_placeholder": "z. B. Frontend-Entwicklerin",
   "form_company_label": "Unternehmen",
   "form_company_placeholder": "z. B. Acme GmbH",
+  "form_employment_type_label": "Anstellungsart",
+  "form_employment_type_tip": "Bei Vollzeit leer lassen; davon geht man aus.",
   "form_work_location_label": "Ort",
   "form_work_location_placeholder": "z. B. München oder Remote",
   "form_start_date_label": "Startdatum",

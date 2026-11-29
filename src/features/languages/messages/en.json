@@ -183,6 +183,8 @@
   "form_position_placeholder": "e.g. Frontend Developer",
   "form_company_label": "Company",
   "form_company_placeholder": "e.g. Acme Inc.",
+  "form_employment_type_label": "Employment type",
+  "form_employment_type_tip": "Leave it empty for full-time roles; recruiters assume it.",
   "form_work_location_label": "Location",
   "form_work_location_placeholder": "e.g. Austin, TX or Remote",
   "form_start_date_label": "Start date",

@@ -183,6 +183,8 @@
   "form_position_placeholder": "p. ej., Desarrolladora frontend",
   "form_company_label": "Empresa",
   "form_company_placeholder": "p. ej., Acme S. A.",
+  "form_employment_type_label": "Tipo de empleo",
+  "form_employment_type_tip": "Déjalo vacío si fue a tiempo completo; se da por hecho.",
   "form_work_location_label": "Ubicación",
   "form_work_location_placeholder": "p. ej., Guadalajara, Jalisco o Remoto",
   "form_start_date_label": "Fecha de inicio",

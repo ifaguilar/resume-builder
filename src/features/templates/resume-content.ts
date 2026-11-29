@@ -1,11 +1,13 @@
 import type { CvLanguage, CvWords } from "#/features/languages/constants";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
+import { employmentTypeLabel } from "#/features/languages/employment-type";
 import { isCareerBreak } from "#/features/resume/career-break";
 import type { CvSectionId } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { cleanText, entriesOf } from "#/features/resume/stored-value";
 import {
+  ASIDE_SEPARATOR,
   LIST_SEPARATOR,
   MAILTO_PREFIX,
   TEL_PREFIX,
@@ -166,12 +168,17 @@ function experience(
           highlights,
         };
       }
-      const place = formatPlace(work.location, words.locale);
+      const aside = [
+        employmentTypeLabel(work.type, words),
+        formatPlace(work.location, words.locale),
+      ]
+        .filter((part) => part !== "")
+        .join(ASIDE_SEPARATOR);
       return {
         title: cleanText(work.position),
         date,
         subtitle: plainText(cleanText(work.name)),
-        aside: place ? { text: place } : undefined,
+        aside: aside ? { text: aside } : undefined,
         highlights,
       };
     }),

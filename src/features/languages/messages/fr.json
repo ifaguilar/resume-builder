@@ -183,6 +183,8 @@
   "form_position_placeholder": "p. ex. Développeuse front-end",
   "form_company_label": "Entreprise",
   "form_company_placeholder": "p. ex. Acme SAS",
+  "form_employment_type_label": "Type de contrat",
+  "form_employment_type_tip": "Laissez vide pour un temps plein, c’est le cas par défaut.",
   "form_work_location_label": "Lieu",
   "form_work_location_placeholder": "p. ex. Lyon ou Télétravail",
   "form_start_date_label": "Date de début",

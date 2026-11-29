@@ -28,13 +28,20 @@ type AutocompleteFieldProps = {
   suggestions: readonly string[];
   placeholder?: string;
   description?: string;
+  // For a field that stores something other than the text it shows.
+  toInput?: (stored: unknown) => string;
+  toStored?: (text: string) => string;
 };
+
+const asTyped = (text: string) => text;
 
 export function AutocompleteField({
   label,
   suggestions,
   placeholder,
   description,
+  toInput = textValue,
+  toStored = asTyped,
 }: AutocompleteFieldProps) {
   const field = useFieldContext<string | undefined>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
@@ -48,7 +55,7 @@ export function AutocompleteField({
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Autocomplete.Root
         items={suggestions}
-        value={textValue(field.state.value)}
+        value={toInput(field.state.value)}
         onValueChange={(value) => field.handleChange(toOptionalText(value))}
         openOnInputClick
       >
@@ -75,7 +82,7 @@ export function AutocompleteField({
             }}
             onFocus={focusProps.onFocus}
             onBlur={() => {
-              commitIfChanged(field);
+              commitIfChanged(field, toStored);
               focusProps.onBlur();
             }}
           />

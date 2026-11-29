@@ -17,6 +17,7 @@
       "name": "Compañía Ejemplo S.L.",
       "location": "Madrid",
       "position": "Desarrolladora sénior",
+      "type": "contract",
       "startDate": "2022-02",
       "summary": "Responsable del diseño de la interfaz de pagos.",
       "highlights": [

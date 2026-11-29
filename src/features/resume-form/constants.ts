@@ -72,6 +72,7 @@ export const EDITED_PROFILE_KEYS = [
 const EDITED_WORK_KEYS = [
   "name",
   "position",
+  "type",
   "location",
   "startDate",
   "endDate",

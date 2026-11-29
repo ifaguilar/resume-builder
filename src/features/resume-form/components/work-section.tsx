@@ -1,3 +1,11 @@
+import { useStore } from "@tanstack/react-form";
+
+import type { CvWords } from "#/features/languages/constants";
+import { cvLanguage, cvWords } from "#/features/languages/cv-language";
+import {
+  employmentTypeInput,
+  employmentTypeValue,
+} from "#/features/languages/employment-type";
 import {
   EntryCard,
   EntryHeader,
@@ -26,13 +34,16 @@ import { m } from "#/paraglide/messages.js";
 
 const EMPTY_WORK_ENTRY: WorkEntry = {};
 
-const WORK_FIELDS_PROPS = { careerBreak: false };
+const WORK_FIELDS_PROPS: { careerBreak: boolean; words: CvWords } = {
+  careerBreak: false,
+  words: cvWords(cvLanguage({})),
+};
 
 // A career break has no employer: a reason, its dates and optional bullets.
 const WorkEntryFields = withFieldGroup({
   defaultValues: EMPTY_WORK_ENTRY,
   props: WORK_FIELDS_PROPS,
-  render: function WorkEntryFields({ group, careerBreak }) {
+  render: function WorkEntryFields({ group, careerBreak, words }) {
     return (
       <>
         {careerBreak ? (
@@ -62,14 +73,32 @@ const WorkEntryFields = withFieldGroup({
                 />
               )}
             </group.AppField>
-            <group.AppField name="location">
-              {(field) => (
-                <field.LocationField
-                  label={m.form_work_location_label()}
-                  placeholder={m.form_work_location_placeholder()}
-                />
-              )}
-            </group.AppField>
+            <div className="grid grid-cols-1 gap-x-4 gap-y-6 @lg/form:grid-cols-2">
+              {/* The employment type is printed on the CV, so it's suggested
+                  in the CV's language. */}
+              <group.AppField name="type">
+                {(field) => (
+                  <field.AutocompleteField
+                    label={m.form_employment_type_label()}
+                    placeholder={m.form_example({
+                      text: words.employmentTypes.contract,
+                    })}
+                    description={m.form_employment_type_tip()}
+                    suggestions={Object.values(words.employmentTypes)}
+                    toInput={(stored) => employmentTypeInput(stored, words)}
+                    toStored={(text) => employmentTypeValue(text, words)}
+                  />
+                )}
+              </group.AppField>
+              <group.AppField name="location">
+                {(field) => (
+                  <field.LocationField
+                    label={m.form_work_location_label()}
+                    placeholder={m.form_work_location_placeholder()}
+                  />
+                )}
+              </group.AppField>
+            </div>
           </>
         )}
         <div className="grid grid-cols-1 gap-x-4 gap-y-6 @lg/form:grid-cols-2">
@@ -106,6 +135,8 @@ const WorkEntryFields = withFieldGroup({
 export const WorkSection = withForm({
   ...resumeFormOptions,
   render: function WorkSection({ form }) {
+    const meta = useStore(form.store, (state) => state.values.meta);
+    const words = cvWords(cvLanguage({ meta }));
     return (
       <div className="flex flex-col gap-6">
         <SectionWarnings store={form.store} section="work" />
@@ -164,6 +195,7 @@ export const WorkSection = withForm({
                         form={form}
                         fields={`work[${index}]`}
                         careerBreak={isCareerBreak(entries[index])}
+                        words={words}
                       />
                     ) : (
                       <StoredValue value={entries[index]} />
