@@ -44,7 +44,7 @@ function LabeledItem({ label, value }: LabeledItemContent) {
           {value ? label + LABEL_SUFFIX : label}
         </Text>
       )}
-      {value && <Text style={tw("text-muted")}>{value}</Text>}
+      {value && <Text>{value}</Text>}
     </Bullet>
   );
 }

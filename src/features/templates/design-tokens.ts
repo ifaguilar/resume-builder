@@ -15,7 +15,7 @@ const colorOf = (className: string) => String(palette(className).color);
 
 const BASE_COLORS = {
   foreground: colorOf("text-neutral-950"),
-  muted: colorOf("text-neutral-500"),
+  muted: colorOf("text-neutral-600"),
 };
 
 export type TemplateTw = ReturnType<typeof createTw>;

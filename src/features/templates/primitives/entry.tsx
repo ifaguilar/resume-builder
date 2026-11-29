@@ -65,7 +65,12 @@ export function Entry({
             }
             right={
               date ? (
-                <Text style={{ fontFeatureSettings: PDF_DATE_FEATURES }}>
+                <Text
+                  style={[
+                    tw("text-muted"),
+                    { fontFeatureSettings: PDF_DATE_FEATURES },
+                  ]}
+                >
                   {date}
                 </Text>
               ) : null
