@@ -74,7 +74,8 @@
         "message": "Use Temporal instead of Date."
       }
     ],
-    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "react/iframe-missing-sandbox": "off"
   },
   "overrides": [
     {
@@ -107,6 +108,12 @@
       ],
       "rules": {
         "no-magic-numbers": "off"
+      }
+    },
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "eslint/no-console": "off"
       }
     }
   ],
