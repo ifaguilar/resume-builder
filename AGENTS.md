@@ -38,12 +38,10 @@ tests/              Vitest suites and fixtures
 
 ## Conventions
 
-- Kebab-case filenames, absolute `#/` imports, no barrel files.
-- No magic numbers or strings: named constants in the feature's `constants.ts`.
+- Named constants, strings included, live in the feature's `constants.ts`.
 - UI text is a message in `features/languages/messages/{locale}.json` (keys start with the feature), called by name: `m.design_page_title()`.
 - Comments only for a non-obvious why.
 - Tailwind classes inline; a component for a repeated look, `cn()` for conditions.
-- Dates use Temporal, never `Date`.
 - Icon-only buttons go through `IconTooltip`.
 - Warnings use the amber `warning` color, never destructive red.
 - Form tips give CV advice only (headline, achievement bullets, job-posting keywords).
