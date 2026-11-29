@@ -24,10 +24,16 @@ function Row({ left, right }: { left: ReactNode; right: ReactNode }) {
   );
 }
 
-function Bullets({ items }: { items: Keyed<RichText>[] }) {
+function Bullets({
+  items,
+  topMargin,
+}: {
+  items: Keyed<RichText>[];
+  topMargin?: string;
+}) {
   if (items.length === 0) return null;
   return (
-    <BulletList>
+    <BulletList topMargin={topMargin}>
       {items.map(({ key, item }) => (
         <Bullet key={key}>
           <FormattedText text={item} />
@@ -43,7 +49,9 @@ export function Entry({
   subtitle,
   aside,
   highlights,
+  heading,
 }: {
+  heading?: ReactNode;
   title: string;
   date: string;
   subtitle: RichText;
@@ -53,43 +61,46 @@ export function Entry({
   const tw = useTw();
   const [first, ...rest] = withContentKeys(highlights ?? NO_HIGHLIGHTS);
 
+  // A fragment, so the group is a direct child of the Section. The header
+  // moves to the next page with the heading and first bullet.
   return (
-    <View style={tw("gap-1")}>
-      {/* The header moves to the next page with its first bullet, so it
-          never ends a page alone. */}
-      <View wrap={false} style={tw("gap-1")}>
-        <View>
-          <Row
-            left={
-              title ? <Text style={tw("font-semibold")}>{title}</Text> : null
-            }
-            right={
-              date ? (
-                <Text
-                  style={[
-                    tw("text-muted"),
-                    { fontFeatureSettings: PDF_DATE_FEATURES },
-                  ]}
-                >
-                  {date}
-                </Text>
-              ) : null
-            }
-          />
-          <Row
-            left={
-              subtitle.length > 0 ? (
-                <Text style={tw("text-muted")}>
-                  <FormattedText text={subtitle} muted />
-                </Text>
-              ) : null
-            }
-            right={aside}
-          />
+    <>
+      <View wrap={false} style={heading ? undefined : tw("mt-2.5")}>
+        {heading}
+        <View style={tw("gap-1")}>
+          <View>
+            <Row
+              left={
+                title ? <Text style={tw("font-semibold")}>{title}</Text> : null
+              }
+              right={
+                date ? (
+                  <Text
+                    style={[
+                      tw("text-muted"),
+                      { fontFeatureSettings: PDF_DATE_FEATURES },
+                    ]}
+                  >
+                    {date}
+                  </Text>
+                ) : null
+              }
+            />
+            <Row
+              left={
+                subtitle.length > 0 ? (
+                  <Text style={tw("text-muted")}>
+                    <FormattedText text={subtitle} muted />
+                  </Text>
+                ) : null
+              }
+              right={aside}
+            />
+          </View>
+          <Bullets items={first === undefined ? [] : [first]} />
         </View>
-        <Bullets items={first === undefined ? [] : [first]} />
       </View>
-      <Bullets items={rest} />
-    </View>
+      <Bullets items={rest} topMargin="mt-1" />
+    </>
   );
 }

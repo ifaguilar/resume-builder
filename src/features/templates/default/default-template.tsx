@@ -18,7 +18,10 @@ import {
 import { Entry } from "#/features/templates/primitives/entry";
 import { FormattedText } from "#/features/templates/primitives/formatted-text";
 import { Link } from "#/features/templates/primitives/link";
-import { Section } from "#/features/templates/primitives/section";
+import {
+  Section,
+  SectionHeading,
+} from "#/features/templates/primitives/section";
 import {
   type LabeledItem as LabeledItemContent,
   type LinkedText,
@@ -98,36 +101,54 @@ function Header({ header }: { header: ResumeHeader }) {
 }
 
 function SectionBody({ section }: { section: ResumeSection }) {
-  const tw = useTw();
+  const heading = <SectionHeading title={section.title} />;
   switch (section.id) {
     case "summary":
       return (
-        <Text>
-          <FormattedText text={section.text} />
-        </Text>
+        <>
+          {heading}
+          <Text>
+            <FormattedText text={section.text} />
+          </Text>
+        </>
       );
-    case "skills":
+    case "skills": {
+      const [first, ...rest] = withContentKeys(section.items);
       return (
-        <BulletList>
-          {withContentKeys(section.items).map(({ key, item }) => (
-            <LabeledItem key={key} {...item} />
-          ))}
-        </BulletList>
+        <>
+          <View wrap={false}>
+            {heading}
+            <BulletList>
+              {first ? <LabeledItem {...first.item} /> : null}
+            </BulletList>
+          </View>
+          {rest.length > 0 ? (
+            <BulletList topMargin="mt-1">
+              {rest.map(({ key, item }) => (
+                <LabeledItem key={key} {...item} />
+              ))}
+            </BulletList>
+          ) : null}
+        </>
       );
+    }
     default:
       return (
-        <View style={tw("gap-2.5")}>
-          {withContentKeys(section.entries).map(({ key, item: entry }) => (
-            <Entry
-              key={key}
-              title={entry.title}
-              date={entry.date}
-              subtitle={entry.subtitle}
-              aside={entry.aside ? <Aside aside={entry.aside} /> : null}
-              highlights={entry.highlights}
-            />
-          ))}
-        </View>
+        <>
+          {withContentKeys(section.entries).map(
+            ({ key, item: entry }, index) => (
+              <Entry
+                key={key}
+                heading={index === 0 ? heading : undefined}
+                title={entry.title}
+                date={entry.date}
+                subtitle={entry.subtitle}
+                aside={entry.aside ? <Aside aside={entry.aside} /> : null}
+                highlights={entry.highlights}
+              />
+            ),
+          )}
+        </>
       );
   }
 }
@@ -165,11 +186,7 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
       >
         <Header header={content.header} />
         {content.sections.map((section) => (
-          <Section
-            key={section.id}
-            title={section.title}
-            topMargin={SECTION_GAP}
-          >
+          <Section key={section.id} topMargin={SECTION_GAP}>
             <SectionBody section={section} />
           </Section>
         ))}
