@@ -4,6 +4,7 @@ import { documentWord } from "#/features/languages/cv-language";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
 import {
+  CONTACT_SEPARATOR,
   DOCUMENT_TITLE_SEPARATOR,
   LABEL_SUFFIX,
 } from "#/features/templates/constants";
@@ -71,7 +72,7 @@ function Header({ header }: { header: ResumeHeader }) {
   return (
     <View>
       {header.name ? (
-        <Text style={tw("text-xl leading-normal font-bold")}>
+        <Text style={tw("text-2xl leading-normal font-bold")}>
           {header.name}
         </Text>
       ) : null}
@@ -79,9 +80,16 @@ function Header({ header }: { header: ResumeHeader }) {
         <Text style={tw("text-sm leading-normal")}>{header.label}</Text>
       ) : null}
       {header.contacts.length > 0 ? (
-        <View style={tw("mt-2.5 flex-row flex-wrap gap-x-7 text-muted")}>
-          {withContentKeys(header.contacts).map(({ key, item }) => (
-            <Contact key={key} contact={item} />
+        <View style={tw("mt-2.5 flex-row flex-wrap gap-x-2 text-muted")}>
+          {/* Each dot belongs to the contact before it, so a wrapped row
+              ends with a dot instead of starting with one. */}
+          {withContentKeys(header.contacts).map(({ key, item }, index) => (
+            <View key={key} style={tw("flex-row gap-x-2")}>
+              <Contact contact={item} />
+              {index < header.contacts.length - 1 ? (
+                <Text>{CONTACT_SEPARATOR}</Text>
+              ) : null}
+            </View>
           ))}
         </View>
       ) : null}

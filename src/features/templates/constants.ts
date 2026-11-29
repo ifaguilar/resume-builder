@@ -11,6 +11,8 @@ const TEXT_XS_REM = 0.75;
 export const PT_PER_REM = BODY_SIZE_PT / TEXT_XS_REM;
 
 export const BULLET = "•";
+// A middle dot, not the bullet, so the row never reads as a list item.
+export const CONTACT_SEPARATOR = "·";
 export const DATE_RANGE_SEPARATOR = " - ";
 export const LIST_SEPARATOR = ", ";
 export const PLACE_SEPARATOR = ", ";
