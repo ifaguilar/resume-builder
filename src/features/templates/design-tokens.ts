@@ -1,11 +1,7 @@
 import { createTw } from "@react-pdf/tailwind";
 
 import { DEFAULT_ACCENT_COLOR } from "#/features/resume/constants";
-import {
-  BODY_SIZE_PT,
-  KEEP_WITH_NEXT_LINES,
-  PT_PER_REM,
-} from "#/features/templates/constants";
+import { PT_PER_REM } from "#/features/templates/constants";
 import { FONT_FAMILY } from "#/features/templates/fonts/constants";
 
 // The library keeps Tailwind's palette as hex internally without exporting
@@ -33,7 +29,3 @@ export function createTemplateTw(accentColor: string): TemplateTw {
 export const DEFAULT_TEMPLATE_TW = createTemplateTw(DEFAULT_ACCENT_COLOR);
 
 export const BODY_LEADING = "leading-normal";
-export const KEEP_WITH_NEXT_PT =
-  KEEP_WITH_NEXT_LINES *
-  BODY_SIZE_PT *
-  Number(DEFAULT_TEMPLATE_TW(BODY_LEADING).lineHeight);
