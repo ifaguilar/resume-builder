@@ -7,7 +7,7 @@ A free, open-source, local-first resume builder. The user edits a [JSON Resume](
 - **Local-first:** no backend, account, telemetry or network calls. Resume data never leaves the device.
 - **ATS-safe PDFs:** a clean text layer in reading order.
 - **One source of truth:** a single JSON Resume object; the form, preview and exports derive from it. Presentation lives in a separate `settings` object.
-- **Warn, never block:** validation shows warnings; unknown data is kept, never dropped.
+- **Warn, never block:** validation shows warnings; unknown data and values a control can't produce are kept and shown, never dropped.
 
 ## Tech stack
 
@@ -46,9 +46,10 @@ tests/              Vitest suites and fixtures
 - Dates use Temporal, never `Date`.
 - Icon-only buttons go through `IconTooltip`.
 - Warnings use the amber `warning` color, never destructive red.
+- Form tips give CV advice only (headline, achievement bullets, job-posting keywords).
+- PDF templates map Tailwind sizes through `createTw(config, { ptPerRem })`; no named size tokens.
 
 ## Workflow
 
 - Branch from `dev` (`feat/`, `fix/`, `chore/`, `docs/`) and open PRs into `dev`. Conventional Commits.
-- Dependencies stay on `^` ranges.
 - Before finishing, run `pnpm lint:fix --format=agent` and `pnpm format`.
