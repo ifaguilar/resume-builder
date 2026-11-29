@@ -10,7 +10,7 @@ SKILLS
 • Distributed Systems: Kafka, Raft
 • Languages and Frameworks: Go, Rust, Java, TypeScript, gRPC, SQL
 • Infrastructure: Kubernetes, Terraform, PostgreSQL, ClickHouse, OpenTelemetry, AWS
-• Languages: English (Native speaker), Dutch (Professional)
+• Languages: English (Native speaker), Dutch (Professional, C1)
 WORK EXPERIENCE
 Staff Software Engineer Mar 2020 - Present
 Northwind Data Full-time · Remote

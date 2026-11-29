@@ -180,6 +180,20 @@ describe("resumeContent", () => {
     });
   });
 
+  it.each([
+    [
+      { fluency: "Professional", scale: { framework: "CEFR", level: "C1" } },
+      "Dutch (Professional, C1)",
+    ],
+    [{ scale: { level: "B2" } }, "Dutch (B2)"],
+    [{ scale: { framework: "JLPT", level: "N2" } }, "Dutch (JLPT N2)"],
+    [{ fluency: "Basic", scale: { framework: "CEFR" } }, "Dutch (Basic)"],
+  ])("writes a language with %j as %j", (entry, value) => {
+    expect(
+      section({ languages: [{ language: "Dutch", ...entry }] }, "skills"),
+    ).toMatchObject({ items: [{ value }] });
+  });
+
   it("adds languages as the last skills item", () => {
     expect(
       section(

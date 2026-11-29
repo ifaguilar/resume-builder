@@ -1,6 +1,7 @@
 import type { CvLanguage, CvWords } from "#/features/languages/constants";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { employmentTypeLabel } from "#/features/languages/employment-type";
+import { formatLanguageScale } from "#/features/languages/language-scale";
 import { isCareerBreak } from "#/features/resume/career-break";
 import type { CvSectionId } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
@@ -139,8 +140,10 @@ function skills(
   const languages = entriesOf(resume.languages)
     .map((entry) => {
       const language = cleanText(entry.language);
-      const fluency = cleanText(entry.fluency);
-      return language && fluency ? `${language} (${fluency})` : language;
+      const level = [cleanText(entry.fluency), formatLanguageScale(entry.scale)]
+        .filter((part) => part !== "")
+        .join(LIST_SEPARATOR);
+      return language && level ? `${language} (${level})` : language;
     })
     .filter((language) => language !== "")
     .join(LIST_SEPARATOR);

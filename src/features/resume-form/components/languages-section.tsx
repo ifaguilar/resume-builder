@@ -35,7 +35,7 @@ const LanguageFields = withFieldGroup({
   props: NO_SUGGESTIONS,
   render: function LanguageFields({ group, suggestions, placeholder }) {
     return (
-      <div className="grid grid-cols-1 gap-x-4 gap-y-6 @2xl/form:grid-cols-[1fr_2fr]">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-6 @2xl/form:grid-cols-[2fr_3fr_1fr]">
         <group.AppField name="language">
           {(field) => (
             <field.TextField
@@ -51,6 +51,11 @@ const LanguageFields = withFieldGroup({
               placeholder={placeholder}
               suggestions={suggestions}
             />
+          )}
+        </group.AppField>
+        <group.AppField name="scale">
+          {(field) => (
+            <field.CefrLevelField label={m.form_cefr_level_label()} />
           )}
         </group.AppField>
       </div>

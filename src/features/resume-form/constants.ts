@@ -103,6 +103,7 @@ const EDITED_PROJECT_KEYS = [
 const EDITED_LANGUAGE_KEYS = [
   "language",
   "fluency",
+  "scale",
 ] as const satisfies readonly (keyof Language)[];
 
 export const EDITED_ENTRY_KEYS = {

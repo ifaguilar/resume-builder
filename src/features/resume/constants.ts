@@ -43,6 +43,11 @@ export const EMPLOYMENT_TYPES = [
 ] as const;
 export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number];
 
+// The Common European Framework of Reference for languages.
+export const CEFR_FRAMEWORK = "CEFR";
+export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
+export type CefrLevel = (typeof CEFR_LEVELS)[number];
+
 // The spec's work type for a career break: dates, an optional summary and no
 // employer.
 export const CAREER_BREAK_TYPE = "career-break";
