@@ -1,7 +1,7 @@
 Morgan Achterberg
 Staff Software Engineer
-Sample City, California, United States +1 555 010 7788 morgan@example.org
-morgan.example.org linkedin.example.com/in/machterberg
+Sample City, California, United States · +1 555 010 7788 · morgan@example.org · morgan.example.org ·
+linkedin.example.com/in/machterberg
 SUMMARY
 Staff engineer with over fifteen years of experience building distributed data systems. Leads platform teams,
 turns unreliable pipelines into dependable products, and cares about efficient, well-tested code and clear
@@ -33,8 +33,8 @@ Fabrikam Labs Sample City, California, United States
 Software Engineer Sep 2013 - Jul 2016
 Contoso Analytics Amsterdam, Netherlands
 • Shipped the first real-time dashboard product, used by 300 enterprise customers
-
 • Rewrote the query planner, making the slowest reports four times faster
+
 • Added end-to-end tracing with OpenTelemetry across 25 services
 • Ran a fluent, bilingual support rotation for Dutch and English customers
 Backend Developer Jun 2011 - Aug 2013

@@ -1,6 +1,6 @@
 Jörg Weiß-Brückner
 Softwareentwickler
-Köln, Nordrhein-Westfalen, Deutschland +49 170 0000000 joerg.weiss@example.de
+Köln, Nordrhein-Westfalen, Deutschland · +49 170 0000000 · joerg.weiss@example.de ·
 joerg-weiss.example.de
 PROFIL
 Softwareentwickler mit acht Jahren Erfahrung in barrierefreien Webanwendungen und verteilten Systemen.

@@ -1,7 +1,7 @@
 Jordan Ellery
 Junior Frontend Developer
-Portland, Oregon, United States 555-0142 jordan.ellery@example.com
-jordanellery.example.com github.example.com/jellery
+Portland, Oregon, United States · 555-0142 · jordan.ellery@example.com ·
+jordanellery.example.com · github.example.com/jellery
 SUMMARY
 Recent computer science graduate who builds accessible web interfaces with React and TypeScript.
 SKILLS

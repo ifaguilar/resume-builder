@@ -1,7 +1,7 @@
 Morgan Achterberg
 Staff Software Engineer
-Sample City, California, United States +1 555 010 7788 morgan@example.org
-morgan.example.org linkedin.example.com/in/machterberg
+Sample City, California, United States · +1 555 010 7788 · morgan@example.org ·
+morgan.example.org · linkedin.example.com/in/machterberg
 SUMMARY
 Staff engineer with over fifteen years of experience building distributed data systems. Leads platform
 teams, turns unreliable pipelines into dependable products, and cares about efficient, well-tested code and
@@ -33,10 +33,10 @@ Contoso Analytics Amsterdam, Netherlands
 • Rewrote the query planner, making the slowest reports four times faster
 • Added end-to-end tracing with OpenTelemetry across 25 services
 • Ran a fluent, bilingual support rotation for Dutch and English customers
-
 Backend Developer Jun 2011 - Aug 2013
 Tailspin Toys Utrecht, Netherlands
 • Built payment and order services handling seasonal peaks of 50,000 orders per hour
+
 • Automated deployments with a continuous delivery pipeline, from weekly releases to several per day
 • Wrote integration tests that raised coverage of the checkout flow from 35% to 90%
 • Migrated file-based configuration to a central, versioned configuration service

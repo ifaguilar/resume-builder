@@ -15,7 +15,7 @@ const colorOf = (className: string) => String(palette(className).color);
 
 const BASE_COLORS = {
   foreground: colorOf("text-neutral-950"),
-  muted: colorOf("text-neutral-500"),
+  muted: colorOf("text-neutral-600"),
 };
 
 export type TemplateTw = ReturnType<typeof createTw>;
@@ -32,7 +32,7 @@ export function createTemplateTw(accentColor: string): TemplateTw {
 
 export const DEFAULT_TEMPLATE_TW = createTemplateTw(DEFAULT_ACCENT_COLOR);
 
-export const BODY_LEADING = "leading-relaxed";
+export const BODY_LEADING = "leading-normal";
 export const KEEP_WITH_NEXT_PT =
   KEEP_WITH_NEXT_LINES *
   BODY_SIZE_PT *

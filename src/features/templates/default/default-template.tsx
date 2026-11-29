@@ -4,6 +4,7 @@ import { documentWord } from "#/features/languages/cv-language";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
 import {
+  CONTACT_SEPARATOR,
   DOCUMENT_TITLE_SEPARATOR,
   LABEL_SUFFIX,
 } from "#/features/templates/constants";
@@ -27,12 +28,13 @@ import {
 } from "#/features/templates/resume-content";
 import { TemplateTheme, useTw } from "#/features/templates/template-theme";
 
-// Letter is 50 pt shorter than A4, so it gets tighter margins and section
-// gaps to keep a one-page CV on one page.
-const PAGE_LAYOUTS = {
-  A4: { page: "p-14", sectionGap: "mt-5" },
-  LETTER: { page: "px-14 py-10", sectionGap: "mt-3" },
-} satisfies Record<PageSize, { page: string; sectionGap: string }>;
+// Letter is 50 pt shorter than A4, so it gets tighter top and bottom margins
+// to keep a one-page CV on one page.
+const PAGE_PADDING = {
+  A4: "p-14",
+  LETTER: "px-14 py-10",
+} satisfies Record<PageSize, string>;
+const SECTION_GAP = "mt-4";
 
 function LabeledItem({ label, value }: LabeledItemContent) {
   const tw = useTw();
@@ -43,7 +45,7 @@ function LabeledItem({ label, value }: LabeledItemContent) {
           {value ? label + LABEL_SUFFIX : label}
         </Text>
       )}
-      {value && <Text style={tw("text-muted")}>{value}</Text>}
+      {value && <Text>{value}</Text>}
     </Bullet>
   );
 }
@@ -70,7 +72,7 @@ function Header({ header }: { header: ResumeHeader }) {
   return (
     <View>
       {header.name ? (
-        <Text style={tw("text-xl leading-normal font-bold")}>
+        <Text style={tw("text-2xl leading-normal font-bold")}>
           {header.name}
         </Text>
       ) : null}
@@ -78,9 +80,16 @@ function Header({ header }: { header: ResumeHeader }) {
         <Text style={tw("text-sm leading-normal")}>{header.label}</Text>
       ) : null}
       {header.contacts.length > 0 ? (
-        <View style={tw("mt-2.5 flex-row flex-wrap gap-x-7 text-muted")}>
-          {withContentKeys(header.contacts).map(({ key, item }) => (
-            <Contact key={key} contact={item} />
+        <View style={tw("mt-2.5 flex-row flex-wrap gap-x-2 text-muted")}>
+          {/* Each dot belongs to the contact before it, so a wrapped row
+              ends with a dot instead of starting with one. */}
+          {withContentKeys(header.contacts).map(({ key, item }, index) => (
+            <View key={key} style={tw("flex-row gap-x-2")}>
+              <Contact contact={item} />
+              {index < header.contacts.length - 1 ? (
+                <Text>{CONTACT_SEPARATOR}</Text>
+              ) : null}
+            </View>
           ))}
         </View>
       ) : null}
@@ -107,7 +116,7 @@ function SectionBody({ section }: { section: ResumeSection }) {
       );
     default:
       return (
-        <View style={tw("gap-3.5")}>
+        <View style={tw("gap-2.5")}>
           {withContentKeys(section.entries).map(({ key, item: entry }) => (
             <Entry
               key={key}
@@ -135,7 +144,6 @@ export function DefaultTemplate(props: TemplateProps) {
 
 function DefaultDocument({ resume, settings }: TemplateProps) {
   const tw = useTw();
-  const layout = PAGE_LAYOUTS[settings.pageSize];
   const content = resumeContent(resume, settings);
   const { name } = content.header;
   const word = documentWord(content.language, settings.pageSize);
@@ -150,7 +158,7 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
         size={settings.pageSize}
         style={[
           tw(
-            `${layout.page} font-sans text-xs ${BODY_LEADING} text-foreground`,
+            `${PAGE_PADDING[settings.pageSize]} font-sans text-xs ${BODY_LEADING} text-foreground`,
           ),
           { fontFeatureSettings: PDF_FONT_FEATURES },
         ]}
@@ -160,7 +168,7 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
           <Section
             key={section.id}
             title={section.title}
-            topMargin={layout.sectionGap}
+            topMargin={SECTION_GAP}
           >
             <SectionBody section={section} />
           </Section>
