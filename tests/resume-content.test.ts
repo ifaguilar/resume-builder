@@ -112,6 +112,53 @@ describe("resumeContent", () => {
     });
   });
 
+  it("titles a career break and shows its reason in place of an employer", () => {
+    expect(
+      section(
+        {
+          work: [
+            {
+              type: "career-break",
+              name: "Acme",
+              position: "Engineer",
+              location: "Remote",
+              startDate: "2023-01",
+              endDate: "2023-09",
+              summary: "Caring for **family**",
+              highlights: ["Took a course"],
+            },
+          ],
+        },
+        "experience",
+      ),
+    ).toEqual({
+      id: "experience",
+      title: SECTION_TITLES.experience,
+      entries: [
+        {
+          title: "Career break",
+          date: "Jan 2023 - Sep 2023",
+          subtitle: [{ text: "Caring for " }, { text: "family", bold: true }],
+          highlights: [[{ text: "Took a course" }]],
+        },
+      ],
+    });
+  });
+
+  it.each([
+    ["en", "Career break"],
+    ["es", "Pausa profesional"],
+    ["fr", "Pause de carrière"],
+    ["de", "Berufliche Auszeit"],
+  ])("titles an empty career break in %s as %j", (language, title) => {
+    expect(
+      section(
+        { work: [{ type: "career-break" }], meta: { language } },
+        "experience",
+      ),
+    ).toMatchObject({ entries: [{ title, date: "", subtitle: [] }] });
+  });
+
   it.each([
     [{ studyType: "Bachelor", area: "Physics" }, "Bachelor in Physics"],
     [{ studyType: "Bachelor" }, "Bachelor"],

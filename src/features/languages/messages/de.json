@@ -190,6 +190,11 @@
   "form_achievements_label": "Erfolge",
   "form_work_achievements_placeholder": "z. B. Ladezeit um 40 % verkürzt, indem Bilder auf ein CDN verlagert wurden",
   "form_work_achievements_tip": "Drei bis fünf Punkte. Beginnen Sie mit einem Verb und zeigen Sie das Ergebnis, wenn möglich mit einer Zahl.",
+  "form_work_add_break": "Berufliche Auszeit hinzufügen",
+  "form_career_break_title": "Berufliche Auszeit",
+  "form_career_break_reason_label": "Grund",
+  "form_career_break_reason_placeholder": "z. B. Pflege eines Angehörigen",
+  "form_career_break_highlights_tip": "Optional: Kurse, Projekte oder Ehrenamt aus dieser Zeit.",
 
   "form_project_empty": "Noch keine Projekte.",
   "form_project_add": "Projekt hinzufügen",

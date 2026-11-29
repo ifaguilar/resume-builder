@@ -15,6 +15,8 @@ import {
   withFieldGroup,
   withForm,
 } from "#/features/resume-form/use-resume-form";
+import { isCareerBreak } from "#/features/resume/career-break";
+import { CAREER_BREAK_TYPE } from "#/features/resume/constants";
 import type { WorkEntry } from "#/features/resume/resume-schema";
 import {
   isListOrMissing,
@@ -24,35 +26,52 @@ import { m } from "#/paraglide/messages.js";
 
 const EMPTY_WORK_ENTRY: WorkEntry = {};
 
+const WORK_FIELDS_PROPS = { careerBreak: false };
+
+// A career break has no employer: a reason, its dates and optional bullets.
 const WorkEntryFields = withFieldGroup({
   defaultValues: EMPTY_WORK_ENTRY,
-  render: function WorkEntryFields({ group }) {
+  props: WORK_FIELDS_PROPS,
+  render: function WorkEntryFields({ group, careerBreak }) {
     return (
       <>
-        <group.AppField name="position">
-          {(field) => (
-            <field.TextField
-              label={m.form_position_label()}
-              placeholder={m.form_position_placeholder()}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="name">
-          {(field) => (
-            <field.TextField
-              label={m.form_company_label()}
-              placeholder={m.form_company_placeholder()}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="location">
-          {(field) => (
-            <field.LocationField
-              label={m.form_work_location_label()}
-              placeholder={m.form_work_location_placeholder()}
-            />
-          )}
-        </group.AppField>
+        {careerBreak ? (
+          <group.AppField name="summary">
+            {(field) => (
+              <field.TextField
+                label={m.form_career_break_reason_label()}
+                placeholder={m.form_career_break_reason_placeholder()}
+              />
+            )}
+          </group.AppField>
+        ) : (
+          <>
+            <group.AppField name="position">
+              {(field) => (
+                <field.TextField
+                  label={m.form_position_label()}
+                  placeholder={m.form_position_placeholder()}
+                />
+              )}
+            </group.AppField>
+            <group.AppField name="name">
+              {(field) => (
+                <field.TextField
+                  label={m.form_company_label()}
+                  placeholder={m.form_company_placeholder()}
+                />
+              )}
+            </group.AppField>
+            <group.AppField name="location">
+              {(field) => (
+                <field.LocationField
+                  label={m.form_work_location_label()}
+                  placeholder={m.form_work_location_placeholder()}
+                />
+              )}
+            </group.AppField>
+          </>
+        )}
         <div className="grid grid-cols-1 gap-x-4 gap-y-6 @lg/form:grid-cols-2">
           <group.AppField name="startDate">
             {(field) => (
@@ -71,7 +90,11 @@ const WorkEntryFields = withFieldGroup({
               label={m.form_achievements_label()}
               addLabel={m.form_add_bullet()}
               placeholder={m.form_work_achievements_placeholder()}
-              description={m.form_work_achievements_tip()}
+              description={
+                careerBreak
+                  ? m.form_career_break_highlights_tip()
+                  : m.form_work_achievements_tip()
+              }
             />
           )}
         </group.AppField>
@@ -103,6 +126,10 @@ export const WorkSection = withForm({
                 count={entries.length}
                 messages={ENTRY_MESSAGES.work}
                 onAdd={() => field.pushValue({})}
+                otherAdd={{
+                  label: m.form_work_add_break(),
+                  onAdd: () => field.pushValue({ type: CAREER_BREAK_TYPE }),
+                }}
                 onRemove={(index) => field.removeValue(index)}
                 onMove={(from, to) => field.moveValue(from, to)}
               >
@@ -114,10 +141,14 @@ export const WorkSection = withForm({
                       >
                         {(entry) => (
                           <EntryHeader
-                            title={entryTitle(
-                              [entry?.position, entry?.name],
-                              ENTRY_MESSAGES.work.untitled(),
-                            )}
+                            title={
+                              isCareerBreak(entry)
+                                ? m.form_career_break_title()
+                                : entryTitle(
+                                    [entry?.position, entry?.name],
+                                    ENTRY_MESSAGES.work.untitled(),
+                                  )
+                            }
                             entry={entry}
                             messages={ENTRY_MESSAGES.work}
                             onRemove={remove}
@@ -132,6 +163,7 @@ export const WorkSection = withForm({
                         key={index}
                         form={form}
                         fields={`work[${index}]`}
+                        careerBreak={isCareerBreak(entries[index])}
                       />
                     ) : (
                       <StoredValue value={entries[index]} />

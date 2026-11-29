@@ -190,6 +190,11 @@
   "form_achievements_label": "Achievements",
   "form_work_achievements_placeholder": "e.g. Cut page load time by 40% by moving images to a CDN",
   "form_work_achievements_tip": "Three to five bullets. Start with a verb and show the result, with a number when you can.",
+  "form_work_add_break": "Add career break",
+  "form_career_break_title": "Career break",
+  "form_career_break_reason_label": "Reason",
+  "form_career_break_reason_placeholder": "e.g. Caregiving for a family member",
+  "form_career_break_highlights_tip": "Optional: courses, projects or volunteering from this time.",
 
   "form_project_empty": "No projects yet.",
   "form_project_add": "Add project",

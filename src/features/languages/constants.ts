@@ -14,6 +14,7 @@ export type CvWords = {
   documentWord: Record<PageSize, string>;
   sectionTitles: Record<CvSectionId, string>;
   present: string;
+  careerBreak: string;
   degreeAreaJoiner: string;
   languagesLabel: string;
   fluencySuggestions: readonly string[];
@@ -38,6 +39,7 @@ export const CV_WORDS = {
       education: "Education",
     },
     present: "Present",
+    careerBreak: "Career break",
     degreeAreaJoiner: " in ",
     languagesLabel: "Languages",
     fluencySuggestions: [
@@ -70,6 +72,7 @@ export const CV_WORDS = {
       education: "Formación académica",
     },
     present: "actualidad",
+    careerBreak: "Pausa profesional",
     degreeAreaJoiner: " en ",
     languagesLabel: "Idiomas",
     fluencySuggestions: [
@@ -104,6 +107,7 @@ export const CV_WORDS = {
     },
     // A straight apostrophe, the form parsers match for an open-ended date.
     present: "aujourd'hui",
+    careerBreak: "Pause de carrière",
     degreeAreaJoiner: " en ",
     languagesLabel: "Langues",
     fluencySuggestions: [
@@ -137,6 +141,7 @@ export const CV_WORDS = {
       education: "Ausbildung",
     },
     present: "heute",
+    careerBreak: "Berufliche Auszeit",
     degreeAreaJoiner: " in ",
     languagesLabel: "Sprachen",
     fluencySuggestions: [

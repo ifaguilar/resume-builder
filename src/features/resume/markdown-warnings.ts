@@ -1,3 +1,4 @@
+import { isCareerBreak } from "#/features/resume/career-break";
 import {
   MARKDOWN_BLOCK_LINE,
   WARNING_MESSAGES,
@@ -7,12 +8,20 @@ import { isRecord } from "#/shared/lib/is-record";
 
 type WarningPath = ResumeWarning["path"];
 
-// The entry fields the CV reads as inline Markdown.
-const ENTRY_MARKDOWN_FIELDS = [
+type EntryField = {
+  section: string;
+  key: string;
+  drawn?: (entry: unknown) => boolean;
+};
+
+// The entry fields the CV reads as inline Markdown; a work summary is drawn
+// only for a career break.
+const ENTRY_MARKDOWN_FIELDS: readonly EntryField[] = [
+  { section: "work", key: "summary", drawn: isCareerBreak },
   { section: "work", key: "highlights" },
   { section: "projects", key: "description" },
   { section: "projects", key: "highlights" },
-] as const;
+];
 const SUMMARY_PATH = ["basics", "summary"] as const;
 
 function hasBlockLine(value: unknown): boolean {
@@ -33,11 +42,15 @@ export function markdownWarnings(input: unknown): ResumeWarning[] {
     paths.push([...SUMMARY_PATH]);
   }
 
-  for (const { section, key } of ENTRY_MARKDOWN_FIELDS) {
+  for (const { section, key, drawn } of ENTRY_MARKDOWN_FIELDS) {
     const entries = input[section];
     if (!Array.isArray(entries)) continue;
     entries.forEach((entry: unknown, index) => {
-      if (isRecord(entry) && hasBlockLine(entry[key])) {
+      if (
+        isRecord(entry) &&
+        (drawn?.(entry) ?? true) &&
+        hasBlockLine(entry[key])
+      ) {
         paths.push([section, index, key]);
       }
     });

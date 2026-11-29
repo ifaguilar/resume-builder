@@ -31,6 +31,10 @@ export const WARNING_MESSAGES = {
 export const MARKDOWN_BLOCK_LINE =
   /^ {0,3}(?:#{1,6}(?:\s|$)|[-*+]\s|\d{1,9}[.)]\s|\|)/m;
 
+// The spec's work type for a career break: dates, an optional summary and no
+// employer.
+export const CAREER_BREAK_TYPE = "career-break";
+
 export const LOCATION_PART_KEYS = [
   "address",
   "city",

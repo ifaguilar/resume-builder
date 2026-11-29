@@ -50,13 +50,17 @@ describe("markdownWarnings", () => {
   it("warns once per field, on the bullet list", () => {
     expect(
       pathsFor({
-        work: [{ highlights: ["Fine", "- one", "# two"] }, { highlights: [] }],
+        work: [
+          { highlights: ["Fine", "- one", "# two"] },
+          { type: "career-break", summary: "- Caregiving", highlights: [] },
+        ],
         projects: [
           { description: "Fine" },
           { description: "| table |", highlights: ["1. step"] },
         ],
       }),
     ).toEqual([
+      ["work", 1, "summary"],
       ["work", 0, "highlights"],
       ["projects", 1, "description"],
       ["projects", 1, "highlights"],

@@ -61,13 +61,22 @@
         "countryCode": "US"
       },
       "position": "Senior Software Engineer",
-      "startDate": "2016-08",
+      "startDate": "2017-03",
       "endDate": "2020-02",
       "highlights": [
         "Designed the multi-region storage layer serving 12 billion reads per day with 99.99% availability",
         "Built an *efficient* change-data-capture pipeline from `PostgreSQL` to the analytics warehouse",
         "Replaced a fragile cron-based scheduler with a fault-tolerant workflow engine written in [Go](https://go.dev)",
         "Defined service level objectives and on-call practices adopted by six product teams"
+      ]
+    },
+    {
+      "type": "career-break",
+      "startDate": "2016-08",
+      "endDate": "2017-02",
+      "summary": "Travel and **open-source** work",
+      "highlights": [
+        "Contributed backpressure fixes to an open-source stream processor"
       ]
     },
     {

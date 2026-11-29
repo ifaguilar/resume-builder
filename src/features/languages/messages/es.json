@@ -190,6 +190,11 @@
   "form_achievements_label": "Logros",
   "form_work_achievements_placeholder": "p. ej., Reduje el tiempo de carga un 40 % al mover las imágenes a una CDN",
   "form_work_achievements_tip": "De tres a cinco viñetas. Empieza con un verbo y muestra el resultado, con una cifra cuando puedas.",
+  "form_work_add_break": "Añadir pausa profesional",
+  "form_career_break_title": "Pausa profesional",
+  "form_career_break_reason_label": "Motivo",
+  "form_career_break_reason_placeholder": "p. ej., Cuidado de un familiar",
+  "form_career_break_highlights_tip": "Opcional: cursos, proyectos o voluntariado de ese tiempo.",
 
   "form_project_empty": "Aún no hay proyectos.",
   "form_project_add": "Añadir proyecto",

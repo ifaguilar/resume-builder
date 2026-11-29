@@ -75,6 +75,7 @@ const EDITED_WORK_KEYS = [
   "location",
   "startDate",
   "endDate",
+  "summary",
   "highlights",
 ] as const satisfies readonly (keyof WorkEntry)[];
 

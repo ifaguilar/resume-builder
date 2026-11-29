@@ -1,5 +1,6 @@
 import type { CvLanguage, CvWords } from "#/features/languages/constants";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
+import { isCareerBreak } from "#/features/resume/career-break";
 import type { CvSectionId } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
@@ -155,13 +156,23 @@ function experience(
     "experience",
     title,
     entriesOf(resume.work).map((work) => {
+      const date = formatDateRange(work.startDate, work.endDate, words);
+      const highlights = markdownList(work.highlights);
+      if (isCareerBreak(work)) {
+        return {
+          title: words.careerBreak,
+          date,
+          subtitle: inlineMarkdown(cleanText(work.summary)),
+          highlights,
+        };
+      }
       const place = formatPlace(work.location, words.locale);
       return {
         title: cleanText(work.position),
-        date: formatDateRange(work.startDate, work.endDate, words),
+        date,
         subtitle: plainText(cleanText(work.name)),
         aside: place ? { text: place } : undefined,
-        highlights: markdownList(work.highlights),
+        highlights,
       };
     }),
   );
