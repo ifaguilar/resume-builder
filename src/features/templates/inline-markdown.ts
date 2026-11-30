@@ -1,4 +1,5 @@
-import { Lexer, type MarkedToken, type Token } from "marked";
+import { Lexer } from "marked";
+import type { MarkedToken, Token } from "marked";
 
 import {
   ALLOWED_LINK,
@@ -26,7 +27,9 @@ function isToken<T extends MarkedToken["type"]>(
 }
 
 function push(runs: TextRun[], text: string, style: Style) {
-  if (!text) return;
+  if (!text) {
+    return;
+  }
   const last = runs.at(-1);
   if (last && last.bold === style.bold && last.href === style.href) {
     last.text += text;

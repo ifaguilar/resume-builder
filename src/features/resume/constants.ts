@@ -31,6 +31,27 @@ export const WARNING_MESSAGES = {
 export const MARKDOWN_BLOCK_LINE =
   /^ {0,3}(?:#{1,6}(?:\s|$)|[-*+]\s|\d{1,9}[.)]\s|\|)/m;
 
+// The spec's suggested work types, stored as written and drawn in the CV's
+// language; any other text is drawn as typed.
+export const EMPLOYMENT_TYPES = [
+  "full-time",
+  "part-time",
+  "contract",
+  "freelance",
+  "internship",
+  "temporary",
+] as const;
+export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number];
+
+// The Common European Framework of Reference for languages.
+export const CEFR_FRAMEWORK = "CEFR";
+export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
+export type CefrLevel = (typeof CEFR_LEVELS)[number];
+
+// The spec's work type for a career break: dates, an optional summary and no
+// employer.
+export const CAREER_BREAK_TYPE = "career-break";
+
 export const LOCATION_PART_KEYS = [
   "address",
   "city",

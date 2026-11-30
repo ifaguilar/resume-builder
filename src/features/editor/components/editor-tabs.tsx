@@ -2,11 +2,8 @@ import { getRouteApi } from "@tanstack/react-router";
 import * as motion from "motion/react-m";
 import type { ReactNode } from "react";
 
-import {
-  EDITOR_TAB_LABELS,
-  EDITOR_TABS,
-  type EditorTab,
-} from "#/features/editor/constants";
+import { EDITOR_TAB_LABELS, EDITOR_TABS } from "#/features/editor/constants";
+import type { EditorTab } from "#/features/editor/constants";
 import {
   Tabs,
   TabsContent,

@@ -2,14 +2,14 @@ import { toWords } from "#/features/ats/extract-text";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { LABEL_SUFFIX } from "#/features/templates/constants";
-import {
-  type ResumeSection,
-  resumeContent,
-} from "#/features/templates/resume-content";
+import { resumeContent } from "#/features/templates/resume-content";
+import type { ResumeSection } from "#/features/templates/resume-content";
 import { richTextString } from "#/features/templates/rich-text";
 
 function labeled(label: string, value: string): string {
-  if (!label) return value;
+  if (!label) {
+    return value;
+  }
   return value ? label + LABEL_SUFFIX + value : label;
 }
 

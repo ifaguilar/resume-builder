@@ -3,14 +3,10 @@ import { describe, expect, it } from "vitest";
 import { CV_WORDS } from "#/features/languages/constants";
 import { CV_SECTION_IDS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
-import {
-  DEFAULT_SETTINGS,
-  type Settings,
-} from "#/features/resume/settings-schema";
-import {
-  type ResumeSection,
-  resumeContent,
-} from "#/features/templates/resume-content";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
+import { resumeContent } from "#/features/templates/resume-content";
+import type { ResumeSection } from "#/features/templates/resume-content";
 
 const SECTION_TITLES = CV_WORDS.en.sectionTitles;
 
@@ -113,6 +109,64 @@ describe("resumeContent", () => {
   });
 
   it.each([
+    [{ type: "contract" }, "Contract"],
+    [{ location: "Remote" }, "Remote"],
+    [{ type: "part-time", location: "Remote" }, "Part-time · Remote"],
+    [{ type: " Part-time contract " }, "Part-time contract"],
+  ])("shows the work aside for %j as %j", (entry, text) => {
+    expect(
+      section({ work: [{ name: "Acme", ...entry }] }, "experience"),
+    ).toMatchObject({ entries: [{ aside: { text } }] });
+  });
+
+  it("titles a career break and shows its reason in place of an employer", () => {
+    expect(
+      section(
+        {
+          work: [
+            {
+              type: "career-break",
+              name: "Acme",
+              position: "Engineer",
+              location: "Remote",
+              startDate: "2023-01",
+              endDate: "2023-09",
+              summary: "Caring for **family**",
+              highlights: ["Took a course"],
+            },
+          ],
+        },
+        "experience",
+      ),
+    ).toEqual({
+      id: "experience",
+      title: SECTION_TITLES.experience,
+      entries: [
+        {
+          title: "Career break",
+          date: "Jan 2023 - Sep 2023",
+          subtitle: [{ text: "Caring for " }, { text: "family", bold: true }],
+          highlights: [[{ text: "Took a course" }]],
+        },
+      ],
+    });
+  });
+
+  it.each([
+    ["en", "Career break"],
+    ["es", "Pausa profesional"],
+    ["fr", "Pause de carrière"],
+    ["de", "Berufliche Auszeit"],
+  ])("titles an empty career break in %s as %j", (language, title) => {
+    expect(
+      section(
+        { work: [{ type: "career-break" }], meta: { language } },
+        "experience",
+      ),
+    ).toMatchObject({ entries: [{ title, date: "", subtitle: [] }] });
+  });
+
+  it.each([
     [{ studyType: "Bachelor", area: "Physics" }, "Bachelor in Physics"],
     [{ studyType: "Bachelor" }, "Bachelor"],
     [{ area: "Physics" }, "Physics"],
@@ -120,6 +174,20 @@ describe("resumeContent", () => {
     expect(section({ education: [entry] }, "education")).toMatchObject({
       entries: [{ title }],
     });
+  });
+
+  it.each([
+    [
+      { fluency: "Professional", scale: { framework: "CEFR", level: "C1" } },
+      "Dutch (Professional, C1)",
+    ],
+    [{ scale: { level: "B2" } }, "Dutch (B2)"],
+    [{ scale: { framework: "JLPT", level: "N2" } }, "Dutch (JLPT N2)"],
+    [{ fluency: "Basic", scale: { framework: "CEFR" } }, "Dutch (Basic)"],
+  ])("writes a language with %j as %j", (entry, value) => {
+    expect(
+      section({ languages: [{ language: "Dutch", ...entry }] }, "skills"),
+    ).toMatchObject({ items: [{ value }] });
   });
 
   it("adds languages as the last skills item", () => {

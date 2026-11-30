@@ -14,7 +14,9 @@ const catalogs = import.meta.glob<Record<string, unknown>>(
 
 function catalog(locale: string): Record<string, unknown> {
   const messages = catalogs[`/src/features/languages/messages/${locale}.json`];
-  if (!messages) throw new Error(`No catalog for ${locale}`);
+  if (!messages) {
+    throw new Error(`No catalog for ${locale}`);
+  }
   return messages;
 }
 
@@ -28,23 +30,33 @@ function keys(locale: string): string[] {
 function parameters(message: unknown): string[] {
   const names = new Set<string>();
   const texts: string[] = [];
-  if (typeof message === "string") texts.push(message);
+  if (typeof message === "string") {
+    texts.push(message);
+  }
   if (Array.isArray(message)) {
     for (const variant of message) {
-      if (!isRecord(variant)) continue;
+      if (!isRecord(variant)) {
+        continue;
+      }
       const { declarations, match } = variant;
       for (const declaration of Array.isArray(declarations)
         ? declarations
         : []) {
         const input = INPUT_DECLARATION.exec(String(declaration))?.[1];
-        if (input) names.add(input);
+        if (input) {
+          names.add(input);
+        }
       }
-      if (isRecord(match)) texts.push(...Object.values(match).map(String));
+      if (isRecord(match)) {
+        texts.push(...Object.values(match).map(String));
+      }
     }
   }
   for (const text of texts) {
     for (const match of text.matchAll(PARAMETER)) {
-      if (match[1]) names.add(match[1]);
+      if (match[1]) {
+        names.add(match[1]);
+      }
     }
   }
   return [...names].toSorted();

@@ -5,9 +5,9 @@ import {
 import {
   compareDates,
   isRealCalendarDate,
-  type PartialDate,
   parsePartialDate,
 } from "#/features/resume/partial-date";
+import type { PartialDate } from "#/features/resume/partial-date";
 import type {
   EducationEntry,
   Project,
@@ -37,7 +37,9 @@ const DATE_RULES: readonly {
 function dateAt(entry: Record<string, unknown>, key: DateKey) {
   const value = entry[key];
   // Malformed and nonexistent dates already have their own warning.
-  if (typeof value !== "string" || !isRealCalendarDate(value)) return undefined;
+  if (typeof value !== "string" || !isRealCalendarDate(value)) {
+    return undefined;
+  }
   return parsePartialDate(value);
 }
 
@@ -64,15 +66,21 @@ export function dateWarnings(
   input: unknown,
   today: Temporal.PlainDate,
 ): ResumeWarning[] {
-  if (!isRecord(input)) return [];
+  if (!isRecord(input)) {
+    return [];
+  }
   const warnings: ResumeWarning[] = [];
 
   for (const { section, pastOnly } of DATE_RULES) {
     const entries = input[section];
-    if (!Array.isArray(entries)) continue;
+    if (!Array.isArray(entries)) {
+      continue;
+    }
 
     entries.forEach((entry: unknown, index) => {
-      if (!isRecord(entry)) return;
+      if (!isRecord(entry)) {
+        return;
+      }
       const start = dateAt(entry, START_KEY);
       const end = dateAt(entry, END_KEY);
       let isInRange = true;
@@ -81,7 +89,9 @@ export function dateWarnings(
         [START_KEY, start],
         [END_KEY, end],
       ] as const) {
-        if (!date) continue;
+        if (!date) {
+          continue;
+        }
         // A date this far off is most likely a typo, which is the one
         // thing worth saying about it.
         const rangeMessage = outOfRangeMessage(date, today);

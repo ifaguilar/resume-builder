@@ -1,10 +1,14 @@
 import type { CvLanguage, CvWords } from "#/features/languages/constants";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
+import { employmentTypeLabel } from "#/features/languages/employment-type";
+import { formatLanguageScale } from "#/features/languages/language-scale";
+import { isCareerBreak } from "#/features/resume/career-break";
 import type { CvSectionId } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { cleanText, entriesOf } from "#/features/resume/stored-value";
 import {
+  ASIDE_SEPARATOR,
   LIST_SEPARATOR,
   MAILTO_PREFIX,
   TEL_PREFIX,
@@ -18,7 +22,8 @@ import {
   formatYear,
 } from "#/features/templates/format";
 import { inlineMarkdown } from "#/features/templates/inline-markdown";
-import { plainText, type RichText } from "#/features/templates/rich-text";
+import { plainText } from "#/features/templates/rich-text";
+import type { RichText } from "#/features/templates/rich-text";
 import { isRecord } from "#/shared/lib/is-record";
 
 const PHONE_LINK_JUNK = /[^\d+]/g;
@@ -73,14 +78,18 @@ function header(resume: Resume, words: CvWords): ResumeHeader {
     .filter((url) => url !== "");
 
   const contacts: LinkedText[] = [];
-  if (place) contacts.push({ text: place });
+  if (place) {
+    contacts.push({ text: place });
+  }
   if (phone) {
     contacts.push({
       text: phone,
       href: TEL_PREFIX + phone.replace(PHONE_LINK_JUNK, ""),
     });
   }
-  if (email) contacts.push({ text: email, href: MAILTO_PREFIX + email });
+  if (email) {
+    contacts.push({ text: email, href: MAILTO_PREFIX + email });
+  }
   for (const url of website ? [website, ...profileUrls] : profileUrls) {
     contacts.push({ text: displayUrl(url), href: url });
   }
@@ -136,12 +145,16 @@ function skills(
   const languages = entriesOf(resume.languages)
     .map((entry) => {
       const language = cleanText(entry.language);
-      const fluency = cleanText(entry.fluency);
-      return language && fluency ? `${language} (${fluency})` : language;
+      const level = [cleanText(entry.fluency), formatLanguageScale(entry.scale)]
+        .filter((part) => part !== "")
+        .join(LIST_SEPARATOR);
+      return language && level ? `${language} (${level})` : language;
     })
     .filter((language) => language !== "")
     .join(LIST_SEPARATOR);
-  if (languages) items.push({ label: words.languagesLabel, value: languages });
+  if (languages) {
+    items.push({ label: words.languagesLabel, value: languages });
+  }
 
   return items.length === 0 ? null : { id: "skills", title, items };
 }
@@ -155,13 +168,28 @@ function experience(
     "experience",
     title,
     entriesOf(resume.work).map((work) => {
-      const place = formatPlace(work.location, words.locale);
+      const date = formatDateRange(work.startDate, work.endDate, words);
+      const highlights = markdownList(work.highlights);
+      if (isCareerBreak(work)) {
+        return {
+          title: words.careerBreak,
+          date,
+          subtitle: inlineMarkdown(cleanText(work.summary)),
+          highlights,
+        };
+      }
+      const aside = [
+        employmentTypeLabel(work.type, words),
+        formatPlace(work.location, words.locale),
+      ]
+        .filter((part) => part !== "")
+        .join(ASIDE_SEPARATOR);
       return {
         title: cleanText(work.position),
-        date: formatDateRange(work.startDate, work.endDate, words),
+        date,
         subtitle: plainText(cleanText(work.name)),
-        aside: place ? { text: place } : undefined,
-        highlights: markdownList(work.highlights),
+        aside: aside ? { text: aside } : undefined,
+        highlights,
       };
     }),
   );

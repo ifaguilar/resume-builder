@@ -1,11 +1,8 @@
 import { ChevronDownIcon } from "lucide-react";
 import { useId } from "react";
 
-import {
-  type Country,
-  countryName,
-  listCountries,
-} from "#/features/languages/countries";
+import { countryName, listCountries } from "#/features/languages/countries";
+import type { Country } from "#/features/languages/countries";
 import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";

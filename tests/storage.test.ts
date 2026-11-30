@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { Resume } from "#/features/resume/resume-schema";
-import {
-  DEFAULT_SETTINGS,
-  type Settings,
-} from "#/features/resume/settings-schema";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
 import {
   DRAFT_BACKUP_STORAGE_KEY,
   DRAFT_STORAGE_KEY,
@@ -29,11 +27,15 @@ function stubStorage({
   const store = new Map(Object.entries(items));
   vi.stubGlobal("localStorage", {
     getItem: (key: string) => {
-      if (readThrows) throw new DOMException("blocked", "SecurityError");
+      if (readThrows) {
+        throw new DOMException("blocked", "SecurityError");
+      }
       return store.get(key) ?? null;
     },
     setItem: (key: string, value: string) => {
-      if (writeThrows) throw new DOMException("full", "QuotaExceededError");
+      if (writeThrows) {
+        throw new DOMException("full", "QuotaExceededError");
+      }
       store.set(key, value);
     },
     removeItem: (key: string) => store.delete(key),

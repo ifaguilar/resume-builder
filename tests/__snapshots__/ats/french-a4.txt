@@ -1,13 +1,13 @@
 Camille Lefèvre-Garçon
 Ingénieure logiciel
-Besançon, Bourgogne-Franche-Comté, France +33 6 00 00 00 00 camille.lefevre@example.fr
+Besançon, Bourgogne-Franche-Comté, France · +33 6 00 00 00 00 · camille.lefevre@example.fr ·
 camille-lefevre.example.fr
 PROFIL
 Ingénieure passionnée par l'accessibilité, au cœur des équipes produit depuis six ans. Spécialisée dans les
 interfaces « sans friction » et les systèmes de design.
 COMPÉTENCES
 • Développement web: TypeScript, React, Accessibilité, Tests automatisés
-• Langues: Français (Langue maternelle), Anglais (Courant)
+• Langues: Français (Langue maternelle), Anglais (Courant, B2)
 EXPÉRIENCE PROFESSIONNELLE
 Développeuse principale sept. 2023 - aujourd'hui
 Société Exemple SAS Lyon

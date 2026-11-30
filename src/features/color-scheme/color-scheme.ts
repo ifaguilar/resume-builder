@@ -1,9 +1,11 @@
 import {
   COLOR_SCHEMES,
-  type ColorScheme,
   DARK_CLASS,
   DEFAULT_COLOR_SCHEME,
-  type ResolvedColorScheme,
+} from "#/features/color-scheme/constants";
+import type {
+  ColorScheme,
+  ResolvedColorScheme,
 } from "#/features/color-scheme/constants";
 
 export function parseColorScheme(value: unknown): ColorScheme {
@@ -16,7 +18,9 @@ export function resolveColorScheme(
   scheme: ColorScheme,
   prefersDark: boolean,
 ): ResolvedColorScheme {
-  if (scheme !== "system") return scheme;
+  if (scheme !== "system") {
+    return scheme;
+  }
   return prefersDark ? "dark" : "light";
 }
 

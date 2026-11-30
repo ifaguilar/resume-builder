@@ -59,7 +59,9 @@ function childList(node: JsonObject, key: string): unknown[] {
 // Collects every property path a JSON Schema describes, e.g. "work[].location.city",
 // following $ref, anyOf/oneOf and array items.
 function propertyPaths(root: unknown): Set<string> {
-  if (!isJsonObject(root)) throw new Error("Not a JSON Schema object");
+  if (!isJsonObject(root)) {
+    throw new Error("Not a JSON Schema object");
+  }
   const definitions = {
     ...childObject(root, "definitions"),
     ...childObject(root, "$defs"),
@@ -68,14 +70,20 @@ function propertyPaths(root: unknown): Set<string> {
 
   const resolve = (node: JsonObject): JsonObject => {
     const ref = node.$ref;
-    if (typeof ref !== "string") return node;
+    if (typeof ref !== "string") {
+      return node;
+    }
     const target = definitions[ref.split("/").at(-1) ?? ""];
-    if (!isJsonObject(target)) throw new Error(`Unresolved $ref ${ref}`);
+    if (!isJsonObject(target)) {
+      throw new Error(`Unresolved $ref ${ref}`);
+    }
     return resolve(target);
   };
 
   const walk = (raw: unknown, prefix: string) => {
-    if (!isJsonObject(raw)) return;
+    if (!isJsonObject(raw)) {
+      return;
+    }
     const node = resolve(raw);
     for (const branch of [
       ...childList(node, "anyOf"),

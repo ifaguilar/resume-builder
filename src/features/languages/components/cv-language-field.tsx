@@ -1,11 +1,8 @@
 import { TriangleAlertIcon } from "lucide-react";
 import { useId } from "react";
 
-import {
-  CV_LANGUAGES,
-  type CvLanguage,
-  NO_CV_LANGUAGE,
-} from "#/features/languages/constants";
+import { CV_LANGUAGES, NO_CV_LANGUAGE } from "#/features/languages/constants";
+import type { CvLanguage } from "#/features/languages/constants";
 import { cvLanguageSample } from "#/features/languages/cv-language";
 import { languageName } from "#/features/languages/language-name";
 import { m } from "#/paraglide/messages.js";
@@ -47,7 +44,9 @@ export function CvLanguageField({
         value={unsupported === undefined ? value : NO_CV_LANGUAGE}
         onValueChange={(next) => {
           const language = CV_LANGUAGES.find((item) => item === next);
-          if (language) onChange(language);
+          if (language) {
+            onChange(language);
+          }
         }}
         className="grid-cols-1 @lg/form:grid-cols-2"
       >

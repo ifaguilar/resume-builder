@@ -1,16 +1,15 @@
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 
-export const BODY_SIZE_PT = 10;
-// A section heading moves to the next page unless this many body lines of
-// space remain after it: room for an entry's two-line header and a
-// three-line first bullet, which never split.
-export const KEEP_WITH_NEXT_LINES = 5;
+const BODY_SIZE_PT = 10;
 const TEXT_XS_REM = 0.75;
 // Makes Tailwind's text-xs exactly 10 pt, the body size of the original CV,
 // so every other size and spacing step scales from it.
 export const PT_PER_REM = BODY_SIZE_PT / TEXT_XS_REM;
 
 export const BULLET = "•";
+// A middle dot, not the bullet, so the row never reads as a list item.
+export const CONTACT_SEPARATOR = "·";
+export const ASIDE_SEPARATOR = ` ${CONTACT_SEPARATOR} `;
 export const DATE_RANGE_SEPARATOR = " - ";
 export const LIST_SEPARATOR = ", ";
 export const PLACE_SEPARATOR = ", ";

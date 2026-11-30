@@ -57,14 +57,19 @@ export function AccentColorField({
 
   function commitText() {
     const parsed = parseHexColor(text);
-    if (parsed) commitNow(parsed);
-    else setText(color);
+    if (parsed) {
+      commitNow(parsed);
+    } else {
+      setText(color);
+    }
   }
 
   // React's onChange is the input event; the native change event fires when
   // the picker closes.
   const listenForPickerClose = useCallback((node: HTMLInputElement | null) => {
-    if (!node) return undefined;
+    if (!node) {
+      return undefined;
+    }
     const flush = () => saverRef.current?.flush();
     node.addEventListener("change", flush);
     return () => node.removeEventListener("change", flush);
@@ -106,8 +111,12 @@ export function AccentColorField({
           onChange={(event) => setText(event.target.value)}
           onBlur={commitText}
           onKeyDown={(event) => {
-            if (event.key === "Enter") commitText();
-            if (event.key === "Escape") setText(color);
+            if (event.key === "Enter") {
+              commitText();
+            }
+            if (event.key === "Escape") {
+              setText(color);
+            }
           }}
         />
         {color === defaultValue ? null : (

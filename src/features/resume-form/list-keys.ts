@@ -19,7 +19,9 @@ export function moveItem<T>(
   from: number,
   to: number,
 ): T[] {
-  if (from === to || !(from in items) || !(to in items)) return [...items];
+  if (from === to || !(from in items) || !(to in items)) {
+    return [...items];
+  }
   return insertItems(removeItem(items, from), to, items.slice(from, from + 1));
 }
 

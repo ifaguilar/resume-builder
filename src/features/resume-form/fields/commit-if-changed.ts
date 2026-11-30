@@ -20,5 +20,7 @@ export function commitIfChanged(
   const trimmed = shown.trim();
   const next = toOptionalText(trimmed === "" ? "" : transform(trimmed));
   const current = typeof stored === "string" ? stored : toOptionalText(shown);
-  if (next !== current) field.handleChange(next);
+  if (next !== current) {
+    field.handleChange(next);
+  }
 }

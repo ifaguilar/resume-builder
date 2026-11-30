@@ -26,7 +26,9 @@ export function UiLanguageField() {
         value={getLocale()}
         onValueChange={(next) => {
           const locale = locales.find((item) => item === next);
-          if (locale) void setLocale(locale);
+          if (locale) {
+            void setLocale(locale);
+          }
         }}
         className="grid-cols-1 @lg/form:grid-cols-2"
       >

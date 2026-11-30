@@ -22,7 +22,9 @@ const monthDates = new Map<string, string>();
 function monthDate(year: number, month: number, locale: string): string {
   const key = `${locale}-${year}-${month}`;
   const cached = monthDates.get(key);
-  if (cached !== undefined) return cached;
+  if (cached !== undefined) {
+    return cached;
+  }
   const text = Temporal.PlainDate.from({
     year,
     month,
@@ -35,8 +37,12 @@ function monthDate(year: number, month: number, locale: string): string {
 export function formatDate(value: unknown, locale: string): string {
   const text = cleanText(value);
   const date = parsePartialDate(text);
-  if (date === undefined) return text;
-  if (date.month === undefined) return String(date.year);
+  if (date === undefined) {
+    return text;
+  }
+  if (date.month === undefined) {
+    return String(date.year);
+  }
   return monthDate(date.year, date.month, locale);
 }
 
@@ -53,7 +59,9 @@ export function formatDateRange(
 ): string {
   const from = formatDate(start, words.locale);
   const to = formatDate(end, words.locale);
-  if (from === "") return to;
+  if (from === "") {
+    return to;
+  }
   return [from, to === "" ? words.present : to].join(DATE_RANGE_SEPARATOR);
 }
 
@@ -62,7 +70,9 @@ export function formatPlace(
   location: Location | string | undefined,
   locale: string,
 ): string {
-  if (!isRecord(location)) return cleanText(location);
+  if (!isRecord(location)) {
+    return cleanText(location);
+  }
   const code = cleanText(location.countryCode);
   return [
     cleanText(location.city),
@@ -78,7 +88,9 @@ export function displayUrl(url: unknown): string {
 }
 
 export function cleanList(items: unknown): string[] {
-  if (!Array.isArray(items)) return [];
+  if (!Array.isArray(items)) {
+    return [];
+  }
   return items.map(cleanText).filter((item) => item !== "");
 }
 

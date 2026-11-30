@@ -25,7 +25,9 @@ export function NoticeDialog({
     <AlertDialog
       open={notice !== null}
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open) {
+          onClose();
+        }
       }}
     >
       <AlertDialogContent size="sm">

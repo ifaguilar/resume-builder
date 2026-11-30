@@ -1,12 +1,11 @@
-import { type LucideIcon, MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { use, useId } from "react";
 
 import { parseColorScheme } from "#/features/color-scheme/color-scheme";
 import { ColorSchemeContext } from "#/features/color-scheme/color-scheme-context";
-import {
-  COLOR_SCHEMES,
-  type ColorScheme,
-} from "#/features/color-scheme/constants";
+import { COLOR_SCHEMES } from "#/features/color-scheme/constants";
+import type { ColorScheme } from "#/features/color-scheme/constants";
 import { m } from "#/paraglide/messages.js";
 import {
   Field,

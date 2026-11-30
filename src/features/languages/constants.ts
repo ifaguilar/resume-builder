@@ -1,6 +1,7 @@
-import type { CvSectionId } from "#/features/resume/constants";
+import type { CvSectionId, EmploymentType } from "#/features/resume/constants";
 import type { PageSize } from "#/features/resume/settings-schema";
-import { baseLocale, type Locale, locales } from "#/paraglide/runtime.js";
+import { baseLocale, locales } from "#/paraglide/runtime.js";
+import type { Locale } from "#/paraglide/runtime.js";
 
 // One list for the CV and the UI: the locales in project.inlang/settings.json.
 // A CV language is stored in `meta.language` by its base subtag.
@@ -14,6 +15,8 @@ export type CvWords = {
   documentWord: Record<PageSize, string>;
   sectionTitles: Record<CvSectionId, string>;
   present: string;
+  careerBreak: string;
+  employmentTypes: Record<EmploymentType, string>;
   degreeAreaJoiner: string;
   languagesLabel: string;
   fluencySuggestions: readonly string[];
@@ -38,6 +41,15 @@ export const CV_WORDS = {
       education: "Education",
     },
     present: "Present",
+    careerBreak: "Career break",
+    employmentTypes: {
+      "full-time": "Full-time",
+      "part-time": "Part-time",
+      contract: "Contract",
+      freelance: "Freelance",
+      internship: "Internship",
+      temporary: "Temporary",
+    },
     degreeAreaJoiner: " in ",
     languagesLabel: "Languages",
     fluencySuggestions: [
@@ -70,6 +82,15 @@ export const CV_WORDS = {
       education: "Formación académica",
     },
     present: "actualidad",
+    careerBreak: "Pausa profesional",
+    employmentTypes: {
+      "full-time": "Tiempo completo",
+      "part-time": "Medio tiempo",
+      contract: "Por contrato",
+      freelance: "Freelance",
+      internship: "Pasantía",
+      temporary: "Temporal",
+    },
     degreeAreaJoiner: " en ",
     languagesLabel: "Idiomas",
     fluencySuggestions: [
@@ -104,6 +125,15 @@ export const CV_WORDS = {
     },
     // A straight apostrophe, the form parsers match for an open-ended date.
     present: "aujourd'hui",
+    careerBreak: "Pause de carrière",
+    employmentTypes: {
+      "full-time": "Temps plein",
+      "part-time": "Temps partiel",
+      contract: "Contrat",
+      freelance: "Freelance",
+      internship: "Stage",
+      temporary: "Intérim",
+    },
     degreeAreaJoiner: " en ",
     languagesLabel: "Langues",
     fluencySuggestions: [
@@ -137,6 +167,15 @@ export const CV_WORDS = {
       education: "Ausbildung",
     },
     present: "heute",
+    careerBreak: "Berufliche Auszeit",
+    employmentTypes: {
+      "full-time": "Vollzeit",
+      "part-time": "Teilzeit",
+      contract: "Projektvertrag",
+      freelance: "Freiberuflich",
+      internship: "Praktikum",
+      temporary: "Befristet",
+    },
     degreeAreaJoiner: " in ",
     languagesLabel: "Sprachen",
     fluencySuggestions: [

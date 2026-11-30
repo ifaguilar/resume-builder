@@ -20,7 +20,9 @@ export function usePreviewResume(form: ResumeForm): Resume {
     // Same as the draft autosave: only a new values object is an edit.
     const subscription = form.store.subscribe(() => {
       const { values } = form.state;
-      if (values === lastValues) return;
+      if (values === lastValues) {
+        return;
+      }
       lastValues = values;
       update.schedule(values);
     });

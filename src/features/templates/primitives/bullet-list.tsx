@@ -3,10 +3,17 @@ import type { ReactNode } from "react";
 
 import { BULLET } from "#/features/templates/constants";
 import { useTw } from "#/features/templates/template-theme";
+import { cn } from "#/shared/lib/utils";
 
-export function BulletList({ children }: { children: ReactNode }) {
+export function BulletList({
+  topMargin,
+  children,
+}: {
+  topMargin?: string;
+  children: ReactNode;
+}) {
   const tw = useTw();
-  return <View style={tw("gap-1 pl-2.5")}>{children}</View>;
+  return <View style={tw(cn("gap-1 pl-2.5", topMargin))}>{children}</View>;
 }
 
 // A real bullet character, so parsers see a list item instead of a shape.

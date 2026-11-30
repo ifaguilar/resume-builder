@@ -17,11 +17,8 @@ import {
 import { expectedWords } from "#/features/ats/resume-words";
 import { PAGE_SIZES } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
-import {
-  DEFAULT_SETTINGS,
-  type PageSize,
-  type Settings,
-} from "#/features/resume/settings-schema";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { PageSize, Settings } from "#/features/resume/settings-schema";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 

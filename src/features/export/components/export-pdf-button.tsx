@@ -8,7 +8,8 @@ import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import { AnnounceContext } from "#/shared/components/announce-context";
-import { type Notice, NoticeDialog } from "#/shared/components/notice-dialog";
+import { NoticeDialog } from "#/shared/components/notice-dialog";
+import type { Notice } from "#/shared/components/notice-dialog";
 import { StatusIcon } from "#/shared/components/status-icon";
 import { Button } from "#/shared/components/ui/button";
 import { useFeedback } from "#/shared/lib/use-feedback";
@@ -28,7 +29,9 @@ export function ExportPdfButton({
   // Rendered from the live values: the preview's are debounced and can miss
   // the last keystroke.
   async function exportPdf() {
-    if (busy) return;
+    if (busy) {
+      return;
+    }
     setBusy(true);
     const resume = form.state.values;
     try {
