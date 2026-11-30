@@ -1,3 +1,5 @@
+// Native Temporal is missing on iPhone Safari and Samsung Internet; this fills it in only there.
+import "temporal-polyfill/global";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { FormDevtoolsPanel as TanStackFormDevtoolsPanel } from "@tanstack/react-form-devtools";
 import {
