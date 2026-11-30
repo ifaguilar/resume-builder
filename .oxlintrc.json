@@ -74,7 +74,10 @@
         "message": "Use Temporal instead of Date."
       }
     ],
-    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "import/no-unassigned-import": [
+      "error",
+      { "allow": ["**/*.css", "temporal-polyfill/global"] }
+    ],
     "react/iframe-missing-sandbox": "off"
   },
   "overrides": [
