@@ -9,7 +9,10 @@ import {
   LABEL_SUFFIX,
 } from "#/features/templates/constants";
 import { withContentKeys } from "#/features/templates/content-keys";
-import { BODY_LEADING } from "#/features/templates/design-tokens";
+import {
+  BODY_LEADING,
+  HEADING_LEADING,
+} from "#/features/templates/design-tokens";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 import {
   Bullet,
@@ -37,7 +40,7 @@ const PAGE_PADDING = {
   A4: "p-14",
   LETTER: "px-14 py-10",
 } satisfies Record<PageSize, string>;
-const SECTION_GAP = "mt-4";
+const SECTION_GAP = "mt-3";
 
 function LabeledItem({ label, value }: LabeledItemContent) {
   const tw = useTw();
@@ -75,12 +78,12 @@ function Header({ header }: { header: ResumeHeader }) {
   return (
     <View>
       {header.name ? (
-        <Text style={tw("text-2xl leading-normal font-bold")}>
+        <Text style={tw(`text-2xl ${HEADING_LEADING} font-bold`)}>
           {header.name}
         </Text>
       ) : null}
       {header.label ? (
-        <Text style={tw("text-sm leading-normal")}>{header.label}</Text>
+        <Text style={tw(`text-sm ${HEADING_LEADING}`)}>{header.label}</Text>
       ) : null}
       {header.contacts.length > 0 ? (
         <View style={tw("mt-2.5 flex-row flex-wrap gap-x-2 text-muted")}>

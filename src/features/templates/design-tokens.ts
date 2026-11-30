@@ -28,4 +28,5 @@ export function createTemplateTw(accentColor: string): TemplateTw {
 
 export const DEFAULT_TEMPLATE_TW = createTemplateTw(DEFAULT_ACCENT_COLOR);
 
-export const BODY_LEADING = "leading-normal";
+export const BODY_LEADING = "leading-snug";
+export const HEADING_LEADING = "leading-tight";
