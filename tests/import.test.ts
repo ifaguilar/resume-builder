@@ -34,7 +34,9 @@ describe("fromJson", () => {
 
   it("keeps unknown keys, which validation reports", () => {
     const result = fromJson(json({ basics: { name: "Ada" }, hobby: "chess" }));
-    if (!result.ok) throw new Error("expected an import");
+    if (!result.ok) {
+      throw new Error("expected an import");
+    }
     expect(result.draft.resume).toEqual({
       basics: { name: "Ada" },
       hobby: "chess",
@@ -102,13 +104,17 @@ describe("fromJson", () => {
         },
       }),
     );
-    if (!result.ok) throw new Error("expected an import");
+    if (!result.ok) {
+      throw new Error("expected an import");
+    }
     expect(result.draft.resume).toEqual({ meta: { version: "v1.0.0" } });
   });
 
   it("keeps a meta that isn't an object as it is", () => {
     const result = fromJson(json({ meta: "v1" }));
-    if (!result.ok) throw new Error("expected an import");
+    if (!result.ok) {
+      throw new Error("expected an import");
+    }
     expect(result.draft.resume).toEqual({ meta: "v1" });
   });
 });

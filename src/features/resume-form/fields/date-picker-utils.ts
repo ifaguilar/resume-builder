@@ -15,10 +15,8 @@ import {
   YEARS_PER_PAGE,
 } from "#/features/resume-form/constants";
 import { DATE_PART_SEPARATOR } from "#/features/resume/constants";
-import {
-  type PartialDate,
-  parsePartialDate,
-} from "#/features/resume/partial-date";
+import { parsePartialDate } from "#/features/resume/partial-date";
+import type { PartialDate } from "#/features/resume/partial-date";
 import { getLocale } from "#/paraglide/runtime.js";
 
 const shortMonthNames = new Map<string, readonly string[]>();
@@ -72,8 +70,12 @@ export function initialFocusMonth(
   shownYear: number,
   today: Temporal.PlainDate,
 ): number {
-  if (date?.year === shownYear && date.month !== undefined) return date.month;
-  if (today.year === shownYear) return today.month;
+  if (date?.year === shownYear && date.month !== undefined) {
+    return date.month;
+  }
+  if (today.year === shownYear) {
+    return today.month;
+  }
   return 1;
 }
 
@@ -93,10 +95,16 @@ export function moveMonth(
     maxYear = MAX_PICKER_YEAR,
   }: { minYear?: number; maxYear?: number } = {},
 ): { year: number; month: number } | undefined {
-  if (key === HOME_KEY) return { year, month: 1 };
-  if (key === END_KEY) return { year, month: MONTHS_PER_YEAR };
+  if (key === HOME_KEY) {
+    return { year, month: 1 };
+  }
+  if (key === END_KEY) {
+    return { year, month: MONTHS_PER_YEAR };
+  }
   const step = MONTH_STEP_BY_KEY[key];
-  if (step === undefined) return undefined;
+  if (step === undefined) {
+    return undefined;
+  }
   const index = year * MONTHS_PER_YEAR + (month - 1) + step;
   const next = {
     year: Math.floor(index / MONTHS_PER_YEAR),
@@ -123,9 +131,13 @@ export function formatLongMonthYear(year: number, month: number): string {
 
 export function formatDisplayDate(value: string): string {
   const date = parsePartialDate(value);
-  if (!date) return value;
+  if (!date) {
+    return value;
+  }
   const { year, month, day } = date;
-  if (month === undefined) return String(year);
+  if (month === undefined) {
+    return String(year);
+  }
   return formatDate({ year, month, day }, "short");
 }
 
@@ -155,12 +167,16 @@ export function moveYear(
 ): number | undefined {
   const pageStart = yearPageStart(year, anchorYear);
   let next: number | undefined;
-  if (key === HOME_KEY) next = pageStart;
-  else if (key === END_KEY) next = pageStart + YEARS_PER_PAGE - 1;
-  else {
+  if (key === HOME_KEY) {
+    next = pageStart;
+  } else if (key === END_KEY) {
+    next = pageStart + YEARS_PER_PAGE - 1;
+  } else {
     const step = YEAR_STEP_BY_KEY[key];
     next = step === undefined ? undefined : year + step;
   }
-  if (next === undefined) return undefined;
+  if (next === undefined) {
+    return undefined;
+  }
   return Math.min(Math.max(next, minYear), maxYear);
 }

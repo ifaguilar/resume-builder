@@ -15,7 +15,9 @@ export function SectionWarnings({ store, section }: SectionWarningsProps) {
   const warnings = useFormWarnings(store).filter(
     (warning) => sectionOf(warning) === section && !hasInput(warning),
   );
-  if (warnings.length === 0) return null;
+  if (warnings.length === 0) {
+    return null;
+  }
 
   return (
     <div className="flex gap-2 rounded-xl border border-warning/30 bg-warning/5 p-3 text-sm">

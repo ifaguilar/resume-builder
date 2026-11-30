@@ -1,8 +1,6 @@
 import { toFieldName } from "#/features/resume-form/to-field-name";
-import {
-  type ResumeWarning,
-  validateResume,
-} from "#/features/resume/validate-resume";
+import { validateResume } from "#/features/resume/validate-resume";
+import type { ResumeWarning } from "#/features/resume/validate-resume";
 
 export type FieldWarning = { message: string };
 
@@ -34,7 +32,9 @@ export function resumeWarningsValidator({
   value: unknown;
 }): ResumeWarnings | undefined {
   const { warnings } = validateResume(value);
-  if (warnings.length === 0) return undefined;
+  if (warnings.length === 0) {
+    return undefined;
+  }
 
   const fields: Record<string, FieldWarning[]> = {};
   for (const warning of warnings) {

@@ -6,10 +6,8 @@ import { PageSizeField } from "#/features/design/components/page-size-field";
 import { SectionsField } from "#/features/design/components/sections-field";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
-import {
-  DEFAULT_SETTINGS,
-  type Settings,
-} from "#/features/resume/settings-schema";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import { LiveAnnouncer } from "#/shared/components/live-announcer";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";

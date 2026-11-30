@@ -1,8 +1,6 @@
 import type { Resume } from "#/features/resume/resume-schema";
-import {
-  parseSettings,
-  type Settings,
-} from "#/features/resume/settings-schema";
+import { parseSettings } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
 import { DRAFT_FORMAT_VERSION } from "#/features/storage/constants";
 import { isRecord } from "#/shared/lib/is-record";
 
@@ -28,6 +26,8 @@ export function parseDraft(text: string): Draft | undefined {
   if (!isRecord(parsed) || parsed.version !== DRAFT_FORMAT_VERSION) {
     return undefined;
   }
-  if (!isRecord(parsed.resume)) return undefined;
+  if (!isRecord(parsed.resume)) {
+    return undefined;
+  }
   return { resume: parsed.resume, settings: parseSettings(parsed.settings) };
 }

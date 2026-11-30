@@ -2,7 +2,8 @@ import { Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 
 import { PDF_DATE_FEATURES } from "#/features/templates/constants";
-import { type Keyed, withContentKeys } from "#/features/templates/content-keys";
+import { withContentKeys } from "#/features/templates/content-keys";
+import type { Keyed } from "#/features/templates/content-keys";
 import {
   Bullet,
   BulletList,
@@ -15,7 +16,9 @@ const NO_HIGHLIGHTS: RichText[] = [];
 
 function Row({ left, right }: { left: ReactNode; right: ReactNode }) {
   const tw = useTw();
-  if (!left && !right) return null;
+  if (!left && !right) {
+    return null;
+  }
   return (
     <View style={tw("flex-row gap-4")}>
       <View style={tw("flex-1")}>{left}</View>
@@ -31,7 +34,9 @@ function Bullets({
   items: Keyed<RichText>[];
   topMargin?: string;
 }) {
-  if (items.length === 0) return null;
+  if (items.length === 0) {
+    return null;
+  }
   return (
     <BulletList topMargin={topMargin}>
       {items.map(({ key, item }) => (

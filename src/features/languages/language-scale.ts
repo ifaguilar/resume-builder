@@ -1,8 +1,5 @@
-import {
-  CEFR_FRAMEWORK,
-  CEFR_LEVELS,
-  type CefrLevel,
-} from "#/features/resume/constants";
+import { CEFR_FRAMEWORK, CEFR_LEVELS } from "#/features/resume/constants";
+import type { CefrLevel } from "#/features/resume/constants";
 import { cleanText } from "#/features/resume/stored-value";
 import { isRecord } from "#/shared/lib/is-record";
 
@@ -17,9 +14,13 @@ function isCefrFramework(framework: string): boolean {
 // "C1" for CEFR, which needs no name; another scale with its name, since
 // "N2" alone means nothing: "JLPT N2".
 export function formatLanguageScale(scale: unknown): string {
-  if (!isRecord(scale)) return "";
+  if (!isRecord(scale)) {
+    return "";
+  }
   const level = cleanText(scale.level);
-  if (level === "") return "";
+  if (level === "") {
+    return "";
+  }
   const framework = cleanText(scale.framework);
   return isCefrFramework(framework)
     ? level

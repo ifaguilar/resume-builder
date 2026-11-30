@@ -31,7 +31,9 @@ export function PageSizeField({
         value={value}
         onValueChange={(next) => {
           const option = PAGE_SIZE_OPTIONS.find((item) => item.value === next);
-          if (option) onChange(option.value);
+          if (option) {
+            onChange(option.value);
+          }
         }}
         className="grid-cols-1 @lg/form:grid-cols-2"
       >

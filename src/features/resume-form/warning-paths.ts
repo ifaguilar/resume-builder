@@ -4,10 +4,10 @@ import {
   EDITED_ENTRY_KEYS,
   EDITED_LOCATION_KEYS,
   EDITED_PROFILE_KEYS,
-  type EntrySectionId,
   NESTED_FIELD_DEPTH,
   PROFILE_FIELD_DEPTH,
 } from "#/features/resume-form/constants";
+import type { EntrySectionId } from "#/features/resume-form/constants";
 import type { SectionId } from "#/features/resume-form/sections";
 import type { Basics } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/validate-resume";

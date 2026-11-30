@@ -1,5 +1,6 @@
 import { PlusIcon } from "lucide-react";
-import { type ReactNode, use, useEffect, useRef } from "react";
+import { use, useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 
 import { AddEntryButtonContext } from "#/features/resume-form/components/entry-list-context";
 import type { EntryMessages } from "#/features/resume-form/constants";
@@ -38,7 +39,9 @@ export function EntryList({
 
   // The new entry's card only exists after the list re-renders.
   useEffect(() => {
-    if (!focusNewEntry.current) return;
+    if (!focusNewEntry.current) {
+      return;
+    }
     focusNewEntry.current = false;
     const cards = listRef.current?.querySelectorAll("section");
     cards?.[cards.length - 1]

@@ -1,9 +1,7 @@
 import { createContext } from "react";
 
-import {
-  type ColorScheme,
-  DEFAULT_COLOR_SCHEME,
-} from "#/features/color-scheme/constants";
+import { DEFAULT_COLOR_SCHEME } from "#/features/color-scheme/constants";
+import type { ColorScheme } from "#/features/color-scheme/constants";
 
 export type ColorSchemeState = {
   scheme: ColorScheme;

@@ -26,14 +26,18 @@ export function useDraftAutosave(form: ResumeForm, settings: Settings) {
     // moves and imports, which form listeners would miss.
     const subscription = form.store.subscribe(() => {
       const { values } = form.state;
-      if (values === lastValues) return;
+      if (values === lastValues) {
+        return;
+      }
       lastValues = values;
       draftSave.schedule({ resume: values, settings: settingsRef.current });
     });
 
     // The page may be gone before the debounce ends.
     function flushWhenHidden() {
-      if (document.visibilityState === "hidden") draftSave.flush();
+      if (document.visibilityState === "hidden") {
+        draftSave.flush();
+      }
     }
     window.addEventListener("pagehide", draftSave.flush);
     document.addEventListener("visibilitychange", flushWhenHidden);
@@ -49,7 +53,9 @@ export function useDraftAutosave(form: ResumeForm, settings: Settings) {
 
   useEffect(() => {
     // Loading a draft isn't an edit, so it never writes.
-    if (settingsRef.current === settings) return;
+    if (settingsRef.current === settings) {
+      return;
+    }
     settingsRef.current = settings;
     draftSaveRef.current?.schedule({ resume: form.state.values, settings });
   }, [form, settings]);

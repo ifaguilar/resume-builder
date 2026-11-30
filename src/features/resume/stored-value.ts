@@ -4,7 +4,9 @@ import { isRecord } from "#/shared/lib/is-record";
 // Numbers (like a year typed as 2030) read as typed; anything else reads as
 // nothing instead of breaking the editor or the preview.
 export function textValue(value: unknown): string {
-  if (typeof value === "number") return String(value);
+  if (typeof value === "number") {
+    return String(value);
+  }
   return typeof value === "string" ? value : "";
 }
 

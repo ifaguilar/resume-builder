@@ -66,7 +66,9 @@ export function SortableList({ onMove, children }: SortableListProps) {
       plugins={withoutAccessibility}
       onDragEnd={(event) => {
         const { source } = event.operation;
-        if (event.canceled || !isSortable(source)) return;
+        if (event.canceled || !isSortable(source)) {
+          return;
+        }
         if (source.initialIndex !== source.index) {
           onMove(source.initialIndex, source.index);
         }

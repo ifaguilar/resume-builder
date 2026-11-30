@@ -15,7 +15,9 @@ export function createDebouncedSave<T>({
   }
 
   function flush() {
-    if (!pending) return;
+    if (!pending) {
+      return;
+    }
     const { value } = pending;
     cancel();
     save(value);

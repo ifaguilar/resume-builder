@@ -17,7 +17,9 @@ export function sectionSetting(
   title: string | undefined,
 ): SectionSetting {
   const section: SectionSetting = { id, visible };
-  if (title !== undefined) section.title = title;
+  if (title !== undefined) {
+    section.title = title;
+  }
   return section;
 }
 
@@ -28,7 +30,9 @@ export function updateSection(
 ): SectionSetting[] {
   const index = sections.findIndex((section) => section.id === id);
   const section = sections[index];
-  if (section === undefined) return sections;
+  if (section === undefined) {
+    return sections;
+  }
   const next = change(section);
   // Returning the same list lets React skip an edit that changed nothing.
   if (next.visible === section.visible && next.title === section.title) {
@@ -46,6 +50,8 @@ export function moveSection(
   const [fixed, ...movable] = sections;
   const moved = movable.toSpliced(from, 1);
   const item = movable[from];
-  if (fixed === undefined || item === undefined) return sections;
+  if (fixed === undefined || item === undefined) {
+    return sections;
+  }
   return [fixed, ...moved.toSpliced(to, 0, item)];
 }

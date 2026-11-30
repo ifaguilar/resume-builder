@@ -1,14 +1,8 @@
 import { cn } from "cn";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 import * as motion from "motion/react-m";
-import {
-  type ClipboardEvent,
-  type KeyboardEvent,
-  type Ref,
-  use,
-  useEffect,
-  useRef,
-} from "react";
+import { use, useEffect, useRef } from "react";
+import type { ClipboardEvent, KeyboardEvent, Ref } from "react";
 
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
 import { RemoveButton } from "#/features/resume-form/components/remove-button";
@@ -49,7 +43,9 @@ export function HighlightsField(props: HighlightsFieldProps) {
   const field = useFieldContext<string[] | undefined>();
   const { warnings } = useVisibleWarnings(field);
   const value: unknown = field.state.value;
-  if (isListOrMissing(value)) return <BulletList {...props} />;
+  if (isListOrMissing(value)) {
+    return <BulletList {...props} />;
+  }
 
   const lines = typeof value === "string" ? toBulletLines(value) : undefined;
   return (
@@ -85,10 +81,14 @@ function BulletList({
   // The bullet to focus only exists after the list re-renders.
   useEffect(() => {
     const pending = pendingFocus.current;
-    if (!pending) return;
+    if (!pending) {
+      return;
+    }
     pendingFocus.current = null;
     const textarea = textareas.current[pending.index];
-    if (!textarea) return;
+    if (!textarea) {
+      return;
+    }
     textarea.focus();
     const caret = pending.caret === "start" ? 0 : textarea.value.length;
     textarea.setSelectionRange(caret, caret);
@@ -119,7 +119,9 @@ function BulletList({
 
   function trim(index: number) {
     const text = textValue(items[index]);
-    if (text.trim() !== text) update(index, text.trim());
+    if (text.trim() !== text) {
+      update(index, text.trim());
+    }
   }
 
   // Empty bullets are dropped only once focus leaves the whole list, so moving
@@ -128,10 +130,14 @@ function BulletList({
   // re-renders.
   function dropEmptyOnLeave() {
     requestAnimationFrame(() => {
-      if (listRef.current?.contains(document.activeElement)) return;
+      if (listRef.current?.contains(document.activeElement)) {
+        return;
+      }
       const current = field.state.value ?? [];
       const filled = filledBulletIndexes(current);
-      if (filled.length === current.length) return;
+      if (filled.length === current.length) {
+        return;
+      }
       const next = current.filter((_, index) => filled.includes(index));
       field.handleChange(next.length > 0 ? next : undefined);
       keys.keep(filled);
@@ -145,7 +151,9 @@ function BulletList({
     const { selectionStart, selectionEnd, value } = event.currentTarget;
     if (event.key === ENTER_KEY) {
       event.preventDefault();
-      if (value.trim() === "") return;
+      if (value.trim() === "") {
+        return;
+      }
       pendingFocus.current = { index: index + 1, caret: "start" };
       field.handleChange(splitBullet(items, index, selectionStart));
       keys.insert(index + 1);
@@ -166,7 +174,9 @@ function BulletList({
     event: ClipboardEvent<HTMLTextAreaElement>,
   ) {
     const pasted = event.clipboardData.getData("text/plain");
-    if (toBulletLines(pasted).length <= 1) return;
+    if (toBulletLines(pasted).length <= 1) {
+      return;
+    }
     event.preventDefault();
     const { selectionStart, selectionEnd } = event.currentTarget;
     const result = pasteBullets(

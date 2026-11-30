@@ -1,17 +1,20 @@
 import { FileUpIcon, Upload } from "lucide-react";
-import { type ChangeEvent, use, useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
+import type { ChangeEvent } from "react";
 
 import {
   IMPORT_ERROR_MESSAGES,
   JSON_FILE_ACCEPT,
 } from "#/features/import/constants";
-import { fromJson, type ImportResult } from "#/features/import/json-import";
+import { fromJson } from "#/features/import/json-import";
+import type { ImportResult } from "#/features/import/json-import";
 import { hasContent } from "#/features/resume-form/has-content";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
 import { AnnounceContext } from "#/shared/components/announce-context";
-import { type Notice, NoticeDialog } from "#/shared/components/notice-dialog";
+import { NoticeDialog } from "#/shared/components/notice-dialog";
+import type { Notice } from "#/shared/components/notice-dialog";
 import { StatusIcon } from "#/shared/components/status-icon";
 import {
   AlertDialog,
@@ -50,7 +53,9 @@ export function ImportJsonButton({
   const announce = use(AnnounceContext);
 
   useEffect(() => {
-    if (imported) announce(m.import_json_done());
+    if (imported) {
+      announce(m.import_json_done());
+    }
   }, [imported, announce]);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -62,7 +67,9 @@ export function ImportJsonButton({
     const file = input.files?.[0];
     // Cleared so picking the same file again still fires a change.
     input.value = "";
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     const result = await readImport(file);
     if (!result.ok) {
@@ -96,7 +103,9 @@ export function ImportJsonButton({
       <AlertDialog
         open={pending !== null}
         onOpenChange={(open) => {
-          if (!open) setPending(null);
+          if (!open) {
+            setPending(null);
+          }
         }}
       >
         <AlertDialogContent size="sm">
@@ -113,7 +122,9 @@ export function ImportJsonButton({
             <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
-                if (pending) onImport(pending);
+                if (pending) {
+                  onImport(pending);
+                }
                 setPending(null);
               }}
             >

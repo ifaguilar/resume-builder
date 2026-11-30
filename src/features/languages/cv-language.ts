@@ -3,10 +3,9 @@ import {
   CV_LANGUAGE_SAMPLE_START,
   CV_LANGUAGES,
   CV_WORDS,
-  type CvLanguage,
-  type CvWords,
   DEFAULT_CV_LANGUAGE,
 } from "#/features/languages/constants";
+import type { CvLanguage, CvWords } from "#/features/languages/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { PageSize } from "#/features/resume/settings-schema";
 import { formatDateRange } from "#/features/templates/format";
@@ -14,7 +13,9 @@ import { formatDateRange } from "#/features/templates/format";
 const SUBTAG_SEPARATOR = "-";
 
 function primarySubtag(value: unknown): string | undefined {
-  if (typeof value !== "string") return undefined;
+  if (typeof value !== "string") {
+    return undefined;
+  }
   const subtag = value.trim().split(SUBTAG_SEPARATOR)[0]?.toLowerCase();
   return subtag || undefined;
 }

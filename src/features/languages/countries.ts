@@ -264,7 +264,9 @@ export function countryName(code: string, locale: string): string {
   try {
     return names.of(code) ?? code;
   } catch (error) {
-    if (error instanceof RangeError) return code;
+    if (error instanceof RangeError) {
+      return code;
+    }
     throw error;
   }
 }

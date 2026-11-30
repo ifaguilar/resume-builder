@@ -3,14 +3,10 @@ import { describe, expect, it } from "vitest";
 import { CV_WORDS } from "#/features/languages/constants";
 import { CV_SECTION_IDS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
-import {
-  DEFAULT_SETTINGS,
-  type Settings,
-} from "#/features/resume/settings-schema";
-import {
-  type ResumeSection,
-  resumeContent,
-} from "#/features/templates/resume-content";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
+import { resumeContent } from "#/features/templates/resume-content";
+import type { ResumeSection } from "#/features/templates/resume-content";
 
 const SECTION_TITLES = CV_WORDS.en.sectionTitles;
 

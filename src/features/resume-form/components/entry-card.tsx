@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import * as motion from "motion/react-m";
-import { type ReactNode, use } from "react";
+import { use } from "react";
+import type { ReactNode } from "react";
 
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import type { EntryMessages } from "#/features/resume-form/constants";

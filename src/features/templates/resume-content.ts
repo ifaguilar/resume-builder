@@ -22,7 +22,8 @@ import {
   formatYear,
 } from "#/features/templates/format";
 import { inlineMarkdown } from "#/features/templates/inline-markdown";
-import { plainText, type RichText } from "#/features/templates/rich-text";
+import { plainText } from "#/features/templates/rich-text";
+import type { RichText } from "#/features/templates/rich-text";
 import { isRecord } from "#/shared/lib/is-record";
 
 const PHONE_LINK_JUNK = /[^\d+]/g;
@@ -77,14 +78,18 @@ function header(resume: Resume, words: CvWords): ResumeHeader {
     .filter((url) => url !== "");
 
   const contacts: LinkedText[] = [];
-  if (place) contacts.push({ text: place });
+  if (place) {
+    contacts.push({ text: place });
+  }
   if (phone) {
     contacts.push({
       text: phone,
       href: TEL_PREFIX + phone.replace(PHONE_LINK_JUNK, ""),
     });
   }
-  if (email) contacts.push({ text: email, href: MAILTO_PREFIX + email });
+  if (email) {
+    contacts.push({ text: email, href: MAILTO_PREFIX + email });
+  }
   for (const url of website ? [website, ...profileUrls] : profileUrls) {
     contacts.push({ text: displayUrl(url), href: url });
   }
@@ -147,7 +152,9 @@ function skills(
     })
     .filter((language) => language !== "")
     .join(LIST_SEPARATOR);
-  if (languages) items.push({ label: words.languagesLabel, value: languages });
+  if (languages) {
+    items.push({ label: words.languagesLabel, value: languages });
+  }
 
   return items.length === 0 ? null : { id: "skills", title, items };
 }

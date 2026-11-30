@@ -1,5 +1,6 @@
 import { cn } from "cn";
-import { type ReactNode, use, useId } from "react";
+import { use, useId } from "react";
+import type { ReactNode } from "react";
 
 import { SectionTitleInput } from "#/features/design/components/section-title-input";
 import { SECTION_NAMES } from "#/features/design/constants";
@@ -104,7 +105,9 @@ export function SectionsField({
 
   function move(from: number, to: number) {
     const section = movable[from];
-    if (section === undefined) return;
+    if (section === undefined) {
+      return;
+    }
     onChange((current) => moveSection(current, from, to));
     announce(
       m.design_section_moved({

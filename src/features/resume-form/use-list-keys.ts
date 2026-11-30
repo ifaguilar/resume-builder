@@ -16,7 +16,9 @@ export function useListKeys(length: number) {
 
   // The array was replaced from outside (an import, a restored draft).
   const synced = syncKeys(keys, length);
-  if (synced !== keys) setKeys(synced);
+  if (synced !== keys) {
+    setKeys(synced);
+  }
 
   return {
     keys: synced,

@@ -7,14 +7,8 @@ import {
 } from "lucide-react";
 import { PresenceContext } from "motion/react";
 import * as motion from "motion/react-m";
-import {
-  type ComponentProps,
-  type KeyboardEvent,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import type { ComponentProps, KeyboardEvent } from "react";
 
 import {
   MAX_PICKER_YEAR,
@@ -100,10 +94,15 @@ export function DateField({
 
   useEffect(() => {
     const target = pendingFocus.current;
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     pendingFocus.current = null;
-    if (target === "months") monthButtons.current[activeMonth - 1]?.focus();
-    else yearButtons.current.get(activeYear)?.focus();
+    if (target === "months") {
+      monthButtons.current[activeMonth - 1]?.focus();
+    } else {
+      yearButtons.current.get(activeYear)?.focus();
+    }
   });
 
   const isEnd = kind === "end";
@@ -127,7 +126,9 @@ export function DateField({
   );
 
   function isFutureMonth(month: number): boolean {
-    if (allowFuture || !today) return false;
+    if (allowFuture || !today) {
+      return false;
+    }
     return (
       shownYear > today.year ||
       (shownYear === today.year && month > today.month)
@@ -153,7 +154,9 @@ export function DateField({
       minYear,
       maxYear,
     });
-    if (!next) return;
+    if (!next) {
+      return;
+    }
     event.preventDefault();
     setShownYear(next.year);
     setActiveMonth(next.month);
@@ -166,7 +169,9 @@ export function DateField({
       minYear,
       maxYear,
     });
-    if (next === undefined) return;
+    if (next === undefined) {
+      return;
+    }
     event.preventDefault();
     setActiveYear(next);
     pendingFocus.current = "years";
@@ -181,7 +186,9 @@ export function DateField({
 
   function showMonths(year: number) {
     setShownYear(year);
-    if (today) setActiveMonth(initialFocusMonth(date, year, today));
+    if (today) {
+      setActiveMonth(initialFocusMonth(date, year, today));
+    }
     setView("months");
     setViewSwitched(true);
     pendingFocus.current = "months";
@@ -336,8 +343,9 @@ export function DateField({
                         isCurrent={isThisMonth}
                         aria-label={formatLongMonthYear(shownYear, month)}
                         onClick={() => {
-                          if (!isDisabled)
+                          if (!isDisabled) {
                             select(toMonthValue(shownYear, month));
+                          }
                         }}
                       >
                         {formatShortMonth(month)}
@@ -362,7 +370,9 @@ export function DateField({
                         isCurrent={isThisYear}
                         className="tabular-nums"
                         onClick={() => {
-                          if (!isDisabled) showMonths(year);
+                          if (!isDisabled) {
+                            showMonths(year);
+                          }
                         }}
                       >
                         {year}
