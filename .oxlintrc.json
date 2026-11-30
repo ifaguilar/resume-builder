@@ -1,14 +1,14 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": ["**/routeTree.gen.ts", "src/paraglide/**"],
+  "ignorePatterns": ["src/routeTree.gen.ts"],
   "plugins": [
     "eslint",
     "typescript",
     "unicorn",
     "oxc",
+    "import",
     "react",
     "jsx-a11y",
-    "import",
     "vitest"
   ],
   "categories": {
@@ -17,16 +17,11 @@
     "perf": "error"
   },
   "rules": {
-    "react/react-in-jsx-scope": "off",
     "unicorn/filename-case": [
       "error",
       {
         "case": "kebabCase",
-        "ignore": [
-          "^__root\\.tsx$",
-          "^\\$[A-Za-z]+\\.tsx$",
-          "^\\[.*\\]\\.astro$"
-        ]
+        "ignore": ["^__root\\.tsx$", "^\\$[A-Za-z]+\\.tsx$"]
       }
     ],
     "no-restricted-imports": [
@@ -74,24 +69,15 @@
         "message": "Use Temporal instead of Date."
       }
     ],
-    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
-    "react/iframe-missing-sandbox": "off"
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "temporal-polyfill/global"]
+      }
+    ],
+    "react/react-in-jsx-scope": "off"
   },
   "overrides": [
-    {
-      "files": ["**/components/ui/**"],
-      "rules": {
-        "jsx-a11y/label-has-associated-control": "off",
-        "jsx-a11y/prefer-tag-over-role": "off",
-        "jsx-a11y/click-events-have-key-events": "off",
-        "jsx-a11y/no-noninteractive-element-interactions": "off",
-        "react/no-array-index-key": "off",
-        "react/jsx-no-constructed-context-values": "off",
-        "eslint/eqeqeq": "off",
-        "typescript/no-unsafe-type-assertion": "off",
-        "no-magic-numbers": "off"
-      }
-    },
     {
       "files": ["**/*.d.ts"],
       "rules": {
@@ -114,6 +100,20 @@
       "files": ["scripts/**"],
       "rules": {
         "eslint/no-console": "off"
+      }
+    },
+    {
+      "files": ["**/components/ui/**"],
+      "rules": {
+        "jsx-a11y/label-has-associated-control": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/no-noninteractive-element-interactions": "off",
+        "react/no-array-index-key": "off",
+        "react/jsx-no-constructed-context-values": "off",
+        "eslint/eqeqeq": "off",
+        "typescript/no-unsafe-type-assertion": "off",
+        "no-magic-numbers": "off"
       }
     }
   ],
