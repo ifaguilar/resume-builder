@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { SETTINGS_META_KEY } from "#/features/export/constants";
+import { toJson } from "#/features/export/json-export";
 import { IMPORT_ERROR_MESSAGES } from "#/features/import/constants";
 import { fromJson } from "#/features/import/json-import";
 import { WARNING_MESSAGES } from "#/features/resume/constants";
@@ -82,6 +83,15 @@ describe("fromJson", () => {
       ok: true,
       draft: { resume: {}, settings: { ...DEFAULT_SETTINGS, pageSize: "A4" } },
     });
+  });
+
+  it("keeps the added sections through an export", () => {
+    const settings = {
+      ...DEFAULT_SETTINGS,
+      addedSections: ["languages" as const],
+    };
+    const result = fromJson(toJson({}, settings));
+    expect(result.ok && result.draft.settings).toEqual(settings);
   });
 
   it.each([null, "A4", [], { settings: "A4" }])(

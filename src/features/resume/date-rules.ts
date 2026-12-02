@@ -9,6 +9,7 @@ import {
 } from "#/features/resume/partial-date";
 import type { PartialDate } from "#/features/resume/partial-date";
 import type {
+  Certificate,
   EducationEntry,
   Project,
   Resume,
@@ -17,21 +18,43 @@ import type {
 import type { ResumeWarning } from "#/features/resume/validate-resume";
 import { isRecord } from "#/shared/lib/is-record";
 
-type DatedEntry = WorkEntry | EducationEntry | Project;
-type DateKey = keyof DatedEntry & ("startDate" | "endDate");
+type RangeKey = keyof (WorkEntry | EducationEntry | Project) &
+  ("startDate" | "endDate");
+type DateKey = RangeKey | (keyof Certificate & ("date" | "expiryDate"));
 
 const START_KEY = "startDate" satisfies DateKey;
 const END_KEY = "endDate" satisfies DateKey;
+const DATE_EARNED_KEY = "date" satisfies DateKey;
+const EXPIRY_KEY = "expiryDate" satisfies DateKey;
+
+type DateRange = { start: DateKey; end: DateKey; message: () => string };
+
+const PERIOD: DateRange = {
+  start: START_KEY,
+  end: END_KEY,
+  message: WARNING_MESSAGES.endBeforeStart,
+};
 
 // Only the sections recruiters read get date rules. An education end date
-// is a graduation date, which can be expected.
+// is a graduation date, and a certificate expiry date, both of which can lie
+// ahead.
 const DATE_RULES: readonly {
   section: keyof Resume;
   pastOnly: readonly DateKey[];
+  range: DateRange;
 }[] = [
-  { section: "work", pastOnly: [START_KEY, END_KEY] },
-  { section: "education", pastOnly: [START_KEY] },
-  { section: "projects", pastOnly: [START_KEY, END_KEY] },
+  { section: "work", pastOnly: [START_KEY, END_KEY], range: PERIOD },
+  { section: "education", pastOnly: [START_KEY], range: PERIOD },
+  { section: "projects", pastOnly: [START_KEY, END_KEY], range: PERIOD },
+  {
+    section: "certificates",
+    pastOnly: [DATE_EARNED_KEY],
+    range: {
+      start: DATE_EARNED_KEY,
+      end: EXPIRY_KEY,
+      message: WARNING_MESSAGES.expiryBeforeDate,
+    },
+  },
 ];
 
 function dateAt(entry: Record<string, unknown>, key: DateKey) {
@@ -71,7 +94,7 @@ export function dateWarnings(
   }
   const warnings: ResumeWarning[] = [];
 
-  for (const { section, pastOnly } of DATE_RULES) {
+  for (const { section, pastOnly, range } of DATE_RULES) {
     const entries = input[section];
     if (!Array.isArray(entries)) {
       continue;
@@ -81,13 +104,13 @@ export function dateWarnings(
       if (!isRecord(entry)) {
         return;
       }
-      const start = dateAt(entry, START_KEY);
-      const end = dateAt(entry, END_KEY);
+      const start = dateAt(entry, range.start);
+      const end = dateAt(entry, range.end);
       let isInRange = true;
 
       for (const [key, date] of [
-        [START_KEY, start],
-        [END_KEY, end],
+        [range.start, start],
+        [range.end, end],
       ] as const) {
         if (!date) {
           continue;
@@ -108,8 +131,8 @@ export function dateWarnings(
 
       if (isInRange && start && end && compareDates(end, start) < 0) {
         warnings.push({
-          path: [section, index, END_KEY],
-          message: WARNING_MESSAGES.endBeforeStart(),
+          path: [section, index, range.end],
+          message: range.message(),
         });
       }
     });

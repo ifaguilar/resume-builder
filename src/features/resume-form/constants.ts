@@ -1,5 +1,6 @@
 import type {
   Basics,
+  Certificate,
   EducationEntry,
   Language,
   Location,
@@ -106,12 +107,20 @@ const EDITED_LANGUAGE_KEYS = [
   "scale",
 ] as const satisfies readonly (keyof Language)[];
 
+const EDITED_CERTIFICATE_KEYS = [
+  "name",
+  "issuer",
+  "date",
+  "url",
+] as const satisfies readonly (keyof Certificate)[];
+
 export const EDITED_ENTRY_KEYS = {
   work: EDITED_WORK_KEYS,
   education: EDITED_EDUCATION_KEYS,
   skills: EDITED_SKILL_KEYS,
   projects: EDITED_PROJECT_KEYS,
   languages: EDITED_LANGUAGE_KEYS,
+  certificates: EDITED_CERTIFICATE_KEYS,
 } as const;
 
 export type EntrySectionId = keyof typeof EDITED_ENTRY_KEYS;
@@ -186,5 +195,14 @@ export const ENTRY_MESSAGES = {
     remove: m.form_education_remove,
     removeTitle: m.form_education_remove_title,
     moved: m.form_education_moved,
+  },
+  certificate: {
+    empty: m.form_certificate_empty,
+    add: m.form_certificate_add,
+    untitled: m.form_certificate_untitled,
+    reorder: m.form_certificate_reorder,
+    remove: m.form_certificate_remove,
+    removeTitle: m.form_certificate_remove_title,
+    moved: m.form_certificate_moved,
   },
 } as const satisfies Record<string, EntryMessages>;

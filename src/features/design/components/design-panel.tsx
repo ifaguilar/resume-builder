@@ -34,6 +34,7 @@ export function DesignPanel({
             </h2>
             <SectionsField
               sections={settings.sections}
+              addedSections={settings.addedSections}
               defaultTitles={cvWords(language).sectionTitles}
               onChange={(change) =>
                 onSettingsChange((current) => {

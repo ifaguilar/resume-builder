@@ -59,3 +59,5 @@ Profiling toolkit for Kafka consumers. tracelight.example.com
 EDUCATION
 Master in Computer Engineering 2013
 Example Institute of Technology
+CERTIFICATIONS
+Certified Cloud Architect · Example Cloud Apr 2021

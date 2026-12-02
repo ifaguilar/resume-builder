@@ -1,7 +1,10 @@
 import { toWords } from "#/features/ats/extract-text";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
-import { LABEL_SUFFIX } from "#/features/templates/constants";
+import {
+  CONTACT_SEPARATOR,
+  LABEL_SUFFIX,
+} from "#/features/templates/constants";
 import { resumeContent } from "#/features/templates/resume-content";
 import type { ResumeSection } from "#/features/templates/resume-content";
 import { richTextString } from "#/features/templates/rich-text";
@@ -19,6 +22,13 @@ function sectionTexts(section: ResumeSection): string[] {
       return [richTextString(section.text)];
     case "skills":
       return section.items.map((item) => labeled(item.label, item.value));
+    case "certificates":
+      return section.lines.flatMap((line) => [
+        line.name.text,
+        line.name.text && line.issuer ? CONTACT_SEPARATOR : "",
+        line.issuer,
+        line.date,
+      ]);
     default:
       return section.entries.flatMap((entry) => [
         entry.title,

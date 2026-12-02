@@ -119,7 +119,12 @@ describe("parseDraft", () => {
       )?.settings,
     ).toEqual({
       ...DEFAULT_SETTINGS,
-      sections: [{ id: "summary", visible: true }, ...sections.slice(0, -1)],
+      sections: [
+        { id: "summary", visible: true },
+        { id: "education", visible: true },
+        { id: "certificates", visible: true },
+        ...sections.slice(1, -1),
+      ],
     });
   });
 

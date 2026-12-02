@@ -57,6 +57,7 @@
   "design_section_experience": "Erfahrung",
   "design_section_projects": "Projekte",
   "design_section_education": "Ausbildung",
+  "design_section_certificates": "Zertifikate",
   "design_show_section": "{name} im Lebenslauf anzeigen",
   "design_section_title_label": "Titel für {name}",
   "design_reorder_section": "{name} verschieben",
@@ -83,6 +84,7 @@
   "resume_warning_nonexistent_date": "Dieses Datum gibt es nicht",
   "resume_warning_future_date": "Dieses Datum liegt in der Zukunft",
   "resume_warning_end_before_start": "Das Enddatum liegt vor dem Startdatum",
+  "resume_warning_expiry_before_date": "Das Ablaufdatum liegt vor dem Ausstellungsdatum",
   "resume_warning_date_too_old": "Dieses Datum liegt mehr als {years} Jahre zurück",
   "resume_warning_date_too_far": "Dieses Datum liegt mehr als {years} Jahre in der Zukunft",
   "resume_warning_location": "Verwenden Sie Text oder eine Adresse",
@@ -103,6 +105,19 @@
   "form_example": "z. B. {text}",
   "form_remove_entry_description": "„{name}“ und alle Inhalte werden gelöscht.",
   "form_remove_entry_confirm": "Entfernen",
+  "form_remove_section": "Abschnitt entfernen",
+  "form_remove_section_title": "{step} entfernen?",
+  "form_remove_section_description": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Sein Eintrag wird gelöscht.",
+        "countPlural=other": "Seine {count} Einträge werden gelöscht."
+      }
+    }
+  ],
+  "form_remove_section_confirm": "Entfernen",
 
   "form_steps_label": "Schritte",
   "form_step_count": "{current}/{total}",
@@ -128,6 +143,14 @@
   "form_projects_intro": "Arbeiten, die Ihre Fähigkeiten zeigen, vor allem am Anfang der Karriere.",
   "form_education_title": "Ausbildung",
   "form_education_intro": "Ihr höchster Abschluss zuerst.",
+  "form_certificates_title": "Zertifikate",
+  "form_certificates_intro": "Gültige Zertifikate, die für die Stelle zählen, mit vollem Namen.",
+  "form_add_title": "Abschnitt hinzufügen",
+  "form_add_intro": "Fügen Sie nur hinzu, was Ihren Lebenslauf für die Stelle stärkt.",
+  "form_add_projects_description": "Eigene Projekte, Open Source oder Studienarbeiten, die Ihre Kenntnisse zeigen.",
+  "form_add_languages_description": "Ihre Sprachen und wie gut Sie sie sprechen. Erscheinen unter Kenntnisse.",
+  "form_add_certificates_description": "Zertifizierungen und Lizenzen, mit Aussteller und Datum.",
+  "form_add_all_added": "Alle optionalen Abschnitte sind bereits in Ihrem Lebenslauf.",
 
   "form_name_label": "Vollständiger Name",
   "form_name_placeholder": "z. B. Lena Schmidt",
@@ -255,6 +278,20 @@
   "form_study_area_label": "Studienfach",
   "form_study_area_placeholder": "z. B. Informatik",
   "form_graduation_date_label": "Abschlussdatum (oder voraussichtlich)",
+  "form_certificate_empty": "Noch keine Zertifikate.",
+  "form_certificate_add": "Zertifikat hinzufügen",
+  "form_certificate_untitled": "Neues Zertifikat",
+  "form_certificate_reorder": "Zertifikat verschieben",
+  "form_certificate_remove": "Zertifikat entfernen",
+  "form_certificate_remove_title": "Dieses Zertifikat entfernen?",
+  "form_certificate_moved": "Zertifikat an Position {position} von {count} verschoben.",
+  "form_certificate_name_label": "Name",
+  "form_certificate_name_placeholder": "z. B. AWS Certified Cloud Practitioner",
+  "form_certificate_issuer_label": "Aussteller",
+  "form_certificate_issuer_placeholder": "z. B. Amazon Web Services",
+  "form_certificate_date_label": "Ausstellungsdatum",
+  "form_certificate_url_label": "Verifizierungs-URL",
+  "form_certificate_url_placeholder": "z. B. https://www.credly.com/badges/1234",
 
   "form_add_bullet": "Punkt hinzufügen",
   "form_bullet_label": "{list} {position}",

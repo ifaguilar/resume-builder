@@ -1,21 +1,23 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
-import { FORM_STEPS, STEP_TEXT } from "#/features/resume-form/steps";
+import { STEP_TEXT } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
 
 export function StepFooter({
+  steps,
   active,
   onSelect,
 }: {
+  steps: readonly StepId[];
   active: StepId;
   onSelect: (step: StepId) => void;
 }) {
-  const index = FORM_STEPS.indexOf(active);
-  const previous = FORM_STEPS[index - 1];
-  const next = FORM_STEPS[index + 1];
+  const index = steps.indexOf(active);
+  const previous = steps[index - 1];
+  const next = steps[index + 1];
 
   return (
     <footer className="flex items-center gap-2 border-t bg-background p-2">

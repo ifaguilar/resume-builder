@@ -16,6 +16,7 @@ import {
 import {
   cleanList,
   displayUrl,
+  formatDate,
   formatDateRange,
   formatList,
   formatPlace,
@@ -41,6 +42,12 @@ export type EntryContent = {
   highlights: RichText[];
 };
 
+export type CertificateLine = {
+  name: LinkedText;
+  issuer: string;
+  date: string;
+};
+
 type EntrySectionId = Extract<
   CvSectionId,
   "experience" | "projects" | "education"
@@ -49,7 +56,8 @@ type EntrySectionId = Extract<
 export type ResumeSection =
   | { id: "summary"; title: string; text: RichText }
   | { id: "skills"; title: string; items: LabeledItem[] }
-  | { id: EntrySectionId; title: string; entries: EntryContent[] };
+  | { id: EntrySectionId; title: string; entries: EntryContent[] }
+  | { id: "certificates"; title: string; lines: CertificateLine[] };
 
 export type ResumeHeader = {
   name: string;
@@ -235,12 +243,33 @@ function education(
   );
 }
 
+function certificates(
+  resume: Resume,
+  title: string,
+  words: CvWords,
+): ResumeSection | null {
+  const lines = entriesOf(resume.certificates)
+    .map((certificate): CertificateLine => {
+      const url = cleanText(certificate.url);
+      return {
+        name: url
+          ? { text: cleanText(certificate.name), href: url }
+          : { text: cleanText(certificate.name) },
+        issuer: cleanText(certificate.issuer),
+        date: formatDate(certificate.date, words.locale),
+      };
+    })
+    .filter((line) => line.name.text || line.issuer || line.date);
+  return lines.length === 0 ? null : { id: "certificates", title, lines };
+}
+
 const SECTION_BUILDERS = {
   summary,
   skills,
   experience,
   projects,
   education,
+  certificates,
 } satisfies Record<
   CvSectionId,
   (resume: Resume, title: string, words: CvWords) => ResumeSection | null

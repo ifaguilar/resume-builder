@@ -1,4 +1,8 @@
-import type { CvSectionId } from "#/features/resume/constants";
+import { OPTIONAL_SECTION_IDS } from "#/features/resume/constants";
+import type {
+  CvSectionId,
+  OptionalSectionId,
+} from "#/features/resume/constants";
 import type {
   SectionSetting,
   Settings,
@@ -60,19 +64,38 @@ export function updateSection(
   return sections.with(index, next);
 }
 
-// Moves within the sections after the fixed first one.
-export function moveSection(
+// Design lists optional sections only once they're added.
+export function isShownSection(
+  id: CvSectionId,
+  addedSections: readonly OptionalSectionId[],
+): boolean {
+  const isOptional = OPTIONAL_SECTION_IDS.some((optional) => optional === id);
+  return !isOptional || addedSections.some((added) => added === id);
+}
+
+// From and to count the shown sections after the fixed first one. The moved
+// section lands right after the shown section it passes going down, or right
+// before it going up, so hidden sections keep their place among the others.
+export function moveShownSection(
   sections: SectionSetting[],
+  isShown: (id: CvSectionId) => boolean,
   from: number,
   to: number,
 ): SectionSetting[] {
   const [fixed, ...movable] = sections;
-  const moved = movable.toSpliced(from, 1);
-  const item = movable[from];
-  if (fixed === undefined || item === undefined) {
+  const shown = movable.filter((section) => isShown(section.id));
+  const item = shown[from];
+  if (fixed === undefined || item === undefined || from === to) {
     return sections;
   }
-  return [fixed, ...moved.toSpliced(to, 0, item)];
+  const rest = movable.filter((section) => section !== item);
+  const neighbors = shown.filter((section) => section !== item);
+  const passed = to > from ? neighbors[to - 1] : neighbors[to];
+  if (passed === undefined) {
+    return sections;
+  }
+  const at = rest.indexOf(passed) + (to > from ? 1 : 0);
+  return [fixed, ...rest.toSpliced(at, 0, item)];
 }
 
 // The Content tab's pencil and Design's title field write the same title.

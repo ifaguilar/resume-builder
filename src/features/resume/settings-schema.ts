@@ -7,6 +7,7 @@ import {
   DEFAULT_PAGE_SIZE,
   DEFAULT_TEMPLATE_ID,
   HEX_COLOR_PATTERN,
+  OPTIONAL_SECTION_IDS,
   PAGE_SIZES,
   TEMPLATE_IDS,
 } from "#/features/resume/constants";
@@ -24,6 +25,8 @@ export const settingsSchema = z.strictObject({
   accentColor: z.string().regex(HEX_COLOR_PATTERN).toLowerCase(),
   pageSize: z.enum(PAGE_SIZES),
   sections: z.array(sectionSettingSchema),
+  // Optional sections the user added, so an empty one keeps its step.
+  addedSections: z.array(z.enum(OPTIONAL_SECTION_IDS)),
 });
 
 export type SectionSetting = z.infer<typeof sectionSettingSchema>;
@@ -39,6 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   accentColor: DEFAULT_ACCENT_COLOR,
   pageSize: DEFAULT_PAGE_SIZE,
   sections: defaultSections(),
+  addedSections: [],
 };
 
 function parseOr<T>(schema: z.ZodType<T>, value: unknown, fallback: T): T {
@@ -92,6 +96,14 @@ export function parseSections(value: unknown): SectionSetting[] {
   );
 }
 
+// Listed in the fixed order, whatever order they were added in.
+export function parseAddedSections(value: unknown): Settings["addedSections"] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return OPTIONAL_SECTION_IDS.filter((id) => value.includes(id));
+}
+
 // Drafts and files saved before a setting existed lack it, and an invalid one
 // resets only itself.
 export function parseSettings(value: unknown): Settings {
@@ -114,5 +126,6 @@ export function parseSettings(value: unknown): Settings {
       DEFAULT_SETTINGS.pageSize,
     ),
     sections: parseSections(input.sections),
+    addedSections: parseAddedSections(input.addedSections),
   };
 }

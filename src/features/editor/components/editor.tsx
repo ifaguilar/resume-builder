@@ -16,6 +16,7 @@ import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
 import { usePreviewResume } from "#/features/pdf-preview/use-preview-resume";
 import { FormPanel } from "#/features/resume-form/components/form-panel";
+import { withPresentSections } from "#/features/resume-form/optional-sections";
 import { useResumeForm } from "#/features/resume-form/use-resume-form";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import { SettingsPanel } from "#/features/settings/components/settings-panel";
@@ -37,7 +38,9 @@ export function Editor({
   onImport: (draft: Draft) => void;
 }) {
   const form = useResumeForm(draft?.resume);
-  const [settings, setSettings] = useState(draft?.settings ?? DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState(() =>
+    withPresentSections(draft?.settings ?? DEFAULT_SETTINGS, draft?.resume),
+  );
   const saveStatus = useDraftAutosave(form, settings);
   const previewResume = usePreviewResume(form);
 

@@ -111,9 +111,30 @@ describe("future dates", () => {
     const resume = {
       volunteer: [{ startDate: "2030" }],
       awards: [{ date: "2030" }],
-      certificates: [{ expiryDate: "2030" }],
     };
     expect(warningsOf(resume)).toEqual([]);
+  });
+
+  it("warns on a certificate earned in the future, not on its expiry", () => {
+    const resume = {
+      certificates: [
+        { date: "2024-03", expiryDate: "2030" },
+        { date: "2027-01" },
+      ],
+    };
+    expect(warningsOf(resume)).toEqual([future(["certificates", 1, "date"])]);
+  });
+});
+
+describe("certificate expiry before the date earned", () => {
+  it("warns on the expiry date", () => {
+    const resume = { certificates: [{ date: "2024-03", expiryDate: "2023" }] };
+    expect(warningsOf(resume)).toEqual([
+      {
+        path: ["certificates", 0, "expiryDate"],
+        message: WARNING_MESSAGES.expiryBeforeDate(),
+      },
+    ]);
   });
 });
 
