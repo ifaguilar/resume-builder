@@ -7,6 +7,7 @@ import {
 } from "#/features/languages/countries";
 import { ENTRY_TITLE_SEPARATOR } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
+import { entryYears } from "#/features/resume-form/entry-years";
 import {
   filledBulletIndexes,
   pasteBullets,
@@ -37,7 +38,10 @@ import {
   syncKeys,
 } from "#/features/resume-form/list-keys";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
-import { stepStatuses } from "#/features/resume-form/step-status";
+import {
+  entryWarningCount,
+  stepStatuses,
+} from "#/features/resume-form/step-status";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
@@ -608,5 +612,33 @@ describe("stepStatuses", () => {
     const statuses = stepStatuses(resume ?? {}, []);
     expect(statuses.work.complete).toBe(true);
     expect(statuses.education.complete).toBe(true);
+  });
+});
+
+describe("entryYears", () => {
+  it.each([
+    ["2025-05", "2026-04", "2025 – 2026"],
+    ["2025", "", "2025 – Present"],
+    ["2025-05-01", undefined, "2025 – Present"],
+    ["", "2020", "2020"],
+    [undefined, undefined, ""],
+    ["Spring 2020", "", "Spring 2020 – Present"],
+  ])("%j to %j reads %j", (start, end, years) => {
+    expect(entryYears(start, end, "Present")).toBe(years);
+  });
+});
+
+describe("entryWarningCount", () => {
+  it("counts the warnings inside one entry", () => {
+    const warnings = [
+      warningAt(["work", 0, "startDate"]),
+      warningAt(["work", 1, "endDate"]),
+      warningAt(["work", 1, "url"]),
+      warningAt(["education", 1, "endDate"]),
+      warningAt(["work"]),
+    ];
+    expect(entryWarningCount(warnings, "work", 1)).toBe(2);
+    expect(entryWarningCount(warnings, "work", 0)).toBe(1);
+    expect(entryWarningCount(warnings, "projects", 0)).toBe(0);
   });
 });

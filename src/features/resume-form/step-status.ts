@@ -61,3 +61,13 @@ export function sameStepStatuses(a: StepStatuses, b: StepStatuses): boolean {
       a[step].complete === b[step].complete,
   );
 }
+
+export function entryWarningCount(
+  warnings: readonly ResumeWarning[],
+  step: StepId,
+  index: number,
+): number {
+  return warnings.filter(
+    (warning) => stepOf(warning) === step && warning.path[1] === index,
+  ).length;
+}

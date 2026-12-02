@@ -22,8 +22,11 @@ export function useListKeys(length: number) {
 
   return {
     keys: synced,
-    insert: (index: number, count = 1) =>
-      setKeys((current) => insertItems(current, index, createKeys(count))),
+    insert: (index: number, count = 1): readonly number[] => {
+      const created = createKeys(count);
+      setKeys((current) => insertItems(current, index, created));
+      return created;
+    },
     remove: (index: number) => setKeys((current) => removeItem(current, index)),
     move: (from: number, to: number) =>
       setKeys((current) => moveItem(current, from, to)),
