@@ -4,7 +4,9 @@ import {
   moveSection,
   sectionSetting,
   sectionTitleSetting,
+  titleFieldText,
   updateSection,
+  withSectionTitle,
 } from "#/features/design/section-settings";
 import {
   DEFAULT_SETTINGS,
@@ -130,6 +132,52 @@ describe("sectionTitleSetting", () => {
   });
 });
 
+describe("titleFieldText", () => {
+  it("keeps the typed text while the stored title is unchanged", () => {
+    expect(
+      titleFieldText({
+        text: "Jobs",
+        value: "Roles",
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("Jobs");
+  });
+
+  it("takes a title renamed elsewhere", () => {
+    expect(
+      titleFieldText({
+        text: "Roles",
+        value: "Work History",
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("Work History");
+  });
+
+  it("shows the placeholder when the title goes back to the default", () => {
+    expect(
+      titleFieldText({
+        text: "Roles",
+        value: undefined,
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("");
+  });
+
+  it("keeps what someone is typing when their own commit lands", () => {
+    expect(
+      titleFieldText({
+        text: "Work Histor",
+        value: "Work Hist",
+        previousValue: undefined,
+        focused: true,
+      }),
+    ).toBe("Work Histor");
+  });
+});
+
 describe("section helpers", () => {
   it("leaves out an absent title", () => {
     expect(sectionSetting("skills", true, undefined)).toEqual({
@@ -172,5 +220,39 @@ describe("section helpers", () => {
       id: "skills",
       visible: true,
     });
+  });
+});
+
+describe("withSectionTitle", () => {
+  it("stores a new title", () => {
+    const settings = withSectionTitle(
+      DEFAULT_SETTINGS,
+      "experience",
+      " Career ",
+      "Work Experience",
+    );
+    expect(settings.sections.find(({ id }) => id === "experience")?.title).toBe(
+      "Career",
+    );
+  });
+
+  it("removes a title set back to the default", () => {
+    const renamed = withSectionTitle(
+      DEFAULT_SETTINGS,
+      "skills",
+      "Tools",
+      "Skills",
+    );
+    const reset = withSectionTitle(renamed, "skills", "", "Skills");
+    expect(reset.sections.find(({ id }) => id === "skills")).toEqual({
+      id: "skills",
+      visible: true,
+    });
+  });
+
+  it("returns the same settings when nothing changes", () => {
+    expect(
+      withSectionTitle(DEFAULT_SETTINGS, "skills", "Skills", "Skills"),
+    ).toBe(DEFAULT_SETTINGS);
   });
 });

@@ -1,0 +1,44 @@
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+
+import { FORM_STEPS, STEP_TEXT } from "#/features/resume-form/steps";
+import type { StepId } from "#/features/resume-form/steps";
+import { m } from "#/paraglide/messages.js";
+import { IconTooltip } from "#/shared/components/icon-tooltip";
+import { Button } from "#/shared/components/ui/button";
+
+export function StepFooter({
+  active,
+  onSelect,
+}: {
+  active: StepId;
+  onSelect: (step: StepId) => void;
+}) {
+  const index = FORM_STEPS.indexOf(active);
+  const previous = FORM_STEPS[index - 1];
+  const next = FORM_STEPS[index + 1];
+
+  return (
+    <footer className="flex items-center gap-2 border-t bg-background p-2">
+      {previous === undefined ? null : (
+        // In a narrow panel "Back" gives its room to the next step's name,
+        // which runs long in French and Spanish.
+        <IconTooltip
+          label={m.form_step_back_to({ step: STEP_TEXT[previous].title() })}
+        >
+          <Button variant="ghost" onClick={() => onSelect(previous)}>
+            <ChevronLeftIcon aria-hidden data-icon="inline-start" />
+            <span className="hidden @md/form:inline">{m.form_step_back()}</span>
+          </Button>
+        </IconTooltip>
+      )}
+      {next === undefined ? null : (
+        <Button className="ml-auto min-w-0" onClick={() => onSelect(next)}>
+          <span className="truncate">
+            {m.form_step_next({ step: STEP_TEXT[next].title() })}
+          </span>
+          <ChevronRightIcon aria-hidden data-icon="inline-end" />
+        </Button>
+      )}
+    </footer>
+  );
+}

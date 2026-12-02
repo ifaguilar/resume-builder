@@ -1,5 +1,8 @@
 import type { CvSectionId } from "#/features/resume/constants";
-import type { SectionSetting } from "#/features/resume/settings-schema";
+import type {
+  SectionSetting,
+  Settings,
+} from "#/features/resume/settings-schema";
 
 // A title that only repeats the default isn't kept, so it can't hold the old
 // language's word after the CV language changes.
@@ -9,6 +12,22 @@ export function sectionTitleSetting(
 ): string | undefined {
   const title = text.trim();
   return title === "" || title === defaultTitle ? undefined : title;
+}
+
+// The title can also change from the Content tab, so the field takes a new
+// stored title unless someone is typing in it.
+export function titleFieldText({
+  text,
+  value,
+  previousValue,
+  focused,
+}: {
+  text: string;
+  value: string | undefined;
+  previousValue: string | undefined;
+  focused: boolean;
+}): string {
+  return value === previousValue || focused ? text : (value ?? "");
 }
 
 export function sectionSetting(
@@ -54,4 +73,21 @@ export function moveSection(
     return sections;
   }
   return [fixed, ...moved.toSpliced(to, 0, item)];
+}
+
+// The Content tab's pencil and Design's title field write the same title.
+export function withSectionTitle(
+  settings: Settings,
+  id: CvSectionId,
+  text: string,
+  defaultTitle: string,
+): Settings {
+  const sections = updateSection(settings.sections, id, (section) =>
+    sectionSetting(
+      section.id,
+      section.visible,
+      sectionTitleSetting(text, defaultTitle),
+    ),
+  );
+  return sections === settings.sections ? settings : { ...settings, sections };
 }

@@ -1,4 +1,6 @@
+import { SaveStatusIndicator } from "#/features/editor/components/save-status";
 import { APP_NAME } from "#/features/editor/constants";
+import type { SaveStatus } from "#/features/editor/use-draft-autosave";
 import { ExportJsonButton } from "#/features/export/components/export-json-button";
 import { ExportPdfButton } from "#/features/export/components/export-pdf-button";
 import { ImportJsonButton } from "#/features/import/components/import-json-button";
@@ -13,17 +15,22 @@ export function AppHeader({
   settings,
   imported,
   onImport,
+  saveStatus,
 }: {
   form: ResumeForm;
   settings: Settings;
   imported: boolean;
+  saveStatus: SaveStatus;
   onImport: (draft: Draft) => void;
 }) {
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between border-b px-4">
-      <h1 className="text-base font-semibold">{APP_NAME}</h1>
+    <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b px-4">
+      <div className="flex min-w-0 items-center gap-4">
+        <h1 className="shrink-0 text-base font-semibold">{APP_NAME}</h1>
+        <SaveStatusIndicator status={saveStatus} />
+      </div>
       <LiveAnnouncer>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ButtonGroup>
             <ImportJsonButton
               form={form}

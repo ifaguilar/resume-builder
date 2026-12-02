@@ -7,6 +7,7 @@ import {
 } from "#/features/languages/countries";
 import { ENTRY_TITLE_SEPARATOR } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
+import { entryYears } from "#/features/resume-form/entry-years";
 import {
   filledBulletIndexes,
   pasteBullets,
@@ -37,9 +38,13 @@ import {
   syncKeys,
 } from "#/features/resume-form/list-keys";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
+import {
+  entryWarningCount,
+  stepStatuses,
+} from "#/features/resume-form/step-status";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
-import { hasInput, sectionOf } from "#/features/resume-form/warning-paths";
+import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
 import { withHttps } from "#/features/resume-form/with-https";
 import { WARNING_MESSAGES } from "#/features/resume/constants";
 import { formatLocation } from "#/features/resume/format-location";
@@ -114,9 +119,16 @@ describe("resumeWarningsValidator", () => {
 });
 
 describe("warning paths", () => {
-  it("finds the section", () => {
-    expect(sectionOf(warningAt(["work", 0, "url"]))).toBe("work");
-    expect(sectionOf(warningAt([]))).toBeUndefined();
+  it.each([
+    [["work", 0, "url"], "work"],
+    [["basics", "email"], "personal"],
+    [["basics"], "personal"],
+    [["basics", "summary"], "summary"],
+    [["languages", 1, "fluency"], "languages"],
+    [["meta", "version"], undefined],
+    [[], undefined],
+  ] as const)("finds the step of %j", (path, step) => {
+    expect(stepOf(warningAt([...path]))).toBe(step);
   });
 
   it.each([
@@ -558,5 +570,75 @@ describe("form_warning_count", () => {
     [2, "2 warnings"],
   ])("writes %i as %s", (count, text) => {
     expect(m.form_warning_count({ count })).toBe(text);
+  });
+});
+
+describe("stepStatuses", () => {
+  it("marks nothing complete on an empty resume", () => {
+    const statuses = stepStatuses({}, []);
+    expect(Object.values(statuses)).toEqual(
+      Array.from({ length: 7 }, () => ({ warnings: 0, complete: false })),
+    );
+  });
+
+  it("splits the summary from the personal details", () => {
+    const summaryOnly = stepStatuses({ basics: { summary: "Engineer." } }, []);
+    expect(summaryOnly.summary.complete).toBe(true);
+    expect(summaryOnly.personal.complete).toBe(false);
+
+    const nameOnly = stepStatuses({ basics: { name: "Ana Torres" } }, []);
+    expect(nameOnly.personal.complete).toBe(true);
+    expect(nameOnly.summary.complete).toBe(false);
+  });
+
+  it("counts warnings per step and leaves a step with one incomplete", () => {
+    const statuses = stepStatuses(
+      { basics: { name: "Ana Torres", summary: "Engineer." }, work: [{}] },
+      [
+        warningAt(["basics", "email"]),
+        warningAt(["basics", "summary"]),
+        warningAt(["basics", "summary"]),
+        warningAt(["meta"]),
+      ],
+    );
+    expect(statuses.personal).toEqual({ warnings: 1, complete: false });
+    expect(statuses.summary).toEqual({ warnings: 2, complete: false });
+    expect(statuses.work).toEqual({ warnings: 0, complete: false });
+  });
+
+  it("marks a filled step without warnings complete", () => {
+    const resume = fixtures["/tests/fixtures/senior.json"];
+    expect(resume).toBeDefined();
+    const statuses = stepStatuses(resume ?? {}, []);
+    expect(statuses.work.complete).toBe(true);
+    expect(statuses.education.complete).toBe(true);
+  });
+});
+
+describe("entryYears", () => {
+  it.each([
+    ["2025-05", "2026-04", "2025 – 2026"],
+    ["2025", "", "2025 – Present"],
+    ["2025-05-01", undefined, "2025 – Present"],
+    ["", "2020", "2020"],
+    [undefined, undefined, ""],
+    ["Spring 2020", "", "Spring 2020 – Present"],
+  ])("%j to %j reads %j", (start, end, years) => {
+    expect(entryYears(start, end, "Present")).toBe(years);
+  });
+});
+
+describe("entryWarningCount", () => {
+  it("counts the warnings inside one entry", () => {
+    const warnings = [
+      warningAt(["work", 0, "startDate"]),
+      warningAt(["work", 1, "endDate"]),
+      warningAt(["work", 1, "url"]),
+      warningAt(["education", 1, "endDate"]),
+      warningAt(["work"]),
+    ];
+    expect(entryWarningCount(warnings, "work", 1)).toBe(2);
+    expect(entryWarningCount(warnings, "work", 0)).toBe(1);
+    expect(entryWarningCount(warnings, "projects", 0)).toBe(0);
   });
 });

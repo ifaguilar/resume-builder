@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { DRAFT_SAVE_DEBOUNCE_MS } from "#/features/editor/constants";
 import { createDebouncedSave } from "#/features/editor/debounced-save";
@@ -6,8 +6,15 @@ import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { storage } from "#/features/storage/storage";
+import type { SaveResult } from "#/features/storage/storage";
 
-export function useDraftAutosave(form: ResumeForm, settings: Settings) {
+export type SaveStatus = "idle" | "saving" | SaveResult;
+
+export function useDraftAutosave(
+  form: ResumeForm,
+  settings: Settings,
+): SaveStatus {
+  const [status, setStatus] = useState<SaveStatus>("idle");
   const settingsRef = useRef(settings);
   const draftSaveRef = useRef<ReturnType<
     typeof createDebouncedSave<Draft>
@@ -15,10 +22,17 @@ export function useDraftAutosave(form: ResumeForm, settings: Settings) {
 
   useEffect(() => {
     let lastValues = form.state.values;
-    const draftSave = createDebouncedSave<Draft>({
-      save: (draft) => void storage.saveDraft(draft),
+    const debounced = createDebouncedSave<Draft>({
+      save: (draft) => void storage.saveDraft(draft).then(setStatus),
       delayMs: DRAFT_SAVE_DEBOUNCE_MS,
     });
+    const draftSave = {
+      ...debounced,
+      schedule: (draft: Draft) => {
+        setStatus("saving");
+        debounced.schedule(draft);
+      },
+    };
     draftSaveRef.current = draftSave;
 
     // The store also changes for meta such as focus and warnings, so only a
@@ -59,4 +73,6 @@ export function useDraftAutosave(form: ResumeForm, settings: Settings) {
     settingsRef.current = settings;
     draftSaveRef.current?.schedule({ resume: form.state.values, settings });
   }, [form, settings]);
+
+  return status;
 }
