@@ -72,6 +72,14 @@ export const CV_SECTION_IDS = [
   "certificates",
 ] as const;
 export type CvSectionId = (typeof CV_SECTION_IDS)[number];
+// Sections the user adds when they fit the CV. Each id names the resume key,
+// the form step and the setting alike.
+export const OPTIONAL_SECTION_IDS = [
+  "projects",
+  "languages",
+  "certificates",
+] as const;
+export type OptionalSectionId = (typeof OPTIONAL_SECTION_IDS)[number];
 // Stays right under the header; the other sections can be reordered.
 export const FIXED_SECTION_ID = "summary" satisfies CvSectionId;
 

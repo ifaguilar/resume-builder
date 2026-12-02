@@ -48,6 +48,22 @@ describe("parseSettings", () => {
   it("drops the old themeId", () => {
     expect(parseSettings({ themeId: "default" })).toEqual(DEFAULT_SETTINGS);
   });
+
+  it("gives drafts saved before optional sections none added", () => {
+    expect(parseSettings({ pageSize: "A4" }).addedSections).toEqual([]);
+  });
+
+  it.each([
+    [
+      ["certificates", "projects"],
+      ["projects", "certificates"],
+    ],
+    [["languages", "awards", "languages", 3], ["languages"]],
+    ["projects", []],
+    [null, []],
+  ])("reads the added sections %j as %j", (addedSections, expected) => {
+    expect(parseSettings({ addedSections }).addedSections).toEqual(expected);
+  });
 });
 
 describe("parseSections", () => {
