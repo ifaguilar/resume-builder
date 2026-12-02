@@ -2,13 +2,13 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { EditorPage } from "#/features/editor/components/editor-page";
-import { DEFAULT_EDITOR_TAB, EDITOR_TABS } from "#/features/editor/constants";
+import { DEFAULT_EDITOR_VIEW, EDITOR_VIEWS } from "#/features/editor/constants";
 import { applyUiLanguage } from "#/features/languages/ui-language";
 import { DEFAULT_STEP, FORM_STEPS } from "#/features/resume-form/steps";
 import { storage } from "#/features/storage/storage";
 
 const editorSearchSchema = z.object({
-  tab: z.enum(EDITOR_TABS).catch(DEFAULT_EDITOR_TAB),
+  view: z.enum(EDITOR_VIEWS).catch(DEFAULT_EDITOR_VIEW),
   step: z.enum(FORM_STEPS).catch(DEFAULT_STEP),
 });
 
@@ -19,10 +19,10 @@ export const Route = createFileRoute("/")({
   validateSearch: editorSearchSchema,
   search: {
     middlewares: [
-      stripSearchParams({ tab: DEFAULT_EDITOR_TAB, step: DEFAULT_STEP }),
+      stripSearchParams({ view: DEFAULT_EDITOR_VIEW, step: DEFAULT_STEP }),
     ],
   },
-  // The editor owns the draft after the first load, so a tab or step change
+  // The editor owns the draft after the first load, so a view or step change
   // must not read it again.
   shouldReload: false,
   beforeLoad: applyUiLanguage,

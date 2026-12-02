@@ -1,8 +1,7 @@
-import { TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { PageIndicator } from "#/features/pdf-preview/components/page-indicator";
+import { PreviewError } from "#/features/pdf-preview/components/preview-error";
 import { PreviewPage } from "#/features/pdf-preview/components/preview-page";
 import {
   PAGE_REDRAW_DEBOUNCE_MS,
@@ -21,15 +20,6 @@ const VISIBILITY_THRESHOLDS = Array.from(
   { length: PAGE_VISIBILITY_STEPS + 1 },
   (_, step) => step / PAGE_VISIBILITY_STEPS,
 );
-
-function PreviewError() {
-  return (
-    <output className="flex items-center gap-2 rounded-xl border border-warning/30 bg-background p-3 text-sm shadow-sm">
-      <TriangleAlertIcon className="size-4 shrink-0 text-warning" aria-hidden />
-      {m.preview_error()}
-    </output>
-  );
-}
 
 // The width pages are drawn at: the first measurement at once, later ones
 // (a panel drag) once they settle. Pages scale with CSS in between.
@@ -100,16 +90,26 @@ function useCurrentPage(pageCount: number) {
   };
 }
 
+export type PreviewStatus = {
+  // 1-based, for display.
+  current: number;
+  total: number;
+  // An update failed and the last good pages still show.
+  stale: boolean;
+};
+
 // Loaded only through React.lazy in preview-panel.tsx, so react-pdf and
 // pdf.js never run on the server and stay out of the main bundle.
 export default function PdfPreview({
   resume,
   settings,
   fallback,
+  onStatusChange,
 }: {
   resume: Resume;
   settings: Settings;
   fallback: ReactNode;
+  onStatusChange: (status: PreviewStatus) => void;
 }) {
   const column = usePageWidth();
   const { pages, error } = usePdfPreview(resume, settings, column.width);
@@ -117,6 +117,11 @@ export default function PdfPreview({
   const { scrollRef, pageRefs, current } = useCurrentPage(pageCount);
   const descriptionId = useId();
   const multiPage = pageCount > 1;
+  const stale = Boolean(pages && error);
+
+  useEffect(() => {
+    onStatusChange({ current: current + 1, total: pageCount, stale });
+  }, [onStatusChange, current, pageCount, stale]);
 
   return (
     <div className="relative h-full">
@@ -126,7 +131,10 @@ export default function PdfPreview({
         aria-describedby={multiPage ? descriptionId : undefined}
         className="h-full scrollbar-gutter-stable overflow-y-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       >
-        <div ref={column.ref} className="flex flex-col gap-4 p-8">
+        <div
+          ref={column.ref}
+          className="flex flex-col gap-4 px-4 pt-4 pb-20 xl:px-8 xl:pt-8"
+        >
           {pages?.map((page, index) => (
             <PreviewPage
               key={page.number}
@@ -139,15 +147,12 @@ export default function PdfPreview({
         </div>
       </section>
       {multiPage ? (
-        <>
-          <PageIndicator current={current + 1} total={pageCount} />
-          <p id={descriptionId} className="sr-only">
-            {m.preview_page_indicator({
-              current: current + 1,
-              total: pageCount,
-            })}
-          </p>
-        </>
+        <p id={descriptionId} className="sr-only">
+          {m.preview_page_indicator({
+            current: current + 1,
+            total: pageCount,
+          })}
+        </p>
       ) : null}
       {pages ? null : (
         <div className="absolute inset-0">
@@ -160,11 +165,6 @@ export default function PdfPreview({
           )}
         </div>
       )}
-      {pages && error ? (
-        <div className="absolute inset-x-4 bottom-4 flex justify-center">
-          <PreviewError />
-        </div>
-      ) : null}
     </div>
   );
 }

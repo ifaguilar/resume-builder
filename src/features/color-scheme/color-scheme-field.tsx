@@ -32,16 +32,23 @@ export function ColorSchemeField() {
       <RadioGroup
         value={scheme}
         onValueChange={(next) => setScheme(parseColorScheme(next))}
-        className="grid-cols-1 @lg/form:grid-cols-3"
+        className="grid-cols-3"
       >
         {COLOR_SCHEMES.map((option) => {
           const { label, Icon } = SCHEME_OPTIONS[option];
           return (
             <FieldLabel key={option} htmlFor={`${id}-${option}`}>
-              <Field orientation="horizontal">
+              {/* Three across: the card's checked look and focus ring stand
+                  in for the radio dot, which stays for keyboards and
+                  screen readers. */}
+              <Field className="items-center gap-2">
                 <Icon className="size-4 text-muted-foreground" aria-hidden />
-                <FieldTitle className="flex-1">{label()}</FieldTitle>
-                <RadioGroupItem value={option} id={`${id}-${option}`} />
+                <FieldTitle className="justify-center">{label()}</FieldTitle>
+                <RadioGroupItem
+                  value={option}
+                  id={`${id}-${option}`}
+                  className="sr-only"
+                />
               </Field>
             </FieldLabel>
           );

@@ -6,6 +6,7 @@ import type {
 import { useEffect, useRef, useState } from "react";
 
 import { createLatestRender } from "#/features/pdf-preview/latest-render";
+import { pageScale } from "#/features/pdf-preview/page-scale";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
@@ -55,7 +56,9 @@ async function drawPage(
   const lib = await loadPdfjs();
   const page = await proxy.getPage(pageNumber);
   const unscaled = page.getViewport({ scale: 1 });
-  const viewport = page.getViewport({ scale: width / unscaled.width });
+  const viewport = page.getViewport({
+    scale: pageScale(width, unscaled.width),
+  });
   const pixelRatio = window.devicePixelRatio;
 
   const canvas = document.createElement("canvas");
