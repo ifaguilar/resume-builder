@@ -1,0 +1,150 @@
+import { getRouteApi } from "@tanstack/react-router";
+import {
+  Download,
+  FileIcon,
+  FileDown,
+  FilePlusIcon,
+  Upload,
+} from "lucide-react";
+import { use, useEffect, useState } from "react";
+
+import { blankDraft } from "#/features/editor/blank-draft";
+import type { Replacement } from "#/features/editor/components/editor-page";
+import { DEFAULT_EDITOR_VIEW } from "#/features/editor/constants";
+import { useExportJson } from "#/features/export/use-export-json";
+import type { PdfExport } from "#/features/export/use-export-pdf";
+import { ImportJsonDialogs } from "#/features/import/components/import-json-dialogs";
+import { useImportJson } from "#/features/import/use-import-json";
+import { hasResumeContent } from "#/features/resume-form/has-content";
+import { DEFAULT_STEP } from "#/features/resume-form/steps";
+import type { ResumeForm } from "#/features/resume-form/use-resume-form";
+import type { Settings } from "#/features/resume/settings-schema";
+import type { Draft } from "#/features/storage/draft-format";
+import { m } from "#/paraglide/messages.js";
+import { AnnounceContext } from "#/shared/components/announce-context";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+} from "#/shared/components/ui/alert-dialog";
+import { Button } from "#/shared/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "#/shared/components/ui/dropdown-menu";
+
+const editorRoute = getRouteApi("/");
+
+export function FileMenu({
+  form,
+  settings,
+  pdf,
+  replacement,
+  onReplace,
+}: {
+  form: ResumeForm;
+  settings: Settings;
+  pdf: PdfExport;
+  replacement: Replacement | null;
+  onReplace: (draft: Draft, replacement: Replacement) => void;
+}) {
+  const navigate = editorRoute.useNavigate();
+  const announce = use(AnnounceContext);
+  const jsonImport = useImportJson({
+    form,
+    imported: replacement === "import",
+    onImport: (draft) => onReplace(draft, "import"),
+  });
+  const { exportJson } = useExportJson(form, settings);
+  const [confirmingBlank, setConfirmingBlank] = useState(false);
+
+  useEffect(() => {
+    if (replacement === "new") {
+      announce(m.editor_new_blank_done());
+    }
+  }, [replacement, announce]);
+
+  function startBlank() {
+    setConfirmingBlank(false);
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        step: DEFAULT_STEP,
+        view: DEFAULT_EDITOR_VIEW,
+      }),
+      replace: true,
+    });
+    onReplace(blankDraft(form.state.values, settings), "new");
+  }
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+          <FileIcon data-icon="inline-start" />
+          {m.editor_file_menu()}
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuItem
+            onClick={() => {
+              if (hasResumeContent(form.state.values)) {
+                setConfirmingBlank(true);
+              } else {
+                startBlank();
+              }
+            }}
+          >
+            <FilePlusIcon />
+            {m.editor_new_blank()}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={jsonImport.pick}>
+            <Upload />
+            {m.import_json_button()}
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={exportJson}>
+            <Download />
+            {m.export_json_button()}
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => void pdf.exportPdf()}>
+            <FileDown />
+            {m.export_pdf_button()}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <ImportJsonDialogs jsonImport={jsonImport} />
+      <AlertDialog open={confirmingBlank} onOpenChange={setConfirmingBlank}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogMedia className="bg-warning/10 text-warning">
+              <FilePlusIcon />
+            </AlertDialogMedia>
+            <AlertDialogTitle>{m.editor_new_blank_title()}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {m.editor_new_blank_description()}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
+            <AlertDialogAction variant="outline" onClick={exportJson}>
+              <Download data-icon="inline-start" />
+              {m.editor_new_blank_export_first()}
+            </AlertDialogAction>
+            <AlertDialogAction onClick={startBlank}>
+              {m.editor_new_blank_confirm()}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  );
+}

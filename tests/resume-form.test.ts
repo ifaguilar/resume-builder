@@ -29,7 +29,10 @@ import {
   addKeywords,
   replaceKeyword,
 } from "#/features/resume-form/fields/keyword-list";
-import { hasContent } from "#/features/resume-form/has-content";
+import {
+  hasContent,
+  hasResumeContent,
+} from "#/features/resume-form/has-content";
 import {
   createKeys,
   insertItems,
@@ -219,6 +222,11 @@ describe("helpers", () => {
     [{ custom: { rank: 1 } }, true],
   ])("%j has content: %s", (entry, expected) => {
     expect(hasContent(entry)).toBe(expected);
+  });
+
+  it("ignores the CV language when asking whether a resume has content", () => {
+    expect(hasResumeContent({ meta: { language: "es" } })).toBe(false);
+    expect(hasResumeContent({ basics: { name: "Ana" } })).toBe(true);
   });
 
   it("formats a structured location", () => {

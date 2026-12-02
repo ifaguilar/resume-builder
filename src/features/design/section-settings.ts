@@ -18,7 +18,7 @@ export function sectionTitleSetting(
   return title === "" || title === defaultTitle ? undefined : title;
 }
 
-// The title can also change from the Content tab, so the field takes a new
+// The title can also change from the step heading, so the field takes a new
 // stored title unless someone is typing in it.
 export function titleFieldText({
   text,
@@ -98,7 +98,7 @@ export function moveShownSection(
   return [fixed, ...rest.toSpliced(at, 0, item)];
 }
 
-// The Content tab's pencil and Design's title field write the same title.
+// The step heading's pencil and Customize's title field write the same title.
 export function withSectionTitle(
   settings: Settings,
   id: CvSectionId,

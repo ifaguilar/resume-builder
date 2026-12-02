@@ -13,7 +13,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
 
 // Every message is compiled for one language per page load, so a switch
-// reloads the page; the draft is saved on `pagehide` and the tab is in the URL.
+// reloads the page; the draft is saved on `pagehide` and the view is in the URL.
 export function UiLanguageField() {
   const id = useId();
 
@@ -30,7 +30,7 @@ export function UiLanguageField() {
             void setLocale(locale);
           }
         }}
-        className="grid-cols-1 @lg/form:grid-cols-2"
+        className="grid-cols-2"
       >
         {locales.map((locale) => (
           <FieldLabel key={locale} htmlFor={`${id}-${locale}`}>

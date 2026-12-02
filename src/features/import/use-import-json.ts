@@ -4,7 +4,7 @@ import type { ChangeEvent } from "react";
 import { IMPORT_ERROR_MESSAGES } from "#/features/import/constants";
 import { fromJson } from "#/features/import/json-import";
 import type { ImportResult } from "#/features/import/json-import";
-import { hasContent } from "#/features/resume-form/has-content";
+import { hasResumeContent } from "#/features/resume-form/has-content";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
@@ -57,7 +57,7 @@ export function useImportJson({
     const result = await readImport(file);
     if (!result.ok) {
       setNotice({ title: m.import_error_title(), message: result.message });
-    } else if (hasContent(form.state.values)) {
+    } else if (hasResumeContent(form.state.values)) {
       setPending(result.draft);
     } else {
       onImport(result.draft);
