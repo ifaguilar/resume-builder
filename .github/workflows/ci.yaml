@@ -12,70 +12,22 @@ permissions:
   contents: read
 
 jobs:
-  format:
+  check:
+    name: ${{ matrix.task }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [format:check, lint, test, build]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/setup@v3
+      - uses: pnpm/setup@v3
         with:
+          runtime: node@lts
           cache: true
           require-lockfile: true
 
-      - name: Run format check
-        run: pnpm format:check
-
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Setup pnpm
-        uses: pnpm/setup@v3
-        with:
-          cache: true
-          require-lockfile: true
-
-      - name: Run linter
-        run: pnpm lint
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Setup pnpm
-        uses: pnpm/setup@v3
-        with:
-          cache: true
-          require-lockfile: true
-
-      - name: Run tests
-        run: pnpm test
-
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Setup pnpm
-        uses: pnpm/setup@v3
-        with:
-          cache: true
-          require-lockfile: true
-
-      - name: Run build
-        run: pnpm build
+      - run: pnpm ${{ matrix.task }}
