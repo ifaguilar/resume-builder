@@ -10,6 +10,9 @@
   "editor_tab_content": "Inhalt",
   "editor_tab_design": "Design",
   "editor_tab_settings": "Einstellungen",
+  "editor_save_saving": "Wird gespeichert…",
+  "editor_save_saved": "Gespeichert",
+  "editor_save_failed": "Nicht gespeichert: Der Browserspeicher ist blockiert oder voll",
 
   "export_json_button": "JSON exportieren",
   "export_json_done": "JSON exportiert.",

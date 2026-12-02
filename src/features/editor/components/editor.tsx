@@ -38,7 +38,7 @@ export function Editor({
 }) {
   const form = useResumeForm(draft?.resume);
   const [settings, setSettings] = useState(draft?.settings ?? DEFAULT_SETTINGS);
-  useDraftAutosave(form, settings);
+  const saveStatus = useDraftAutosave(form, settings);
   const previewResume = usePreviewResume(form);
 
   return (
@@ -50,6 +50,7 @@ export function Editor({
             settings={settings}
             imported={imported}
             onImport={onImport}
+            saveStatus={saveStatus}
           />
           <ResizablePanelGroup
             orientation="horizontal"

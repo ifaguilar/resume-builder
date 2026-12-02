@@ -10,6 +10,9 @@
   "editor_tab_content": "Contenu",
   "editor_tab_design": "Mise en page",
   "editor_tab_settings": "Paramètres",
+  "editor_save_saving": "Enregistrement…",
+  "editor_save_saved": "Enregistré",
+  "editor_save_failed": "Non enregistré : le stockage du navigateur est bloqué ou plein",
 
   "export_json_button": "Exporter le JSON",
   "export_json_done": "JSON exporté.",
