@@ -11,6 +11,22 @@ export function sectionTitleSetting(
   return title === "" || title === defaultTitle ? undefined : title;
 }
 
+// The title can also change from the Content tab, so the field takes a new
+// stored title unless someone is typing in it.
+export function titleFieldText({
+  text,
+  value,
+  previousValue,
+  focused,
+}: {
+  text: string;
+  value: string | undefined;
+  previousValue: string | undefined;
+  focused: boolean;
+}): string {
+  return value === previousValue || focused ? text : (value ?? "");
+}
+
 export function sectionSetting(
   id: CvSectionId,
   visible: boolean,

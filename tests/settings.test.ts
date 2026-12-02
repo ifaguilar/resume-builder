@@ -4,6 +4,7 @@ import {
   moveSection,
   sectionSetting,
   sectionTitleSetting,
+  titleFieldText,
   updateSection,
 } from "#/features/design/section-settings";
 import {
@@ -127,6 +128,52 @@ describe("sectionTitleSetting", () => {
     [" Experience ", "Experience", undefined],
   ])("%j with default %j stores %j", (text, defaultTitle, expected) => {
     expect(sectionTitleSetting(text, defaultTitle)).toBe(expected);
+  });
+});
+
+describe("titleFieldText", () => {
+  it("keeps the typed text while the stored title is unchanged", () => {
+    expect(
+      titleFieldText({
+        text: "Jobs",
+        value: "Roles",
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("Jobs");
+  });
+
+  it("takes a title renamed elsewhere", () => {
+    expect(
+      titleFieldText({
+        text: "Roles",
+        value: "Work History",
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("Work History");
+  });
+
+  it("shows the placeholder when the title goes back to the default", () => {
+    expect(
+      titleFieldText({
+        text: "Roles",
+        value: undefined,
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("");
+  });
+
+  it("keeps what someone is typing when their own commit lands", () => {
+    expect(
+      titleFieldText({
+        text: "Work Histor",
+        value: "Work Hist",
+        previousValue: undefined,
+        focused: true,
+      }),
+    ).toBe("Work Histor");
   });
 });
 
