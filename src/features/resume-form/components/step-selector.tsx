@@ -6,7 +6,7 @@ import {
   WarningCount,
 } from "#/features/resume-form/components/step-mark";
 import type { StepStatuses } from "#/features/resume-form/step-status";
-import { FORM_STEPS, STEP_TEXT } from "#/features/resume-form/steps";
+import { STEP_TEXT } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
@@ -18,18 +18,20 @@ import {
 } from "#/shared/components/ui/dropdown-menu";
 
 export function StepSelector({
+  steps,
   active,
   statuses,
   onSelect,
 }: {
+  steps: readonly StepId[];
   active: StepId;
   statuses: StepStatuses;
   onSelect: (step: StepId) => void;
 }) {
-  const current = FORM_STEPS.indexOf(active) + 1;
-  const total = FORM_STEPS.length;
+  const current = steps.indexOf(active) + 1;
+  const total = steps.length;
   const name = STEP_TEXT[active].title();
-  const warnings = FORM_STEPS.reduce(
+  const warnings = steps.reduce(
     (sum, step) => sum + statuses[step].warnings,
     0,
   );
@@ -59,7 +61,7 @@ export function StepSelector({
           </span>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          {FORM_STEPS.map((step, index) => (
+          {steps.map((step, index) => (
             <DropdownMenuItem
               key={step}
               aria-current={step === active ? "step" : undefined}

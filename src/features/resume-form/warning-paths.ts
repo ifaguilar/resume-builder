@@ -8,7 +8,7 @@ import {
   PROFILE_FIELD_DEPTH,
 } from "#/features/resume-form/constants";
 import type { EntrySectionId } from "#/features/resume-form/constants";
-import { isStep } from "#/features/resume-form/steps";
+import { ADD_SECTION_STEP, isStep } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import type { Basics, Resume } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/validate-resume";
@@ -34,7 +34,9 @@ export function stepOf(warning: ResumeWarning): StepId | undefined {
   if (section === BASICS_SECTION) {
     return key === SUMMARY_KEY ? "summary" : "personal";
   }
-  return isStep(section) ? section : undefined;
+  // "add" names a page, not data: an unknown top-level "add" key stays
+  // unassigned like any other.
+  return isStep(section) && section !== ADD_SECTION_STEP ? section : undefined;
 }
 
 export function hasInput(warning: ResumeWarning): boolean {

@@ -105,6 +105,19 @@
   "form_example": "e.g. {text}",
   "form_remove_entry_description": "“{name}” and everything in it will be deleted.",
   "form_remove_entry_confirm": "Remove",
+  "form_remove_section": "Remove section",
+  "form_remove_section_title": "Remove {step}?",
+  "form_remove_section_description": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Its entry will be deleted.",
+        "countPlural=other": "Its {count} entries will be deleted."
+      }
+    }
+  ],
+  "form_remove_section_confirm": "Remove",
 
   "form_steps_label": "Steps",
   "form_step_count": "{current}/{total}",
@@ -130,6 +143,14 @@
   "form_projects_intro": "Work that shows your skills, especially early in your career.",
   "form_education_title": "Education",
   "form_education_intro": "Your highest degree first.",
+  "form_certificates_title": "Certifications",
+  "form_certificates_intro": "Current certifications that matter for the job, with their full names.",
+  "form_add_title": "Add a section",
+  "form_add_intro": "Add only what strengthens your CV for the job.",
+  "form_add_projects_description": "Side projects, open source or coursework that show your skills.",
+  "form_add_languages_description": "The languages you speak and how well. Shown in Skills.",
+  "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
+  "form_add_all_added": "Every optional section is already on your CV.",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",
@@ -257,6 +278,20 @@
   "form_study_area_label": "Field of study",
   "form_study_area_placeholder": "e.g. Computer Science",
   "form_graduation_date_label": "Graduation date (or expected)",
+  "form_certificate_empty": "No certifications yet.",
+  "form_certificate_add": "Add certification",
+  "form_certificate_untitled": "New certification",
+  "form_certificate_reorder": "Reorder certification",
+  "form_certificate_remove": "Remove certification",
+  "form_certificate_remove_title": "Remove this certification?",
+  "form_certificate_moved": "Moved certification to position {position} of {count}.",
+  "form_certificate_name_label": "Name",
+  "form_certificate_name_placeholder": "e.g. AWS Certified Cloud Practitioner",
+  "form_certificate_issuer_label": "Issuer",
+  "form_certificate_issuer_placeholder": "e.g. Amazon Web Services",
+  "form_certificate_date_label": "Date earned",
+  "form_certificate_url_label": "Verification URL",
+  "form_certificate_url_placeholder": "e.g. https://www.credly.com/badges/1234",
 
   "form_add_bullet": "Add bullet",
   "form_bullet_label": "{list} {position}",

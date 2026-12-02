@@ -42,6 +42,7 @@ import {
   entryWarningCount,
   stepStatuses,
 } from "#/features/resume-form/step-status";
+import { shownSteps } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
@@ -125,6 +126,8 @@ describe("warning paths", () => {
     [["basics"], "personal"],
     [["basics", "summary"], "summary"],
     [["languages", 1, "fluency"], "languages"],
+    [["certificates", 0, "date"], "certificates"],
+    [["add"], undefined],
     [["meta", "version"], undefined],
     [[], undefined],
   ] as const)("finds the step of %j", (path, step) => {
@@ -138,6 +141,8 @@ describe("warning paths", () => {
     [["work", 1, "startDate"], true],
     [["education", 0, "endDate"], true],
     [["languages", 0, "fluency"], true],
+    [["certificates", 0, "date"], true],
+    [["certificates", 0, "url"], true],
     // Kept in the data, but left out of the form on purpose.
     [["basics", "location", "address"], false],
     [["basics", "profiles", 0, "username"], false],
@@ -155,6 +160,8 @@ describe("warning paths", () => {
     [["work", 0, "location", "city"], false],
     [["work", 0, "highlights", 2], false],
     [["projects", 0, "roles"], false],
+    [["certificates", 0, "expiryDate"], false],
+    [["certificates", 0, "credentialId"], false],
     [["volunteer", 0, "url"], false],
     [["custom", "foo"], false],
   ] as const)("%j has an input: %s", (path, expected) => {
@@ -577,7 +584,7 @@ describe("stepStatuses", () => {
   it("marks nothing complete on an empty resume", () => {
     const statuses = stepStatuses({}, []);
     expect(Object.values(statuses)).toEqual(
-      Array.from({ length: 7 }, () => ({ warnings: 0, complete: false })),
+      Array.from({ length: 9 }, () => ({ warnings: 0, complete: false })),
     );
   });
 
@@ -612,6 +619,31 @@ describe("stepStatuses", () => {
     const statuses = stepStatuses(resume ?? {}, []);
     expect(statuses.work.complete).toBe(true);
     expect(statuses.education.complete).toBe(true);
+    expect(statuses.certificates.complete).toBe(true);
+    expect(statuses.add).toEqual({ warnings: 0, complete: false });
+  });
+});
+
+describe("shownSteps", () => {
+  it("shows the core steps and the Add page, and added sections in place", () => {
+    expect(shownSteps([])).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "work",
+      "education",
+      "add",
+    ]);
+    expect(shownSteps(["certificates", "languages"])).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "languages",
+      "work",
+      "education",
+      "certificates",
+      "add",
+    ]);
   });
 });
 

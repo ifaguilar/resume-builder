@@ -1,15 +1,17 @@
 import { hasContent } from "#/features/resume-form/has-content";
-import { FORM_STEPS } from "#/features/resume-form/steps";
+import { ADD_SECTION_STEP, FORM_STEPS } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { stepOf } from "#/features/resume-form/warning-paths";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/validate-resume";
 import { isRecord } from "#/shared/lib/is-record";
 
+type SectionStepId = Exclude<StepId, typeof ADD_SECTION_STEP>;
+
 export type StepStatus = { warnings: number; complete: boolean };
 export type StepStatuses = Record<StepId, StepStatus>;
 
-function stepData(resume: Resume, step: StepId): unknown {
+function stepData(resume: Resume, step: SectionStepId): unknown {
   const basics: unknown = resume.basics;
   if (step === "summary") {
     return isRecord(basics) ? basics.summary : undefined;
@@ -36,7 +38,7 @@ export function stepStatuses(
       counts.set(step, (counts.get(step) ?? 0) + 1);
     }
   }
-  const status = (step: StepId): StepStatus => {
+  const status = (step: SectionStepId): StepStatus => {
     const count = counts.get(step) ?? 0;
     return {
       warnings: count,
@@ -51,6 +53,9 @@ export function stepStatuses(
     work: status("work"),
     projects: status("projects"),
     education: status("education"),
+    certificates: status("certificates"),
+    // A page for adding sections, with nothing to fill in.
+    add: { warnings: 0, complete: false },
   };
 }
 

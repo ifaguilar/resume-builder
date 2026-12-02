@@ -5,13 +5,17 @@ import type { ReactNode } from "react";
 import { SectionTitleInput } from "#/features/design/components/section-title-input";
 import { SECTION_NAMES } from "#/features/design/constants";
 import {
-  moveSection,
+  isShownSection,
+  moveShownSection,
   sectionSetting,
   sectionTitleSetting,
   updateSection,
 } from "#/features/design/section-settings";
 import type { CvSectionId } from "#/features/resume/constants";
-import type { SectionSetting } from "#/features/resume/settings-schema";
+import type {
+  SectionSetting,
+  Settings,
+} from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import { AnnounceContext } from "#/shared/components/announce-context";
 import { ReorderMenu } from "#/shared/components/reorder-menu";
@@ -88,15 +92,19 @@ function SectionRow({
 
 export function SectionsField({
   sections,
+  addedSections,
   defaultTitles,
   onChange,
 }: {
   sections: SectionSetting[];
+  addedSections: Settings["addedSections"];
   defaultTitles: Record<CvSectionId, string>;
   onChange: (change: (sections: SectionSetting[]) => SectionSetting[]) => void;
 }) {
   const announce = use(AnnounceContext);
-  const [fixed, ...movable] = sections;
+  const isShown = (id: CvSectionId) => isShownSection(id, addedSections);
+  const [fixed, ...rest] = sections;
+  const movable = rest.filter((section) => isShown(section.id));
 
   function change(id: CvSectionId) {
     return (update: (section: SectionSetting) => SectionSetting) =>
@@ -108,7 +116,7 @@ export function SectionsField({
     if (section === undefined) {
       return;
     }
-    onChange((current) => moveSection(current, from, to));
+    onChange((current) => moveShownSection(current, isShown, from, to));
     announce(
       m.design_section_moved({
         name: SECTION_NAMES[section.id](),

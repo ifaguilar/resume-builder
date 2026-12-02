@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  moveSection,
+  isShownSection,
+  moveShownSection,
   sectionSetting,
   sectionTitleSetting,
   titleFieldText,
@@ -13,6 +14,10 @@ import {
   parseSections,
   parseSettings,
 } from "#/features/resume/settings-schema";
+
+function isCoreSection(id: string): boolean {
+  return id !== "projects" && id !== "certificates";
+}
 
 function ids(sections: { id: string }[]): string[] {
   return sections.map(({ id }) => id);
@@ -246,7 +251,9 @@ describe("section helpers", () => {
   });
 
   it("moves sections after the summary", () => {
-    expect(ids(moveSection(DEFAULT_SETTINGS.sections, 3, 0))).toEqual([
+    expect(
+      ids(moveShownSection(DEFAULT_SETTINGS.sections, () => true, 3, 0)),
+    ).toEqual([
       "summary",
       "education",
       "skills",
@@ -254,6 +261,32 @@ describe("section helpers", () => {
       "projects",
       "certificates",
     ]);
+  });
+
+  it.each([
+    // Shown: skills, experience, education. Projects and certificates hidden.
+    [2, 0, ["education", "skills", "experience", "projects", "certificates"]],
+    [0, 2, ["experience", "projects", "education", "skills", "certificates"]],
+    [0, 1, ["experience", "skills", "projects", "education", "certificates"]],
+    [1, 1, ["skills", "experience", "projects", "education", "certificates"]],
+  ])(
+    "moves shown section %i to %i and keeps hidden ones in place",
+    (from, to, expected) => {
+      expect(
+        ids(
+          moveShownSection(DEFAULT_SETTINGS.sections, isCoreSection, from, to),
+        ),
+      ).toEqual(["summary", ...expected]);
+    },
+  );
+
+  it.each([
+    ["skills", [], true],
+    ["projects", [], false],
+    ["projects", ["projects"], true],
+    ["certificates", ["languages"], false],
+  ] as const)("shows %s in Design with %j added: %s", (id, added, shown) => {
+    expect(isShownSection(id, added)).toBe(shown);
   });
 
   it("keeps the same list when a change leaves the section as it was", () => {
