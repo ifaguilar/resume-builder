@@ -31,6 +31,8 @@
   "preview_title": "Vista previa del currículum",
   "preview_loading": "Cargando vista previa…",
   "preview_error": "No se pudo actualizar la vista previa.",
+  "preview_page_count": "{current} / {total}",
+  "preview_page_indicator": "Página {current} de {total}",
 
   "settings_document_title": "Documento",
   "settings_app_title": "Aplicación",

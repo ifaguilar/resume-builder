@@ -31,6 +31,8 @@
   "preview_title": "Aperçu du CV",
   "preview_loading": "Chargement de l’aperçu…",
   "preview_error": "L’aperçu n’a pas pu être mis à jour.",
+  "preview_page_count": "{current} / {total}",
+  "preview_page_indicator": "Page {current} sur {total}",
 
   "settings_document_title": "Document",
   "settings_app_title": "Application",
