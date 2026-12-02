@@ -92,7 +92,11 @@ export function Editor({
               defaultSize={PREVIEW_PANEL_DEFAULT_SIZE_PERCENT}
               minSize={PREVIEW_PANEL_MIN_SIZE_PX}
             >
-              <PreviewPanel resume={previewResume} settings={settings} />
+              <PreviewPanel
+                resume={previewResume}
+                settings={settings}
+                actions={null}
+              />
             </ResizablePanel>
           </ResizablePanelGroup>
         </div>
