@@ -53,9 +53,7 @@ export function Editor({
           />
           <ResizablePanelGroup
             orientation="horizontal"
-            // The PDF preview is an embedded document, which swallows pointer
-            // events and would stop a drag that moves over it.
-            className="min-h-0 flex-1 has-data-[separator=active]:[&_object]:pointer-events-none"
+            className="min-h-0 flex-1"
             resizeTargetMinimumSize={{
               fine: RESIZE_TARGET_FINE_PX,
               coarse: RESIZE_TARGET_COARSE_PX,

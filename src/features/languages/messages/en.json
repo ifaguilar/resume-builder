@@ -31,6 +31,8 @@
   "preview_title": "Resume preview",
   "preview_loading": "Loading preview…",
   "preview_error": "The preview couldn't update.",
+  "preview_page_count": "{current} / {total}",
+  "preview_page_indicator": "Page {current} of {total}",
 
   "settings_document_title": "Document",
   "settings_app_title": "App",

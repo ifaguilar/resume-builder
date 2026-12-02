@@ -1,5 +1,6 @@
-// The modern build warns in Node and calls Math.sumPrecise, which Node 26
-// lacks. Use the modern build when this runs in the browser (v0.2 ATS view).
+// The legacy build, as in the browser (shared/lib/pdfjs.ts): the modern one
+// calls Math.sumPrecise, which Node 26 lacks. A static import, since Node has
+// no Worker for the browser loader's shared one.
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 import { LINE_BREAK, PAGE_BREAK, WHITESPACE } from "#/features/ats/constants";
