@@ -3,12 +3,24 @@ import { APP_NAME } from "#/features/editor/constants";
 import type { SaveStatus } from "#/features/editor/use-draft-autosave";
 import { ExportJsonButton } from "#/features/export/components/export-json-button";
 import { ExportPdfButton } from "#/features/export/components/export-pdf-button";
+import { useExportPdf } from "#/features/export/use-export-pdf";
 import { ImportJsonButton } from "#/features/import/components/import-json-button";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { LiveAnnouncer } from "#/shared/components/live-announcer";
 import { ButtonGroup } from "#/shared/components/ui/button-group";
+
+// Rendered inside the header's LiveAnnouncer, so the hook announces there.
+function PdfButton({
+  form,
+  settings,
+}: {
+  form: ResumeForm;
+  settings: Settings;
+}) {
+  return <ExportPdfButton pdf={useExportPdf(form, settings)} />;
+}
 
 export function AppHeader({
   form,
@@ -39,7 +51,7 @@ export function AppHeader({
             />
             <ExportJsonButton form={form} settings={settings} />
           </ButtonGroup>
-          <ExportPdfButton form={form} settings={settings} />
+          <PdfButton form={form} settings={settings} />
         </div>
       </LiveAnnouncer>
     </header>
