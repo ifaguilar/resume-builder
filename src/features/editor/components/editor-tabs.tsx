@@ -26,7 +26,7 @@ export function EditorTabs({
     <Tabs
       value={activeTab}
       onValueChange={(tab: EditorTab) =>
-        void navigate({ search: { tab }, replace: true })
+        void navigate({ search: (prev) => ({ ...prev, tab }), replace: true })
       }
       className="h-full gap-0"
     >

@@ -8,11 +8,13 @@ import {
   PROFILE_FIELD_DEPTH,
 } from "#/features/resume-form/constants";
 import type { EntrySectionId } from "#/features/resume-form/constants";
-import type { SectionId } from "#/features/resume-form/sections";
-import type { Basics } from "#/features/resume/resume-schema";
+import { isStep } from "#/features/resume-form/steps";
+import type { StepId } from "#/features/resume-form/steps";
+import type { Basics, Resume } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/validate-resume";
 
-const BASICS_SECTION: SectionId = "basics";
+const BASICS_SECTION = "basics" satisfies keyof Resume;
+const SUMMARY_KEY = "summary" satisfies keyof Basics;
 const LOCATION_KEY = "location" satisfies keyof Basics;
 const PROFILES_KEY = "profiles" satisfies keyof Basics;
 
@@ -26,9 +28,13 @@ function isEntrySection(section: unknown): section is EntrySectionId {
   );
 }
 
-export function sectionOf(warning: ResumeWarning): string | undefined {
-  const [section] = warning.path;
-  return typeof section === "string" ? section : undefined;
+// The summary is part of basics in JSON Resume but has a step of its own.
+export function stepOf(warning: ResumeWarning): StepId | undefined {
+  const [section, key] = warning.path;
+  if (section === BASICS_SECTION) {
+    return key === SUMMARY_KEY ? "summary" : "personal";
+  }
+  return isStep(section) ? section : undefined;
 }
 
 export function hasInput(warning: ResumeWarning): boolean {

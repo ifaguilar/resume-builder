@@ -66,7 +66,13 @@ export function Editor({
             >
               <EditorTabs
                 panels={{
-                  content: <FormPanel form={form} />,
+                  content: (
+                    <FormPanel
+                      form={form}
+                      settings={settings}
+                      onSettingsChange={setSettings}
+                    />
+                  ),
                   design: (
                     <DesignPanel
                       form={form}

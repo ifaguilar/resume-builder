@@ -83,7 +83,7 @@ export const ProjectsSection = withForm({
   render: function ProjectsSection({ form }) {
     return (
       <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} section="projects" />
+        <SectionWarnings store={form.store} step="projects" />
         <form.Field name="projects" mode="array">
           {(field) => {
             const value: unknown = field.state.value;

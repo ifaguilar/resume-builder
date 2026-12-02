@@ -6,6 +6,7 @@ import {
   sectionTitleSetting,
   titleFieldText,
   updateSection,
+  withSectionTitle,
 } from "#/features/design/section-settings";
 import {
   DEFAULT_SETTINGS,
@@ -219,5 +220,39 @@ describe("section helpers", () => {
       id: "skills",
       visible: true,
     });
+  });
+});
+
+describe("withSectionTitle", () => {
+  it("stores a new title", () => {
+    const settings = withSectionTitle(
+      DEFAULT_SETTINGS,
+      "experience",
+      " Career ",
+      "Work Experience",
+    );
+    expect(settings.sections.find(({ id }) => id === "experience")?.title).toBe(
+      "Career",
+    );
+  });
+
+  it("removes a title set back to the default", () => {
+    const renamed = withSectionTitle(
+      DEFAULT_SETTINGS,
+      "skills",
+      "Tools",
+      "Skills",
+    );
+    const reset = withSectionTitle(renamed, "skills", "", "Skills");
+    expect(reset.sections.find(({ id }) => id === "skills")).toEqual({
+      id: "skills",
+      visible: true,
+    });
+  });
+
+  it("returns the same settings when nothing changes", () => {
+    expect(
+      withSectionTitle(DEFAULT_SETTINGS, "skills", "Skills", "Skills"),
+    ).toBe(DEFAULT_SETTINGS);
   });
 });

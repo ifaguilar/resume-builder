@@ -66,7 +66,7 @@ export const BasicsSection = withForm({
     if (!isRecordOrMissing(basics)) {
       return (
         <FieldGroup className="flex flex-col gap-6">
-          <SectionWarnings store={form.store} section="basics" />
+          <SectionWarnings store={form.store} step="personal" />
           <StoredValueCard
             value={basics}
             onClear={() => form.setFieldValue("basics", undefined)}
@@ -77,7 +77,7 @@ export const BasicsSection = withForm({
 
     return (
       <FieldGroup className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} section="basics" />
+        <SectionWarnings store={form.store} step="personal" />
         <form.AppField name="basics.name">
           {(field) => (
             <field.TextField
@@ -125,15 +125,6 @@ export const BasicsSection = withForm({
               type="url"
               placeholder={m.form_website_placeholder()}
               autoComplete="url"
-            />
-          )}
-        </form.AppField>
-        <form.AppField name="basics.summary">
-          {(field) => (
-            <field.TextareaField
-              label={m.form_summary_label()}
-              placeholder={m.form_summary_placeholder()}
-              description={m.form_summary_tip()}
             />
           )}
         </form.AppField>

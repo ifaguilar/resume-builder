@@ -139,7 +139,7 @@ export const WorkSection = withForm({
     const words = cvWords(cvLanguage({ meta }));
     return (
       <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} section="work" />
+        <SectionWarnings store={form.store} step="work" />
         <form.Field name="work" mode="array">
           {(field) => {
             const value: unknown = field.state.value;
