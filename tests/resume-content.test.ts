@@ -22,6 +22,7 @@ const FULL_RESUME: Resume = {
   projects: [{ name: "Tool" }],
   education: [{ institution: "University" }],
   skills: [{ name: "Languages", keywords: ["Go"] }],
+  certificates: [{ name: "CKA" }],
 };
 
 describe("resumeContent", () => {
@@ -106,6 +107,48 @@ describe("resumeContent", () => {
         { aside: { text: "tool.example", href: "https://tool.example/" } },
       ],
     });
+  });
+
+  it("draws a certificate as one line, its name linking to the URL", () => {
+    expect(
+      section(
+        {
+          certificates: [
+            {
+              name: " Certified Kubernetes Administrator ",
+              issuer: "The Linux Foundation",
+              date: "2023-11-04",
+              url: "https://verify.example/cka",
+              credentialId: "LF-123",
+              expiryDate: "2026-11",
+            },
+            { name: "Scrum Master", date: "2022" },
+            { url: "https://verify.example/empty", credentialId: "X" },
+          ],
+        },
+        "certificates",
+      ),
+    ).toEqual({
+      id: "certificates",
+      title: SECTION_TITLES.certificates,
+      lines: [
+        {
+          name: {
+            text: "Certified Kubernetes Administrator",
+            href: "https://verify.example/cka",
+          },
+          issuer: "The Linux Foundation",
+          date: "Nov 2023",
+        },
+        { name: { text: "Scrum Master" }, issuer: "", date: "2022" },
+      ],
+    });
+  });
+
+  it("leaves out a certificates section with nothing to draw", () => {
+    expect(
+      section({ certificates: [{}, { name: "  " }] }, "certificates"),
+    ).toBe(undefined);
   });
 
   it.each([
@@ -285,7 +328,7 @@ describe("resumeContent with section settings", () => {
     );
     expect(
       resumeContent(FULL_RESUME, settings).sections.map(({ id }) => id),
-    ).toEqual(["skills", "experience", "education"]);
+    ).toEqual(["skills", "experience", "education", "certificates"]);
   });
 
   it("uses a custom title, in any CV language", () => {

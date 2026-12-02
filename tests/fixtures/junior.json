@@ -65,5 +65,17 @@
       "language": "English",
       "fluency": "Native speaker"
     }
+  ],
+  "certificates": [
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "date": "2025-03",
+      "url": "https://www.credly.com/badges/example"
+    },
+    {
+      "name": "Responsive Web Design",
+      "date": "2024"
+    }
   ]
 }

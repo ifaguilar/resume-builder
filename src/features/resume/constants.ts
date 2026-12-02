@@ -18,6 +18,7 @@ export const WARNING_MESSAGES = {
   nonexistentDate: () => m.resume_warning_nonexistent_date(),
   futureDate: () => m.resume_warning_future_date(),
   endBeforeStart: () => m.resume_warning_end_before_start(),
+  expiryBeforeDate: () => m.resume_warning_expiry_before_date(),
   dateTooOld: () => m.resume_warning_date_too_old({ years: DATE_RANGE_YEARS }),
   dateTooFar: () => m.resume_warning_date_too_far({ years: DATE_RANGE_YEARS }),
   location: () => m.resume_warning_location(),
@@ -68,6 +69,7 @@ export const CV_SECTION_IDS = [
   "experience",
   "projects",
   "education",
+  "certificates",
 ] as const;
 export type CvSectionId = (typeof CV_SECTION_IDS)[number];
 // Stays right under the header; the other sections can be reordered.

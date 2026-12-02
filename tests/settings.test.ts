@@ -62,6 +62,7 @@ describe("parseSections", () => {
       { id: "skills", visible: true },
       { id: "projects", visible: false },
       { id: "experience", visible: true },
+      { id: "certificates", visible: true },
     ];
     expect(parseSections(saved)).toEqual(saved);
   });
@@ -79,7 +80,14 @@ describe("parseSections", () => {
           { id: "experience", visible: true },
         ]),
       ),
-    ).toEqual(["summary", "skills", "education", "experience", "projects"]);
+    ).toEqual([
+      "summary",
+      "skills",
+      "education",
+      "certificates",
+      "experience",
+      "projects",
+    ]);
   });
 
   it("puts a missing section after the one it follows by default", () => {
@@ -92,7 +100,35 @@ describe("parseSections", () => {
           { id: "experience", visible: true },
         ]),
       ),
-    ).toEqual(["summary", "education", "skills", "experience", "projects"]);
+    ).toEqual([
+      "summary",
+      "education",
+      "certificates",
+      "skills",
+      "experience",
+      "projects",
+    ]);
+  });
+
+  it("puts certificates after education in an order saved before them", () => {
+    expect(
+      ids(
+        parseSections([
+          { id: "summary", visible: true },
+          { id: "education", visible: true },
+          { id: "skills", visible: true },
+          { id: "experience", visible: true },
+          { id: "projects", visible: true },
+        ]),
+      ),
+    ).toEqual([
+      "summary",
+      "education",
+      "certificates",
+      "skills",
+      "experience",
+      "projects",
+    ]);
   });
 
   it("keeps the summary first", () => {
@@ -103,7 +139,14 @@ describe("parseSections", () => {
           { id: "summary", visible: true },
         ]),
       ),
-    ).toEqual(["summary", "skills", "experience", "projects", "education"]);
+    ).toEqual([
+      "summary",
+      "skills",
+      "experience",
+      "projects",
+      "education",
+      "certificates",
+    ]);
   });
 
   it("trims titles and drops blank ones", () => {
@@ -193,6 +236,7 @@ describe("section helpers", () => {
       "skills",
       "experience",
       "projects",
+      "certificates",
     ]);
   });
 
