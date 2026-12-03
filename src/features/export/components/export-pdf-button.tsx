@@ -11,7 +11,6 @@ export function ExportPdfButton({ pdf }: { pdf: PdfExport }) {
 
   return (
     <>
-      {/* aria-disabled, not disabled: Base UI's disabled drops focus. */}
       <Button
         size="sm"
         aria-disabled={busy}
