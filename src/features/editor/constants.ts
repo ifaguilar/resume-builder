@@ -5,7 +5,6 @@ export type EditorView = (typeof EDITOR_VIEWS)[number];
 export const DEFAULT_EDITOR_VIEW: EditorView = "edit";
 export const PANE_SLIDE_PX = 8;
 export const APP_NAME = "Resume Builder";
-export const APP_MARK = "R";
 export const DESKTOP_QUERY = "(min-width: 64rem)";
 export const WIDE_BAR_QUERY = "(min-width: 40rem)";
 export const SHORT_SCREEN_QUERY = "(max-height: 30rem)";
