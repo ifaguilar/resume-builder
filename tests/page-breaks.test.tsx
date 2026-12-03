@@ -15,12 +15,9 @@ import { resumeContent } from "#/features/templates/resume-content";
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIRST_PAGE = 1;
 const Y = 5;
-// About one body line of summary per step, over more than a page of shift,
-// so every block reaches the bottom of a page at some step.
 const FILLER_WORD = "outcomes";
 const WORDS_PER_STEP = 15;
 const STEPS = 30;
-// Lines sit 15 pt apart; closer distinct baselines are drawn over each other.
 const MIN_LINE_GAP_PT = 12;
 const SAME_LINE_PT = 0.5;
 const SLOW_SWEEP_MS = 120_000;
@@ -96,7 +93,6 @@ function layoutProblems(pages: Line[][], headings: Set<string>): string[] {
 }
 
 beforeAll(() => {
-  // Node can't fetch the browser's /fonts/… URLs, so read the same files.
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, src }) => ({

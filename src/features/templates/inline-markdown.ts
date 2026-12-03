@@ -12,7 +12,6 @@ import type { RichText, TextRun } from "#/features/templates/rich-text";
 
 type Style = Omit<TextRun, "text">;
 
-// The characters just outside a token, where a mark must not touch a word.
 type Edges = { before: string; after: string };
 
 const NO_STYLE: Style = {};
@@ -38,9 +37,6 @@ function push(runs: TextRun[], text: string, style: Style) {
   }
 }
 
-// A font change inside a word splits it for parsers that read each font run
-// as its own word, and underscores mark identifiers far more often than
-// emphasis in a CV.
 function coversWholeWords(raw: string, mark: string, edges: Edges): boolean {
   return (
     raw.startsWith(mark) &&
@@ -81,8 +77,6 @@ function walk(tokens: Token[], style: Style, edges: Edges, runs: TextRun[]) {
   });
 }
 
-// Inline Markdown as the CV draws it: bold and links keep their look, italics
-// and code keep their words, and anything else prints as typed.
 export function inlineMarkdown(text: string): RichText {
   const runs: TextRun[] = [];
   walk(Lexer.lexInline(text, LEXER_OPTIONS), NO_STYLE, NO_EDGES, runs);

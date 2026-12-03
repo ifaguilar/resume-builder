@@ -17,11 +17,6 @@ export function SectionHeading({ title }: { title: string }) {
   );
 }
 
-// The heading goes in one wrap={false} group with the first block after it, so
-// it never ends a page. Every group must be a direct child of the Section, and
-// the Section of the Page: react-pdf keeps a group that does not fit on the
-// page when the View holding it is the first child of another View, squeezing
-// its lines together and adding an empty page.
 export function Section({
   topMargin,
   children,

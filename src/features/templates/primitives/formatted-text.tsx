@@ -6,8 +6,6 @@ import { withContentKeys } from "#/features/templates/content-keys";
 import type { RichText } from "#/features/templates/rich-text";
 import { useTw } from "#/features/templates/template-theme";
 
-// Runs drawn inside the caller's <Text>. react-pdf draws a link blue unless
-// the link sets its own color, so links take the surrounding text's color.
 export function FormattedText({
   text,
   muted = false,

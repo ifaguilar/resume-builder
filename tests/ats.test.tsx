@@ -24,13 +24,9 @@ import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIXTURE_NAME = /([^/]+)\.json$/;
-// The fixture that must run past one page, so page breaks stay tested.
 const MULTI_PAGE_FIXTURE = "senior";
 const MULTI_PAGE_FIXTURE_PATH = `/tests/fixtures/${MULTI_PAGE_FIXTURE}.json`;
 
-// A layout far from the default: Certifications and Education first, a
-// hidden section and custom titles, so order, visibility and titles stay
-// tested.
 const CUSTOM_SECTIONS: Settings["sections"] = [
   { id: "summary", visible: true },
   { id: "certificates", visible: true, title: "Licenses" },
@@ -41,7 +37,6 @@ const CUSTOM_SECTIONS: Settings["sections"] = [
 ];
 
 const CUSTOM_ACCENT_COLOR = "#c0392b";
-// A Markdown link in a senior.json bullet, as pdf.js normalizes it.
 const MARKDOWN_LINK = "https://go.dev/";
 const FIRST_PAGE = 1;
 const ARROW_SUMMARY = "Moved billing -> payments";
@@ -62,7 +57,6 @@ async function renderPages(resume: Resume, settings: Settings) {
   return extractText(await renderPdf(resume, settings));
 }
 
-// Every fill color the PDF draws with, read back through pdf.js.
 async function fillColors(pdf: Uint8Array): Promise<Set<unknown>> {
   const task = getDocument({ data: new Uint8Array(pdf) });
   try {
@@ -151,7 +145,6 @@ function snapshotPath(name: string, pageSize: PageSize): string {
 }
 
 beforeAll(() => {
-  // Node can't fetch the browser's /fonts/… URLs, so read the same files.
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, src }) => ({

@@ -19,7 +19,6 @@ function linearChannel(hex: string): number {
     : ((value + SRGB_GAMMA_OFFSET) / SRGB_GAMMA_DIVISOR) ** SRGB_GAMMA;
 }
 
-// For a "#rrggbb" color, as the settings store it.
 export function contrastOnWhite(color: string): number {
   const luminance = LUMINANCE_WEIGHTS.reduce((sum, weight, index) => {
     const start = 1 + index * HEX_CHANNEL_LENGTH;

@@ -66,8 +66,6 @@ export function Entry({
   const tw = useTw();
   const [first, ...rest] = withContentKeys(highlights ?? NO_HIGHLIGHTS);
 
-  // A fragment, so the group is a direct child of the Section. The header
-  // moves to the next page with the heading and first bullet.
   return (
     <>
       <View wrap={false} style={heading ? undefined : tw("mt-2.5")}>

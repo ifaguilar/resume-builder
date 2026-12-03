@@ -2,12 +2,9 @@ import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 
 const BODY_SIZE_PT = 10;
 const TEXT_XS_REM = 0.75;
-// Makes Tailwind's text-xs exactly 10 pt, the body size of the original CV,
-// so every other size and spacing step scales from it.
 export const PT_PER_REM = BODY_SIZE_PT / TEXT_XS_REM;
 
 export const BULLET = "•";
-// A middle dot, not the bullet, so the row never reads as a list item.
 export const CONTACT_SEPARATOR = "·";
 export const ASIDE_SEPARATOR = ` ${CONTACT_SEPARATOR} `;
 export const DATE_RANGE_SEPARATOR = " - ";
@@ -24,14 +21,9 @@ export const WORD_CHARACTER = /[\p{L}\p{M}\p{N}]/u;
 export const ALLOWED_LINK = /^(?:https?|mailto):/i;
 export const HARD_BREAK = "\n";
 
-// A child's fontFeatureSettings replaces the Page's instead of merging, so
-// tabular-nums (['tnum']) alone would turn calt back on for dates.
 export const PDF_DATE_FEATURES = { ...PDF_FONT_FEATURES, tnum: 1 };
 
-// Section headings are 11.7 pt bold, under WCAG's 14 pt bold "large text",
-// so they need the normal text contrast against the white page.
 export const MIN_HEADING_CONTRAST = 4.5;
-// WCAG 2 relative luminance and contrast ratio.
 export const SRGB_CHANNEL_MAX = 255;
 export const SRGB_LINEAR_LIMIT = 0.04045;
 export const SRGB_LINEAR_DIVISOR = 12.92;
