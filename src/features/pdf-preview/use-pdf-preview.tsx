@@ -132,6 +132,7 @@ export function usePdfPreview(
         void previous?.task.destroy();
       },
       onError: () => setDocumentError(true),
+      onDiscard: (loaded) => void loaded.task.destroy(),
     });
     stagesRef.current = { load, draw };
     return () => {

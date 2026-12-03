@@ -2,10 +2,12 @@ export function createLatestRender<T, R>({
   render,
   onResult,
   onError,
+  onDiscard,
 }: {
   render: (value: T) => Promise<R>;
   onResult: (result: R) => void;
   onError: () => void;
+  onDiscard?: (result: R) => void;
 }) {
   let running = false;
   let disposed = false;
@@ -17,6 +19,8 @@ export function createLatestRender<T, R>({
       const result = await render(value);
       if (!disposed && queued === undefined) {
         onResult(result);
+      } else {
+        onDiscard?.(result);
       }
     } catch {
       if (!disposed && queued === undefined) {
