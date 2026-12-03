@@ -23,6 +23,9 @@ import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
 import { AnnounceContext } from "#/shared/components/announce-context";
 import { DestructiveAction } from "#/shared/components/destructive-action";
+import { IconTooltip } from "#/shared/components/icon-tooltip";
+import { NoticeDialog } from "#/shared/components/notice-dialog";
+import { StatusIcon } from "#/shared/components/status-icon";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -50,12 +53,14 @@ export function FileMenu({
   pdf,
   replacement,
   onReplace,
+  compact = false,
 }: {
   form: ResumeForm;
   settings: Settings;
   pdf: PdfExport;
   replacement: Replacement | null;
   onReplace: (draft: Draft, replacement: Replacement) => void;
+  compact?: boolean;
 }) {
   const navigate = editorRoute.useNavigate();
   const announce = use(AnnounceContext);
@@ -89,10 +94,24 @@ export function FileMenu({
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-          <FileIcon data-icon="inline-start" />
-          {m.editor_file_menu()}
-        </DropdownMenuTrigger>
+        {compact ? (
+          <IconTooltip label={m.editor_file_menu()}>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" size="icon-sm" />}
+              aria-busy={pdf.status === "busy"}
+            >
+              <StatusIcon status={pdf.status} icon={<FileIcon />} />
+            </DropdownMenuTrigger>
+          </IconTooltip>
+        ) : (
+          <DropdownMenuTrigger
+            render={<Button variant="outline" size="sm" />}
+            aria-busy={pdf.status === "busy"}
+          >
+            <StatusIcon status={pdf.status} icon={<FileIcon />} />
+            {m.editor_file_menu()}
+          </DropdownMenuTrigger>
+        )}
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuItem
             onClick={() => {
@@ -122,6 +141,7 @@ export function FileMenu({
         </DropdownMenuContent>
       </DropdownMenu>
       <ImportJsonDialogs jsonImport={jsonImport} onExportFirst={exportJson} />
+      <NoticeDialog notice={pdf.notice} onClose={pdf.clearNotice} />
       <AlertDialog open={confirmingBlank} onOpenChange={setConfirmingBlank}>
         <AlertDialogContent>
           <AlertDialogHeader>

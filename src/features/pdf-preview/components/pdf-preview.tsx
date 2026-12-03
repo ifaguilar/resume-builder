@@ -138,12 +138,14 @@ export default function PdfPreview({
   zoom,
   fallback,
   onStatusChange,
+  drawerOpen,
 }: {
   resume: Resume;
   settings: Settings;
   zoom: Zoom;
   fallback: ReactNode;
   onStatusChange: (status: PreviewStatus) => void;
+  drawerOpen: boolean;
 }) {
   const column = usePageWidth();
   const { pages, error } = usePdfPreview(resume, settings, column.width, zoom);
@@ -195,6 +197,7 @@ export default function PdfPreview({
             />
           ))}
         </div>
+        {drawerOpen ? <div aria-hidden className="h-1/2" /> : null}
       </section>
       {multiPage ? (
         <p id={descriptionId} className="sr-only">
