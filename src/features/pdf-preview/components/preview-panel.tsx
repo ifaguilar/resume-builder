@@ -1,6 +1,14 @@
 import { ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
+import type { ReactNode } from "react";
 
+import type { PreviewStatus } from "#/features/pdf-preview/components/pdf-preview";
+import { PreviewBar } from "#/features/pdf-preview/components/preview-bar";
+import { PreviewError } from "#/features/pdf-preview/components/preview-error";
+import { ZoomControls } from "#/features/pdf-preview/components/zoom-controls";
+import { REAL_SIZE_PERCENT } from "#/features/pdf-preview/constants";
+import { FIT_ZOOM } from "#/features/pdf-preview/zoom";
+import type { Zoom } from "#/features/pdf-preview/zoom";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
@@ -8,6 +16,13 @@ import { m } from "#/paraglide/messages.js";
 const PdfPreview = lazy(
   () => import("#/features/pdf-preview/components/pdf-preview"),
 );
+
+const NO_PAGES: PreviewStatus = {
+  current: 0,
+  total: 0,
+  stale: false,
+  fit: REAL_SIZE_PERCENT,
+};
 
 function PreviewSkeleton() {
   return (
@@ -20,21 +35,40 @@ function PreviewSkeleton() {
 export function PreviewPanel({
   resume,
   settings,
+  actions,
 }: {
   resume: Resume;
   settings: Settings;
+  actions: ReactNode;
 }) {
+  const [status, setStatus] = useState(NO_PAGES);
+  const [zoom, setZoom] = useState<Zoom>(FIT_ZOOM);
+
   return (
-    <div className="h-full bg-muted">
+    <div className="relative h-full bg-muted">
       <ClientOnly fallback={<PreviewSkeleton />}>
         <Suspense fallback={<PreviewSkeleton />}>
           <PdfPreview
             resume={resume}
             settings={settings}
+            zoom={zoom}
             fallback={<PreviewSkeleton />}
+            onStatusChange={setStatus}
           />
         </Suspense>
       </ClientOnly>
+      <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto">
+        {status.stale ? <PreviewError /> : null}
+        <PreviewBar
+          current={status.current}
+          total={status.total}
+          zoom={
+            <ZoomControls zoom={zoom} fit={status.fit} onZoomChange={setZoom} />
+          }
+        >
+          {actions}
+        </PreviewBar>
+      </div>
     </div>
   );
 }

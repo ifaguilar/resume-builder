@@ -7,13 +7,15 @@ import {
   employmentTypeValue,
 } from "#/features/languages/employment-type";
 import {
+  CollapsibleEntryHeader,
   EntryCard,
-  EntryHeader,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
+import { entryYears } from "#/features/resume-form/entry-years";
 import {
   StoredValue,
   StoredValueCard,
@@ -33,6 +35,15 @@ import {
 import { m } from "#/paraglide/messages.js";
 
 const EMPTY_WORK_ENTRY: WorkEntry = {};
+
+function workEntryTitle(entry: WorkEntry | undefined): string {
+  return isCareerBreak(entry)
+    ? m.form_career_break_title()
+    : entryTitle(
+        [entry?.position, entry?.name],
+        ENTRY_MESSAGES.work.untitled(),
+      );
+}
 
 const WORK_FIELDS_PROPS: { careerBreak: boolean; words: CvWords } = {
   careerBreak: false,
@@ -139,7 +150,7 @@ export const WorkSection = withForm({
     const words = cvWords(cvLanguage({ meta }));
     return (
       <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} section="work" />
+        <SectionWarnings store={form.store} step="work" />
         <form.Field name="work" mode="array">
           {(field) => {
             const value: unknown = field.state.value;
@@ -164,25 +175,39 @@ export const WorkSection = withForm({
                 onRemove={(index) => field.removeValue(index)}
                 onMove={(from, to) => field.moveValue(from, to)}
               >
-                {({ index, remove }) => (
+                {({ index, remove, collapse }) => (
                   <EntryCard
+                    collapse={collapse}
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.work?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={workEntryTitle(entry)}
+                            messages={ENTRY_MESSAGES.work}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.work?.[index]}
                       >
                         {(entry) => (
-                          <EntryHeader
-                            title={
-                              isCareerBreak(entry)
-                                ? m.form_career_break_title()
-                                : entryTitle(
-                                    [entry?.position, entry?.name],
-                                    ENTRY_MESSAGES.work.untitled(),
-                                  )
-                            }
-                            entry={entry}
+                          <CollapsibleEntryHeader
+                            title={workEntryTitle(entry)}
+                            subtitle={entryYears(
+                              entry?.startDate,
+                              entry?.endDate,
+                              m.form_date_present(),
+                            )}
+                            store={form.store}
+                            step="work"
+                            index={index}
                             messages={ENTRY_MESSAGES.work}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>

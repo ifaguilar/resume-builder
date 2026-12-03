@@ -40,14 +40,7 @@ tests/              Vitest suites and fixtures
 
 - Named constants, strings included, live in the feature's `constants.ts`.
 - UI text is a message in `features/languages/messages/{locale}.json` (keys start with the feature), called by name: `m.design_page_title()`.
-- Comments only for a non-obvious why.
-- Tailwind classes inline; a component for a repeated look, `cn()` for conditions.
 - Icon-only buttons go through `IconTooltip`.
 - Warnings use the amber `warning` color, never destructive red.
 - Form tips give CV advice only (headline, achievement bullets, job-posting keywords).
 - PDF templates map Tailwind sizes through `createTw(config, { ptPerRem })`; no named size tokens.
-
-## Workflow
-
-- Branch from `dev` (`feat/`, `fix/`, `chore/`, `docs/`) and open PRs into `dev`. Conventional Commits.
-- Before finishing, run `pnpm lint:fix --format=agent` and `pnpm format`.

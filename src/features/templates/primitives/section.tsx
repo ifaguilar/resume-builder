@@ -1,6 +1,7 @@
 import { Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 
+import { HEADING_LEADING } from "#/features/templates/design-tokens";
 import { useTw } from "#/features/templates/template-theme";
 
 export function SectionHeading({ title }: { title: string }) {
@@ -8,7 +9,7 @@ export function SectionHeading({ title }: { title: string }) {
   return (
     <Text
       style={tw(
-        "mb-1.5 text-sm leading-normal font-bold text-accent uppercase",
+        `mb-1 text-sm ${HEADING_LEADING} font-bold text-accent uppercase`,
       )}
     >
       {title}

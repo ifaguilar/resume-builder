@@ -1,5 +1,5 @@
 import { PlusIcon } from "lucide-react";
-import { use, useEffect, useRef } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { AddEntryButtonContext } from "#/features/resume-form/components/entry-list-context";
@@ -19,7 +19,11 @@ type EntryListProps = {
   otherAdd?: OtherAdd;
   onRemove: (index: number) => void;
   onMove: (from: number, to: number) => void;
-  children: (entry: { index: number; remove: () => void }) => ReactNode;
+  children: (entry: {
+    index: number;
+    remove: () => void;
+    collapse: { open: boolean; onOpenChange: (open: boolean) => void };
+  }) => ReactNode;
 };
 
 export function EntryList({
@@ -36,6 +40,22 @@ export function EntryList({
   const focusNewEntry = useRef(false);
   const keys = useListKeys(count);
   const announce = use(AnnounceContext);
+  // By list key, so a card stays open when it moves. Cards start collapsed.
+  const [openKeys, setOpenKeys] = useState<ReadonlySet<number>>(
+    () => new Set(),
+  );
+
+  function setOpen(key: number, open: boolean) {
+    setOpenKeys((current) => {
+      const next = new Set(current);
+      if (open) {
+        next.add(key);
+      } else {
+        next.delete(key);
+      }
+      return next;
+    });
+  }
 
   // The new entry's card only exists after the list re-renders.
   useEffect(() => {
@@ -52,7 +72,9 @@ export function EntryList({
   function add(addEntry: () => void) {
     focusNewEntry.current = true;
     addEntry();
-    keys.insert(count);
+    for (const key of keys.insert(count)) {
+      setOpen(key, true);
+    }
   }
 
   function remove(index: number) {
@@ -70,7 +92,7 @@ export function EntryList({
     <AddEntryButtonContext value={addButtonRef}>
       <div ref={listRef} className="flex flex-col gap-4">
         {count === 0 ? (
-          <p className="text-muted-foreground">{messages.empty()}</p>
+          <p className="text-sm text-muted-foreground">{messages.empty()}</p>
         ) : (
           <SortableList onMove={move}>
             {keys.keys.map((key, index) => (
@@ -81,7 +103,14 @@ export function EntryList({
                 count={count}
                 onMove={move}
               >
-                {children({ index, remove: () => remove(index) })}
+                {children({
+                  index,
+                  remove: () => remove(index),
+                  collapse: {
+                    open: openKeys.has(key),
+                    onOpenChange: (open) => setOpen(key, open),
+                  },
+                })}
               </SortableItem>
             ))}
           </SortableList>

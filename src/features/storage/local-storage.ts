@@ -4,7 +4,7 @@ import {
 } from "#/features/storage/constants";
 import { parseDraft, serializeDraft } from "#/features/storage/draft-format";
 import type { Draft } from "#/features/storage/draft-format";
-import type { DraftStorage } from "#/features/storage/storage";
+import type { DraftStorage, SaveResult } from "#/features/storage/storage";
 
 // Moves an unreadable draft aside so the next save can't destroy it. The
 // first backup is kept: it's the one most likely to hold real work.
@@ -16,8 +16,8 @@ function backUp(text: string) {
 }
 
 // Storage can be blocked (SecurityError) or full (QuotaExceededError). The
-// app keeps working either way: nothing loads, or a save is skipped and the
-// next change tries again.
+// app keeps working either way: nothing loads, or a save fails and the next
+// change tries again.
 function readDraft(): Draft | undefined {
   try {
     const text = localStorage.getItem(DRAFT_STORAGE_KEY);
@@ -34,18 +34,16 @@ function readDraft(): Draft | undefined {
   }
 }
 
-function writeDraft(draft: Draft): void {
+function writeDraft(draft: Draft): SaveResult {
   try {
     localStorage.setItem(DRAFT_STORAGE_KEY, serializeDraft(draft));
+    return "saved";
   } catch {
-    // See above.
+    return "failed";
   }
 }
 
 export const localDraftStorage: DraftStorage = {
   loadDraft: () => Promise.resolve(readDraft()),
-  saveDraft: (draft) => {
-    writeDraft(draft);
-    return Promise.resolve();
-  },
+  saveDraft: (draft) => Promise.resolve(writeDraft(draft)),
 };

@@ -1,16 +1,23 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  moveSection,
+  isShownSection,
+  moveShownSection,
   sectionSetting,
   sectionTitleSetting,
+  titleFieldText,
   updateSection,
+  withSectionTitle,
 } from "#/features/design/section-settings";
 import {
   DEFAULT_SETTINGS,
   parseSections,
   parseSettings,
 } from "#/features/resume/settings-schema";
+
+function isCoreSection(id: string): boolean {
+  return id !== "projects" && id !== "certificates";
+}
 
 function ids(sections: { id: string }[]): string[] {
   return sections.map(({ id }) => id);
@@ -46,6 +53,22 @@ describe("parseSettings", () => {
   it("drops the old themeId", () => {
     expect(parseSettings({ themeId: "default" })).toEqual(DEFAULT_SETTINGS);
   });
+
+  it("gives drafts saved before optional sections none added", () => {
+    expect(parseSettings({ pageSize: "A4" }).addedSections).toEqual([]);
+  });
+
+  it.each([
+    [
+      ["certificates", "projects"],
+      ["projects", "certificates"],
+    ],
+    [["languages", "awards", "languages", 3], ["languages"]],
+    ["projects", []],
+    [null, []],
+  ])("reads the added sections %j as %j", (addedSections, expected) => {
+    expect(parseSettings({ addedSections }).addedSections).toEqual(expected);
+  });
 });
 
 describe("parseSections", () => {
@@ -60,6 +83,7 @@ describe("parseSections", () => {
       { id: "skills", visible: true },
       { id: "projects", visible: false },
       { id: "experience", visible: true },
+      { id: "certificates", visible: true },
     ];
     expect(parseSections(saved)).toEqual(saved);
   });
@@ -77,7 +101,14 @@ describe("parseSections", () => {
           { id: "experience", visible: true },
         ]),
       ),
-    ).toEqual(["summary", "skills", "education", "experience", "projects"]);
+    ).toEqual([
+      "summary",
+      "skills",
+      "education",
+      "certificates",
+      "experience",
+      "projects",
+    ]);
   });
 
   it("puts a missing section after the one it follows by default", () => {
@@ -90,7 +121,35 @@ describe("parseSections", () => {
           { id: "experience", visible: true },
         ]),
       ),
-    ).toEqual(["summary", "education", "skills", "experience", "projects"]);
+    ).toEqual([
+      "summary",
+      "education",
+      "certificates",
+      "skills",
+      "experience",
+      "projects",
+    ]);
+  });
+
+  it("puts certificates after education in an order saved before them", () => {
+    expect(
+      ids(
+        parseSections([
+          { id: "summary", visible: true },
+          { id: "education", visible: true },
+          { id: "skills", visible: true },
+          { id: "experience", visible: true },
+          { id: "projects", visible: true },
+        ]),
+      ),
+    ).toEqual([
+      "summary",
+      "education",
+      "certificates",
+      "skills",
+      "experience",
+      "projects",
+    ]);
   });
 
   it("keeps the summary first", () => {
@@ -101,7 +160,14 @@ describe("parseSections", () => {
           { id: "summary", visible: true },
         ]),
       ),
-    ).toEqual(["summary", "skills", "experience", "projects", "education"]);
+    ).toEqual([
+      "summary",
+      "skills",
+      "experience",
+      "projects",
+      "education",
+      "certificates",
+    ]);
   });
 
   it("trims titles and drops blank ones", () => {
@@ -130,6 +196,52 @@ describe("sectionTitleSetting", () => {
   });
 });
 
+describe("titleFieldText", () => {
+  it("keeps the typed text while the stored title is unchanged", () => {
+    expect(
+      titleFieldText({
+        text: "Jobs",
+        value: "Roles",
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("Jobs");
+  });
+
+  it("takes a title renamed elsewhere", () => {
+    expect(
+      titleFieldText({
+        text: "Roles",
+        value: "Work History",
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("Work History");
+  });
+
+  it("shows the placeholder when the title goes back to the default", () => {
+    expect(
+      titleFieldText({
+        text: "Roles",
+        value: undefined,
+        previousValue: "Roles",
+        focused: false,
+      }),
+    ).toBe("");
+  });
+
+  it("keeps what someone is typing when their own commit lands", () => {
+    expect(
+      titleFieldText({
+        text: "Work Histor",
+        value: "Work Hist",
+        previousValue: undefined,
+        focused: true,
+      }),
+    ).toBe("Work Histor");
+  });
+});
+
 describe("section helpers", () => {
   it("leaves out an absent title", () => {
     expect(sectionSetting("skills", true, undefined)).toEqual({
@@ -139,13 +251,42 @@ describe("section helpers", () => {
   });
 
   it("moves sections after the summary", () => {
-    expect(ids(moveSection(DEFAULT_SETTINGS.sections, 3, 0))).toEqual([
+    expect(
+      ids(moveShownSection(DEFAULT_SETTINGS.sections, () => true, 3, 0)),
+    ).toEqual([
       "summary",
       "education",
       "skills",
       "experience",
       "projects",
+      "certificates",
     ]);
+  });
+
+  it.each([
+    // Shown: skills, experience, education. Projects and certificates hidden.
+    [2, 0, ["education", "skills", "experience", "projects", "certificates"]],
+    [0, 2, ["experience", "projects", "education", "skills", "certificates"]],
+    [0, 1, ["experience", "skills", "projects", "education", "certificates"]],
+    [1, 1, ["skills", "experience", "projects", "education", "certificates"]],
+  ])(
+    "moves shown section %i to %i and keeps hidden ones in place",
+    (from, to, expected) => {
+      expect(
+        ids(
+          moveShownSection(DEFAULT_SETTINGS.sections, isCoreSection, from, to),
+        ),
+      ).toEqual(["summary", ...expected]);
+    },
+  );
+
+  it.each([
+    ["skills", [], true],
+    ["projects", [], false],
+    ["projects", ["projects"], true],
+    ["certificates", ["languages"], false],
+  ] as const)("shows %s in Design with %j added: %s", (id, added, shown) => {
+    expect(isShownSection(id, added)).toBe(shown);
   });
 
   it("keeps the same list when a change leaves the section as it was", () => {
@@ -172,5 +313,39 @@ describe("section helpers", () => {
       id: "skills",
       visible: true,
     });
+  });
+});
+
+describe("withSectionTitle", () => {
+  it("stores a new title", () => {
+    const settings = withSectionTitle(
+      DEFAULT_SETTINGS,
+      "experience",
+      " Career ",
+      "Work Experience",
+    );
+    expect(settings.sections.find(({ id }) => id === "experience")?.title).toBe(
+      "Career",
+    );
+  });
+
+  it("removes a title set back to the default", () => {
+    const renamed = withSectionTitle(
+      DEFAULT_SETTINGS,
+      "skills",
+      "Tools",
+      "Skills",
+    );
+    const reset = withSectionTitle(renamed, "skills", "", "Skills");
+    expect(reset.sections.find(({ id }) => id === "skills")).toEqual({
+      id: "skills",
+      visible: true,
+    });
+  });
+
+  it("returns the same settings when nothing changes", () => {
+    expect(
+      withSectionTitle(DEFAULT_SETTINGS, "skills", "Skills", "Skills"),
+    ).toBe(DEFAULT_SETTINGS);
   });
 });

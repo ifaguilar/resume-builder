@@ -18,11 +18,11 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
 function stubStorage({
   items = {},
   readThrows = false,
-  writeThrows = false,
+  writeError,
 }: {
   items?: Record<string, string>;
   readThrows?: boolean;
-  writeThrows?: boolean;
+  writeError?: string;
 } = {}) {
   const store = new Map(Object.entries(items));
   vi.stubGlobal("localStorage", {
@@ -33,8 +33,8 @@ function stubStorage({
       return store.get(key) ?? null;
     },
     setItem: (key: string, value: string) => {
-      if (writeThrows) {
-        throw new DOMException("full", "QuotaExceededError");
+      if (writeError !== undefined) {
+        throw new DOMException("cannot write", writeError);
       }
       store.set(key, value);
     },
@@ -119,7 +119,12 @@ describe("parseDraft", () => {
       )?.settings,
     ).toEqual({
       ...DEFAULT_SETTINGS,
-      sections: [{ id: "summary", visible: true }, ...sections.slice(0, -1)],
+      sections: [
+        { id: "summary", visible: true },
+        { id: "education", visible: true },
+        { id: "certificates", visible: true },
+        ...sections.slice(1, -1),
+      ],
     });
   });
 
@@ -181,10 +186,20 @@ describe("localDraftStorage", () => {
     await expect(localDraftStorage.loadDraft()).resolves.toBeUndefined();
   });
 
-  it("skips a save when storage is full", async () => {
-    stubStorage({ writeThrows: true });
+  it("reports a save", async () => {
+    stubStorage();
     await expect(
       localDraftStorage.saveDraft({ resume: {}, settings: DEFAULT_SETTINGS }),
-    ).resolves.toBeUndefined();
+    ).resolves.toBe("saved");
   });
+
+  it.each([["QuotaExceededError"], ["SecurityError"]])(
+    "reports a failed save on %s",
+    async (writeError) => {
+      stubStorage({ writeError });
+      await expect(
+        localDraftStorage.saveDraft({ resume: {}, settings: DEFAULT_SETTINGS }),
+      ).resolves.toBe("failed");
+    },
+  );
 });

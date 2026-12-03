@@ -6,6 +6,8 @@ SUMMARY
 Staff engineer with over fifteen years of experience building distributed data systems. Leads platform teams,
 turns unreliable pipelines into dependable products, and cares about efficient, well-tested code and clear
 documentation.
+LICENSES
+Certified Cloud Architect · Example Cloud Apr 2021
 EDUCATION
 Master in Computer Engineering 2013
 Example Institute of Technology
@@ -33,10 +35,10 @@ Fabrikam Labs Sample City, California, United States
 Career break Aug 2016 - Feb 2017
 Travel and open-source work
 • Contributed backpressure fixes to an open-source stream processor
-
 Software Engineer Sep 2013 - Jul 2016
 Contoso Analytics Amsterdam, Netherlands
 • Shipped the first real-time dashboard product, used by 300 enterprise customers
+
 • Rewrote the query planner, making the slowest reports four times faster
 • Added end-to-end tracing with OpenTelemetry across 25 services
 • Ran a fluent, bilingual support rotation for Dutch and English customers

@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { PlusIcon, Trash2Icon } from "lucide-react";
+import { Trash2Icon } from "lucide-react";
 import * as motion from "motion/react-m";
 import { use, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, Ref } from "react";
@@ -174,7 +174,6 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
 
   return (
     <LabeledGroup
-      variant="field"
       title={label}
       description={description}
       className="flex flex-col gap-1.5"
@@ -213,10 +212,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
             </SortableItem>
           ))}
         </SortableList>
-        <div className="flex items-center gap-1">
-          <span className="flex size-8 shrink-0 items-center justify-center text-muted-foreground">
-            <PlusIcon className="size-4" />
-          </span>
+        <div className="flex items-center gap-2">
           <Input
             ref={addInput}
             aria-label={m.form_add_keyword({ list: label })}
@@ -233,7 +229,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
               focusProps.onBlur();
             }}
           />
-          <span className="size-8 shrink-0" />
+          <span className="w-18 shrink-0" />
         </div>
       </div>
       <FieldWarnings warnings={warnings} />
@@ -283,15 +279,12 @@ function KeywordRow({
       ref={item?.ref}
       {...listItemPresence}
       inert={item?.isPresent === false}
-      // During a drag, dnd-kit leaves a hidden copy of this row where it will
-      // land; the data-dnd-placeholder styles turn that copy into a drop slot.
       className={cn(
-        "mb-1.5 flex items-center gap-1 rounded-lg data-dnd-placeholder:visible! data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
+        "mb-1.5 flex items-center gap-2 rounded-lg data-dnd-placeholder:visible! data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
         item?.isDragging &&
           "relative z-10 bg-background shadow-lg ring-1 ring-primary/30",
       )}
     >
-      <ReorderMenu label={m.form_reorder_keyword({ keyword: value })} />
       <Input
         ref={inputRef}
         aria-label={label}
@@ -308,6 +301,7 @@ function KeywordRow({
           onBlur();
         }}
       />
+      <ReorderMenu label={m.form_reorder_keyword({ keyword: value })} />
       <IconTooltip label={m.form_remove_keyword({ keyword: value })}>
         <RemoveButton onClick={onRemove}>
           <Trash2Icon />

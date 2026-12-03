@@ -28,10 +28,12 @@ const FIXTURE_NAME = /([^/]+)\.json$/;
 const MULTI_PAGE_FIXTURE = "senior";
 const MULTI_PAGE_FIXTURE_PATH = `/tests/fixtures/${MULTI_PAGE_FIXTURE}.json`;
 
-// A layout far from the default: Education first, a hidden section and a
-// custom title, so order, visibility and titles stay tested.
+// A layout far from the default: Certifications and Education first, a
+// hidden section and custom titles, so order, visibility and titles stay
+// tested.
 const CUSTOM_SECTIONS: Settings["sections"] = [
   { id: "summary", visible: true },
+  { id: "certificates", visible: true, title: "Licenses" },
   { id: "education", visible: true },
   { id: "skills", visible: true },
   { id: "experience", visible: true, title: "Work History" },

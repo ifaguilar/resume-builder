@@ -1,40 +1,45 @@
+import type { Replacement } from "#/features/editor/components/editor-page";
+import { FileMenu } from "#/features/editor/components/file-menu";
+import { SaveStatusIndicator } from "#/features/editor/components/save-status";
 import { APP_NAME } from "#/features/editor/constants";
-import { ExportJsonButton } from "#/features/export/components/export-json-button";
-import { ExportPdfButton } from "#/features/export/components/export-pdf-button";
-import { ImportJsonButton } from "#/features/import/components/import-json-button";
+import type { SaveStatus } from "#/features/editor/use-draft-autosave";
+import type { PdfExport } from "#/features/export/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
+import { SettingsPopover } from "#/features/settings/components/settings-popover";
 import type { Draft } from "#/features/storage/draft-format";
-import { LiveAnnouncer } from "#/shared/components/live-announcer";
-import { ButtonGroup } from "#/shared/components/ui/button-group";
 
 export function AppHeader({
   form,
   settings,
-  imported,
-  onImport,
+  pdf,
+  saveStatus,
+  replacement,
+  onReplace,
 }: {
   form: ResumeForm;
   settings: Settings;
-  imported: boolean;
-  onImport: (draft: Draft) => void;
+  pdf: PdfExport;
+  saveStatus: SaveStatus;
+  replacement: Replacement | null;
+  onReplace: (draft: Draft, replacement: Replacement) => void;
 }) {
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between border-b px-4">
-      <h1 className="text-base font-semibold">{APP_NAME}</h1>
-      <LiveAnnouncer>
-        <div className="flex items-center gap-2">
-          <ButtonGroup>
-            <ImportJsonButton
-              form={form}
-              imported={imported}
-              onImport={onImport}
-            />
-            <ExportJsonButton form={form} settings={settings} />
-          </ButtonGroup>
-          <ExportPdfButton form={form} settings={settings} />
-        </div>
-      </LiveAnnouncer>
+    <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b px-4">
+      <div className="flex min-w-0 items-center gap-4">
+        <h1 className="shrink-0 text-base font-semibold">{APP_NAME}</h1>
+        <SaveStatusIndicator status={saveStatus} />
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        <FileMenu
+          form={form}
+          settings={settings}
+          pdf={pdf}
+          replacement={replacement}
+          onReplace={onReplace}
+        />
+        <SettingsPopover />
+      </div>
     </header>
   );
 }

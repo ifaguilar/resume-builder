@@ -2,13 +2,15 @@ import { useStore } from "@tanstack/react-form";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import {
+  CollapsibleEntryHeader,
   EntryCard,
-  EntryHeader,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
+import { entryYears } from "#/features/resume-form/entry-years";
 import {
   StoredValue,
   StoredValueCard,
@@ -85,7 +87,7 @@ export const EducationSection = withForm({
     const words = cvWords(cvLanguage({ meta }));
     return (
       <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} section="education" />
+        <SectionWarnings store={form.store} step="education" />
         <form.Field name="education" mode="array">
           {(field) => {
             const value: unknown = field.state.value;
@@ -106,21 +108,45 @@ export const EducationSection = withForm({
                 onRemove={(index) => field.removeValue(index)}
                 onMove={(from, to) => field.moveValue(from, to)}
               >
-                {({ index, remove }) => (
+                {({ index, remove, collapse }) => (
                   <EntryCard
+                    collapse={collapse}
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.education?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={entryTitle(
+                              [entry?.studyType, entry?.institution],
+                              ENTRY_MESSAGES.education.untitled(),
+                            )}
+                            messages={ENTRY_MESSAGES.education}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.education?.[index]}
                       >
                         {(entry) => (
-                          <EntryHeader
+                          <CollapsibleEntryHeader
                             title={entryTitle(
                               [entry?.studyType, entry?.institution],
                               ENTRY_MESSAGES.education.untitled(),
                             )}
-                            entry={entry}
+                            subtitle={entryYears(
+                              entry?.startDate,
+                              entry?.endDate,
+                              m.form_date_present(),
+                            )}
+                            store={form.store}
+                            step="education"
+                            index={index}
                             messages={ENTRY_MESSAGES.education}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>

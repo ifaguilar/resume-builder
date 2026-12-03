@@ -19,3 +19,6 @@ Offline-first hiking journal trailnotes.example.com
 EDUCATION
 Bachelor in Computer Science 2025
 Cascade State University
+CERTIFICATIONS
+AWS Certified Cloud Practitioner · Amazon Web Services Mar 2025
+Responsive Web Design 2024
