@@ -79,7 +79,7 @@ export function AccentColorField({
       <div className="flex flex-wrap items-center gap-2">
         <IconTooltip label={m.design_accent_picker_label()}>
           <label
-            className="size-9 shrink-0 cursor-pointer rounded-4xl border border-input has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+            className="relative size-9 shrink-0 cursor-pointer rounded-4xl border border-input has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
             style={{ backgroundColor: color }}
           >
             <input
