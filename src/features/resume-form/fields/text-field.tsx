@@ -5,8 +5,8 @@ import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
-import { withHttps } from "#/features/resume-form/with-https";
 import { textValue } from "#/features/resume/stored-value";
+import { withHttps } from "#/features/resume/with-https";
 import {
   Field,
   FieldDescription,

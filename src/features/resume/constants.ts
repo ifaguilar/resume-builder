@@ -44,6 +44,8 @@ export type CefrLevel = (typeof CEFR_LEVELS)[number];
 
 export const CAREER_BREAK_TYPE = "career-break";
 
+export const HTTPS_PREFIX = "https://";
+
 export const LOCATION_PART_KEYS = [
   "address",
   "city",

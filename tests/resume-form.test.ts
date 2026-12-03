@@ -49,7 +49,6 @@ import { shownSteps } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
-import { withHttps } from "#/features/resume-form/with-https";
 import {
   CAREER_BREAK_TYPE,
   WARNING_MESSAGES,
@@ -58,6 +57,7 @@ import { formatLocation } from "#/features/resume/format-location";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
+import { withHttps } from "#/features/resume/with-https";
 import { m } from "#/paraglide/messages.js";
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
@@ -332,6 +332,7 @@ describe("withHttps", () => {
     ["mailto:diego@example.com", "mailto:diego@example.com"],
     ["not a url", "not a url"],
     ["localhost", "localhost"],
+    ["\\\\host.example\\share", "\\\\host.example\\share"],
   ])("%s becomes %s", (value, expected) => {
     expect(withHttps(value)).toBe(expected);
   });

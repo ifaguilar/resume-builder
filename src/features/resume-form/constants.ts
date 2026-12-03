@@ -30,8 +30,6 @@ export const KEYWORD_LIST_SEPARATOR = ", ";
 
 export const ENTRY_TITLE_SEPARATOR = " · ";
 
-export const HTTPS_PREFIX = "https://";
-
 export const MONTHS_PER_YEAR = 12;
 export const MONTH_GRID_COLUMNS = 3;
 export const MONTH_DIGITS = 2;

@@ -10,7 +10,6 @@ import { cleanText, entriesOf } from "#/features/resume/stored-value";
 import {
   ASIDE_SEPARATOR,
   LIST_SEPARATOR,
-  MAILTO_PREFIX,
   TEL_PREFIX,
 } from "#/features/templates/constants";
 import {
@@ -21,6 +20,8 @@ import {
   formatList,
   formatPlace,
   formatYear,
+  mailHref,
+  webHref,
 } from "#/features/templates/format";
 import { inlineMarkdown } from "#/features/templates/inline-markdown";
 import { plainText } from "#/features/templates/rich-text";
@@ -95,10 +96,10 @@ function header(resume: Resume, words: CvWords): ResumeHeader {
     });
   }
   if (email) {
-    contacts.push({ text: email, href: MAILTO_PREFIX + email });
+    contacts.push({ text: email, href: mailHref(email) });
   }
   for (const url of website ? [website, ...profileUrls] : profileUrls) {
-    contacts.push({ text: displayUrl(url), href: url });
+    contacts.push({ text: displayUrl(url), href: webHref(url) });
   }
 
   return {
@@ -216,7 +217,7 @@ function projects(
         title: cleanText(project.name),
         date: formatDateRange(project.startDate, project.endDate, words),
         subtitle: inlineMarkdown(cleanText(project.description)),
-        aside: url ? { text: displayUrl(url), href: url } : undefined,
+        aside: url ? { text: displayUrl(url), href: webHref(url) } : undefined,
         highlights: markdownList(project.highlights),
       };
     }),
@@ -251,9 +252,7 @@ function certificates(
     .map((certificate): CertificateLine => {
       const url = cleanText(certificate.url);
       return {
-        name: url
-          ? { text: cleanText(certificate.name), href: url }
-          : { text: cleanText(certificate.name) },
+        name: { text: cleanText(certificate.name), href: webHref(url) },
         issuer: cleanText(certificate.issuer),
         date: formatDate(certificate.date, words.locale),
       };
