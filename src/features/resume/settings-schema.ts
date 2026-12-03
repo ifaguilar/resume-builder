@@ -13,7 +13,6 @@ import {
 } from "#/features/resume/constants";
 import { isRecord } from "#/shared/lib/is-record";
 
-// No title means the CV language's default one.
 export const sectionSettingSchema = z.strictObject({
   id: z.enum(CV_SECTION_IDS),
   visible: z.boolean(),
@@ -25,7 +24,6 @@ export const settingsSchema = z.strictObject({
   accentColor: z.string().regex(HEX_COLOR_PATTERN).toLowerCase(),
   pageSize: z.enum(PAGE_SIZES),
   sections: z.array(sectionSettingSchema),
-  // Optional sections the user added, so an empty one keeps its step.
   addedSections: z.array(z.enum(OPTIONAL_SECTION_IDS)),
 });
 
@@ -64,9 +62,6 @@ function parseSection(value: unknown): SectionSetting | undefined {
   return section;
 }
 
-// A broken entry resets only its own section; a section missing from a saved
-// order (one added in a later version, say) goes back after the section it
-// follows by default. Summary always stays first, under the header.
 export function parseSections(value: unknown): SectionSetting[] {
   if (!Array.isArray(value)) {
     return defaultSections();
@@ -96,7 +91,6 @@ export function parseSections(value: unknown): SectionSetting[] {
   );
 }
 
-// Listed in the fixed order, whatever order they were added in.
 export function parseAddedSections(value: unknown): Settings["addedSections"] {
   if (!Array.isArray(value)) {
     return [];
@@ -104,8 +98,6 @@ export function parseAddedSections(value: unknown): Settings["addedSections"] {
   return OPTIONAL_SECTION_IDS.filter((id) => value.includes(id));
 }
 
-// Drafts and files saved before a setting existed lack it, and an invalid one
-// resets only itself.
 export function parseSettings(value: unknown): Settings {
   const input = isRecord(value) ? value : {};
   const { shape } = settingsSchema;

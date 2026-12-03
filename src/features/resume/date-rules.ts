@@ -35,9 +35,6 @@ const PERIOD: DateRange = {
   message: WARNING_MESSAGES.endBeforeStart,
 };
 
-// Only the sections recruiters read get date rules. An education end date
-// is a graduation date, and a certificate expiry date, both of which can lie
-// ahead.
 const DATE_RULES: readonly {
   section: keyof Resume;
   pastOnly: readonly DateKey[];
@@ -59,14 +56,12 @@ const DATE_RULES: readonly {
 
 function dateAt(entry: Record<string, unknown>, key: DateKey) {
   const value = entry[key];
-  // Malformed and nonexistent dates already have their own warning.
   if (typeof value !== "string" || !isRealCalendarDate(value)) {
     return undefined;
   }
   return parsePartialDate(value);
 }
 
-// Month precision at most, because the picker works in months.
 function isFutureDate(date: PartialDate, today: Temporal.PlainDate): boolean {
   const thisMonth = { year: today.year, month: today.month };
   return compareDates({ year: date.year, month: date.month }, thisMonth) > 0;
@@ -115,8 +110,6 @@ export function dateWarnings(
         if (!date) {
           continue;
         }
-        // A date this far off is most likely a typo, which is the one
-        // thing worth saying about it.
         const rangeMessage = outOfRangeMessage(date, today);
         if (rangeMessage) {
           isInRange = false;

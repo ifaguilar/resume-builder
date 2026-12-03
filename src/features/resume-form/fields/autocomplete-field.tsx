@@ -28,7 +28,6 @@ type AutocompleteFieldProps = {
   suggestions: readonly string[];
   placeholder?: string;
   description?: string;
-  // For a field that stores something other than the text it shows.
   toInput?: (stored: unknown) => string;
   toStored?: (text: string) => string;
 };
@@ -71,8 +70,6 @@ export function AutocompleteField({
             aria-invalid={isInvalid || undefined}
             render={<InputGroupInput className="pr-9" />}
             onKeyDown={(event) => {
-              // With the list closed, Base UI's Escape clears the input,
-              // which would erase free text the user typed.
               if (
                 event.key === ESCAPE_KEY &&
                 !event.currentTarget.hasAttribute("data-popup-open")

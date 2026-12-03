@@ -4,8 +4,6 @@ import { useState } from "react";
 import { isFieldWarning } from "#/features/resume-form/resume-warnings-validator";
 import type { FieldWarning } from "#/features/resume-form/resume-warnings-validator";
 
-// Warnings wait while the user is typing. A picker's value is final once
-// picked, and focus returns to its trigger, so it opts out.
 export function useVisibleWarnings(
   field: AnyFieldApi,
   { hideWhileFocused = true }: { hideWhileFocused?: boolean } = {},

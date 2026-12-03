@@ -7,8 +7,6 @@ import { textValue } from "#/features/resume/stored-value";
 
 export type PartialDate = { year: number; month?: number; day?: number };
 
-// Temporal's string parsing also accepts times, offsets and calendar
-// annotations, so the pattern decides the format and only the parts go in.
 export function isRealCalendarDate(value: string): boolean {
   const match = FULL_DATE_PATTERN.exec(value);
   if (!match) {
@@ -41,8 +39,6 @@ export function parsePartialDate(value: unknown): PartialDate | undefined {
   return { year, month, day };
 }
 
-// "2024" and "2024-05" compare as equal: a date is only as precise as its
-// least precise side. Temporal has no year-only type.
 export function compareDates(a: PartialDate, b: PartialDate): number {
   if (a.month === undefined || b.month === undefined) {
     return Math.sign(a.year - b.year);

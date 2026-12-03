@@ -18,7 +18,6 @@ import {
 } from "#/shared/components/ui/alert-dialog";
 import { Button } from "#/shared/components/ui/button";
 
-// A value the form can't list still goes with the section, as one entry.
 function entryCount(value: unknown): number {
   if (value === undefined) {
     return 0;

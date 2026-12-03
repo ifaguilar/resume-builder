@@ -18,8 +18,6 @@ export const SummarySection = withForm({
     return (
       <div className="flex flex-col gap-6">
         <SectionWarnings store={form.store} step="summary" />
-        {/* Typing would replace a `basics` that isn't an object; Personal
-            details shows it and offers to clear it. */}
         {isRecordOrMissing(basics) ? (
           <form.AppField name="basics.summary">
             {(field) => (

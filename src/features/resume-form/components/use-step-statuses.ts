@@ -8,8 +8,6 @@ import {
 import type { StepStatuses } from "#/features/resume-form/step-status";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 
-// Compared by value, so typing re-renders the steps only when a count or a
-// complete mark changes.
 export function useStepStatuses(store: ResumeForm["store"]): StepStatuses {
   return useStore(
     store,

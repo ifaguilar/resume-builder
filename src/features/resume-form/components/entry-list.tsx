@@ -9,7 +9,6 @@ import { AnnounceContext } from "#/shared/components/announce-context";
 import { SortableItem, SortableList } from "#/shared/components/sortable-list";
 import { Button } from "#/shared/components/ui/button";
 
-// A second kind of entry the list can add, such as a career break in Work.
 type OtherAdd = { label: string; onAdd: () => void };
 
 type EntryListProps = {
@@ -40,7 +39,6 @@ export function EntryList({
   const focusNewEntry = useRef(false);
   const keys = useListKeys(count);
   const announce = use(AnnounceContext);
-  // By list key, so a card stays open when it moves. Cards start collapsed.
   const [openKeys, setOpenKeys] = useState<ReadonlySet<number>>(
     () => new Set(),
   );
@@ -57,7 +55,6 @@ export function EntryList({
     });
   }
 
-  // The new entry's card only exists after the list re-renders.
   useEffect(() => {
     if (!focusNewEntry.current) {
       return;

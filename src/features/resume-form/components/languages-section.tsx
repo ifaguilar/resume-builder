@@ -67,7 +67,6 @@ const LanguageFields = withFieldGroup({
 export const LanguagesSection = withForm({
   ...resumeFormOptions,
   render: function LanguagesSection({ form }) {
-    // Fluency is printed on the CV, so it's suggested in the CV's language.
     const meta = useStore(form.store, (state) => state.values.meta);
     const words = cvWords(cvLanguage({ meta }));
     return (
@@ -128,7 +127,6 @@ export const LanguagesSection = withForm({
                       </form.Subscribe>
                     }
                   >
-                    {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
                     {isRecordOrMissing(entries[index]) ? (
                       <LanguageFields
                         key={index}

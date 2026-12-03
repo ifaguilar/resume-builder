@@ -63,7 +63,6 @@ export const BasicsSection = withForm({
       form.store,
       (state) => state.values.basics,
     );
-    // Typing into a field would replace a `basics` that isn't an object.
     if (!isRecordOrMissing(basics)) {
       return (
         <FieldGroup className="flex flex-col gap-6">
@@ -219,7 +218,6 @@ export const BasicsSection = withForm({
                         </form.Subscribe>
                       }
                     >
-                      {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
                       {isRecordOrMissing(profiles[index]) ? (
                         <ProfileFields
                           key={index}

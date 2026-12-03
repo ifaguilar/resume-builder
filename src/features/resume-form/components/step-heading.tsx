@@ -19,7 +19,6 @@ import { Input } from "#/shared/components/ui/input";
 
 type HeadingProps = { step: StepId; headingId: string };
 
-// Focused by the form panel when its step opens.
 function StepTitle({
   step,
   headingId,
@@ -57,11 +56,8 @@ function SectionTitle({
   const inputRef = useRef<HTMLInputElement>(null);
   const pencilRef = useRef<HTMLButtonElement>(null);
   const started = useRef(false);
-  // Escape removes the field, and a browser may then send it a blur that
-  // must not save the text Escape just discarded.
   const open = useRef(false);
 
-  // The field and the pencil swap places, so focus follows whichever shows.
   useEffect(() => {
     if (editing) {
       started.current = true;

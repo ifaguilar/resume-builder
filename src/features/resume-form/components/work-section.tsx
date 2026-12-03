@@ -50,7 +50,6 @@ const WORK_FIELDS_PROPS: { careerBreak: boolean; words: CvWords } = {
   words: cvWords(cvLanguage({})),
 };
 
-// A career break has no employer: a reason, its dates and optional bullets.
 const WorkEntryFields = withFieldGroup({
   defaultValues: EMPTY_WORK_ENTRY,
   props: WORK_FIELDS_PROPS,
@@ -85,8 +84,6 @@ const WorkEntryFields = withFieldGroup({
               )}
             </group.AppField>
             <div className="grid grid-cols-1 gap-x-4 gap-y-6 @lg/form:grid-cols-2">
-              {/* The employment type is printed on the CV, so it's suggested
-                  in the CV's language. */}
               <group.AppField name="type">
                 {(field) => (
                   <field.AutocompleteField
@@ -213,7 +210,6 @@ export const WorkSection = withForm({
                       </form.Subscribe>
                     }
                   >
-                    {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
                     {isRecordOrMissing(entries[index]) ? (
                       <WorkEntryFields
                         key={index}

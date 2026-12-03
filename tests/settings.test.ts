@@ -264,7 +264,6 @@ describe("section helpers", () => {
   });
 
   it.each([
-    // Shown: skills, experience, education. Projects and certificates hidden.
     [2, 0, ["education", "skills", "experience", "projects", "certificates"]],
     [0, 2, ["experience", "projects", "education", "skills", "certificates"]],
     [0, 1, ["experience", "skills", "projects", "education", "certificates"]],

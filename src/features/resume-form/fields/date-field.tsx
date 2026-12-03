@@ -55,7 +55,6 @@ type View = "months" | "years";
 
 type DateFieldProps = {
   label: string;
-  // An empty "end" date means "Present" in JSON Resume.
   kind: "start" | "end" | "single";
   description?: string;
   allowFuture?: boolean;
@@ -83,8 +82,6 @@ export function DateField({
   const date = parsePartialDate(value);
   const [shownYear, setShownYear] = useState(() => date?.year ?? currentYear());
 
-  // Set when the picker opens: reading the clock during render isn't pure,
-  // and year navigation shouldn't move the focus.
   const [activeMonth, setActiveMonth] = useState(1);
   const [activeYear, setActiveYear] = useState(shownYear);
   const [today, setToday] = useState<Temporal.PlainDate>();
@@ -106,8 +103,6 @@ export function DateField({
   });
 
   const isEnd = kind === "end";
-  // The stored year stays reachable even outside the range, so an imported
-  // date still opens on its own month.
   const minYear = today
     ? Math.min(today.year - DATE_RANGE_YEARS, date?.year ?? today.year)
     : MIN_PICKER_YEAR;
@@ -308,15 +303,10 @@ export function DateField({
             </div>
           )}
           <Separator />
-          {/* Inside a list row, the list's AnimatePresence initial={false}
-              would block this grid's enter animation; null lifts it. */}
           <PresenceContext value={null}>
-            {/* A click on a disabled cell or a gap would move focus to the
-              popup and leave the arrow keys with no cell to start from. */}
             <motion.div
               key={view}
               {...viewEnter}
-              // The popup animates its own opening; only a switch animates here.
               initial={viewSwitched ? viewEnter.initial : false}
               role="presentation"
               className="grid grid-cols-3 gap-1 p-2"
@@ -419,13 +409,9 @@ function GridCell({
 }: GridCellProps) {
   return (
     <Button
-      // Not Base UI's `disabled`: it skips our onKeyDown on a disabled
-      // button, so arrow keys would stop on it.
       aria-disabled={isDisabled || undefined}
       aria-pressed={isSelected}
       variant={isSelected ? "default" : "ghost"}
-      // The popup focuses a cell even when opened by a click, where
-      // :focus-visible would hide where the arrow keys start.
       className={cn(
         "focus:border-ring focus:ring-[3px] focus:ring-ring/50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
         isCurrent && !isSelected && "font-semibold text-primary",

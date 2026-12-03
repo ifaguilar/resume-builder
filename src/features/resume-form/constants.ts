@@ -35,22 +35,16 @@ export const HTTPS_PREFIX = "https://";
 export const MONTHS_PER_YEAR = 12;
 export const MONTH_GRID_COLUMNS = 3;
 export const MONTH_DIGITS = 2;
-// The years PARTIAL_DATE_PATTERN accepts.
 export const MIN_PICKER_YEAR = 1000;
 export const MAX_PICKER_YEAR = 2999;
-// Any Gregorian year works: month names don't depend on it.
 export const MONTH_NAMES_REFERENCE_YEAR = 2000;
 
 export const POPUP_SIDE_OFFSET_PX = 6;
 
-// Path lengths of the inputs the form binds: basics.email,
-// work[0].startDate or basics.location.city, basics.profiles[0].url.
 export const BASICS_FIELD_DEPTH = 2;
 export const NESTED_FIELD_DEPTH = 3;
 export const PROFILE_FIELD_DEPTH = 4;
 
-// Keys left out (address, GPA, skill level, ...) stay in the data; their
-// warnings show in the section's list.
 export const EDITED_BASICS_KEYS = [
   "name",
   "label",
@@ -130,8 +124,6 @@ export const YEARS_PER_PAGE = 12;
 export const YEAR_GRID_COLUMNS = 3;
 export const YEAR_RANGE_SEPARATOR = " – ";
 
-// Entry kinds get whole sentences of their own: other languages inflect the
-// words around the entry's name.
 export type EntryMessages = {
   empty: () => string;
   add: () => string;

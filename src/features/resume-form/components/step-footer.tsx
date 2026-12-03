@@ -23,8 +23,6 @@ export function StepFooter({
   return (
     <footer className="flex items-center gap-2 border-t bg-background px-3 py-2 @lg/form:px-6">
       {previous === undefined ? null : (
-        // In a narrow panel "Back" gives its room to the next step's name,
-        // which runs long in French and Spanish.
         <IconTooltip
           label={m.form_step_back_to({ step: STEP_TEXT[previous].title() })}
         >

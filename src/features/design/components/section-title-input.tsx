@@ -7,8 +7,6 @@ import { Input } from "#/shared/components/ui/input";
 
 type DebouncedSave = ReturnType<typeof createDebouncedSave<string>>;
 
-// Typing stays local and reaches the settings after a pause, so the preview
-// doesn't re-render on every key.
 export function SectionTitleInput({
   value,
   placeholder,
@@ -48,8 +46,6 @@ export function SectionTitleInput({
       value={text}
       placeholder={placeholder}
       aria-label={label}
-      // Below @md the longest default title ("Formación académica") doesn't
-      // fit beside the section name, so the field takes its own line.
       className="min-w-0 basis-full @md/form:flex-1 @md/form:basis-0"
       onChange={(event) => {
         setText(event.target.value);
@@ -59,7 +55,6 @@ export function SectionTitleInput({
       onBlur={() => {
         setFocused(false);
         saver().flush();
-        // The placeholder is the default title, which is never stored.
         setText((current) => {
           const trimmed = current.trim();
           return trimmed === placeholder ? "" : trimmed;

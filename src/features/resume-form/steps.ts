@@ -6,7 +6,6 @@ import type {
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 
-// The order is fixed, whatever order the CV draws its sections in.
 export const FORM_STEPS = [
   "personal",
   "summary",
@@ -42,7 +41,6 @@ export const STEP_TEXT = {
   { title: () => string; intro: () => string }
 >;
 
-// Steps that draw a CV section show its heading and can rename it.
 export const STEP_CV_SECTIONS: Partial<Record<StepId, CvSectionId>> = {
   summary: "summary",
   skills: "skills",

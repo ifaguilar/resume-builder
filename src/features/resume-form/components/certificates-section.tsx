@@ -141,7 +141,6 @@ export const CertificatesSection = withForm({
                       </form.Subscribe>
                     }
                   >
-                    {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
                     {isRecordOrMissing(entries[index]) ? (
                       <CertificateFields
                         key={index}

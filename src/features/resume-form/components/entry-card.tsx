@@ -93,8 +93,6 @@ export function EntryCard({
     <motion.section
       ref={item?.ref}
       {...fadeIn}
-      // During a drag, dnd-kit leaves a hidden copy of this card where it will
-      // land; the data-dnd-placeholder styles turn that copy into a drop slot.
       className={cn(
         "rounded-xl border bg-background shadow-xs data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:shadow-none data-dnd-placeholder:ring-0 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
         collapse === undefined

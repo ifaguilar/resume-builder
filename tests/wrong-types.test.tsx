@@ -14,8 +14,6 @@ import { resumeContent } from "#/features/templates/resume-content";
 const PDF_SIGNATURE = "%PDF";
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 
-// Validation only warns, so an imported file can hold anything. Two resumes,
-// because a `basics` that isn't an object can't also hold wrong fields.
 const WRONG_FIELDS = {
   basics: {
     name: 42,
@@ -42,7 +40,6 @@ const WRONG_CONTAINERS = {
   meta: "x",
 };
 
-// Read back the way an import reads a file, so no type is asserted.
 function imported(value: object): Resume {
   return JSON.parse(JSON.stringify(value));
 }
@@ -53,7 +50,6 @@ const cases = [
 ] as const;
 
 beforeAll(() => {
-  // Node can't fetch the browser's /fonts/… URLs, so read the same files.
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, src }) => ({

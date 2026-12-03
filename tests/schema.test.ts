@@ -36,8 +36,6 @@ const resumeCases = conformanceManifest.cases
     valid,
     document: conformanceDocuments[`${CONFORMANCE_ROOT}${file}`],
   }));
-// Valid upstream because JSON Resume allows extra keys; our strict mirror
-// warns about each one and keeps it.
 const UNKNOWN_PROPERTIES_CASE = "resume/valid/unknown-properties.json";
 
 type JsonObject = Record<string, unknown>;
@@ -56,8 +54,6 @@ function childList(node: JsonObject, key: string): unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
-// Collects every property path a JSON Schema describes, e.g. "work[].location.city",
-// following $ref, anyOf/oneOf and array items.
 function propertyPaths(root: unknown): Set<string> {
   if (!isJsonObject(root)) {
     throw new Error("Not a JSON Schema object");
