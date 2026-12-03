@@ -13,3 +13,5 @@ export const FADE_DURATION_MS = 150;
 export const FEEDBACK_DURATION_MS = 1500;
 export const ICON_POP_SCALE = 0.5;
 export const VIEW_ENTER_SCALE = 0.96;
+
+export const LOGOMARK_URL = "/logomark.svg";

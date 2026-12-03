@@ -1,17 +1,14 @@
 import type { Replacement } from "#/features/editor/components/editor-page";
 import { FileMenu } from "#/features/editor/components/file-menu";
 import { SaveStatusIndicator } from "#/features/editor/components/save-status";
-import {
-  APP_MARK,
-  APP_NAME,
-  WIDE_BAR_QUERY,
-} from "#/features/editor/constants";
+import { APP_NAME, WIDE_BAR_QUERY } from "#/features/editor/constants";
 import type { SaveStatus } from "#/features/editor/use-draft-autosave";
 import type { PdfExport } from "#/features/export/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { SettingsMenu } from "#/features/settings/components/settings-menu";
 import type { Draft } from "#/features/storage/draft-format";
+import { LOGOMARK_URL } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 export function AppHeader({
@@ -36,16 +33,14 @@ export function AppHeader({
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
         {compact ? (
           <>
-            <span
-              aria-hidden
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground"
-            >
-              {APP_MARK}
-            </span>
+            <img src={LOGOMARK_URL} alt="" className="size-8 shrink-0" />
             <h1 className="sr-only">{APP_NAME}</h1>
           </>
         ) : (
-          <h1 className="shrink-0 text-base font-semibold">{APP_NAME}</h1>
+          <h1 className="flex shrink-0 items-center gap-2 text-lg leading-none font-semibold tracking-tight">
+            <img src={LOGOMARK_URL} alt="" className="size-8 shrink-0" />
+            {APP_NAME}
+          </h1>
         )}
         <SaveStatusIndicator status={saveStatus} compact={compact} />
       </div>
