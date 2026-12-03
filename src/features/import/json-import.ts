@@ -8,8 +8,6 @@ export type ImportResult =
   | { ok: true; draft: Draft }
   | { ok: false; message: string };
 
-// Only the file's shape is checked here. A resume that breaks schema rules
-// still imports, and the form shows its warnings.
 export function fromJson(text: string): ImportResult {
   let parsed: unknown;
   try {
@@ -29,7 +27,6 @@ export function fromJson(text: string): ImportResult {
     };
   }
 
-  // The settings come back out of `meta`, so they aren't stored twice.
   const { [SETTINGS_META_KEY]: toolMeta, ...otherMeta } = meta;
   const settings = parseSettings(
     isRecord(toolMeta) ? toolMeta.settings : undefined,

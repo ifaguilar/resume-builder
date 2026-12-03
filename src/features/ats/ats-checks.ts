@@ -18,8 +18,6 @@ function contextAt(words: string[], index: number): string {
   return words.slice(index, index + CONTEXT_WORDS).join(WORD_SEPARATOR);
 }
 
-// Expected words must appear whole and in order. Extra extracted words are
-// allowed, so this catches split, garbled, missing and reordered words.
 export function findMissingWords(
   expected: string[],
   extracted: string[],
@@ -41,8 +39,6 @@ export function findMissingWords(
   return findings;
 }
 
-// An expected word read as adjacent fragments ("A" + "rchitected"). Comparing
-// with the resume's own words, instead of a pattern, never flags "A team".
 export function findSplitWords(
   expected: string[],
   extracted: string[],
@@ -70,8 +66,6 @@ export function findSplitWords(
   return findings;
 }
 
-// A bullet marker on a line of its own lost its text, which used to happen at
-// page breaks.
 export function findDetachedBullets(pages: ExtractedPage[]): AtsFinding[] {
   return pages.flatMap((page, index) =>
     page.lines

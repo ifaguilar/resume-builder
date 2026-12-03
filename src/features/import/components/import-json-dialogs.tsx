@@ -16,8 +16,6 @@ import {
   AlertDialogTitle,
 } from "#/shared/components/ui/alert-dialog";
 
-// The file picker and the dialogs an import can open. They live apart from
-// whatever starts the import, so they outlast a menu that closes on click.
 export function ImportJsonDialogs({
   jsonImport,
   onExportFirst,

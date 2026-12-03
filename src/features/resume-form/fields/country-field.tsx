@@ -20,7 +20,6 @@ import {
 } from "#/shared/components/ui/combobox";
 import { Field, FieldLabel } from "#/shared/components/ui/field";
 
-// The UI language is fixed for the page's life: switching it reloads.
 const COUNTRIES = listCountries(getLocale());
 
 type CountryFieldProps = { label: string; placeholder?: string };
@@ -52,7 +51,6 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
         isItemEqualToValue={(a, b) => a.code === b.code}
         autoHighlight
       >
-        {/* The popup anchors to this box; the input inside it is narrower. */}
         <div ref={anchor}>
           <ComboboxInput
             id={id}

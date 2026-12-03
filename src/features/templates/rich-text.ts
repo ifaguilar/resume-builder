@@ -1,4 +1,3 @@
-// A piece of drawn text with one look: bold, a link target, or neither.
 export type TextRun = { text: string; bold?: true; href?: string };
 
 export type RichText = TextRun[];

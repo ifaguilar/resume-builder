@@ -26,7 +26,6 @@ function stepData(resume: Resume, step: SectionStepId): unknown {
   return resume[step];
 }
 
-// Complete means filled in with nothing to fix; suggestions join later.
 export function stepStatuses(
   resume: Resume,
   warnings: readonly ResumeWarning[],
@@ -54,7 +53,6 @@ export function stepStatuses(
     projects: status("projects"),
     education: status("education"),
     certificates: status("certificates"),
-    // A page for adding sections, with nothing to fill in.
     add: { warnings: 0, complete: false },
   };
 }

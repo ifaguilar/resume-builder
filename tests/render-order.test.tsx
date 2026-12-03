@@ -19,7 +19,6 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
 });
 
 beforeAll(() => {
-  // Node can't fetch the browser's /fonts/… URLs, so read the same files.
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, src }) => ({
@@ -42,17 +41,12 @@ async function findings(resume: Resume) {
   ];
 }
 
-// The app renders many PDFs with the same fonts (every preview update, then
-// Export PDF). With fontkit 2, a letter first drawn inside an accented one
-// ("n" in "ñ") lost its text in every later PDF ("Morga\u0006 Achterberg").
-// This file renders on a fresh font cache, accented fixtures first.
 it("keeps every later PDF's text after accented names were rendered", async () => {
   const resumes = Object.values(fixtures);
   const accentedFirst = [
     ...resumes.filter((resume) => resume.meta?.language),
     ...resumes.filter((resume) => !resume.meta?.language),
   ];
-  // One after another, never in parallel: the bug depends on render order.
   const all = await accentedFirst.reduce<
     Promise<Awaited<ReturnType<typeof findings>>>
   >(

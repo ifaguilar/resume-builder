@@ -19,8 +19,6 @@ export function hasContent(value: unknown): boolean {
   return false;
 }
 
-// `meta` holds the CV language, a choice that outlives a blank CV, so a
-// resume with only `meta` has nothing to lose by being replaced.
 export function hasResumeContent(resume: Resume): boolean {
   const { meta: _meta, ...content } = resume;
   return hasContent(content);

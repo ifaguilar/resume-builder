@@ -24,13 +24,11 @@ function isCvLanguage(value: string | undefined): value is CvLanguage {
   return CV_LANGUAGES.some((language) => language === value);
 }
 
-// `meta.language` is a BCP 47 tag, so "es-MX" is Spanish too.
 export function cvLanguage(resume: Resume): CvLanguage {
   const subtag = primarySubtag(resume.meta?.language);
   return isCvLanguage(subtag) ? subtag : DEFAULT_CV_LANGUAGE;
 }
 
-// A stored language the CV can't be drawn in, so the UI can say so.
 export function unsupportedCvLanguage(resume: Resume): string | undefined {
   const value: unknown = resume.meta?.language;
   const subtag = primarySubtag(value);
@@ -43,7 +41,6 @@ export function cvWords(language: CvLanguage): CvWords {
   return CV_WORDS[language];
 }
 
-// "Experiencia laboral · sept 2023 - actualidad"
 export function cvLanguageSample(language: CvLanguage): string {
   const words = CV_WORDS[language];
   return (

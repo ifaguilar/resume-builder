@@ -15,12 +15,10 @@ import {
 import type { ColorScheme } from "#/features/color-scheme/constants";
 
 const listeners = new Set<() => void>();
-// Used when storage is blocked, so a choice still applies until reload.
 let unsavedScheme: ColorScheme | null = null;
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  // Fires when another tab changes the choice.
   window.addEventListener("storage", listener);
   return () => {
     listeners.delete(listener);
@@ -36,8 +34,6 @@ function getSnapshot(): ColorScheme {
   }
 }
 
-// The server can't read the device's choice. Null means "not read yet", so
-// nothing is applied over what the inline script set before paint.
 function getServerSnapshot(): ColorScheme | null {
   return null;
 }
@@ -46,9 +42,7 @@ function setScheme(scheme: ColorScheme) {
   unsavedScheme = scheme;
   try {
     localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, scheme);
-  } catch {
-    // Blocked storage: unsavedScheme keeps the choice for this page.
-  }
+  } catch {}
   for (const listener of listeners) {
     listener();
   }

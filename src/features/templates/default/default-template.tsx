@@ -38,8 +38,6 @@ import type {
 } from "#/features/templates/resume-content";
 import { TemplateTheme, useTw } from "#/features/templates/template-theme";
 
-// Letter is 50 pt shorter than A4, so it gets tighter top and bottom margins
-// to keep a one-page CV on one page.
 const PAGE_PADDING = {
   A4: "p-14",
   LETTER: "px-14 py-10",
@@ -91,8 +89,6 @@ function Header({ header }: { header: ResumeHeader }) {
       ) : null}
       {header.contacts.length > 0 ? (
         <View style={tw("mt-2.5 flex-row flex-wrap gap-x-2 text-muted")}>
-          {/* Each dot belongs to the contact before it, so a wrapped row
-              ends with a dot instead of starting with one. */}
           {withContentKeys(header.contacts).map(({ key, item }, index) => (
             <View key={key} style={tw("flex-row gap-x-2")}>
               <Contact contact={item} />
@@ -137,8 +133,6 @@ function CertificateRow({ line }: { line: CertificateLine }) {
   );
 }
 
-// Each line is its own group, a direct child of the Section, and the first
-// carries the heading so it never ends a page alone.
 function CertificateLines({
   lines,
   heading,

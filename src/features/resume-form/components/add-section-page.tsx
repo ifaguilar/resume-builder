@@ -62,8 +62,6 @@ function SectionCard({
       </ItemMedia>
       <ItemContent>
         <ItemTitle id={titleId}>{STEP_TEXT[id].title()}</ItemTitle>
-        {/* The card is wide enough at the 360 px panel only for two lines in
-            English; French and German need three. */}
         <ItemDescription id={descriptionId} className="line-clamp-none">
           {description()}
         </ItemDescription>

@@ -150,7 +150,6 @@ export const ProjectsSection = withForm({
                       </form.Subscribe>
                     }
                   >
-                    {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
                     {isRecordOrMissing(entries[index]) ? (
                       <ProjectFields
                         key={index}

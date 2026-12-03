@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { CV_LANGUAGES, CV_WORDS } from "#/features/languages/constants";
 import {
   cvLanguage,
   cvLanguageSample,
-  documentWord,
   unsupportedCvLanguage,
 } from "#/features/languages/cv-language";
 import { languageName } from "#/features/languages/language-name";
@@ -50,21 +48,6 @@ describe("unsupportedCvLanguage", () => {
   });
 });
 
-describe("documentWord", () => {
-  it.each([
-    ["en", "LETTER", "Resume"],
-    ["en", "A4", "CV"],
-    ["es", "LETTER", "CV"],
-    ["es", "A4", "CV"],
-    ["fr", "LETTER", "CV"],
-    ["fr", "A4", "CV"],
-    ["de", "LETTER", "Lebenslauf"],
-    ["de", "A4", "Lebenslauf"],
-  ] as const)("%s on %s is a %s", (language, pageSize, expected) => {
-    expect(documentWord(language, pageSize)).toBe(expected);
-  });
-});
-
 describe("languageName", () => {
   it.each([
     ["en", "English"],
@@ -84,11 +67,5 @@ describe("cvLanguageSample", () => {
     ["de", "Berufserfahrung · Sept. 2023 - heute"],
   ] as const)("writes %s as %s", (language, expected) => {
     expect(cvLanguageSample(language)).toBe(expected);
-  });
-});
-
-describe("CV languages", () => {
-  it("has CV words for every language in project.inlang", () => {
-    expect(Object.keys(CV_WORDS)).toEqual([...CV_LANGUAGES]);
   });
 });

@@ -24,8 +24,6 @@ export function useExportPdf(form: ResumeForm, settings: Settings): PdfExport {
   const done = useFeedback();
   const announce = use(AnnounceContext);
 
-  // Rendered from the live values: the preview's are debounced and can miss
-  // the last keystroke.
   async function exportPdf() {
     if (busy) {
       return;

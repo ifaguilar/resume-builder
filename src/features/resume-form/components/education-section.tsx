@@ -82,7 +82,6 @@ const EducationEntryFields = withFieldGroup({
 export const EducationSection = withForm({
   ...resumeFormOptions,
   render: function EducationSection({ form }) {
-    // The degree is printed on the CV, so it's suggested in the CV's language.
     const meta = useStore(form.store, (state) => state.values.meta);
     const words = cvWords(cvLanguage({ meta }));
     return (
@@ -152,7 +151,6 @@ export const EducationSection = withForm({
                       </form.Subscribe>
                     }
                   >
-                    {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
                     {isRecordOrMissing(entries[index]) ? (
                       <EducationEntryFields
                         key={index}

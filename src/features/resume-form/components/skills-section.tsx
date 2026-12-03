@@ -131,7 +131,6 @@ export const SkillsSection = withForm({
                       </form.Subscribe>
                     }
                   >
-                    {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
                     {isRecordOrMissing(entries[index]) ? (
                       <SkillFields
                         key={index}

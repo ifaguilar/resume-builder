@@ -6,7 +6,6 @@ import {
 } from "#/features/resume/constants";
 import { isRealCalendarDate } from "#/features/resume/partial-date";
 
-// An empty string means "not filled in yet", so it never warns.
 function optionalFormat<T extends z.ZodType<string>>(schema: T) {
   return z.union([z.literal(""), schema]).optional();
 }
@@ -21,7 +20,6 @@ const partialDate = optionalFormat(
     .regex(PARTIAL_DATE_PATTERN, { error: WARNING_MESSAGES.date })
     .refine(isRealCalendarDate, { error: WARNING_MESSAGES.nonexistentDate }),
 );
-// Free-form tool data; preserved unchanged and never rendered.
 const custom = z.record(z.string(), z.unknown()).optional();
 
 export const locationSchema = z.strictObject({
@@ -132,7 +130,6 @@ export const publicationSchema = z.strictObject({
   volume: text,
   issue: text,
   pages: text,
-  // The spec allows any extra string identifier, so these don't warn.
   identifiers: z
     .object({ doi: text, isbn: text, arxiv: text })
     .catchall(z.string())

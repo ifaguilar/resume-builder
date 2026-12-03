@@ -21,8 +21,6 @@ async function readImport(file: File): Promise<ImportResult> {
   }
 }
 
-// An import remounts the whole editor, so the new editor learns from
-// `imported` that it should confirm the import.
 export function useImportJson({
   form,
   imported,
@@ -48,7 +46,6 @@ export function useImportJson({
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget;
     const file = input.files?.[0];
-    // Cleared so picking the same file again still fires a change.
     input.value = "";
     if (!file) {
       return;

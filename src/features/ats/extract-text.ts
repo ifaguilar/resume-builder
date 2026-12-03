@@ -1,6 +1,3 @@
-// The legacy build, as in the browser (shared/lib/pdfjs.ts): the modern one
-// calls Math.sumPrecise, which Node 26 lacks. A static import, since Node has
-// no Worker for the browser loader's shared one.
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 import { LINE_BREAK, PAGE_BREAK, WHITESPACE } from "#/features/ats/constants";
@@ -9,10 +6,7 @@ export type ExtractedPage = { lines: string[] };
 
 const FIRST_PAGE = 1;
 
-// Lines follow pdf.js's own spacing and line ends (hasEOL), the plain reading
-// a text-layer parser gets, not a layout we rebuild.
 export async function extractText(pdf: Uint8Array): Promise<ExtractedPage[]> {
-  // pdf.js takes ownership of the bytes it is given, so it gets a copy.
   const task = getDocument({ data: new Uint8Array(pdf) });
   try {
     const document = await task.promise;

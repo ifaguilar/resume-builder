@@ -78,7 +78,6 @@ function BulletList({
   const pendingFocus = useRef<PendingFocus | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // The bullet to focus only exists after the list re-renders.
   useEffect(() => {
     const pending = pendingFocus.current;
     if (!pending) {
@@ -124,10 +123,6 @@ function BulletList({
     }
   }
 
-  // Empty bullets are dropped only once focus leaves the whole list, so moving
-  // between bullets, or adding one, never removes a bullet in use. The check
-  // waits a frame because a removed bullet moves focus only after React
-  // re-renders.
   function dropEmptyOnLeave() {
     requestAnimationFrame(() => {
       if (listRef.current?.contains(document.activeElement)) {
@@ -207,8 +202,6 @@ function BulletList({
               onMove={move}
             >
               <BulletRow
-                // A removed row unmounts only after its exit animation, when
-                // another row may already use its index.
                 textareaRef={(element) => {
                   textareas.current[index] = element;
                   return () => {

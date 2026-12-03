@@ -16,8 +16,6 @@ export function BulletList({
   return <View style={tw(cn("gap-1 pl-2.5", topMargin))}>{children}</View>;
 }
 
-// A real bullet character, so parsers see a list item instead of a shape.
-// The row never splits across pages: the marker and its text broke apart.
 export function Bullet({ children }: { children: ReactNode }) {
   const tw = useTw();
   return (

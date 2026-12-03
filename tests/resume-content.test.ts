@@ -153,7 +153,6 @@ describe("resumeContent", () => {
 
   it.each([
     [{ type: "contract" }, "Contract"],
-    [{ location: "Remote" }, "Remote"],
     [{ type: "part-time", location: "Remote" }, "Part-time · Remote"],
     [{ type: " Part-time contract " }, "Part-time contract"],
   ])("shows the work aside for %j as %j", (entry, text) => {

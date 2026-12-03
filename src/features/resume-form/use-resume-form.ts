@@ -43,8 +43,6 @@ export function useResumeForm(initialResume: Resume = EMPTY_RESUME) {
     defaultValues: initialResume,
   });
 
-  // Validate the starting data too. An onMount validator would leave stale
-  // warnings on fields after they're fixed, so run the onChange one instead.
   useEffect(() => {
     void form.validate("change");
   }, [form]);

@@ -3,15 +3,12 @@ import type { PageSize } from "#/features/resume/settings-schema";
 import { baseLocale, locales } from "#/paraglide/runtime.js";
 import type { Locale } from "#/paraglide/runtime.js";
 
-// One list for the CV and the UI: the locales in project.inlang/settings.json.
-// A CV language is stored in `meta.language` by its base subtag.
 export const CV_LANGUAGES = locales;
 export type CvLanguage = Locale;
 export const DEFAULT_CV_LANGUAGE: CvLanguage = baseLocale;
 
 export type CvWords = {
   locale: string;
-  // The document's name in the PDF file name and title, by paper size.
   documentWord: Record<PageSize, string>;
   sectionTitles: Record<CvSectionId, string>;
   present: string;
@@ -25,13 +22,9 @@ export type CvWords = {
   degreeExample: string;
 };
 
-// The words a CV draws, by its language. Regional locales are avoided on
-// purpose: en-GB writes "Sept", es-MX "sep" where es writes "sept".
 export const CV_WORDS = {
   en: {
     locale: "en-US",
-    // US and Canadian recruiters call the job document a resume and expect a
-    // CV to be the long academic kind; Letter means the CV goes there.
     documentWord: { LETTER: "Resume", A4: "CV" },
     sectionTitles: {
       summary: "Summary",
@@ -126,7 +119,6 @@ export const CV_WORDS = {
       education: "Formation",
       certificates: "Certifications",
     },
-    // A straight apostrophe, the form parsers match for an open-ended date.
     present: "aujourd'hui",
     careerBreak: "Pause de carrière",
     employmentTypes: {
@@ -203,11 +195,7 @@ export const CV_WORDS = {
   },
 } as const satisfies Record<CvLanguage, CvWords>;
 
-// Matches no option, so none is selected while the stored language is one
-// the CV can't use.
 export const NO_CV_LANGUAGE = "";
 
-// A card's sample line: the Experience title and an open range from this
-// month, in the CV's own words.
 export const CV_LANGUAGE_SAMPLE_START = "2023-09";
 export const CV_LANGUAGE_SAMPLE_SEPARATOR = " · ";

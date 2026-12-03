@@ -45,8 +45,6 @@ function SectionRow({
   return (
     <div
       ref={item?.ref}
-      // dnd-kit leaves a hidden copy of the row where it will land; these
-      // styles turn it into a drop slot, as entry cards do.
       className={cn(
         "flex flex-wrap items-center gap-2 rounded-lg border bg-background py-1.5 pr-2 pl-1 data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
         item?.isDragging && "relative z-10 shadow-xl ring-2 ring-primary/30",
@@ -134,7 +132,6 @@ export function SectionsField({
           <SectionRow
             section={fixed}
             defaultTitle={defaultTitles[fixed.id]}
-            // Keeps the fixed row's checkbox in line with the others.
             grip={<span aria-hidden className="size-8 shrink-0" />}
             onChange={change(fixed.id)}
           />

@@ -21,7 +21,6 @@ import {
 import { Field, FieldLabel } from "#/shared/components/ui/field";
 import { isRecord } from "#/shared/lib/is-record";
 
-// Picking it removes the scale.
 const NO_LEVEL = "";
 type LevelItem = CefrLevel | typeof NO_LEVEL;
 const LEVEL_ITEMS: readonly LevelItem[] = [NO_LEVEL, ...CEFR_LEVELS];
@@ -35,8 +34,6 @@ const LEVEL_NAMES = {
   C2: m.form_cefr_c2,
 } satisfies Record<CefrLevel, () => string>;
 
-// Bound to `languages[i].scale`. Another framework or level the picker
-// doesn't offer ("JLPT N2", "C1+") stays as stored until cleared.
 export function CefrLevelField({ label }: { label: string }) {
   const field = useFieldContext<unknown>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);

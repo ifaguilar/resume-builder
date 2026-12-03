@@ -8,8 +8,6 @@ import type {
   Settings,
 } from "#/features/resume/settings-schema";
 
-// A title that only repeats the default isn't kept, so it can't hold the old
-// language's word after the CV language changes.
 export function sectionTitleSetting(
   text: string,
   defaultTitle: string,
@@ -18,8 +16,6 @@ export function sectionTitleSetting(
   return title === "" || title === defaultTitle ? undefined : title;
 }
 
-// The title can also change from the step heading, so the field takes a new
-// stored title unless someone is typing in it.
 export function titleFieldText({
   text,
   value,
@@ -57,14 +53,12 @@ export function updateSection(
     return sections;
   }
   const next = change(section);
-  // Returning the same list lets React skip an edit that changed nothing.
   if (next.visible === section.visible && next.title === section.title) {
     return sections;
   }
   return sections.with(index, next);
 }
 
-// Design lists optional sections only once they're added.
 export function isShownSection(
   id: CvSectionId,
   addedSections: readonly OptionalSectionId[],
@@ -73,9 +67,6 @@ export function isShownSection(
   return !isOptional || addedSections.some((added) => added === id);
 }
 
-// From and to count the shown sections after the fixed first one. The moved
-// section lands right after the shown section it passes going down, or right
-// before it going up, so hidden sections keep their place among the others.
 export function moveShownSection(
   sections: SectionSetting[],
   isShown: (id: CvSectionId) => boolean,
@@ -98,7 +89,6 @@ export function moveShownSection(
   return [fixed, ...rest.toSpliced(at, 0, item)];
 }
 
-// The step heading's pencil and Customize's title field write the same title.
 export function withSectionTitle(
   settings: Settings,
   id: CvSectionId,

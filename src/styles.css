@@ -4,7 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The same files react-pdf registers in features/templates/fonts. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -88,7 +87,6 @@
   --destructive: var(--color-red-600);
   --destructive-strong: var(--color-red-600);
   --destructive-strong-foreground: var(--color-white);
-  /* Amber: non-blocking resume warnings. */
   --warning: var(--color-amber-700);
   --border: var(--color-neutral-200);
   --input: var(--color-neutral-200);
@@ -123,11 +121,9 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    /* Not inherited, unlike scrollbar-color. */
     scrollbar-width: thin;
   }
 
-  /* Native scrollbars match the ScrollArea thumb. */
   :root {
     color-scheme: light;
     scrollbar-color: --alpha(var(--color-muted-foreground) / 40%) transparent;
@@ -139,13 +135,9 @@
 
   body {
     @apply min-h-dvh bg-background text-foreground;
-    /* Matches the PDF, which turns Inter's arrow alternates (-> as →) off. */
     font-variant-ligatures: none;
   }
 
-  /* Popups and spinners animate in CSS; Motion and dnd-kit check this
-     setting themselves. A near-zero time, not none: Base UI waits for a
-     popup's closing animation to end before removing it. */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -162,9 +154,6 @@
   }
 }
 
-/* pdf.js's text layer over the preview's canvases, trimmed from
-   pdfjs-dist/web/pdf_viewer.css (169 KB, nearly all for its full viewer).
-   The text is transparent: only a selection shows. */
 @layer components {
   .textLayer {
     color-scheme: only light;

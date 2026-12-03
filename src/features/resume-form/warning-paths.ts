@@ -28,14 +28,11 @@ function isEntrySection(section: unknown): section is EntrySectionId {
   );
 }
 
-// The summary is part of basics in JSON Resume but has a step of its own.
 export function stepOf(warning: ResumeWarning): StepId | undefined {
   const [section, key] = warning.path;
   if (section === BASICS_SECTION) {
     return key === SUMMARY_KEY ? "summary" : "personal";
   }
-  // "add" names a page, not data: an unknown top-level "add" key stays
-  // unassigned like any other.
   return isStep(section) && section !== ADD_SECTION_STEP ? section : undefined;
 }
 

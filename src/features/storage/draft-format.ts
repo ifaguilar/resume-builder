@@ -14,8 +14,6 @@ export function serializeDraft(draft: Draft): string {
   });
 }
 
-// Only the envelope is checked. A resume that breaks schema rules still
-// loads, and validateResume shows its warnings.
 export function parseDraft(text: string): Draft | undefined {
   let parsed: unknown;
   try {

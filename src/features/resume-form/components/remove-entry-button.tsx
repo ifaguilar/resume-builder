@@ -39,8 +39,6 @@ export function RemoveEntryButton({
   const label = messages.remove();
   const addButtonRef = use(AddEntryButtonContext);
 
-  // The card (and the dialog inside it) unmounts on removal, so wait a frame
-  // for React and the dialog's own focus handling to finish.
   function removeAndMoveFocus() {
     onRemove();
     requestAnimationFrame(() => addButtonRef?.current?.focus());

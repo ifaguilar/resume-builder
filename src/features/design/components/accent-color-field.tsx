@@ -14,8 +14,6 @@ import { Input } from "#/shared/components/ui/input";
 
 type DebouncedSave = ReturnType<typeof createDebouncedSave<string>>;
 
-// Dragging in the picker updates the swatch at once; the CV follows after a
-// pause or when the picker closes, so the preview doesn't flash per step.
 export function AccentColorField({
   value,
   defaultValue,
@@ -64,8 +62,6 @@ export function AccentColorField({
     }
   }
 
-  // React's onChange is the input event; the native change event fires when
-  // the picker closes.
   const listenForPickerClose = useCallback((node: HTMLInputElement | null) => {
     if (!node) {
       return undefined;

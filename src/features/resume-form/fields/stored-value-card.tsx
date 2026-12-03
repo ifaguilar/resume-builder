@@ -4,8 +4,6 @@ import type { FieldWarning } from "#/features/resume-form/resume-warnings-valida
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 
-// An imported value the form can't edit (a list that isn't a list, an entry
-// that isn't an object), shown as stored until the user converts or clears it.
 export function StoredValue({ value }: { value: unknown }) {
   return (
     <p className="line-clamp-3 font-mono text-xs break-words whitespace-pre-line text-muted-foreground">
@@ -17,7 +15,6 @@ export function StoredValue({ value }: { value: unknown }) {
 const NO_WARNINGS: FieldWarning[] = [];
 
 type StoredValueCardProps = {
-  // A whole section needs none: its heading names it.
   label?: string;
   value: unknown;
   warnings?: FieldWarning[];

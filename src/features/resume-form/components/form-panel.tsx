@@ -82,7 +82,6 @@ export function FormPanel({
     () => shownSteps(settings.addedSections),
     [settings.addedSections],
   );
-  // A link to a section that isn't added opens the page that adds it.
   const active = steps.includes(step) ? step : ADD_SECTION_STEP;
   const navigate = editorRoute.useNavigate();
   const statuses = useStepStatuses(form.store);
@@ -92,8 +91,6 @@ export function FormPanel({
   const shownStep = useRef(active);
   const idPrefix = useId();
 
-  // Like a page change: start at the top and move focus to the new heading.
-  // Not on load, where focus belongs to the page.
   useEffect(() => {
     if (shownStep.current === active) {
       return;
@@ -127,8 +124,6 @@ export function FormPanel({
 
   return (
     <LiveAnnouncer>
-      {/* A container query can't style its own element, and the padding
-          below depends on the width. */}
       <div
         ref={panelRef}
         className="@container/form flex h-full flex-col bg-background"
@@ -141,8 +136,6 @@ export function FormPanel({
         />
         <ScrollArea className="min-h-0 flex-1">
           <div className="px-3 py-4 @lg/form:px-6">
-            {/* Every step stays mounted: TanStack Form clears the warnings of
-                a field that unmounts. */}
             {FORM_STEPS.map((formStep) => {
               const headingId = `${idPrefix}-${formStep}`;
               return (

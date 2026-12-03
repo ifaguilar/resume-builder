@@ -38,9 +38,6 @@ export function ColorSchemeField() {
           const { label, Icon } = SCHEME_OPTIONS[option];
           return (
             <FieldLabel key={option} htmlFor={`${id}-${option}`}>
-              {/* Three across: the card's checked look and focus ring stand
-                  in for the radio dot, which stays for keyboards and
-                  screen readers. */}
               <Field className="items-center gap-2">
                 <Icon className="size-4 text-muted-foreground" aria-hidden />
                 <FieldTitle className="justify-center">{label()}</FieldTitle>

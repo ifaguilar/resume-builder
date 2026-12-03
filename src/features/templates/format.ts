@@ -14,11 +14,8 @@ const URL_SCHEME = /^https?:\/\//i;
 const TRAILING_SLASH = /\/$/;
 const FIRST_DAY = 1;
 
-// Formatting a Temporal date through Intl is slow, so dates are cached.
 const monthDates = new Map<string, string>();
 
-// Month and year together: a month alone gets its stand-alone form, which in
-// German is "Mär" and "Jun" instead of "März 2024" and "Juni 2024".
 function monthDate(year: number, month: number, locale: string): string {
   const key = `${locale}-${year}-${month}`;
   const cached = monthDates.get(key);
@@ -65,7 +62,6 @@ export function formatDateRange(
   return [from, to === "" ? words.present : to].join(DATE_RANGE_SEPARATOR);
 }
 
-// Street address and postal code stay off the CV on purpose.
 export function formatPlace(
   location: Location | string | undefined,
   locale: string,

@@ -86,8 +86,6 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
   const [draft, setDraft] = useState("");
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const addInput = useRef<HTMLInputElement>(null);
-  // The row to focus after a keyboard edit or a removal unmounts the focused
-  // input; past the last row, it's the add input.
   const pendingFocus = useRef<number | null>(null);
 
   useEffect(() => {
@@ -189,8 +187,6 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
               onMove={move}
             >
               <KeywordRow
-                // A removed row unmounts only after its exit animation, when
-                // another row may already use its index.
                 inputRef={(element) => {
                   inputs.current[index] = element;
                   return () => {
@@ -258,7 +254,6 @@ function KeywordRow({
 }: KeywordRowProps) {
   const item = use(SortableItemContext);
   const [text, setText] = useState(value);
-  // A saved edit stores the trimmed text, which the input then shows.
   const [shownValue, setShownValue] = useState(value);
   if (shownValue !== value) {
     setShownValue(value);

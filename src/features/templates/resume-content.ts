@@ -29,7 +29,6 @@ import { isRecord } from "#/shared/lib/is-record";
 
 const PHONE_LINK_JUNK = /[^\d+]/g;
 
-// Text the CV draws, with the link it carries when there is one.
 export type LinkedText = { text: string; href?: string };
 
 export type LabeledItem = { label: string; value: string };
@@ -275,9 +274,6 @@ const SECTION_BUILDERS = {
   (resume: Resume, title: string, words: CvWords) => ResumeSection | null
 >;
 
-// Everything a CV draws, already formatted, in the order and with the titles
-// the settings choose, and with hidden and empty parts left out. Templates
-// only decide how it looks, so every template reads the same.
 export function resumeContent(
   resume: Resume,
   settings: Settings,
