@@ -12,7 +12,7 @@ import type { SaveStatus } from "#/features/editor/use-draft-autosave";
 import type { PdfExport } from "#/features/export/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
-import { SettingsPopover } from "#/features/settings/components/settings-popover";
+import { SettingsMenu } from "#/features/settings/components/settings-menu";
 import type { Draft } from "#/features/storage/draft-format";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
@@ -37,7 +37,7 @@ export function AppHeader({
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b px-3 sm:gap-4 sm:px-4">
-      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
         {compact ? (
           <>
             <span
@@ -63,7 +63,7 @@ export function AppHeader({
           onReplace={onReplace}
           compact={compact}
         />
-        <SettingsPopover />
+        <SettingsMenu compact={compact} />
       </div>
     </header>
   );

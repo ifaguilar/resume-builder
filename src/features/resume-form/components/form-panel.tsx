@@ -24,6 +24,7 @@ import {
 } from "#/features/resume-form/optional-sections";
 import {
   ADD_SECTION_STEP,
+  DEFAULT_STEP,
   FORM_STEPS,
   isOptionalStep,
   shownSteps,
@@ -78,11 +79,12 @@ export function FormPanel({
   onSettingsChange: Dispatch<SetStateAction<Settings>>;
 }) {
   const { step } = editorRoute.useSearch();
+  const { sections, addedSections } = settings;
   const steps = useMemo(
-    () => shownSteps(settings.addedSections),
-    [settings.addedSections],
+    () => shownSteps({ sections, addedSections }),
+    [sections, addedSections],
   );
-  const active = steps.includes(step) ? step : ADD_SECTION_STEP;
+  const active = steps.includes(step) ? step : (steps.at(-1) ?? DEFAULT_STEP);
   const navigate = editorRoute.useNavigate();
   const statuses = useStepStatuses(form.store);
   const meta = useStore(form.store, (state) => state.values.meta);

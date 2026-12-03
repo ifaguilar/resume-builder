@@ -6,7 +6,7 @@ import { withSectionTitle } from "#/features/design/section-settings";
 import { ENTER_KEY, ESCAPE_KEY } from "#/features/resume-form/constants";
 import {
   ADD_SECTION_STEP,
-  STEP_CV_SECTIONS,
+  stepCvSection,
   STEP_TEXT,
 } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
@@ -138,7 +138,7 @@ export function StepHeading({
   defaultTitles: Record<CvSectionId, string>;
   onSettingsChange: Dispatch<SetStateAction<Settings>>;
 }) {
-  const section = STEP_CV_SECTIONS[step];
+  const section = stepCvSection(step);
 
   return (
     <header className="flex flex-col gap-1">

@@ -7,6 +7,7 @@
   "shared_move_to_top": "Mover al principio",
   "shared_move_to_bottom": "Mover al final",
   "shared_export_json_first": "Exportar JSON antes",
+  "shared_done": "Listo",
 
   "editor_save_saving": "Guardando…",
   "editor_save_saved": "Guardado",
@@ -17,7 +18,6 @@
   "editor_tab_edit": "Editar",
   "editor_tab_preview": "Vista previa",
   "editor_view_tabs": "Vista del editor",
-  "editor_customize_done": "Listo",
   "editor_file_menu": "Archivo",
   "editor_new_blank": "Nuevo CV en blanco",
   "editor_new_blank_title": "¿Empezar un CV en blanco?",
@@ -166,7 +166,6 @@
   "form_add_projects_description": "Proyectos personales, código abierto o trabajos de curso que muestren tus habilidades.",
   "form_add_languages_description": "Los idiomas que hablas y tu nivel. Aparecen en Habilidades.",
   "form_add_certificates_description": "Certificaciones y licencias, con la entidad emisora y la fecha.",
-  "form_add_all_added": "Ya están todas las secciones opcionales en tu CV.",
 
   "form_name_label": "Nombre completo",
   "form_name_placeholder": "p. ej., Ana Torres",

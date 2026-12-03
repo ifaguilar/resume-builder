@@ -7,6 +7,7 @@
   "shared_move_to_top": "Move to top",
   "shared_move_to_bottom": "Move to bottom",
   "shared_export_json_first": "Export JSON first",
+  "shared_done": "Done",
 
   "editor_save_saving": "Saving…",
   "editor_save_saved": "Saved",
@@ -17,7 +18,6 @@
   "editor_tab_edit": "Edit",
   "editor_tab_preview": "Preview",
   "editor_view_tabs": "Editor view",
-  "editor_customize_done": "Done",
   "editor_file_menu": "File",
   "editor_new_blank": "New blank CV",
   "editor_new_blank_title": "Start a blank CV?",
@@ -166,7 +166,6 @@
   "form_add_projects_description": "Side projects, open source or coursework that show your skills.",
   "form_add_languages_description": "The languages you speak and how well. Shown in Skills.",
   "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
-  "form_add_all_added": "Every optional section is already on your CV.",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",

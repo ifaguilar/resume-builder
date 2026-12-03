@@ -38,6 +38,13 @@ describe("withPresentSections", () => {
     ).toEqual(["languages", "certificates"]);
   });
 
+  it("keeps the CV order", () => {
+    const settings = withPresentSections(DEFAULT_SETTINGS, {
+      projects: [{ name: "CLI" }],
+    });
+    expect(settings.sections).toBe(DEFAULT_SETTINGS.sections);
+  });
+
   it("returns the same settings when nothing is new", () => {
     const settings = added(["projects"]);
     expect(withPresentSections(settings, { projects: [{}] })).toBe(settings);
@@ -45,11 +52,28 @@ describe("withPresentSections", () => {
   });
 });
 
+function order(settings: Settings): string[] {
+  return settings.sections.map((section) => section.id);
+}
+
 describe("withAddedSection", () => {
-  it("adds a section once, in the fixed order", () => {
+  it("adds a section once and moves it to the end of the CV", () => {
     const settings = withAddedSection(added(["certificates"]), "projects");
     expect(settings.addedSections).toEqual(["projects", "certificates"]);
+    expect(order(settings)).toEqual([
+      "summary",
+      "skills",
+      "experience",
+      "education",
+      "certificates",
+      "projects",
+    ]);
     expect(withAddedSection(settings, "projects")).toBe(settings);
+  });
+
+  it("leaves the CV order alone for Languages", () => {
+    const settings = withAddedSection(DEFAULT_SETTINGS, "languages");
+    expect(settings.sections).toBe(DEFAULT_SETTINGS.sections);
   });
 });
 

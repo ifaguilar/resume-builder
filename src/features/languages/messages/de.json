@@ -7,6 +7,7 @@
   "shared_move_to_top": "An den Anfang",
   "shared_move_to_bottom": "An das Ende",
   "shared_export_json_first": "Zuerst JSON exportieren",
+  "shared_done": "Fertig",
 
   "editor_save_saving": "Wird gespeichert…",
   "editor_save_saved": "Gespeichert",
@@ -17,7 +18,6 @@
   "editor_tab_edit": "Bearbeiten",
   "editor_tab_preview": "Vorschau",
   "editor_view_tabs": "Editoransicht",
-  "editor_customize_done": "Fertig",
   "editor_file_menu": "Datei",
   "editor_new_blank": "Neuer leerer Lebenslauf",
   "editor_new_blank_title": "Leeren Lebenslauf beginnen?",
@@ -166,7 +166,6 @@
   "form_add_projects_description": "Eigene Projekte, Open Source oder Studienarbeiten, die Ihre Kenntnisse zeigen.",
   "form_add_languages_description": "Ihre Sprachen und wie gut Sie sie sprechen. Erscheinen unter Kenntnisse.",
   "form_add_certificates_description": "Zertifizierungen und Lizenzen, mit Aussteller und Datum.",
-  "form_add_all_added": "Alle optionalen Abschnitte sind bereits in Ihrem Lebenslauf.",
 
   "form_name_label": "Vollständiger Name",
   "form_name_placeholder": "z. B. Lena Schmidt",
