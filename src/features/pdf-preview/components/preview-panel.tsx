@@ -2,6 +2,7 @@ import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import type { ReactNode } from "react";
 
+import { PageCountPill } from "#/features/pdf-preview/components/page-count-pill";
 import type { PreviewStatus } from "#/features/pdf-preview/components/pdf-preview";
 import { PreviewBar } from "#/features/pdf-preview/components/preview-bar";
 import { PreviewError } from "#/features/pdf-preview/components/preview-error";
@@ -60,14 +61,13 @@ export function PreviewPanel({
           />
         </Suspense>
       </ClientOnly>
+      <PageCountPill current={status.current} total={status.total} />
       <div
         hidden={drawerOpen}
         className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto"
       >
         {status.stale ? <PreviewError /> : null}
         <PreviewBar
-          current={status.current}
-          total={status.total}
           zoom={
             <ZoomControls zoom={zoom} fit={status.fit} onZoomChange={setZoom} />
           }
