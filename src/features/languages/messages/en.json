@@ -43,6 +43,10 @@
   "preview_error": "The preview couldn't update.",
   "preview_page_count": "{current} / {total}",
   "preview_page_indicator": "Page {current} of {total}",
+  "preview_zoom_in": "Zoom in",
+  "preview_zoom_out": "Zoom out",
+  "preview_zoom_percent": "{percent}%",
+  "preview_zoom_reset": "Zoom {percent}%, reset to fit width",
 
   "settings_button": "Settings",
 

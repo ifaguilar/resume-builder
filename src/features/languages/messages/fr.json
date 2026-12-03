@@ -43,6 +43,10 @@
   "preview_error": "L’aperçu n’a pas pu être mis à jour.",
   "preview_page_count": "{current} / {total}",
   "preview_page_indicator": "Page {current} sur {total}",
+  "preview_zoom_in": "Zoom avant",
+  "preview_zoom_out": "Zoom arrière",
+  "preview_zoom_percent": "{percent} %",
+  "preview_zoom_reset": "Zoom {percent} %, revenir à la largeur de la page",
 
   "settings_button": "Paramètres",
 

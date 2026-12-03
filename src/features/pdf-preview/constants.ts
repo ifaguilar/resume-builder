@@ -9,3 +9,4 @@ const PT_PER_INCH = 72;
 export const CSS_PX_PER_PT = CSS_PX_PER_INCH / PT_PER_INCH;
 // pdf.js's text layer sizes and places its text from this CSS variable.
 export const TEXT_SCALE_PROPERTY = "--total-scale-factor";
+export const REAL_SIZE_PERCENT = 100;

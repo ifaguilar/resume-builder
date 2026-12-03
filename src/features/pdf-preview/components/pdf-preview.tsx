@@ -1,14 +1,19 @@
-import type { ReactNode } from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { cn } from "cn";
+import type { ReactNode, RefObject } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { PreviewError } from "#/features/pdf-preview/components/preview-error";
 import { PreviewPage } from "#/features/pdf-preview/components/preview-page";
 import {
   PAGE_REDRAW_DEBOUNCE_MS,
   PAGE_VISIBILITY_STEPS,
+  REAL_SIZE_PERCENT,
 } from "#/features/pdf-preview/constants";
+import { pageScale } from "#/features/pdf-preview/page-scale";
 import { usePdfPreview } from "#/features/pdf-preview/use-pdf-preview";
 import { mostVisiblePage } from "#/features/pdf-preview/visible-page";
+import { FIT_ZOOM, fitPercent } from "#/features/pdf-preview/zoom";
+import type { Zoom } from "#/features/pdf-preview/zoom";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { registerFonts } from "#/features/templates/fonts/register-fonts";
@@ -21,8 +26,6 @@ const VISIBILITY_THRESHOLDS = Array.from(
   (_, step) => step / PAGE_VISIBILITY_STEPS,
 );
 
-// The width pages are drawn at: the first measurement at once, later ones
-// (a panel drag) once they settle. Pages scale with CSS in between.
 function usePageWidth() {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -91,54 +94,101 @@ function useCurrentPage(pageCount: number) {
 }
 
 export type PreviewStatus = {
-  // 1-based, for display.
   current: number;
   total: number;
-  // An update failed and the last good pages still show.
   stale: boolean;
+  fit: number;
 };
 
-// Loaded only through React.lazy in preview-panel.tsx, so react-pdf and
-// pdf.js never run on the server and stay out of the main bundle.
+const HALF = 2;
+
+function useReadingSpot(scrollRef: RefObject<HTMLElement | null>, zoom: Zoom) {
+  const spot = useRef({ top: 0, center: 0 });
+  const shownZoom = useRef(zoom);
+
+  function remember() {
+    const element = scrollRef.current;
+    if (!element) {
+      return;
+    }
+    spot.current = {
+      top: element.scrollTop / element.scrollHeight,
+      center:
+        (element.scrollLeft + element.clientWidth / HALF) / element.scrollWidth,
+    };
+  }
+
+  useLayoutEffect(() => {
+    const element = scrollRef.current;
+    if (!element || shownZoom.current === zoom) {
+      return;
+    }
+    shownZoom.current = zoom;
+    element.scrollTop = spot.current.top * element.scrollHeight;
+    element.scrollLeft =
+      spot.current.center * element.scrollWidth - element.clientWidth / HALF;
+  }, [scrollRef, zoom]);
+
+  return remember;
+}
+
 export default function PdfPreview({
   resume,
   settings,
+  zoom,
   fallback,
   onStatusChange,
 }: {
   resume: Resume;
   settings: Settings;
+  zoom: Zoom;
   fallback: ReactNode;
   onStatusChange: (status: PreviewStatus) => void;
 }) {
   const column = usePageWidth();
-  const { pages, error } = usePdfPreview(resume, settings, column.width);
+  const { pages, error } = usePdfPreview(resume, settings, column.width, zoom);
   const pageCount = pages?.length ?? 0;
   const { scrollRef, pageRefs, current } = useCurrentPage(pageCount);
   const descriptionId = useId();
   const multiPage = pageCount > 1;
   const stale = Boolean(pages && error);
+  const firstPageWidth = pages?.[0]?.width;
+  const fit =
+    firstPageWidth === undefined
+      ? REAL_SIZE_PERCENT
+      : fitPercent(column.width, firstPageWidth);
+  const rememberReadingSpot = useReadingSpot(scrollRef, zoom);
+  const zoomed = zoom !== FIT_ZOOM;
 
   useEffect(() => {
-    onStatusChange({ current: current + 1, total: pageCount, stale });
-  }, [onStatusChange, current, pageCount, stale]);
+    onStatusChange({ current: current + 1, total: pageCount, stale, fit });
+  }, [onStatusChange, current, pageCount, stale, fit]);
 
   return (
     <div className="relative h-full">
       <section
         ref={scrollRef}
+        onScroll={rememberReadingSpot}
         aria-label={m.preview_title()}
         aria-describedby={multiPage ? descriptionId : undefined}
-        className="h-full scrollbar-gutter-stable overflow-y-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+        className="h-full scrollbar-gutter-stable overflow-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       >
+        <div ref={column.ref} aria-hidden className="h-0 px-4 xl:px-8" />
         <div
-          ref={column.ref}
-          className="flex flex-col gap-4 px-4 pt-4 pb-20 xl:px-8 xl:pt-8"
+          className={cn(
+            "flex flex-col gap-4 px-4 pt-4 pb-20 xl:px-8 xl:pt-8",
+            zoomed && "w-max min-w-full",
+          )}
         >
           {pages?.map((page, index) => (
             <PreviewPage
               key={page.number}
               page={page}
+              width={
+                zoomed
+                  ? page.width * pageScale(column.width, page.width, zoom)
+                  : undefined
+              }
               ref={(element) => {
                 pageRefs.current[index] = element;
               }}

@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import type { Ref } from "react";
 import { useEffect, useRef } from "react";
 
@@ -9,9 +10,11 @@ import type { DrawnPage } from "#/features/pdf-preview/use-pdf-preview";
 
 export function PreviewPage({
   page,
+  width,
   ref,
 }: {
   page: DrawnPage;
+  width: number | undefined;
   ref: Ref<HTMLDivElement>;
 }) {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -28,10 +31,15 @@ export function PreviewPage({
   return (
     <div
       ref={ref}
-      className="relative mx-auto w-full overflow-hidden bg-white shadow-md"
+      className={cn(
+        "relative mx-auto overflow-hidden bg-white shadow-md",
+        width === undefined && "w-full",
+      )}
       style={{
         aspectRatio: `${page.width} / ${page.height}`,
-        maxWidth: page.width * CSS_PX_PER_PT,
+        ...(width === undefined
+          ? { maxWidth: page.width * CSS_PX_PER_PT }
+          : { width }),
       }}
     >
       <div ref={contentRef} className="size-full" />
