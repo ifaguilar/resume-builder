@@ -5,15 +5,14 @@ import { STEP_TEXT } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import { m } from "#/paraglide/messages.js";
+import { DestructiveAction } from "#/shared/components/destructive-action";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "#/shared/components/ui/alert-dialog";
@@ -67,11 +66,8 @@ export function RemoveSectionButton({
       >
         {button}
       </AlertDialogTrigger>
-      <AlertDialogContent size="sm">
+      <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogMedia className="bg-destructive/10 text-destructive">
-            <Trash2Icon />
-          </AlertDialogMedia>
           <AlertDialogTitle>
             {m.form_remove_section_title({ step: STEP_TEXT[section].title() })}
           </AlertDialogTitle>
@@ -81,9 +77,10 @@ export function RemoveSectionButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={remove}>
+          <DestructiveAction onClick={remove}>
+            <Trash2Icon data-icon="inline-start" />
             {m.form_remove_section_confirm()}
-          </AlertDialogAction>
+          </DestructiveAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

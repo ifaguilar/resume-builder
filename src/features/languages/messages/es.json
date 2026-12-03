@@ -6,6 +6,7 @@
   "shared_move_down": "Bajar",
   "shared_move_to_top": "Mover al principio",
   "shared_move_to_bottom": "Mover al final",
+  "shared_export_json_first": "Exportar JSON antes",
 
   "editor_save_saving": "Guardando…",
   "editor_save_saved": "Guardado",
@@ -17,7 +18,6 @@
   "editor_new_blank": "Nuevo CV en blanco",
   "editor_new_blank_title": "¿Empezar un CV en blanco?",
   "editor_new_blank_description": "Se vaciarán todos los campos. El tamaño de página, el color de acento y el idioma del CV se mantienen. No se puede deshacer: exporta el JSON antes si quieres conservarlo.",
-  "editor_new_blank_export_first": "Exportar JSON antes",
   "editor_new_blank_confirm": "Empezar en blanco",
   "editor_new_blank_done": "CV en blanco creado.",
 
@@ -34,7 +34,7 @@
   "import_error_not_json": "No es un archivo JSON válido.",
   "import_error_not_a_resume": "No contiene un currículum.",
   "import_error_unreadable": "No se pudo leer el archivo.",
-  "import_replace_title": "¿Reemplazar tu currículum actual?",
+  "import_replace_title": "¿Reemplazar tu CV actual?",
   "import_replace_description": "Todo lo que hay en el editor se reemplazará por el archivo importado. Exporta el JSON antes si quieres conservarlo.",
   "import_replace_confirm": "Reemplazar",
 

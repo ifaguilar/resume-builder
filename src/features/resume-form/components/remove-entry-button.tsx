@@ -6,16 +6,15 @@ import { RemoveButton } from "#/features/resume-form/components/remove-button";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { hasContent } from "#/features/resume-form/has-content";
 import { m } from "#/paraglide/messages.js";
+import { DestructiveAction } from "#/shared/components/destructive-action";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "#/shared/components/ui/alert-dialog";
@@ -60,11 +59,8 @@ export function RemoveEntryButton({
           <Trash2Icon />
         </AlertDialogTrigger>
       </IconTooltip>
-      <AlertDialogContent size="sm">
+      <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogMedia className="bg-destructive/10 text-destructive">
-            <Trash2Icon />
-          </AlertDialogMedia>
           <AlertDialogTitle>{messages.removeTitle()}</AlertDialogTitle>
           <AlertDialogDescription>
             {m.form_remove_entry_description({ name: entryName })}
@@ -72,9 +68,10 @@ export function RemoveEntryButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={removeAndMoveFocus}>
+          <DestructiveAction onClick={removeAndMoveFocus}>
+            <Trash2Icon data-icon="inline-start" />
             {m.form_remove_entry_confirm()}
-          </AlertDialogAction>
+          </DestructiveAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

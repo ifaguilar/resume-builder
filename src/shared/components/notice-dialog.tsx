@@ -1,5 +1,3 @@
-import { TriangleAlertIcon } from "lucide-react";
-
 import { m } from "#/paraglide/messages.js";
 import {
   AlertDialog,
@@ -8,7 +6,6 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogMedia,
   AlertDialogTitle,
 } from "#/shared/components/ui/alert-dialog";
 
@@ -30,16 +27,13 @@ export function NoticeDialog({
         }
       }}
     >
-      <AlertDialogContent size="sm">
+      <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogMedia className="bg-warning/10 text-warning">
-            <TriangleAlertIcon />
-          </AlertDialogMedia>
           <AlertDialogTitle>{notice?.title}</AlertDialogTitle>
           <AlertDialogDescription>{notice?.message}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="default">
+          <AlertDialogCancel variant="outline">
             {m.shared_ok()}
           </AlertDialogCancel>
         </AlertDialogFooter>

@@ -22,6 +22,7 @@ import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
 import { AnnounceContext } from "#/shared/components/announce-context";
+import { DestructiveAction } from "#/shared/components/destructive-action";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,7 +31,6 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogMedia,
   AlertDialogTitle,
 } from "#/shared/components/ui/alert-dialog";
 import { Button } from "#/shared/components/ui/button";
@@ -121,27 +121,29 @@ export function FileMenu({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <ImportJsonDialogs jsonImport={jsonImport} />
+      <ImportJsonDialogs jsonImport={jsonImport} onExportFirst={exportJson} />
       <AlertDialog open={confirmingBlank} onOpenChange={setConfirmingBlank}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogMedia className="bg-warning/10 text-warning">
-              <FilePlusIcon />
-            </AlertDialogMedia>
             <AlertDialogTitle>{m.editor_new_blank_title()}</AlertDialogTitle>
             <AlertDialogDescription>
               {m.editor_new_blank_description()}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-            <AlertDialogAction variant="outline" onClick={exportJson}>
+            <AlertDialogAction
+              variant="outline"
+              className="sm:mr-auto"
+              onClick={exportJson}
+            >
               <Download data-icon="inline-start" />
-              {m.editor_new_blank_export_first()}
+              {m.shared_export_json_first()}
             </AlertDialogAction>
-            <AlertDialogAction onClick={startBlank}>
+            <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
+            <DestructiveAction onClick={startBlank}>
+              <FilePlusIcon data-icon="inline-start" />
               {m.editor_new_blank_confirm()}
-            </AlertDialogAction>
+            </DestructiveAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

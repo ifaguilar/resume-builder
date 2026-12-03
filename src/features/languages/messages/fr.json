@@ -6,6 +6,7 @@
   "shared_move_down": "Descendre",
   "shared_move_to_top": "Placer en premier",
   "shared_move_to_bottom": "Placer en dernier",
+  "shared_export_json_first": "Exporter le JSON d’abord",
 
   "editor_save_saving": "Enregistrement…",
   "editor_save_saved": "Enregistré",
@@ -17,7 +18,6 @@
   "editor_new_blank": "Nouveau CV vierge",
   "editor_new_blank_title": "Commencer un CV vierge ?",
   "editor_new_blank_description": "Tous les champs seront vidés. Le format de page, la couleur d’accent et la langue du CV sont conservés. C’est irréversible : exportez le JSON avant si vous voulez le garder.",
-  "editor_new_blank_export_first": "Exporter le JSON d’abord",
   "editor_new_blank_confirm": "Commencer à zéro",
   "editor_new_blank_done": "CV vierge créé.",
 
