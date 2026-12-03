@@ -97,7 +97,7 @@ export function FileMenu({
         {compact ? (
           <IconTooltip label={m.editor_file_menu()}>
             <DropdownMenuTrigger
-              render={<Button variant="outline" size="icon-sm" />}
+              render={<Button variant="ghost" size="icon-lg" />}
               aria-busy={pdf.status === "busy"}
             >
               <StatusIcon status={pdf.status} icon={<FileIcon />} />

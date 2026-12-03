@@ -37,7 +37,7 @@ export function AppHeader({
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b px-3 sm:gap-4 sm:px-4">
-      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
         {compact ? (
           <>
             <span
@@ -63,7 +63,7 @@ export function AppHeader({
           onReplace={onReplace}
           compact={compact}
         />
-        <SettingsPopover />
+        <SettingsPopover compact={compact} />
       </div>
     </header>
   );

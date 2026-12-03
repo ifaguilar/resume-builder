@@ -12,11 +12,15 @@ import {
   PopoverTrigger,
 } from "#/shared/components/ui/popover";
 
-export function SettingsPopover() {
+export function SettingsPopover({ compact = false }: { compact?: boolean }) {
   return (
     <Popover>
       <IconTooltip label={m.settings_button()}>
-        <PopoverTrigger render={<Button variant="ghost" size="icon-sm" />}>
+        <PopoverTrigger
+          render={
+            <Button variant="ghost" size={compact ? "icon-lg" : "icon-sm"} />
+          }
+        >
           <SettingsIcon />
         </PopoverTrigger>
       </IconTooltip>

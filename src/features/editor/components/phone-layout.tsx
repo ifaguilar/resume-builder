@@ -35,9 +35,16 @@ export function PhoneLayout({
       className="h-dvh gap-0"
     >
       {header(
-        <TabsList aria-label={m.editor_view_tabs()}>
-          <TabsTrigger value="edit">{m.editor_tab_edit()}</TabsTrigger>
-          <TabsTrigger value="preview">{m.editor_tab_preview()}</TabsTrigger>
+        <TabsList
+          aria-label={m.editor_view_tabs()}
+          className="max-w-60 flex-1 group-data-horizontal/tabs:h-10"
+        >
+          <TabsTrigger value="edit" className="px-3">
+            {m.editor_tab_edit()}
+          </TabsTrigger>
+          <TabsTrigger value="preview" className="px-3">
+            {m.editor_tab_preview()}
+          </TabsTrigger>
         </TabsList>,
       )}
       <div className="sm:hidden">
