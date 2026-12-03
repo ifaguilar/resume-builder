@@ -11,6 +11,7 @@ import {
   EntryCard,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -34,6 +35,15 @@ import {
 import { m } from "#/paraglide/messages.js";
 
 const EMPTY_WORK_ENTRY: WorkEntry = {};
+
+function workEntryTitle(entry: WorkEntry | undefined): string {
+  return isCareerBreak(entry)
+    ? m.form_career_break_title()
+    : entryTitle(
+        [entry?.position, entry?.name],
+        ENTRY_MESSAGES.work.untitled(),
+      );
+}
 
 const WORK_FIELDS_PROPS: { careerBreak: boolean; words: CvWords } = {
   careerBreak: false,
@@ -168,21 +178,28 @@ export const WorkSection = withForm({
                 {({ index, remove, collapse }) => (
                   <EntryCard
                     collapse={collapse}
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.work?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={workEntryTitle(entry)}
+                            messages={ENTRY_MESSAGES.work}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.work?.[index]}
                       >
                         {(entry) => (
                           <CollapsibleEntryHeader
-                            title={
-                              isCareerBreak(entry)
-                                ? m.form_career_break_title()
-                                : entryTitle(
-                                    [entry?.position, entry?.name],
-                                    ENTRY_MESSAGES.work.untitled(),
-                                  )
-                            }
-                            years={entryYears(
+                            title={workEntryTitle(entry)}
+                            subtitle={entryYears(
                               entry?.startDate,
                               entry?.endDate,
                               m.form_date_present(),
@@ -190,9 +207,7 @@ export const WorkSection = withForm({
                             store={form.store}
                             step="work"
                             index={index}
-                            entry={entry}
                             messages={ENTRY_MESSAGES.work}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>

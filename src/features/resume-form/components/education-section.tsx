@@ -6,6 +6,7 @@ import {
   EntryCard,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -110,6 +111,23 @@ export const EducationSection = withForm({
                 {({ index, remove, collapse }) => (
                   <EntryCard
                     collapse={collapse}
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.education?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={entryTitle(
+                              [entry?.studyType, entry?.institution],
+                              ENTRY_MESSAGES.education.untitled(),
+                            )}
+                            messages={ENTRY_MESSAGES.education}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.education?.[index]}
@@ -120,7 +138,7 @@ export const EducationSection = withForm({
                               [entry?.studyType, entry?.institution],
                               ENTRY_MESSAGES.education.untitled(),
                             )}
-                            years={entryYears(
+                            subtitle={entryYears(
                               entry?.startDate,
                               entry?.endDate,
                               m.form_date_present(),
@@ -128,9 +146,7 @@ export const EducationSection = withForm({
                             store={form.store}
                             step="education"
                             index={index}
-                            entry={entry}
                             messages={ENTRY_MESSAGES.education}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>

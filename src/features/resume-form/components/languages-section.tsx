@@ -6,6 +6,7 @@ import {
   EntryHeader,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -94,6 +95,23 @@ export const LanguagesSection = withForm({
               >
                 {({ index, remove }) => (
                   <EntryCard
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.languages?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={entryTitle(
+                              [entry?.language],
+                              ENTRY_MESSAGES.language.untitled(),
+                            )}
+                            messages={ENTRY_MESSAGES.language}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.languages?.[index]}
@@ -104,9 +122,7 @@ export const LanguagesSection = withForm({
                               [entry?.language],
                               ENTRY_MESSAGES.language.untitled(),
                             )}
-                            entry={entry}
                             messages={ENTRY_MESSAGES.language}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>

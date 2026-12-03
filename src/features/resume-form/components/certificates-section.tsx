@@ -3,6 +3,7 @@ import {
   EntryCard,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -99,6 +100,23 @@ export const CertificatesSection = withForm({
                 {({ index, remove, collapse }) => (
                   <EntryCard
                     collapse={collapse}
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.certificates?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={entryTitle(
+                              [entry?.name, entry?.issuer],
+                              ENTRY_MESSAGES.certificate.untitled(),
+                            )}
+                            messages={ENTRY_MESSAGES.certificate}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.certificates?.[index]}
@@ -109,7 +127,7 @@ export const CertificatesSection = withForm({
                               [entry?.name, entry?.issuer],
                               ENTRY_MESSAGES.certificate.untitled(),
                             )}
-                            years={entryYears(
+                            subtitle={entryYears(
                               undefined,
                               entry?.date,
                               m.form_date_present(),
@@ -117,9 +135,7 @@ export const CertificatesSection = withForm({
                             store={form.store}
                             step="certificates"
                             index={index}
-                            entry={entry}
                             messages={ENTRY_MESSAGES.certificate}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>

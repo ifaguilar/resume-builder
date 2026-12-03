@@ -1,24 +1,27 @@
 import { Trash2Icon } from "lucide-react";
 import { use } from "react";
+import type { ComponentProps } from "react";
 
 import { AddEntryButtonContext } from "#/features/resume-form/components/entry-list-context";
-import { RemoveButton } from "#/features/resume-form/components/remove-button";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { hasContent } from "#/features/resume-form/has-content";
 import { m } from "#/paraglide/messages.js";
-import { IconTooltip } from "#/shared/components/icon-tooltip";
+import { DestructiveAction } from "#/shared/components/destructive-action";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "#/shared/components/ui/alert-dialog";
+import { Button } from "#/shared/components/ui/button";
+
+function RemoveButton(props: ComponentProps<typeof Button>) {
+  return <Button variant="ghost" className="-ml-2.5 self-start" {...props} />;
+}
 
 type RemoveEntryButtonProps = {
   entry: unknown;
@@ -43,28 +46,24 @@ export function RemoveEntryButton({
     requestAnimationFrame(() => addButtonRef?.current?.focus());
   }
 
+  const content = (
+    <>
+      <Trash2Icon aria-hidden data-icon="inline-start" />
+      {label}
+    </>
+  );
+
   if (!hasContent(entry)) {
-    return (
-      <IconTooltip label={label}>
-        <RemoveButton onClick={removeAndMoveFocus}>
-          <Trash2Icon />
-        </RemoveButton>
-      </IconTooltip>
-    );
+    return <RemoveButton onClick={removeAndMoveFocus}>{content}</RemoveButton>;
   }
 
   return (
     <AlertDialog>
-      <IconTooltip label={label}>
-        <AlertDialogTrigger render={<RemoveButton />}>
-          <Trash2Icon />
-        </AlertDialogTrigger>
-      </IconTooltip>
-      <AlertDialogContent size="sm">
+      <AlertDialogTrigger render={<RemoveButton />}>
+        {content}
+      </AlertDialogTrigger>
+      <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogMedia className="bg-destructive/10 text-destructive">
-            <Trash2Icon />
-          </AlertDialogMedia>
           <AlertDialogTitle>{messages.removeTitle()}</AlertDialogTitle>
           <AlertDialogDescription>
             {m.form_remove_entry_description({ name: entryName })}
@@ -72,9 +71,10 @@ export function RemoveEntryButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={removeAndMoveFocus}>
+          <DestructiveAction onClick={removeAndMoveFocus}>
+            <Trash2Icon data-icon="inline-start" />
             {m.form_remove_entry_confirm()}
-          </AlertDialogAction>
+          </DestructiveAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

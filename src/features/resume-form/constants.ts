@@ -26,6 +26,7 @@ export const END_KEY = "End";
 
 export const KEYWORD_COMMIT_KEYS: readonly string[] = [ENTER_KEY, ","];
 export const KEYWORD_SEPARATOR = ",";
+export const KEYWORD_LIST_SEPARATOR = ", ";
 
 export const ENTRY_TITLE_SEPARATOR = " · ";
 

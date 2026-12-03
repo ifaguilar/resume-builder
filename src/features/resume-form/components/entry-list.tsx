@@ -92,7 +92,7 @@ export function EntryList({
     <AddEntryButtonContext value={addButtonRef}>
       <div ref={listRef} className="flex flex-col gap-4">
         {count === 0 ? (
-          <p className="text-muted-foreground">{messages.empty()}</p>
+          <p className="text-sm text-muted-foreground">{messages.empty()}</p>
         ) : (
           <SortableList onMove={move}>
             {keys.keys.map((key, index) => (

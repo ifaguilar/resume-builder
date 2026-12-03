@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { createLatestRender } from "#/features/pdf-preview/latest-render";
 import { pageScale } from "#/features/pdf-preview/page-scale";
+import type { Zoom } from "#/features/pdf-preview/zoom";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
@@ -14,7 +15,8 @@ import { loadDocument, loadPdfjs } from "#/shared/lib/pdfjs";
 
 type DocumentInput = { resume: Resume; settings: Settings };
 type LoadedDocument = { task: PDFDocumentLoadingTask; proxy: PDFDocumentProxy };
-type DrawInput = { document: LoadedDocument; width: number };
+type Layout = { width: number; zoom: Zoom };
+type DrawInput = { document: LoadedDocument; layout: Layout };
 
 export type DrawnPage = {
   canvas: HTMLCanvasElement;
@@ -51,13 +53,13 @@ async function loadPreviewDocument({
 async function drawPage(
   proxy: PDFDocumentProxy,
   pageNumber: number,
-  width: number,
+  { width, zoom }: Layout,
 ): Promise<DrawnPage> {
   const lib = await loadPdfjs();
   const page = await proxy.getPage(pageNumber);
   const unscaled = page.getViewport({ scale: 1 });
   const viewport = page.getViewport({
-    scale: pageScale(width, unscaled.width),
+    scale: pageScale(width, unscaled.width, zoom),
   });
   const pixelRatio = window.devicePixelRatio;
 
@@ -91,27 +93,25 @@ async function drawPage(
 
 // Pages are drawn off-screen and handed over together, so the preview never
 // shows a blank or half-drawn page and keeps its scroll position.
-function drawPages({ document, width }: DrawInput): Promise<DrawnPage[]> {
+function drawPages({ document, layout }: DrawInput): Promise<DrawnPage[]> {
   return Promise.all(
     Array.from({ length: document.proxy.numPages }, (_, index) =>
-      drawPage(document.proxy, index + FIRST_PAGE, width),
+      drawPage(document.proxy, index + FIRST_PAGE, layout),
     ),
   );
 }
 
-// Two stages, each keeping its last good result when a newer one fails:
-// react-pdf makes the document, then pdf.js draws it at the preview's width.
-// A resize only redraws.
 export function usePdfPreview(
   resume: Resume,
   settings: Settings,
   width: number,
+  zoom: Zoom,
 ) {
   const [pages, setPages] = useState<DrawnPage[] | undefined>(undefined);
   const [documentError, setDocumentError] = useState(false);
   const [drawError, setDrawError] = useState(false);
   const documentRef = useRef<LoadedDocument | null>(null);
-  const widthRef = useRef(width);
+  const layoutRef = useRef<Layout>({ width, zoom });
   const stagesRef = useRef<{
     load: ReturnType<typeof createLatestRender<DocumentInput, LoadedDocument>>;
     draw: ReturnType<typeof createLatestRender<DrawInput, DrawnPage[]>>;
@@ -134,8 +134,8 @@ export function usePdfPreview(
         const previous = documentRef.current;
         documentRef.current = loaded;
         setDocumentError(false);
-        if (widthRef.current > 0) {
-          draw.request({ document: loaded, width: widthRef.current });
+        if (layoutRef.current.width > 0) {
+          draw.request({ document: loaded, layout: layoutRef.current });
         }
         // A draw of the previous document still running fails and is
         // dropped, since the new one is already queued.
@@ -157,12 +157,13 @@ export function usePdfPreview(
   }, [resume, settings]);
 
   useEffect(() => {
-    widthRef.current = width;
+    const layout = { width, zoom };
+    layoutRef.current = layout;
     const loaded = documentRef.current;
     if (loaded && width > 0) {
-      stagesRef.current?.draw.request({ document: loaded, width });
+      stagesRef.current?.draw.request({ document: loaded, layout });
     }
-  }, [width]);
+  }, [width, zoom]);
 
   return { pages, error: documentError || drawError };
 }

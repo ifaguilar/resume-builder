@@ -6,6 +6,7 @@
   "shared_move_down": "Move down",
   "shared_move_to_top": "Move to top",
   "shared_move_to_bottom": "Move to bottom",
+  "shared_export_json_first": "Export JSON first",
 
   "editor_save_saving": "Saving…",
   "editor_save_saved": "Saved",
@@ -17,7 +18,6 @@
   "editor_new_blank": "New blank CV",
   "editor_new_blank_title": "Start a blank CV?",
   "editor_new_blank_description": "Every field will be cleared. Your page size, accent color and CV language stay. This can't be undone, so export JSON first if you want to keep it.",
-  "editor_new_blank_export_first": "Export JSON first",
   "editor_new_blank_confirm": "Start blank",
   "editor_new_blank_done": "Started a blank CV.",
 
@@ -34,7 +34,7 @@
   "import_error_not_json": "It isn't a valid JSON file.",
   "import_error_not_a_resume": "It doesn't contain a resume.",
   "import_error_unreadable": "The file couldn't be read.",
-  "import_replace_title": "Replace your current resume?",
+  "import_replace_title": "Replace your current CV?",
   "import_replace_description": "Everything in the editor will be replaced by the imported file. Export JSON first if you want to keep it.",
   "import_replace_confirm": "Replace",
 
@@ -43,6 +43,10 @@
   "preview_error": "The preview couldn't update.",
   "preview_page_count": "{current} / {total}",
   "preview_page_indicator": "Page {current} of {total}",
+  "preview_zoom_in": "Zoom in",
+  "preview_zoom_out": "Zoom out",
+  "preview_zoom_percent": "{percent}%",
+  "preview_zoom_reset": "Zoom {percent}%, reset to fit width",
 
   "settings_button": "Settings",
 
@@ -131,6 +135,7 @@
   "form_step_position": "Step {current} of {total}: {step}",
   "form_step_complete": "Complete",
   "form_step_next": "Next: {step}",
+  "form_optional": "Optional",
   "form_step_back": "Back",
   "form_step_back_to": "Back to {step}",
   "form_rename_section": "Rename section",

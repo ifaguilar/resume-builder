@@ -9,9 +9,6 @@ type LabeledGroupProps = {
   children: ReactNode;
 };
 
-// A legend isn't a flex item of its fieldset, so the space below it is a
-// margin, not a gap. Fieldsets default to a min-content minimum width, so
-// without min-w-0 a long unbroken word in a field would widen the whole form.
 export function LabeledGroup({
   title,
   description,
@@ -27,7 +24,9 @@ export function LabeledGroup({
         className={cn("flex w-full flex-col gap-1", isGroup ? "mb-4" : "mb-2")}
       >
         <span
-          className={cn("text-sm", isGroup ? "font-semibold" : "font-medium")}
+          className={cn(
+            isGroup ? "text-base font-semibold" : "text-sm font-medium",
+          )}
         >
           {title}
         </span>

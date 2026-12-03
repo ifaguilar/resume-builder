@@ -6,6 +6,7 @@
   "shared_move_down": "Nach unten",
   "shared_move_to_top": "An den Anfang",
   "shared_move_to_bottom": "An das Ende",
+  "shared_export_json_first": "Zuerst JSON exportieren",
 
   "editor_save_saving": "Wird gespeichert…",
   "editor_save_saved": "Gespeichert",
@@ -17,7 +18,6 @@
   "editor_new_blank": "Neuer leerer Lebenslauf",
   "editor_new_blank_title": "Leeren Lebenslauf beginnen?",
   "editor_new_blank_description": "Alle Felder werden geleert. Seitenformat, Akzentfarbe und Sprache des Lebenslaufs bleiben erhalten. Das lässt sich nicht rückgängig machen. Exportieren Sie vorher das JSON, wenn Sie es behalten möchten.",
-  "editor_new_blank_export_first": "Zuerst JSON exportieren",
   "editor_new_blank_confirm": "Leer beginnen",
   "editor_new_blank_done": "Leerer Lebenslauf begonnen.",
 
@@ -43,6 +43,10 @@
   "preview_error": "Die Vorschau konnte nicht aktualisiert werden.",
   "preview_page_count": "{current} / {total}",
   "preview_page_indicator": "Seite {current} von {total}",
+  "preview_zoom_in": "Vergrößern",
+  "preview_zoom_out": "Verkleinern",
+  "preview_zoom_percent": "{percent} %",
+  "preview_zoom_reset": "Zoom {percent} %, auf Breite zurücksetzen",
 
   "settings_button": "Einstellungen",
 
@@ -131,6 +135,7 @@
   "form_step_position": "Schritt {current} von {total}: {step}",
   "form_step_complete": "Vollständig",
   "form_step_next": "Weiter: {step}",
+  "form_optional": "Optional",
   "form_step_back": "Zurück",
   "form_step_back_to": "Zurück zu {step}",
   "form_rename_section": "Abschnitt umbenennen",
