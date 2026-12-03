@@ -37,6 +37,20 @@ export const Route = createRootRoute({
         href: styles,
       },
       {
+        rel: "icon",
+        href: "/favicon.ico",
+        sizes: "48x48 32x32 16x16",
+      },
+      {
+        rel: "icon",
+        href: "/favicon.svg",
+        type: "image/svg+xml",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "/apple-touch-icon.png",
+      },
+      {
         rel: "preload",
         href: FONT_REGULAR_URL,
         as: "font",
