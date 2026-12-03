@@ -1,6 +1,7 @@
 import {
   BASICS_FIELD_DEPTH,
   EDITED_BASICS_KEYS,
+  EDITED_CAREER_BREAK_KEYS,
   EDITED_ENTRY_KEYS,
   EDITED_LOCATION_KEYS,
   EDITED_PROFILE_KEYS,
@@ -8,12 +9,13 @@ import {
   PROFILE_FIELD_DEPTH,
 } from "#/features/resume-form/constants";
 import type { EntrySectionId } from "#/features/resume-form/constants";
-import { ADD_SECTION_STEP, isStep } from "#/features/resume-form/steps";
-import type { StepId } from "#/features/resume-form/steps";
+import type { SectionStepId } from "#/features/resume-form/steps";
+import { isCareerBreak } from "#/features/resume/career-break";
 import type { Basics, Resume } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/validate-resume";
 
 const BASICS_SECTION = "basics" satisfies keyof Resume;
+const WORK_SECTION = "work" satisfies EntrySectionId;
 const SUMMARY_KEY = "summary" satisfies keyof Basics;
 const LOCATION_KEY = "location" satisfies keyof Basics;
 const PROFILES_KEY = "profiles" satisfies keyof Basics;
@@ -28,15 +30,27 @@ function isEntrySection(section: unknown): section is EntrySectionId {
   );
 }
 
-export function stepOf(warning: ResumeWarning): StepId | undefined {
+function editedEntryKeys(
+  resume: Resume,
+  section: EntrySectionId,
+  index: number,
+): readonly string[] {
+  const entries: unknown = resume[section];
+  const entry: unknown = Array.isArray(entries) ? entries[index] : undefined;
+  return section === WORK_SECTION && isCareerBreak(entry)
+    ? EDITED_CAREER_BREAK_KEYS
+    : EDITED_ENTRY_KEYS[section];
+}
+
+export function stepOf(warning: ResumeWarning): SectionStepId {
   const [section, key] = warning.path;
   if (section === BASICS_SECTION) {
     return key === SUMMARY_KEY ? "summary" : "personal";
   }
-  return isStep(section) && section !== ADD_SECTION_STEP ? section : undefined;
+  return isEntrySection(section) ? section : "personal";
 }
 
-export function hasInput(warning: ResumeWarning): boolean {
+export function hasInput(warning: ResumeWarning, resume: Resume): boolean {
   const { path } = warning;
   const [section, second, third, fourth] = path;
 
@@ -63,7 +77,7 @@ export function hasInput(warning: ResumeWarning): boolean {
     return (
       path.length === NESTED_FIELD_DEPTH &&
       typeof second === "number" &&
-      isOneOf(EDITED_ENTRY_KEYS[section], third)
+      isOneOf(editedEntryKeys(resume, section, second), third)
     );
   }
 

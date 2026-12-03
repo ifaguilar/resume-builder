@@ -76,6 +76,13 @@ const EDITED_WORK_KEYS = [
   "highlights",
 ] as const satisfies readonly (keyof WorkEntry)[];
 
+export const EDITED_CAREER_BREAK_KEYS = [
+  "startDate",
+  "endDate",
+  "summary",
+  "highlights",
+] as const satisfies readonly (keyof WorkEntry)[];
+
 const EDITED_EDUCATION_KEYS = [
   "institution",
   "studyType",
