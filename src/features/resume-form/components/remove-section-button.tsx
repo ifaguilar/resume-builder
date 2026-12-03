@@ -53,7 +53,7 @@ export function RemoveSectionButton({
 
   if (count === 0) {
     return (
-      <Button variant="ghost" className="self-start" onClick={remove}>
+      <Button variant="ghost" className="-ml-2.5 self-start" onClick={remove}>
         {button}
       </Button>
     );
@@ -62,7 +62,7 @@ export function RemoveSectionButton({
   return (
     <AlertDialog>
       <AlertDialogTrigger
-        render={<Button variant="ghost" className="self-start" />}
+        render={<Button variant="ghost" className="-ml-2.5 self-start" />}
       >
         {button}
       </AlertDialogTrigger>

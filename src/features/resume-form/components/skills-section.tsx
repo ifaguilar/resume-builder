@@ -1,10 +1,14 @@
 import {
   EntryCard,
-  EntryHeader,
+  CollapsibleEntryHeader,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
-import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
+import {
+  ENTRY_MESSAGES,
+  KEYWORD_LIST_SEPARATOR,
+} from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import {
   StoredValue,
@@ -21,6 +25,16 @@ import {
   isRecordOrMissing,
 } from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
+
+function keywordList(entry: Skill | undefined): string {
+  const keywords: unknown = entry?.keywords;
+  if (!Array.isArray(keywords)) {
+    return "";
+  }
+  return keywords
+    .filter((keyword): keyword is string => typeof keyword === "string")
+    .join(KEYWORD_LIST_SEPARATOR);
+}
 
 const EMPTY_SKILL: Skill = {};
 
@@ -77,21 +91,41 @@ export const SkillsSection = withForm({
                 onRemove={(index) => field.removeValue(index)}
                 onMove={(from, to) => field.moveValue(from, to)}
               >
-                {({ index, remove }) => (
+                {({ index, remove, collapse }) => (
                   <EntryCard
+                    collapse={collapse}
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.skills?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={entryTitle(
+                              [entry?.name],
+                              ENTRY_MESSAGES.category.untitled(),
+                            )}
+                            messages={ENTRY_MESSAGES.category}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.skills?.[index]}
                       >
                         {(entry) => (
-                          <EntryHeader
+                          <CollapsibleEntryHeader
+                            subtitle={keywordList(entry)}
+                            store={form.store}
+                            step="skills"
+                            index={index}
                             title={entryTitle(
                               [entry?.name],
                               ENTRY_MESSAGES.category.untitled(),
                             )}
-                            entry={entry}
                             messages={ENTRY_MESSAGES.category}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>

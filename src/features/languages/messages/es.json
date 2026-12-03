@@ -135,6 +135,7 @@
   "form_step_position": "Paso {current} de {total}: {step}",
   "form_step_complete": "Completo",
   "form_step_next": "Siguiente: {step}",
+  "form_optional": "Opcional",
   "form_step_back": "Volver",
   "form_step_back_to": "Volver a {step}",
   "form_rename_section": "Cambiar el nombre de la sección",

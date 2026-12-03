@@ -140,7 +140,7 @@ export function FormPanel({
           onSelect={select}
         />
         <ScrollArea className="min-h-0 flex-1">
-          <div className="p-2 @lg/form:p-4">
+          <div className="px-3 py-4 @lg/form:px-6">
             {/* Every step stays mounted: TanStack Form clears the warnings of
                 a field that unmounts. */}
             {FORM_STEPS.map((formStep) => {
@@ -150,7 +150,7 @@ export function FormPanel({
                   key={formStep}
                   hidden={formStep !== active}
                   aria-labelledby={headingId}
-                  className="flex flex-col gap-6 px-1 pb-6 @lg/form:px-3"
+                  className="flex flex-col gap-6 pb-6"
                 >
                   <StepHeading
                     step={formStep}

@@ -6,9 +6,10 @@ import {
   WarningCount,
 } from "#/features/resume-form/components/step-mark";
 import type { StepStatuses } from "#/features/resume-form/step-status";
-import { STEP_TEXT } from "#/features/resume-form/steps";
+import { ADD_SECTION_STEP, STEP_TEXT } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
+import { Badge } from "#/shared/components/ui/badge";
 import { Button } from "#/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -37,7 +38,10 @@ export function StepSelector({
   );
 
   return (
-    <nav aria-label={m.form_steps_label()} className="border-b p-2">
+    <nav
+      aria-label={m.form_steps_label()}
+      className="border-b px-3 py-2 @lg/form:px-6"
+    >
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -77,6 +81,9 @@ export function StepSelector({
               <span className="min-w-0 flex-1 truncate">
                 {STEP_TEXT[step].title()}
               </span>
+              {step === ADD_SECTION_STEP ? (
+                <Badge variant="outline">{m.form_optional()}</Badge>
+              ) : null}
               <StepMark status={statuses[step]} />
             </DropdownMenuItem>
           ))}

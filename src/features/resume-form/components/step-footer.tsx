@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import { STEP_TEXT } from "#/features/resume-form/steps";
@@ -20,14 +21,18 @@ export function StepFooter({
   const next = steps[index + 1];
 
   return (
-    <footer className="flex items-center gap-2 border-t bg-background p-2">
+    <footer className="flex items-center gap-2 border-t bg-background px-3 py-2 @lg/form:px-6">
       {previous === undefined ? null : (
         // In a narrow panel "Back" gives its room to the next step's name,
         // which runs long in French and Spanish.
         <IconTooltip
           label={m.form_step_back_to({ step: STEP_TEXT[previous].title() })}
         >
-          <Button variant="ghost" onClick={() => onSelect(previous)}>
+          <Button
+            variant="ghost"
+            className="-ml-2.5"
+            onClick={() => onSelect(previous)}
+          >
             <ChevronLeftIcon aria-hidden data-icon="inline-start" />
             <span className="hidden @md/form:inline">{m.form_step_back()}</span>
           </Button>
@@ -35,8 +40,19 @@ export function StepFooter({
       )}
       {next === undefined ? null : (
         <Button className="ml-auto min-w-0" onClick={() => onSelect(next)}>
-          <span className="truncate">
-            {m.form_step_next({ step: STEP_TEXT[next].title() })}
+          <span className="grid min-w-0">
+            {steps.slice(1).map((step) => (
+              <span
+                key={step}
+                aria-hidden={step === next ? undefined : true}
+                className={cn(
+                  "col-start-1 row-start-1 truncate text-center",
+                  step !== next && "invisible",
+                )}
+              >
+                {m.form_step_next({ step: STEP_TEXT[step].title() })}
+              </span>
+            ))}
           </span>
           <ChevronRightIcon aria-hidden data-icon="inline-end" />
         </Button>

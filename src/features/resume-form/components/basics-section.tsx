@@ -6,6 +6,7 @@ import {
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -129,101 +130,112 @@ export const BasicsSection = withForm({
           )}
         </form.AppField>
 
-        {/* The divider is on a wrapper: on a fieldset, the browser draws the
-            border through the legend. */}
-        <div className="border-t pt-6">
-          <LabeledGroup title={m.form_location_title()}>
-            <div className="grid grid-cols-1 gap-x-4 gap-y-6 @lg/form:grid-cols-2 @2xl/form:grid-cols-3 @lg/form:[&>:last-child]:col-span-2 @2xl/form:[&>:last-child]:col-span-1">
-              <form.AppField name="basics.location.city">
-                {(field) => (
-                  <field.TextField
-                    label={m.form_city_label()}
-                    placeholder={m.form_city_placeholder()}
-                  />
-                )}
-              </form.AppField>
-              <form.AppField name="basics.location.region">
-                {(field) => (
-                  <field.TextField
-                    label={m.form_region_label()}
-                    placeholder={m.form_region_placeholder()}
-                  />
-                )}
-              </form.AppField>
-              <form.AppField name="basics.location.countryCode">
-                {(field) => (
-                  <field.CountryField
-                    label={m.form_country_label()}
-                    placeholder={m.form_country_placeholder()}
-                  />
-                )}
-              </form.AppField>
-            </div>
-          </LabeledGroup>
-        </div>
+        <LabeledGroup title={m.form_location_title()}>
+          <div className="grid grid-cols-1 gap-x-4 gap-y-6 @lg/form:grid-cols-2 @2xl/form:grid-cols-3 @lg/form:[&>:last-child]:col-span-2 @2xl/form:[&>:last-child]:col-span-1">
+            <form.AppField name="basics.location.city">
+              {(field) => (
+                <field.TextField
+                  label={m.form_city_label()}
+                  placeholder={m.form_city_placeholder()}
+                />
+              )}
+            </form.AppField>
+            <form.AppField name="basics.location.region">
+              {(field) => (
+                <field.TextField
+                  label={m.form_region_label()}
+                  placeholder={m.form_region_placeholder()}
+                />
+              )}
+            </form.AppField>
+            <form.AppField name="basics.location.countryCode">
+              {(field) => (
+                <field.CountryField
+                  label={m.form_country_label()}
+                  placeholder={m.form_country_placeholder()}
+                />
+              )}
+            </form.AppField>
+          </div>
+        </LabeledGroup>
 
-        <div className="border-t pt-6">
-          <LabeledGroup title={m.form_profiles_title()}>
-            <form.Field name="basics.profiles" mode="array">
-              {(field) => {
-                const value: unknown = field.state.value;
-                if (!isListOrMissing(value)) {
-                  return (
-                    <StoredValueCard
-                      value={value}
-                      onClear={() => field.handleChange(undefined)}
-                    />
-                  );
-                }
-                const profiles = field.state.value ?? [];
+        <LabeledGroup title={m.form_profiles_title()}>
+          <form.Field name="basics.profiles" mode="array">
+            {(field) => {
+              const value: unknown = field.state.value;
+              if (!isListOrMissing(value)) {
                 return (
-                  <EntryList
-                    count={profiles.length}
-                    messages={ENTRY_MESSAGES.profile}
-                    onAdd={() => field.pushValue({})}
-                    onRemove={(index) => field.removeValue(index)}
-                    onMove={(from, to) => field.moveValue(from, to)}
-                  >
-                    {({ index, remove }) => (
-                      <EntryCard
-                        header={
-                          <form.Subscribe
-                            selector={(state) =>
-                              state.values.basics?.profiles?.[index]
-                            }
-                          >
-                            {(profile) => (
-                              <EntryHeader
-                                title={entryTitle(
-                                  [profile?.network],
-                                  ENTRY_MESSAGES.profile.untitled(),
-                                )}
-                                entry={profile}
-                                messages={ENTRY_MESSAGES.profile}
-                                onRemove={remove}
-                              />
-                            )}
-                          </form.Subscribe>
-                        }
-                      >
-                        {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
-                        {isRecordOrMissing(profiles[index]) ? (
-                          <ProfileFields
-                            key={index}
-                            form={form}
-                            fields={`basics.profiles[${index}]`}
-                          />
-                        ) : (
-                          <StoredValue value={profiles[index]} />
-                        )}
-                      </EntryCard>
-                    )}
-                  </EntryList>
+                  <StoredValueCard
+                    value={value}
+                    onClear={() => field.handleChange(undefined)}
+                  />
                 );
-              }}
-            </form.Field>
-          </LabeledGroup>
-        </div>
+              }
+              const profiles = field.state.value ?? [];
+              return (
+                <EntryList
+                  count={profiles.length}
+                  messages={ENTRY_MESSAGES.profile}
+                  onAdd={() => field.pushValue({})}
+                  onRemove={(index) => field.removeValue(index)}
+                  onMove={(from, to) => field.moveValue(from, to)}
+                >
+                  {({ index, remove }) => (
+                    <EntryCard
+                      remove={
+                        <form.Subscribe
+                          selector={(state) =>
+                            state.values.basics?.profiles?.[index]
+                          }
+                        >
+                          {(profile) => (
+                            <RemoveEntryButton
+                              entry={profile}
+                              entryName={entryTitle(
+                                [profile?.network],
+                                ENTRY_MESSAGES.profile.untitled(),
+                              )}
+                              messages={ENTRY_MESSAGES.profile}
+                              onRemove={remove}
+                            />
+                          )}
+                        </form.Subscribe>
+                      }
+                      header={
+                        <form.Subscribe
+                          selector={(state) =>
+                            state.values.basics?.profiles?.[index]
+                          }
+                        >
+                          {(profile) => (
+                            <EntryHeader
+                              title={entryTitle(
+                                [profile?.network],
+                                ENTRY_MESSAGES.profile.untitled(),
+                              )}
+                              messages={ENTRY_MESSAGES.profile}
+                            />
+                          )}
+                        </form.Subscribe>
+                      }
+                    >
+                      {/* useFieldGroup keeps its first path, so remount when the entry moves. */}
+                      {isRecordOrMissing(profiles[index]) ? (
+                        <ProfileFields
+                          key={index}
+                          form={form}
+                          fields={`basics.profiles[${index}]`}
+                        />
+                      ) : (
+                        <StoredValue value={profiles[index]} />
+                      )}
+                    </EntryCard>
+                  )}
+                </EntryList>
+              );
+            }}
+          </form.Field>
+        </LabeledGroup>
       </FieldGroup>
     );
   },

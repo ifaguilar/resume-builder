@@ -1,13 +1,12 @@
 import { Trash2Icon } from "lucide-react";
 import { use } from "react";
+import type { ComponentProps } from "react";
 
 import { AddEntryButtonContext } from "#/features/resume-form/components/entry-list-context";
-import { RemoveButton } from "#/features/resume-form/components/remove-button";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { hasContent } from "#/features/resume-form/has-content";
 import { m } from "#/paraglide/messages.js";
 import { DestructiveAction } from "#/shared/components/destructive-action";
-import { IconTooltip } from "#/shared/components/icon-tooltip";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -18,6 +17,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "#/shared/components/ui/alert-dialog";
+import { Button } from "#/shared/components/ui/button";
+
+function RemoveButton(props: ComponentProps<typeof Button>) {
+  return <Button variant="ghost" className="-ml-2.5 self-start" {...props} />;
+}
 
 type RemoveEntryButtonProps = {
   entry: unknown;
@@ -42,23 +46,22 @@ export function RemoveEntryButton({
     requestAnimationFrame(() => addButtonRef?.current?.focus());
   }
 
+  const content = (
+    <>
+      <Trash2Icon aria-hidden data-icon="inline-start" />
+      {label}
+    </>
+  );
+
   if (!hasContent(entry)) {
-    return (
-      <IconTooltip label={label}>
-        <RemoveButton onClick={removeAndMoveFocus}>
-          <Trash2Icon />
-        </RemoveButton>
-      </IconTooltip>
-    );
+    return <RemoveButton onClick={removeAndMoveFocus}>{content}</RemoveButton>;
   }
 
   return (
     <AlertDialog>
-      <IconTooltip label={label}>
-        <AlertDialogTrigger render={<RemoveButton />}>
-          <Trash2Icon />
-        </AlertDialogTrigger>
-      </IconTooltip>
+      <AlertDialogTrigger render={<RemoveButton />}>
+        {content}
+      </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{messages.removeTitle()}</AlertDialogTitle>

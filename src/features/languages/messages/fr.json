@@ -135,6 +135,7 @@
   "form_step_position": "Étape {current} sur {total} : {step}",
   "form_step_complete": "Terminé",
   "form_step_next": "Suivant : {step}",
+  "form_optional": "Facultatif",
   "form_step_back": "Retour",
   "form_step_back_to": "Retour à {step}",
   "form_rename_section": "Renommer la section",

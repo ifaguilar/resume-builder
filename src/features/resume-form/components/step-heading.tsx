@@ -4,7 +4,11 @@ import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 import { withSectionTitle } from "#/features/design/section-settings";
 import { ENTER_KEY, ESCAPE_KEY } from "#/features/resume-form/constants";
-import { STEP_CV_SECTIONS, STEP_TEXT } from "#/features/resume-form/steps";
+import {
+  ADD_SECTION_STEP,
+  STEP_CV_SECTIONS,
+  STEP_TEXT,
+} from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import type { CvSectionId } from "#/features/resume/constants";
 import type { Settings } from "#/features/resume/settings-schema";
@@ -141,8 +145,18 @@ export function StepHeading({
   const section = STEP_CV_SECTIONS[step];
 
   return (
-    <header className="flex flex-col gap-1 px-2 pt-2">
-      {section === undefined ? (
+    <header className="flex flex-col gap-1">
+      {step === ADD_SECTION_STEP ? (
+        <div className="flex min-w-0 items-baseline gap-2">
+          <StepTitle step={step} headingId={headingId}>
+            {STEP_TEXT[step].title()}
+            <span className="sr-only">{` (${m.form_optional()})`}</span>
+          </StepTitle>
+          <span aria-hidden className="shrink-0 text-sm text-muted-foreground">
+            {m.form_optional()}
+          </span>
+        </div>
+      ) : section === undefined ? (
         <StepTitle step={step} headingId={headingId}>
           {STEP_TEXT[step].title()}
         </StepTitle>

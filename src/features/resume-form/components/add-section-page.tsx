@@ -85,9 +85,7 @@ export function AddSectionPage({
 
   if (available.length === 0) {
     return (
-      <p className="px-2 text-sm text-muted-foreground">
-        {m.form_add_all_added()}
-      </p>
+      <p className="text-sm text-muted-foreground">{m.form_add_all_added()}</p>
     );
   }
 

@@ -3,6 +3,7 @@ import {
   EntryCard,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -108,6 +109,23 @@ export const ProjectsSection = withForm({
                 {({ index, remove, collapse }) => (
                   <EntryCard
                     collapse={collapse}
+                    remove={
+                      <form.Subscribe
+                        selector={(state) => state.values.projects?.[index]}
+                      >
+                        {(entry) => (
+                          <RemoveEntryButton
+                            entry={entry}
+                            entryName={entryTitle(
+                              [entry?.name],
+                              ENTRY_MESSAGES.project.untitled(),
+                            )}
+                            messages={ENTRY_MESSAGES.project}
+                            onRemove={remove}
+                          />
+                        )}
+                      </form.Subscribe>
+                    }
                     header={
                       <form.Subscribe
                         selector={(state) => state.values.projects?.[index]}
@@ -118,7 +136,7 @@ export const ProjectsSection = withForm({
                               [entry?.name],
                               ENTRY_MESSAGES.project.untitled(),
                             )}
-                            years={entryYears(
+                            subtitle={entryYears(
                               entry?.startDate,
                               entry?.endDate,
                               m.form_date_present(),
@@ -126,9 +144,7 @@ export const ProjectsSection = withForm({
                             store={form.store}
                             step="projects"
                             index={index}
-                            entry={entry}
                             messages={ENTRY_MESSAGES.project}
-                            onRemove={remove}
                           />
                         )}
                       </form.Subscribe>
