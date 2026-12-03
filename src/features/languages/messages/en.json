@@ -166,7 +166,6 @@
   "form_add_projects_description": "Side projects, open source or coursework that show your skills.",
   "form_add_languages_description": "The languages you speak and how well. Shown in Skills.",
   "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
-  "form_add_all_added": "Every optional section is already on your CV.",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",

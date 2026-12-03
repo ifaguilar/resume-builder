@@ -53,6 +53,8 @@ import { withHttps } from "#/features/resume-form/with-https";
 import { WARNING_MESSAGES } from "#/features/resume/constants";
 import { formatLocation } from "#/features/resume/format-location";
 import type { Resume } from "#/features/resume/resume-schema";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
@@ -617,9 +619,16 @@ describe("stepStatuses", () => {
   });
 });
 
+function steps(
+  addedSections: Settings["addedSections"],
+  sections = DEFAULT_SETTINGS.sections,
+) {
+  return shownSteps({ sections, addedSections });
+}
+
 describe("shownSteps", () => {
-  it("shows the core steps and the Add page, and added sections in place", () => {
-    expect(shownSteps([])).toEqual([
+  it("shows the core steps in CV order, then the Add page", () => {
+    expect(steps([])).toEqual([
       "personal",
       "summary",
       "skills",
@@ -627,16 +636,33 @@ describe("shownSteps", () => {
       "education",
       "add",
     ]);
-    expect(shownSteps(["certificates", "languages"])).toEqual([
+  });
+
+  it("follows the CV order and keeps Languages after Skills", () => {
+    const sections: Settings["sections"] = [
+      { id: "summary", visible: true },
+      { id: "education", visible: false },
+      { id: "skills", visible: true },
+      { id: "experience", visible: true },
+      { id: "projects", visible: true },
+      { id: "certificates", visible: true },
+    ];
+    expect(steps(["certificates", "languages"], sections)).toEqual([
       "personal",
       "summary",
+      "education",
       "skills",
       "languages",
       "work",
-      "education",
       "certificates",
       "add",
     ]);
+  });
+
+  it("drops the Add page once every optional section is added", () => {
+    expect(steps(["projects", "languages", "certificates"])).not.toContain(
+      "add",
+    );
   });
 });
 

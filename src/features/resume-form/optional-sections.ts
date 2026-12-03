@@ -39,7 +39,15 @@ export function withAddedSection(
   settings: Settings,
   id: OptionalSectionId,
 ): Settings {
-  return withAddedSections(settings, [id]);
+  const next = withAddedSections(settings, [id]);
+  const section = next.sections.find((item) => item.id === id);
+  if (next === settings || section === undefined) {
+    return next;
+  }
+  return {
+    ...next,
+    sections: [...next.sections.filter((item) => item !== section), section],
+  };
 }
 
 export function withPresentSections(

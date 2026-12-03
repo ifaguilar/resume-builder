@@ -166,7 +166,6 @@
   "form_add_projects_description": "Projets personnels, open source ou travaux de cours qui montrent vos compétences.",
   "form_add_languages_description": "Les langues que vous parlez et votre niveau. Affichées dans Compétences.",
   "form_add_certificates_description": "Certifications et licences, avec l’organisme et la date.",
-  "form_add_all_added": "Toutes les sections facultatives sont déjà dans votre CV.",
 
   "form_name_label": "Nom complet",
   "form_name_placeholder": "p. ex. Camille Martin",
