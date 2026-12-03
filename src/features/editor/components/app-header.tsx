@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import type { Replacement } from "#/features/editor/components/editor-page";
 import { FileMenu } from "#/features/editor/components/file-menu";
 import { SaveStatusIndicator } from "#/features/editor/components/save-status";
@@ -23,7 +21,6 @@ export function AppHeader({
   saveStatus,
   replacement,
   onReplace,
-  tabs,
 }: {
   form: ResumeForm;
   settings: Settings;
@@ -31,7 +28,6 @@ export function AppHeader({
   saveStatus: SaveStatus;
   replacement: Replacement | null;
   onReplace: (draft: Draft, replacement: Replacement) => void;
-  tabs?: ReactNode;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
 
@@ -51,7 +47,6 @@ export function AppHeader({
         ) : (
           <h1 className="shrink-0 text-base font-semibold">{APP_NAME}</h1>
         )}
-        {tabs}
         <SaveStatusIndicator status={saveStatus} compact={compact} />
       </div>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
