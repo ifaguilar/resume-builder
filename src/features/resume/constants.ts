@@ -73,6 +73,6 @@ export const FIXED_SECTION_ID = "summary" satisfies CvSectionId;
 export const TEMPLATE_IDS = ["default"] as const;
 export const DEFAULT_TEMPLATE_ID = TEMPLATE_IDS[0];
 export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
-export const DEFAULT_ACCENT_COLOR = "#2563eb";
+export const DEFAULT_ACCENT_COLOR = "#7e22ce";
 export const PAGE_SIZES = ["LETTER", "A4"] as const;
 export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
