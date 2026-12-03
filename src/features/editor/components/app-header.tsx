@@ -12,7 +12,7 @@ import type { SaveStatus } from "#/features/editor/use-draft-autosave";
 import type { PdfExport } from "#/features/export/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
-import { SettingsPopover } from "#/features/settings/components/settings-popover";
+import { SettingsMenu } from "#/features/settings/components/settings-menu";
 import type { Draft } from "#/features/storage/draft-format";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
@@ -63,7 +63,7 @@ export function AppHeader({
           onReplace={onReplace}
           compact={compact}
         />
-        <SettingsPopover compact={compact} />
+        <SettingsMenu compact={compact} />
       </div>
     </header>
   );
