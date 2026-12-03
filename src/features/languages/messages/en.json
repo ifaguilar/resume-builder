@@ -337,5 +337,14 @@
   "form_date_choose_year": "Choose year, {year}",
   "form_date_previous_years": "Previous years",
   "form_date_next_years": "Next years",
-  "form_date_back_to_months": "Back to months"
+  "form_date_back_to_months": "Back to months",
+
+  "app_errors_error_title": "The editor hit an error",
+  "app_errors_error_text": "Your resume is saved in this browser. Reload to pick up where you left off.",
+  "app_errors_error_text_no_draft": "Nothing was saved yet, so nothing is lost. Reload to start again.",
+  "app_errors_reload": "Reload",
+  "app_errors_download": "Download a copy (JSON)",
+  "app_errors_not_found_title": "There's no page here",
+  "app_errors_not_found_text": "This address doesn't match any page.",
+  "app_errors_open_editor": "Open the editor"
 }

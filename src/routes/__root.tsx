@@ -12,8 +12,8 @@ import type { ReactNode } from "react";
 
 import { ColorSchemeProvider } from "#/features/color-scheme/color-scheme-provider";
 import { colorSchemeScript } from "#/features/color-scheme/color-scheme-script";
-import { APP_NAME } from "#/features/editor/constants";
 import { FONT_REGULAR_URL } from "#/features/templates/fonts/constants";
+import { APP_NAME } from "#/shared/constants";
 
 import styles from "#/styles.css?url";
 
@@ -50,13 +50,17 @@ export const Route = createRootRoute({
         rel: "apple-touch-icon",
         href: "/apple-touch-icon.png",
       },
-      {
-        rel: "preload",
-        href: FONT_REGULAR_URL,
-        as: "font",
-        type: "font/ttf",
-        crossOrigin: "anonymous",
-      },
+      ...(import.meta.env.PROD
+        ? [
+            {
+              rel: "preload",
+              href: FONT_REGULAR_URL,
+              as: "font",
+              type: "font/ttf",
+              crossOrigin: "anonymous" as const,
+            },
+          ]
+        : []),
     ],
   }),
   shellComponent: RootDocument,

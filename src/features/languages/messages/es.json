@@ -337,5 +337,14 @@
   "form_date_choose_year": "Elegir año, {year}",
   "form_date_previous_years": "Años anteriores",
   "form_date_next_years": "Años siguientes",
-  "form_date_back_to_months": "Volver a los meses"
+  "form_date_back_to_months": "Volver a los meses",
+
+  "app_errors_error_title": "El editor tuvo un error",
+  "app_errors_error_text": "Tu currículum está guardado en este navegador. Recarga para seguir donde lo dejaste.",
+  "app_errors_error_text_no_draft": "Aún no había nada guardado, así que no se perdió nada. Recarga para empezar de nuevo.",
+  "app_errors_reload": "Recargar",
+  "app_errors_download": "Descargar una copia (JSON)",
+  "app_errors_not_found_title": "Aquí no hay ninguna página",
+  "app_errors_not_found_text": "Esta dirección no corresponde a ninguna página.",
+  "app_errors_open_editor": "Abrir el editor"
 }
