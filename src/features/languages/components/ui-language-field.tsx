@@ -12,8 +12,6 @@ import {
 } from "#/shared/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
 
-// Every message is compiled for one language per page load, so a switch
-// reloads the page; the draft is saved on `pagehide` and the view is in the URL.
 export function UiLanguageField() {
   const id = useId();
 

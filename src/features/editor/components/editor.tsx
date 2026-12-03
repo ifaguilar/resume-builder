@@ -31,7 +31,6 @@ type EditorProps = {
   onReplace: (draft: Draft, replacement: Replacement) => void;
 };
 
-// Inside the editor's LiveAnnouncer, so the export hooks announce there.
 function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
   const form = useResumeForm(draft?.resume);
   const [settings, setSettings] = useState(() =>

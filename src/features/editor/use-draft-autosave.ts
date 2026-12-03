@@ -35,9 +35,6 @@ export function useDraftAutosave(
     };
     draftSaveRef.current = draftSave;
 
-    // The store also changes for meta such as focus and warnings, so only a
-    // new values object counts. This catches every write, including array
-    // moves and imports, which form listeners would miss.
     const subscription = form.store.subscribe(() => {
       const { values } = form.state;
       if (values === lastValues) {
@@ -47,7 +44,6 @@ export function useDraftAutosave(
       draftSave.schedule({ resume: values, settings: settingsRef.current });
     });
 
-    // The page may be gone before the debounce ends.
     function flushWhenHidden() {
       if (document.visibilityState === "hidden") {
         draftSave.flush();
@@ -66,7 +62,6 @@ export function useDraftAutosave(
   }, [form]);
 
   useEffect(() => {
-    // Loading a draft isn't an edit, so it never writes.
     if (settingsRef.current === settings) {
       return;
     }

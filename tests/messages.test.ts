@@ -26,7 +26,6 @@ function keys(locale: string): string[] {
     .toSorted();
 }
 
-// A message is a string, or a list of variants whose inputs are declared.
 function parameters(message: unknown): string[] {
   const names = new Set<string>();
   const texts: string[] = [];

@@ -1,7 +1,6 @@
 import { LazyMotion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 
-// Loaded after the first render: nothing animates before the user acts.
 const loadFeatures = () =>
   import("#/shared/lib/motion-features").then((module) => module.default);
 

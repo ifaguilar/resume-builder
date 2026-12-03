@@ -33,8 +33,6 @@ export function SaveStatusIndicator({ status }: { status: SaveStatus }) {
   return (
     <>
       <p
-        // Saving and Saved change with every edit, so only the failure is
-        // announced, through the live region below.
         aria-hidden
         className={cn(
           "flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground",

@@ -6,9 +6,6 @@ import {
   DEFAULT_COLOR_SCHEME,
 } from "#/features/color-scheme/constants";
 
-// Runs before the first paint, ahead of any bundle, so it can't import the
-// helpers in color-scheme.ts and repeats their logic. Storage can be blocked
-// (private windows, site settings), which leaves the default.
 export const colorSchemeScript = `(() => {
   let scheme = ${JSON.stringify(DEFAULT_COLOR_SCHEME)};
   try {

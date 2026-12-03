@@ -13,8 +13,6 @@ const editorSearchSchema = z.object({
 });
 
 export const Route = createFileRoute("/")({
-  // The draft lives in the browser, so the editor renders there, starting
-  // from the draft instead of swapping it in after an empty server render.
   ssr: false,
   validateSearch: editorSearchSchema,
   search: {
@@ -22,8 +20,6 @@ export const Route = createFileRoute("/")({
       stripSearchParams({ view: DEFAULT_EDITOR_VIEW, step: DEFAULT_STEP }),
     ],
   },
-  // The editor owns the draft after the first load, so a view or step change
-  // must not read it again.
   shouldReload: false,
   beforeLoad: applyUiLanguage,
   loader: () => storage.loadDraft(),

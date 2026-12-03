@@ -1,4 +1,3 @@
-// Native Temporal is missing on iPhone Safari and Samsung Internet; this fills it in only there.
 import "temporal-polyfill/global";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { FormDevtoolsPanel as TanStackFormDevtoolsPanel } from "@tanstack/react-form-devtools";
@@ -51,7 +50,6 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    // The inline script sets the color scheme on <html> before hydration.
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />

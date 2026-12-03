@@ -1,6 +1,3 @@
-// ISO 3166-1 alpha-2 codes, the values JSON Resume stores in
-// `location.countryCode`. A fixed list (not one derived from Intl) so the
-// server and every browser agree on it.
 export const COUNTRY_CODES = [
   "AD",
   "AE",
@@ -260,7 +257,6 @@ export function countryName(code: string, locale: string): string {
     type: "region",
     fallback: "code",
   });
-  // An imported code that isn't a region ("Spain") prints as typed.
   try {
     return names.of(code) ?? code;
   } catch (error) {
