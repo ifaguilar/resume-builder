@@ -1,7 +1,6 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import type { ReactNode } from "react";
 
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
@@ -56,7 +55,7 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
     });
   }
 
-  const header = (tabs?: ReactNode) => (
+  const header = (
     <AppHeader
       form={form}
       settings={settings}
@@ -64,7 +63,6 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
       saveStatus={saveStatus}
       replacement={replacement}
       onReplace={onReplace}
-      tabs={tabs}
     />
   );
   const formPanel = (
@@ -119,7 +117,7 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
 
   return (
     <div className="flex h-dvh flex-col">
-      {header()}
+      {header}
       <div className="flex min-h-0 flex-1">
         <div className="w-1/2 max-w-3xl shrink-0 border-r">
           <EditorPanes

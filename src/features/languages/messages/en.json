@@ -139,6 +139,7 @@
   "form_step_position": "Step {current} of {total}: {step}",
   "form_step_complete": "Complete",
   "form_step_next": "Next: {step}",
+  "form_step_next_short": "Next",
   "form_optional": "Optional",
   "form_step_back": "Back",
   "form_step_back_to": "Back to {step}",

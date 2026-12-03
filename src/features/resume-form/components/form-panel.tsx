@@ -12,9 +12,8 @@ import { LanguagesSection } from "#/features/resume-form/components/languages-se
 import { ProjectsSection } from "#/features/resume-form/components/projects-section";
 import { RemoveSectionButton } from "#/features/resume-form/components/remove-section-button";
 import { SkillsSection } from "#/features/resume-form/components/skills-section";
-import { StepFooter } from "#/features/resume-form/components/step-footer";
 import { StepHeading } from "#/features/resume-form/components/step-heading";
-import { StepSelector } from "#/features/resume-form/components/step-selector";
+import { StepNav } from "#/features/resume-form/components/step-nav";
 import { SummarySection } from "#/features/resume-form/components/summary-section";
 import { useStepStatuses } from "#/features/resume-form/components/use-step-statuses";
 import { WorkSection } from "#/features/resume-form/components/work-section";
@@ -130,12 +129,6 @@ export function FormPanel({
         ref={panelRef}
         className="@container/form flex h-full flex-col bg-background"
       >
-        <StepSelector
-          steps={steps}
-          active={active}
-          statuses={statuses}
-          onSelect={select}
-        />
         <ScrollArea className="min-h-0 flex-1">
           <div className="px-3 py-4 @lg/form:px-6">
             {FORM_STEPS.map((formStep) => {
@@ -167,7 +160,12 @@ export function FormPanel({
             })}
           </div>
         </ScrollArea>
-        <StepFooter steps={steps} active={active} onSelect={select} />
+        <StepNav
+          steps={steps}
+          active={active}
+          statuses={statuses}
+          onSelect={select}
+        />
       </div>
     </LiveAnnouncer>
   );

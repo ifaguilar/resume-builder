@@ -1,5 +1,6 @@
 import { cn } from "cn";
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 import {
   StepMark,
@@ -9,6 +10,7 @@ import type { StepStatuses } from "#/features/resume-form/step-status";
 import { ADD_SECTION_STEP, STEP_TEXT } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
+import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Badge } from "#/shared/components/ui/badge";
 import { Button } from "#/shared/components/ui/button";
 import {
@@ -18,7 +20,29 @@ import {
   DropdownMenuTrigger,
 } from "#/shared/components/ui/dropdown-menu";
 
-export function StepSelector({
+function StepButton({
+  target,
+  word,
+  label,
+  onSelect,
+  ...props
+}: {
+  target: StepId | undefined;
+  word: string;
+  label: (step: string) => string;
+  onSelect: (step: StepId) => void;
+} & Omit<ComponentProps<typeof Button>, "onSelect">) {
+  if (target === undefined) {
+    return <Button {...props} disabled aria-label={word} />;
+  }
+  return (
+    <IconTooltip label={label(STEP_TEXT[target].title())}>
+      <Button {...props} onClick={() => onSelect(target)} />
+    </IconTooltip>
+  );
+}
+
+export function StepNav({
   steps,
   active,
   statuses,
@@ -29,7 +53,8 @@ export function StepSelector({
   statuses: StepStatuses;
   onSelect: (step: StepId) => void;
 }) {
-  const current = steps.indexOf(active) + 1;
+  const index = steps.indexOf(active);
+  const current = index + 1;
   const total = steps.length;
   const name = STEP_TEXT[active].title();
   const warnings = steps.reduce(
@@ -40,12 +65,26 @@ export function StepSelector({
   return (
     <nav
       aria-label={m.form_steps_label()}
-      className="border-b px-3 py-2 @lg/form:px-6"
+      className="flex items-center gap-2 border-t bg-background px-3 py-2 @lg/form:px-6"
     >
+      <StepButton
+        target={steps[index - 1]}
+        word={m.form_step_back()}
+        label={(step) => m.form_step_back_to({ step })}
+        onSelect={onSelect}
+        variant="ghost"
+        className="-ml-2.5 shrink-0"
+      >
+        <ChevronLeftIcon aria-hidden data-icon="inline-start" />
+        <span className="hidden @md/form:inline">{m.form_step_back()}</span>
+      </StepButton>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button variant="outline" className="w-full justify-between" />
+            <Button
+              variant="outline"
+              className="min-w-0 flex-1 justify-between"
+            />
           }
         >
           <span className="flex min-w-0 items-center gap-2">
@@ -61,11 +100,11 @@ export function StepSelector({
           </span>
           <span className="flex shrink-0 items-center gap-2">
             {warnings > 0 ? <WarningCount count={warnings} /> : null}
-            <ChevronDownIcon aria-hidden />
+            <ChevronUpIcon aria-hidden />
           </span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          {steps.map((step, index) => (
+        <DropdownMenuContent side="top" align="center">
+          {steps.map((step, stepIndex) => (
             <DropdownMenuItem
               key={step}
               aria-current={step === active ? "step" : undefined}
@@ -76,7 +115,7 @@ export function StepSelector({
                 aria-hidden
                 className="w-4 text-muted-foreground tabular-nums"
               >
-                {index + 1}
+                {stepIndex + 1}
               </span>
               <span className="min-w-0 flex-1 truncate">
                 {STEP_TEXT[step].title()}
@@ -89,6 +128,18 @@ export function StepSelector({
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
+      <StepButton
+        target={steps[index + 1]}
+        word={m.form_step_next_short()}
+        label={(step) => m.form_step_next({ step })}
+        onSelect={onSelect}
+        className="shrink-0"
+      >
+        <span className="hidden @md/form:inline">
+          {m.form_step_next_short()}
+        </span>
+        <ChevronRightIcon aria-hidden data-icon="inline-end" />
+      </StepButton>
     </nav>
   );
 }

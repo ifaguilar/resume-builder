@@ -22,7 +22,7 @@ export function PhoneLayout({
 }: {
   view: EditorView;
   onShow: (view: EditorView) => void;
-  header: (tabs: ReactNode) => ReactNode;
+  header: ReactNode;
   saveStatus: SaveStatus;
   edit: ReactNode;
   preview: ReactNode;
@@ -32,12 +32,13 @@ export function PhoneLayout({
     <Tabs
       value={view === "edit" ? "edit" : "preview"}
       onValueChange={(next) => onShow(next === "edit" ? "edit" : "preview")}
-      className="h-dvh gap-0"
+      className="@container/phone h-dvh gap-0"
     >
-      {header(
+      {header}
+      <div className="border-b px-3 py-2 @lg/phone:px-6">
         <TabsList
           aria-label={m.editor_view_tabs()}
-          className="max-w-60 flex-1 group-data-horizontal/tabs:h-10"
+          className="w-full group-data-horizontal/tabs:h-10"
         >
           <TabsTrigger value="edit" className="px-3">
             {m.editor_tab_edit()}
@@ -45,8 +46,8 @@ export function PhoneLayout({
           <TabsTrigger value="preview" className="px-3">
             {m.editor_tab_preview()}
           </TabsTrigger>
-        </TabsList>,
-      )}
+        </TabsList>
+      </div>
       <div className="sm:hidden">
         <SaveFailedStrip status={saveStatus} />
       </div>

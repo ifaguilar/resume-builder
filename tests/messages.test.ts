@@ -79,3 +79,19 @@ describe("message catalogs", () => {
     expect(mismatches).toEqual([]);
   });
 });
+
+describe("step button labels", () => {
+  it.each(locales)(
+    "%s starts each step label with its button word",
+    (locale) => {
+      const messages = catalog(locale);
+      const pairs: [unknown, unknown][] = [
+        [messages.form_step_next, messages.form_step_next_short],
+        [messages.form_step_back_to, messages.form_step_back],
+      ];
+      for (const [label, word] of pairs) {
+        expect(String(label).slice(0, String(word).length)).toBe(String(word));
+      }
+    },
+  );
+});
