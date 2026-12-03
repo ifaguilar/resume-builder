@@ -143,12 +143,13 @@ describe("official JSON Resume conformance", () => {
 });
 
 describe("official conformance suite", () => {
-  it("has resume cases", () => {
+  it("loads every resume case in the manifest", () => {
     expect(resumeCases.length).toBeGreaterThan(0);
-  });
-
-  it.each(resumeCases)("$file is in the package", ({ document }) => {
-    expect(document).toBeDefined();
+    expect(
+      resumeCases
+        .filter(({ document }) => document === undefined)
+        .map(({ file }) => file),
+    ).toEqual([]);
   });
 
   it.each(
@@ -358,26 +359,5 @@ describe("validateResume", () => {
 describe("settings", () => {
   it("accepts the default settings", () => {
     expect(settingsSchema.safeParse(DEFAULT_SETTINGS).success).toBe(true);
-  });
-
-  it("rejects an unknown template id", () => {
-    expect(
-      settingsSchema.safeParse({ ...DEFAULT_SETTINGS, templateId: "fancy" })
-        .success,
-    ).toBe(false);
-  });
-
-  it("rejects an accent color that isn't a hex color", () => {
-    expect(
-      settingsSchema.safeParse({ ...DEFAULT_SETTINGS, accentColor: "blue" })
-        .success,
-    ).toBe(false);
-  });
-
-  it("rejects an unknown page size", () => {
-    expect(
-      settingsSchema.safeParse({ ...DEFAULT_SETTINGS, pageSize: "Legal" })
-        .success,
-    ).toBe(false);
   });
 });

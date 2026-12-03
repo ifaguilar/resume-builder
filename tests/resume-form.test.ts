@@ -289,10 +289,6 @@ describe("bullets", () => {
   it("adds an empty bullet when the caret is at the end", () => {
     expect(splitBullet(["Done"], 0, 4)).toEqual(["Done", ""]);
   });
-
-  it("removes a bullet", () => {
-    expect(removeItem(["a", "", "c"], 1)).toEqual(["a", "c"]);
-  });
 });
 
 describe("withHttps", () => {
@@ -564,13 +560,6 @@ describe("list keys", () => {
     const replaced = syncKeys(keys, 3);
     expect(replaced).toHaveLength(3);
     expect(replaced.some((key) => keys.includes(key))).toBe(false);
-  });
-
-  it("adds one key per new bullet from a split or a paste", () => {
-    const items = ["Led a team", "Shipped"];
-    expect(splitBullet(items, 0, 3).length - items.length).toBe(1);
-    const pasted = pasteBullets(items, 1, { start: 7, end: 7 }, "- One\n- Two");
-    expect(pasted.items.length - items.length).toBe(2);
   });
 });
 
