@@ -8,7 +8,6 @@ import type { Replacement } from "#/features/editor/components/editor-page";
 import { EditorPanes } from "#/features/editor/components/editor-panes";
 import type { EditorView } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
-import { ExportPdfButton } from "#/features/export/components/export-pdf-button";
 import { useExportPdf } from "#/features/export/use-export-pdf";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
 import { usePreviewResume } from "#/features/pdf-preview/use-preview-resume";
@@ -86,18 +85,15 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
             resume={previewResume}
             settings={settings}
             actions={
-              <>
-                <Button
-                  variant={customize ? "secondary" : "ghost"}
-                  size="sm"
-                  aria-pressed={customize}
-                  onClick={() => show(customize ? "edit" : "customize")}
-                >
-                  <PaletteIcon data-icon="inline-start" />
-                  {m.editor_customize_button()}
-                </Button>
-                <ExportPdfButton pdf={pdf} />
-              </>
+              <Button
+                variant={customize ? "secondary" : "ghost"}
+                size="sm"
+                aria-pressed={customize}
+                onClick={() => show(customize ? "edit" : "customize")}
+              >
+                <PaletteIcon data-icon="inline-start" />
+                {m.editor_customize_button()}
+              </Button>
             }
           />
         </div>

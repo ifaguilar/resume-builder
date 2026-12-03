@@ -23,6 +23,8 @@ import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
 import { AnnounceContext } from "#/shared/components/announce-context";
 import { DestructiveAction } from "#/shared/components/destructive-action";
+import { NoticeDialog } from "#/shared/components/notice-dialog";
+import { StatusIcon } from "#/shared/components/status-icon";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -89,8 +91,11 @@ export function FileMenu({
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-          <FileIcon data-icon="inline-start" />
+        <DropdownMenuTrigger
+          render={<Button variant="outline" size="sm" />}
+          aria-busy={pdf.status === "busy"}
+        >
+          <StatusIcon status={pdf.status} icon={<FileIcon />} />
           {m.editor_file_menu()}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
@@ -122,6 +127,7 @@ export function FileMenu({
         </DropdownMenuContent>
       </DropdownMenu>
       <ImportJsonDialogs jsonImport={jsonImport} onExportFirst={exportJson} />
+      <NoticeDialog notice={pdf.notice} onClose={pdf.clearNotice} />
       <AlertDialog open={confirmingBlank} onOpenChange={setConfirmingBlank}>
         <AlertDialogContent>
           <AlertDialogHeader>
