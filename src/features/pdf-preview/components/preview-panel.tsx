@@ -36,10 +36,12 @@ export function PreviewPanel({
   resume,
   settings,
   actions,
+  drawerOpen = false,
 }: {
   resume: Resume;
   settings: Settings;
   actions: ReactNode;
+  drawerOpen?: boolean;
 }) {
   const [status, setStatus] = useState(NO_PAGES);
   const [zoom, setZoom] = useState<Zoom>(FIT_ZOOM);
@@ -54,10 +56,14 @@ export function PreviewPanel({
             zoom={zoom}
             fallback={<PreviewSkeleton />}
             onStatusChange={setStatus}
+            drawerOpen={drawerOpen}
           />
         </Suspense>
       </ClientOnly>
-      <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto">
+      <div
+        hidden={drawerOpen}
+        className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto"
+      >
         {status.stale ? <PreviewError /> : null}
         <PreviewBar
           current={status.current}

@@ -18,6 +18,7 @@ export function PhoneLayout({
   saveStatus,
   edit,
   preview,
+  drawer,
 }: {
   view: EditorView;
   onShow: (view: EditorView) => void;
@@ -25,6 +26,7 @@ export function PhoneLayout({
   saveStatus: SaveStatus;
   edit: ReactNode;
   preview: ReactNode;
+  drawer: ReactNode;
 }) {
   return (
     <Tabs
@@ -47,6 +49,7 @@ export function PhoneLayout({
       <TabsContent value="preview" keepMounted className="min-h-0">
         {preview}
       </TabsContent>
+      {drawer}
     </Tabs>
   );
 }

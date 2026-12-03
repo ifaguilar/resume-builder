@@ -1,8 +1,9 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 
+import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
 import type { Replacement } from "#/features/editor/components/editor-page";
@@ -46,6 +47,7 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
   const navigate = editorRoute.useNavigate();
   const customize = view === "customize";
   const desktop = useMediaQuery(DESKTOP_QUERY);
+  const customizeButtonRef = useRef<HTMLButtonElement>(null);
 
   function show(next: EditorView) {
     void navigate({
@@ -68,6 +70,13 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
   const formPanel = (
     <FormPanel form={form} settings={settings} onSettingsChange={setSettings} />
   );
+  const designPanel = (
+    <DesignPanel
+      form={form}
+      settings={settings}
+      onSettingsChange={setSettings}
+    />
+  );
 
   if (!desktop) {
     return (
@@ -81,8 +90,10 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
           <PreviewPanel
             resume={previewResume}
             settings={settings}
+            drawerOpen={customize}
             actions={
               <Button
+                ref={customizeButtonRef}
                 variant="ghost"
                 size="sm"
                 onClick={() => show("customize")}
@@ -92,6 +103,15 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
               </Button>
             }
           />
+        }
+        drawer={
+          <CustomizeDrawer
+            open={customize}
+            onClose={() => show("preview")}
+            returnFocus={customizeButtonRef}
+          >
+            {designPanel}
+          </CustomizeDrawer>
         }
       />
     );
@@ -106,13 +126,7 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
             customize={customize}
             onBack={() => show("edit")}
             edit={formPanel}
-            design={
-              <DesignPanel
-                form={form}
-                settings={settings}
-                onSettingsChange={setSettings}
-              />
-            }
+            design={designPanel}
           />
         </div>
         <div className="min-w-0 flex-1">
