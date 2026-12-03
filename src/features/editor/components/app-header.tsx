@@ -8,7 +8,7 @@ import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { SettingsMenu } from "#/features/settings/components/settings-menu";
 import type { Draft } from "#/features/storage/draft-format";
-import { Logomark } from "#/shared/components/logomark";
+import { LOGOMARK_URL } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 export function AppHeader({
@@ -33,12 +33,12 @@ export function AppHeader({
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
         {compact ? (
           <>
-            <Logomark className="size-8" />
+            <img src={LOGOMARK_URL} alt="" className="size-8 shrink-0" />
             <h1 className="sr-only">{APP_NAME}</h1>
           </>
         ) : (
           <h1 className="flex shrink-0 items-center gap-2 text-lg leading-none font-semibold tracking-tight">
-            <Logomark className="size-8" />
+            <img src={LOGOMARK_URL} alt="" className="size-8 shrink-0" />
             {APP_NAME}
           </h1>
         )}
