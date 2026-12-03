@@ -337,5 +337,14 @@
   "form_date_choose_year": "Choisir l’année, {year}",
   "form_date_previous_years": "Années précédentes",
   "form_date_next_years": "Années suivantes",
-  "form_date_back_to_months": "Revenir aux mois"
+  "form_date_back_to_months": "Revenir aux mois",
+
+  "app_errors_error_title": "L’éditeur a rencontré une erreur",
+  "app_errors_error_text": "Votre CV est enregistré dans ce navigateur. Rechargez pour reprendre là où vous en étiez.",
+  "app_errors_error_text_no_draft": "Rien n’était encore enregistré, donc rien n’est perdu. Rechargez pour recommencer.",
+  "app_errors_reload": "Recharger",
+  "app_errors_download": "Télécharger une copie (JSON)",
+  "app_errors_not_found_title": "Il n’y a pas de page ici",
+  "app_errors_not_found_text": "Cette adresse ne correspond à aucune page.",
+  "app_errors_open_editor": "Ouvrir l’éditeur"
 }

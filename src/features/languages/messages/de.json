@@ -337,5 +337,14 @@
   "form_date_choose_year": "Jahr wählen, {year}",
   "form_date_previous_years": "Vorherige Jahre",
   "form_date_next_years": "Nächste Jahre",
-  "form_date_back_to_months": "Zurück zu den Monaten"
+  "form_date_back_to_months": "Zurück zu den Monaten",
+
+  "app_errors_error_title": "Im Editor ist ein Fehler aufgetreten",
+  "app_errors_error_text": "Ihr Lebenslauf ist in diesem Browser gespeichert. Laden Sie neu, um dort weiterzumachen, wo Sie aufgehört haben.",
+  "app_errors_error_text_no_draft": "Es war noch nichts gespeichert, also geht nichts verloren. Laden Sie neu, um neu zu beginnen.",
+  "app_errors_reload": "Neu laden",
+  "app_errors_download": "Kopie herunterladen (JSON)",
+  "app_errors_not_found_title": "Hier gibt es keine Seite",
+  "app_errors_not_found_text": "Diese Adresse führt zu keiner Seite.",
+  "app_errors_open_editor": "Editor öffnen"
 }
