@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
 import { DRAFT_SAVE_DEBOUNCE_MS } from "#/features/editor/constants";
-import { createDebouncedSave } from "#/features/editor/debounced-save";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { storage } from "#/features/storage/storage";
 import type { SaveResult } from "#/features/storage/storage";
+import { createDebouncedSave } from "#/shared/lib/debounced-save";
 
 export type SaveStatus = "idle" | "saving" | SaveResult;
 

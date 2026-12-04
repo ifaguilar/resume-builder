@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createDebouncedSave } from "#/features/editor/debounced-save";
+import { createDebouncedSave } from "#/shared/lib/debounced-save";
 
 const DELAY_MS = 500;
 
