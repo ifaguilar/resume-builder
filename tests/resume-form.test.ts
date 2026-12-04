@@ -9,6 +9,15 @@ import { ENTRY_TITLE_SEPARATOR } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import { entryYears } from "#/features/resume-form/entry-years";
 import {
+  BASICS_LAYOUT,
+  CAREER_BREAK_LAYOUT,
+  EDITED_CAREER_BREAK_FIELDS,
+  EDITED_FIELDS,
+  LOCATION_LAYOUT,
+  PROFILE_LAYOUT,
+  WORK_LAYOUT,
+} from "#/features/resume-form/field-layouts";
+import {
   filledBulletIndexes,
   pasteBullets,
   splitBullet,
@@ -41,18 +50,23 @@ import {
   syncKeys,
 } from "#/features/resume-form/list-keys";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
-import {
-  entryWarningCount,
-  stepStatuses,
-} from "#/features/resume-form/step-status";
+import { stepStatuses } from "#/features/resume-form/step-status";
 import { shownSteps } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
+import {
+  indexWarnings,
+  isWarningIndex,
+} from "#/features/resume-form/warning-index";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
 import {
   CAREER_BREAK_TYPE,
   WARNING_MESSAGES,
 } from "#/features/resume/constants";
+import {
+  fieldNamePattern,
+  fieldPattern,
+} from "#/features/resume/field-pattern";
 import { formatLocation } from "#/features/resume/format-location";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
@@ -67,6 +81,10 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
 
 function warningAt(path: (string | number)[]) {
   return { path, message: "" };
+}
+
+function statusesOf(resume: Resume, warnings: ReturnType<typeof warningAt>[]) {
+  return stepStatuses(resume, indexWarnings(warnings, resume));
 }
 
 describe("toFieldName", () => {
@@ -99,7 +117,7 @@ describe("resumeWarningsValidator", () => {
       "basics.email": [{ message: WARNING_MESSAGES.email() }],
       "work[1].startDate": [{ message: WARNING_MESSAGES.date() }],
     });
-    expect(result?.form).toEqual([
+    expect(result?.form.warnings).toEqual([
       { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
       { path: ["work", 1, "startDate"], message: WARNING_MESSAGES.date() },
     ]);
@@ -181,23 +199,60 @@ describe("warning paths", () => {
   });
 
   it.each([
-    ["position", false],
-    ["name", false],
-    ["type", false],
-    ["location", false],
-    ["startDate", true],
-    ["endDate", true],
-    ["summary", true],
-    ["highlights", true],
-  ] as const)("a career break's %s has an input: %s", (key, expected) => {
-    const resume: Resume = {
-      work: [
-        { name: "Acme", position: "Engineer" },
-        { type: CAREER_BREAK_TYPE },
-      ],
-    };
-    expect(hasInput(warningAt(["work", 1, key]), resume)).toBe(expected);
-    expect(hasInput(warningAt(["work", 0, key]), resume)).toBe(true);
+    ["position", false, true],
+    ["name", false, true],
+    ["type", false, true],
+    ["location", false, true],
+    ["startDate", true, true],
+    ["endDate", true, true],
+    ["summary", true, false],
+    ["highlights", true, true],
+  ] as const)(
+    "a career break's %s has an input: %s (a job's: %s)",
+    (key, breakExpected, jobExpected) => {
+      const resume: Resume = {
+        work: [
+          { name: "Acme", position: "Engineer" },
+          { type: CAREER_BREAK_TYPE },
+        ],
+      };
+      expect(hasInput(warningAt(["work", 1, key]), resume)).toBe(breakExpected);
+      expect(hasInput(warningAt(["work", 0, key]), resume)).toBe(jobExpected);
+    },
+  );
+});
+
+function layoutNames(layout: readonly { names: readonly string[] }[]) {
+  return layout.flatMap((row) => row.names);
+}
+
+describe("field layouts", () => {
+  it.each([
+    [["basics", "email"], "basics.email"],
+    [["basics", "profiles", 3, "url"], "basics.profiles[].url"],
+    [["work", 12, "highlights", 2], "work[].highlights[]"],
+    [[], ""],
+  ] as const)("turns %j into the pattern %s", (path, pattern) => {
+    expect(fieldPattern([...path])).toBe(pattern);
+    expect(fieldNamePattern(toFieldName([...path]))).toBe(pattern);
+  });
+
+  it.each([
+    ["basics.", BASICS_LAYOUT],
+    ["basics.location.", LOCATION_LAYOUT],
+    ["basics.profiles[].", PROFILE_LAYOUT],
+    ["work[].", WORK_LAYOUT],
+  ] as const)("lists every %s field as edited", (prefix, layout) => {
+    for (const name of layoutNames(layout)) {
+      expect(EDITED_FIELDS.has(prefix + name)).toBe(true);
+    }
+  });
+
+  it("lists only the career break's own fields for a break", () => {
+    expect([...EDITED_CAREER_BREAK_FIELDS]).toEqual(
+      layoutNames(CAREER_BREAK_LAYOUT).map((name) => "work[]." + name),
+    );
+    expect(EDITED_CAREER_BREAK_FIELDS.has("work[].position")).toBe(false);
   });
 });
 
@@ -607,24 +662,24 @@ describe("form_warning_count", () => {
 
 describe("stepStatuses", () => {
   it("marks nothing complete on an empty resume", () => {
-    const statuses = stepStatuses({}, []);
+    const statuses = statusesOf({}, []);
     expect(Object.values(statuses)).toEqual(
       Array.from({ length: 9 }, () => ({ warnings: 0, complete: false })),
     );
   });
 
   it("splits the summary from the personal details", () => {
-    const summaryOnly = stepStatuses({ basics: { summary: "Engineer." } }, []);
+    const summaryOnly = statusesOf({ basics: { summary: "Engineer." } }, []);
     expect(summaryOnly.summary.complete).toBe(true);
     expect(summaryOnly.personal.complete).toBe(false);
 
-    const nameOnly = stepStatuses({ basics: { name: "Ana Torres" } }, []);
+    const nameOnly = statusesOf({ basics: { name: "Ana Torres" } }, []);
     expect(nameOnly.personal.complete).toBe(true);
     expect(nameOnly.summary.complete).toBe(false);
   });
 
   it("counts warnings per step and leaves a step with one incomplete", () => {
-    const statuses = stepStatuses(
+    const statuses = statusesOf(
       { basics: { name: "Ana Torres", summary: "Engineer." }, work: [{}] },
       [
         warningAt(["basics", "email"]),
@@ -638,7 +693,7 @@ describe("stepStatuses", () => {
   });
 
   it("counts warnings for data without a step under personal details", () => {
-    const statuses = stepStatuses({ basics: { name: "Ana Torres" } }, [
+    const statuses = statusesOf({ basics: { name: "Ana Torres" } }, [
       warningAt(["volunteer", 0, "startDate"]),
       warningAt(["meta"]),
     ]);
@@ -648,7 +703,7 @@ describe("stepStatuses", () => {
   it("marks a filled step without warnings complete", () => {
     const resume = fixtures["/tests/fixtures/senior.json"];
     expect(resume).toBeDefined();
-    const statuses = stepStatuses(resume ?? {}, []);
+    const statuses = statusesOf(resume ?? {}, []);
     expect(statuses.work.complete).toBe(true);
     expect(statuses.education.complete).toBe(true);
     expect(statuses.certificates.complete).toBe(true);
@@ -716,17 +771,50 @@ describe("entryYears", () => {
   });
 });
 
-describe("entryWarningCount", () => {
+describe("warning index", () => {
   it("counts the warnings inside one entry", () => {
-    const warnings = [
-      warningAt(["work", 0, "startDate"]),
-      warningAt(["work", 1, "endDate"]),
-      warningAt(["work", 1, "url"]),
-      warningAt(["education", 1, "endDate"]),
-      warningAt(["work"]),
-    ];
-    expect(entryWarningCount(warnings, "work", 1)).toBe(2);
-    expect(entryWarningCount(warnings, "work", 0)).toBe(1);
-    expect(entryWarningCount(warnings, "projects", 0)).toBe(0);
+    const { byStep } = indexWarnings(
+      [
+        warningAt(["work", 0, "startDate"]),
+        warningAt(["work", 1, "endDate"]),
+        warningAt(["work", 1, "url"]),
+        warningAt(["education", 1, "endDate"]),
+        warningAt(["work"]),
+      ],
+      {},
+    );
+    expect(byStep.work.byEntry[1]).toBe(2);
+    expect(byStep.work.byEntry[0]).toBe(1);
+    expect(byStep.work.count).toBe(4);
+    expect(byStep.projects.byEntry[0]).toBeUndefined();
+  });
+
+  it("lists under the section only the warnings no field shows", () => {
+    const resume: Resume = {
+      work: [{ type: CAREER_BREAK_TYPE, position: "Engineer" }],
+    };
+    const volunteer = warningAt(["volunteer", 0, "startDate"]);
+    const position = warningAt(["work", 0, "position"]);
+    const startDate = warningAt(["work", 0, "startDate"]);
+    const { byStep } = indexWarnings([volunteer, position, startDate], resume);
+
+    expect(byStep.personal).toEqual({
+      count: 1,
+      section: [volunteer],
+      byEntry: { 0: 1 },
+    });
+    expect(byStep.work.section).toEqual([position]);
+    expect(byStep.work.byEntry[0]).toBe(2);
+    expect(byStep.work.count).toBe(2);
+  });
+
+  it("is the validator's form error, without a fields key", () => {
+    const result = resumeWarningsValidator({
+      value: { basics: { email: "not-an-email" } },
+    });
+    expect(isWarningIndex(result?.form)).toBe(true);
+    expect(result?.form).not.toHaveProperty("fields");
+    expect(result?.form.byStep.personal.count).toBe(1);
+    expect(result?.form.byStep.personal.section).toEqual([]);
   });
 });

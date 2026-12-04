@@ -1,51 +1,56 @@
 import { useId } from "react";
 
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { textValue } from "#/features/resume/stored-value";
 import { withHttps } from "#/features/resume/with-https";
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "#/shared/components/ui/field";
 import { Input } from "#/shared/components/ui/input";
+import { Textarea } from "#/shared/components/ui/textarea";
 
 type TextFieldProps = {
   label: string;
   description?: string;
   placeholder?: string;
-  type?: "text" | "email" | "tel" | "url";
-  autoComplete?: string;
-};
+} & (
+  | {
+      multiline?: false;
+      type?: "text" | "email" | "tel" | "url";
+      autoComplete?: string;
+    }
+  | { multiline: true; type?: never; autoComplete?: never }
+);
 
 export function TextField({
   label,
   description,
   placeholder,
+  multiline = false,
   type = "text",
   autoComplete,
 }: TextFieldProps) {
-  const field = useFieldContext<string | undefined>();
+  const field = useFieldContext<unknown>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
   const id = useId();
+  const Control = multiline ? Textarea : Input;
 
   return (
-    <Field
-      data-invalid={isInvalid || undefined}
-      className="gap-1.5 data-[invalid=true]:text-warning"
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      description={description}
+      warnings={warnings}
+      isInvalid={isInvalid}
     >
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Input
+      <Control
         id={id}
         name={field.name}
-        type={type}
+        type={multiline ? undefined : type}
+        autoComplete={autoComplete}
         value={textValue(field.state.value)}
         placeholder={placeholder}
-        autoComplete={autoComplete}
         aria-invalid={isInvalid || undefined}
         className="border-foreground/15 bg-background shadow-xs hover:bg-background aria-invalid:border-warning aria-invalid:ring-warning/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
         onChange={(event) =>
@@ -57,8 +62,6 @@ export function TextField({
           focusProps.onBlur();
         }}
       />
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
-      <FieldWarnings warnings={warnings} />
-    </Field>
+    </FieldShell>
   );
 }
