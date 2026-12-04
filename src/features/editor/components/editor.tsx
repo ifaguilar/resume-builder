@@ -7,11 +7,11 @@ import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
 import { EditorPanes } from "#/features/editor/components/editor-panes";
+import { FileMenu } from "#/features/editor/components/file-menu";
 import { PhoneLayout } from "#/features/editor/components/phone-layout";
 import { DESKTOP_QUERY } from "#/features/editor/constants";
 import type { EditorView, Replacement } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
-import { useExportPdf } from "#/features/export/use-export-pdf";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
 import { usePreviewResume } from "#/features/pdf-preview/use-preview-resume";
 import { FormPanel } from "#/features/resume-form/components/form-panel";
@@ -40,7 +40,6 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
   );
   const autosave = useDraftAutosave(form, settings);
   const previewResume = usePreviewResume(form);
-  const pdf = useExportPdf(form, settings);
   const { view } = editorRoute.useSearch();
   const navigate = editorRoute.useNavigate();
   const customize = view === "customize";
@@ -65,11 +64,10 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
 
   const header = (
     <AppHeader
-      form={form}
-      settings={settings}
-      pdf={pdf}
       saveStatus={autosave.status}
-      onReplace={replace}
+      fileMenu={
+        <FileMenu form={form} settings={settings} onReplace={replace} />
+      }
     />
   );
   const formPanel = (
