@@ -9,10 +9,13 @@ import {
 import { useState } from "react";
 
 import { blankDraft } from "#/features/editor/blank-draft";
-import { DEFAULT_EDITOR_VIEW } from "#/features/editor/constants";
+import {
+  DEFAULT_EDITOR_VIEW,
+  WIDE_BAR_QUERY,
+} from "#/features/editor/constants";
 import type { Replacement } from "#/features/editor/constants";
 import { useExportJson } from "#/features/export/use-export-json";
-import type { PdfExport } from "#/features/export/use-export-pdf";
+import { useExportPdf } from "#/features/export/use-export-pdf";
 import { ImportJsonDialogs } from "#/features/import/components/import-json-dialogs";
 import { useImportJson } from "#/features/import/use-import-json";
 import { hasResumeContent } from "#/features/resume-form/has-content";
@@ -43,22 +46,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "#/shared/components/ui/dropdown-menu";
+import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/");
 
 export function FileMenu({
   form,
   settings,
-  pdf,
   onReplace,
-  compact = false,
 }: {
   form: ResumeForm;
   settings: Settings;
-  pdf: PdfExport;
   onReplace: (draft: Draft, replacement: Replacement) => void;
-  compact?: boolean;
 }) {
+  const compact = !useMediaQuery(WIDE_BAR_QUERY);
+  const pdf = useExportPdf(form, settings);
   const navigate = editorRoute.useNavigate();
   const jsonImport = useImportJson({
     form,

@@ -3,6 +3,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import { useEffect, useId, useRef } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
+import { withSectionTitle } from "#/features/design/section-settings";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
@@ -13,6 +14,7 @@ import { ProjectsSection } from "#/features/resume-form/components/projects-sect
 import { RemoveSectionButton } from "#/features/resume-form/components/remove-section-button";
 import { SkillsSection } from "#/features/resume-form/components/skills-section";
 import { StepHeading } from "#/features/resume-form/components/step-heading";
+import type { SectionRename } from "#/features/resume-form/components/step-heading";
 import { StepNav } from "#/features/resume-form/components/step-nav";
 import { SummarySection } from "#/features/resume-form/components/summary-section";
 import { useStepStatuses } from "#/features/resume-form/components/use-step-statuses";
@@ -27,6 +29,7 @@ import {
   FORM_STEPS,
   isOptionalStep,
   shownSteps,
+  stepCvSection,
 } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
@@ -119,6 +122,24 @@ export function FormPanel({
     select(ADD_SECTION_STEP);
   }
 
+  function renameFor(formStep: StepId): SectionRename | undefined {
+    const section = stepCvSection(formStep);
+    if (section === undefined) {
+      return undefined;
+    }
+    const defaultTitle = defaultTitles[section];
+    return {
+      title:
+        settings.sections.find(({ id }) => id === section)?.title ??
+        defaultTitle,
+      defaultTitle,
+      onRename: (text) =>
+        onSettingsChange((current) =>
+          withSectionTitle(current, section, text, defaultTitle),
+        ),
+    };
+  }
+
   return (
     <div
       ref={panelRef}
@@ -138,9 +159,7 @@ export function FormPanel({
                 <StepHeading
                   step={formStep}
                   headingId={headingId}
-                  settings={settings}
-                  defaultTitles={defaultTitles}
-                  onSettingsChange={onSettingsChange}
+                  rename={renameFor(formStep)}
                 />
                 {formStep === ADD_SECTION_STEP ? (
                   <AddSectionPage

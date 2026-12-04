@@ -1,29 +1,19 @@
-import { FileMenu } from "#/features/editor/components/file-menu";
+import type { ReactNode } from "react";
+
 import { SaveStatusIndicator } from "#/features/editor/components/save-status";
 import { WIDE_BAR_QUERY } from "#/features/editor/constants";
-import type { Replacement } from "#/features/editor/constants";
 import type { SaveStatus } from "#/features/editor/use-draft-autosave";
-import type { PdfExport } from "#/features/export/use-export-pdf";
-import type { ResumeForm } from "#/features/resume-form/use-resume-form";
-import type { Settings } from "#/features/resume/settings-schema";
 import { SettingsMenu } from "#/features/settings/components/settings-menu";
-import type { Draft } from "#/features/storage/draft-format";
 import { BrandLockup } from "#/shared/components/brand-lockup";
 import { APP_NAME, LOGOMARK_URL } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 export function AppHeader({
-  form,
-  settings,
-  pdf,
   saveStatus,
-  onReplace,
+  fileMenu,
 }: {
-  form: ResumeForm;
-  settings: Settings;
-  pdf: PdfExport;
   saveStatus: SaveStatus;
-  onReplace: (draft: Draft, replacement: Replacement) => void;
+  fileMenu: ReactNode;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
 
@@ -43,13 +33,7 @@ export function AppHeader({
         <SaveStatusIndicator status={saveStatus} compact={compact} />
       </div>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-        <FileMenu
-          form={form}
-          settings={settings}
-          pdf={pdf}
-          onReplace={onReplace}
-          compact={compact}
-        />
+        {fileMenu}
         <SettingsMenu compact={compact} />
       </div>
     </header>
