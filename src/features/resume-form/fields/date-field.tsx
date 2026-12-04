@@ -7,8 +7,9 @@ import {
 } from "lucide-react";
 import { PresenceContext } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { ComponentProps, KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 
 import {
   MAX_PICKER_YEAR,
@@ -87,20 +88,14 @@ export function DateField({
   const [today, setToday] = useState<Temporal.PlainDate>();
   const monthButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const yearButtons = useRef(new Map<number, HTMLButtonElement | null>());
-  const pendingFocus = useRef<View | null>(null);
 
-  useEffect(() => {
-    const target = pendingFocus.current;
-    if (!target) {
-      return;
-    }
-    pendingFocus.current = null;
-    if (target === "months") {
-      monthButtons.current[activeMonth - 1]?.focus();
-    } else {
-      yearButtons.current.get(activeYear)?.focus();
-    }
-  });
+  function focusMonth(month: number) {
+    monthButtons.current[month - 1]?.focus();
+  }
+
+  function focusYear(year: number) {
+    yearButtons.current.get(year)?.focus();
+  }
 
   const isEnd = kind === "end";
   const minYear = today
@@ -153,9 +148,11 @@ export function DateField({
       return;
     }
     event.preventDefault();
-    setShownYear(next.year);
-    setActiveMonth(next.month);
-    pendingFocus.current = "months";
+    flushSync(() => {
+      setShownYear(next.year);
+      setActiveMonth(next.month);
+    });
+    focusMonth(next.month);
   }
 
   function handleYearKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -168,25 +165,28 @@ export function DateField({
       return;
     }
     event.preventDefault();
-    setActiveYear(next);
-    pendingFocus.current = "years";
+    flushSync(() => setActiveYear(next));
+    focusYear(next);
   }
 
   function showYears() {
-    setActiveYear(shownYear);
-    setView("years");
-    setViewSwitched(true);
-    pendingFocus.current = "years";
+    flushSync(() => {
+      setActiveYear(shownYear);
+      setView("years");
+      setViewSwitched(true);
+    });
+    focusYear(shownYear);
   }
 
   function showMonths(year: number) {
-    setShownYear(year);
-    if (today) {
-      setActiveMonth(initialFocusMonth(date, year, today));
-    }
-    setView("months");
-    setViewSwitched(true);
-    pendingFocus.current = "months";
+    const month = today ? initialFocusMonth(date, year, today) : activeMonth;
+    flushSync(() => {
+      setShownYear(year);
+      setActiveMonth(month);
+      setView("months");
+      setViewSwitched(true);
+    });
+    focusMonth(month);
   }
 
   function turnYearPage(direction: -1 | 1) {

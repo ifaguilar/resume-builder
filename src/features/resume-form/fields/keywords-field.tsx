@@ -1,8 +1,9 @@
 import { cn } from "cn";
 import { Trash2Icon } from "lucide-react";
 import * as motion from "motion/react-m";
-import { use, useEffect, useRef, useState } from "react";
+import { use, useRef, useState } from "react";
 import type { KeyboardEvent, Ref } from "react";
+import { flushSync } from "react-dom";
 
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
 import { RemoveButton } from "#/features/resume-form/components/remove-button";
@@ -86,18 +87,12 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
   const [draft, setDraft] = useState("");
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const addInput = useRef<HTMLInputElement>(null);
-  const pendingFocus = useRef<number | null>(null);
 
-  useEffect(() => {
-    const index = pendingFocus.current;
-    if (index === null) {
-      return;
-    }
-    pendingFocus.current = null;
-    const target =
-      index < items.length ? inputs.current[index] : addInput.current;
+  function focusKeyword(index: number) {
+    const count = field.state.value?.length ?? 0;
+    const target = index < count ? inputs.current[index] : addInput.current;
     target?.focus();
-  });
+  }
 
   function add(candidates: string[]) {
     const existing = findExisting(items, candidates);
@@ -138,24 +133,29 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
     if (count === 0 && text.trim() !== "") {
       announce(m.form_keyword_exists({ keyword: text.trim() }));
     }
-    field.handleChange(next.length > 0 ? next : undefined);
     if (count === 1) {
+      field.handleChange(next);
       return;
     }
+    flushSync(() => {
+      field.handleChange(next.length > 0 ? next : undefined);
+      keys.remove(index);
+      if (count > 1) {
+        keys.insert(index, count);
+      }
+    });
     if (refocus) {
-      pendingFocus.current = count > 1 ? index + count - 1 : index;
-    }
-    keys.remove(index);
-    if (count > 1) {
-      keys.insert(index, count);
+      focusKeyword(count > 1 ? index + count - 1 : index);
     }
   }
 
   function remove(index: number) {
     const next = removeItem(items, index);
-    pendingFocus.current = index;
-    field.handleChange(next.length > 0 ? next : undefined);
-    keys.remove(index);
+    flushSync(() => {
+      field.handleChange(next.length > 0 ? next : undefined);
+      keys.remove(index);
+    });
+    focusKeyword(index);
   }
 
   function move(from: number, to: number) {
