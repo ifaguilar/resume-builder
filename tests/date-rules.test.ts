@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { WARNING_MESSAGES } from "#/features/resume/constants";
 import {
+  dateYearBounds,
+  isFutureDate,
+  PAST_ONLY_DATE_FIELDS,
+} from "#/features/resume/date-rules";
+import {
   compareDates,
   isRealCalendarDate,
   parsePartialDate,
@@ -251,5 +256,29 @@ describe("malformed input", () => {
           warning.message === WARNING_MESSAGES.dateTooFar(),
       ),
     ).toEqual([]);
+  });
+});
+
+describe("date picker rules", () => {
+  it("lists the past-only date fields", () => {
+    expect([...PAST_ONLY_DATE_FIELDS].toSorted()).toEqual([
+      "certificates[].date",
+      "education[].startDate",
+      "projects[].endDate",
+      "projects[].startDate",
+      "work[].endDate",
+      "work[].startDate",
+    ]);
+    expect(PAST_ONLY_DATE_FIELDS.has("education[].endDate")).toBe(false);
+  });
+
+  it("bounds the years around today", () => {
+    expect(dateYearBounds(TODAY)).toEqual({ min: 1926, max: 2126 });
+  });
+
+  it("finds months after this one", () => {
+    expect(isFutureDate({ year: 2026, month: 12 }, TODAY)).toBe(true);
+    expect(isFutureDate({ year: 2026, month: 11 }, TODAY)).toBe(false);
+    expect(isFutureDate({ year: 2027 }, TODAY)).toBe(true);
   });
 });

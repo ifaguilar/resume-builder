@@ -31,7 +31,12 @@ import {
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
-import { DATE_RANGE_YEARS } from "#/features/resume/constants";
+import {
+  dateYearBounds,
+  isFutureDate,
+  PAST_ONLY_DATE_FIELDS,
+} from "#/features/resume/date-rules";
+import { fieldNamePattern } from "#/features/resume/field-pattern";
 import { parsePartialDate } from "#/features/resume/partial-date";
 import { textValue } from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
@@ -53,19 +58,13 @@ type DateFieldProps = {
   label: string;
   kind: "start" | "end" | "single";
   description?: string;
-  allowFuture?: boolean;
 };
 
 function currentYear(): number {
   return Temporal.Now.plainDateISO().year;
 }
 
-export function DateField({
-  label,
-  kind,
-  description,
-  allowFuture = false,
-}: DateFieldProps) {
+export function DateField({ label, kind, description }: DateFieldProps) {
   const field = useFieldContext<string | undefined>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field, {
     hideWhileFocused: false,
@@ -93,12 +92,13 @@ export function DateField({
   }
 
   const isEnd = kind === "end";
+  const pastOnly = PAST_ONLY_DATE_FIELDS.has(fieldNamePattern(field.name));
   const minYear = today
-    ? Math.min(today.year - DATE_RANGE_YEARS, date?.year ?? today.year)
+    ? Math.min(dateYearBounds(today).min, date?.year ?? today.year)
     : MIN_PICKER_YEAR;
   const maxYear = today
     ? Math.max(
-        allowFuture ? today.year + DATE_RANGE_YEARS : today.year,
+        pastOnly ? today.year : dateYearBounds(today).max,
         date?.year ?? today.year,
       )
     : MAX_PICKER_YEAR;
@@ -111,12 +111,10 @@ export function DateField({
   );
 
   function isFutureMonth(month: number): boolean {
-    if (allowFuture || !today) {
-      return false;
-    }
     return (
-      shownYear > today.year ||
-      (shownYear === today.year && month > today.month)
+      pastOnly &&
+      today !== undefined &&
+      isFutureDate({ year: shownYear, month }, today)
     );
   }
 

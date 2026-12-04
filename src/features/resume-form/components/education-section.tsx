@@ -47,11 +47,7 @@ const EDUCATION_FIELDS = {
     />
   ),
   endDate: () => (
-    <DateField
-      label={m.form_graduation_date_label()}
-      kind="single"
-      allowFuture
-    />
+    <DateField label={m.form_graduation_date_label()} kind="single" />
   ),
 } satisfies FieldRenderers<
   LayoutName<typeof EDUCATION_LAYOUT>,
