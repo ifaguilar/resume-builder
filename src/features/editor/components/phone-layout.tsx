@@ -10,6 +10,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "#/shared/components/ui/tabs";
+import type { ValueStore } from "#/shared/lib/value-store";
 
 export function PhoneLayout({
   view,
@@ -23,7 +24,7 @@ export function PhoneLayout({
   view: EditorView;
   onShow: (view: EditorView) => void;
   header: ReactNode;
-  saveStatus: SaveStatus;
+  saveStatus: ValueStore<SaveStatus>;
   edit: ReactNode;
   preview: ReactNode;
   drawer: ReactNode;
@@ -49,7 +50,7 @@ export function PhoneLayout({
         </TabsList>
       </div>
       <div className="sm:hidden">
-        <SaveFailedStrip status={saveStatus} />
+        <SaveFailedStrip store={saveStatus} />
       </div>
       <TabsContent value="edit" keepMounted className="min-h-0">
         {edit}

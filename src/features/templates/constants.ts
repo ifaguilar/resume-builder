@@ -1,5 +1,7 @@
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 
+export const PDF_WORKER_FAILED = "The PDF worker failed";
+
 const BODY_SIZE_PT = 10;
 const TEXT_XS_REM = 0.75;
 export const PT_PER_REM = BODY_SIZE_PT / TEXT_XS_REM;

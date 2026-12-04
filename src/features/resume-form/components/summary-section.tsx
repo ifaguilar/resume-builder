@@ -47,9 +47,10 @@ const SummaryFields = withFieldGroup({
 export const SummarySection = withForm({
   ...resumeFormOptions,
   render: function SummarySection({ form }) {
-    const basics: unknown = useStore(
-      form.store,
-      (state) => state.values.basics,
+    const basics: unknown = useStore(form.store, (state) =>
+      isRecordOrMissing(state.values.basics)
+        ? EMPTY_BASICS
+        : state.values.basics,
     );
     return (
       <div className="flex flex-col gap-6">

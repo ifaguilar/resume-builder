@@ -7,9 +7,10 @@ import { PreviewBar } from "#/features/pdf-preview/components/preview-bar";
 import { PreviewError } from "#/features/pdf-preview/components/preview-error";
 import { ZoomControls } from "#/features/pdf-preview/components/zoom-controls";
 import { REAL_SIZE_PERCENT } from "#/features/pdf-preview/constants";
+import { usePreviewResume } from "#/features/pdf-preview/use-preview-resume";
 import { FIT_ZOOM } from "#/features/pdf-preview/zoom";
 import type { Zoom } from "#/features/pdf-preview/zoom";
-import type { Resume } from "#/features/resume/resume-schema";
+import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 
@@ -33,16 +34,17 @@ function PreviewSkeleton() {
 }
 
 export function PreviewPanel({
-  resume,
+  form,
   settings,
   actions,
   drawerOpen = false,
 }: {
-  resume: Resume;
+  form: ResumeForm;
   settings: Settings;
   actions: ReactNode;
   drawerOpen?: boolean;
 }) {
+  const resume = usePreviewResume(form);
   const [zoom, setZoom] = useState<Zoom>(FIT_ZOOM);
 
   function overlay(status: PreviewStatus) {

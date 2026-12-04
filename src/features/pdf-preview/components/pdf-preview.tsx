@@ -16,10 +16,7 @@ import { FIT_ZOOM, fitPercent } from "#/features/pdf-preview/zoom";
 import type { Zoom } from "#/features/pdf-preview/zoom";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
-import { registerFonts } from "#/features/templates/fonts/register-fonts";
 import { m } from "#/paraglide/messages.js";
-
-registerFonts();
 
 const VISIBILITY_THRESHOLDS = Array.from(
   { length: PAGE_VISIBILITY_STEPS + 1 },

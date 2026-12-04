@@ -1,4 +1,3 @@
-import { pdf } from "@react-pdf/renderer";
 import type {
   PDFDocumentLoadingTask,
   PDFDocumentProxy,
@@ -10,7 +9,7 @@ import { pageScale } from "#/features/pdf-preview/page-scale";
 import type { Zoom } from "#/features/pdf-preview/zoom";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
-import { DefaultTemplate } from "#/features/templates/default/default-template";
+import { renderPdf } from "#/features/templates/render-pdf";
 import { loadDocument, loadPdfjs } from "#/shared/lib/pdfjs";
 
 type DocumentInput = { resume: Resume; settings: Settings };
@@ -33,10 +32,9 @@ async function loadPreviewDocument({
   resume,
   settings,
 }: DocumentInput): Promise<LoadedDocument> {
-  const blob = await pdf(
-    <DefaultTemplate resume={resume} settings={settings} />,
-  ).toBlob();
-  const task = await loadDocument(new Uint8Array(await blob.arrayBuffer()));
+  const task = await loadDocument(
+    new Uint8Array(await renderPdf(resume, settings)),
+  );
   try {
     return { task, proxy: await task.promise };
   } catch (error) {

@@ -163,9 +163,10 @@ const ProfileFields = withFieldGroup({
 export const BasicsSection = withForm({
   ...resumeFormOptions,
   render: function BasicsSection({ form }) {
-    const basics: unknown = useStore(
-      form.store,
-      (state) => state.values.basics,
+    const basics: unknown = useStore(form.store, (state) =>
+      isRecordOrMissing(state.values.basics)
+        ? EMPTY_BASICS
+        : state.values.basics,
     );
     if (!isRecordOrMissing(basics)) {
       return (

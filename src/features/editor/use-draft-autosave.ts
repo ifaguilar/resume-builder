@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { SetStateAction } from "react";
 
 import { DRAFT_SAVE_DEBOUNCE_MS } from "#/features/editor/constants";
@@ -8,6 +8,8 @@ import type { Draft } from "#/features/storage/draft-format";
 import { storage } from "#/features/storage/storage";
 import type { SaveResult } from "#/features/storage/storage";
 import { createDebouncedSave } from "#/shared/lib/debounced-save";
+import { createValueStore } from "#/shared/lib/value-store";
+import type { ValueStore } from "#/shared/lib/value-store";
 
 export type SaveStatus = "idle" | "saving" | SaveResult;
 
@@ -15,11 +17,11 @@ export function useDraftAutosave(
   form: ResumeForm,
   initialSettings: Settings,
 ): {
-  status: SaveStatus;
+  status: ValueStore<SaveStatus>;
   cancel: () => void;
   changeSettings: (action: SetStateAction<Settings>) => Settings;
 } {
-  const [status, setStatus] = useState<SaveStatus>("idle");
+  const [status] = useState(() => createValueStore<SaveStatus>("idle"));
   const settingsRef = useRef(initialSettings);
   const draftSaveRef = useRef<ReturnType<
     typeof createDebouncedSave<Draft>
@@ -28,13 +30,13 @@ export function useDraftAutosave(
   useEffect(() => {
     let lastValues = form.state.values;
     const debounced = createDebouncedSave<Draft>({
-      save: (draft) => void storage.saveDraft(draft).then(setStatus),
+      save: (draft) => void storage.saveDraft(draft).then(status.set),
       delayMs: DRAFT_SAVE_DEBOUNCE_MS,
     });
     const draftSave = {
       ...debounced,
       schedule: (draft: Draft) => {
-        setStatus("saving");
+        status.set("saving");
         debounced.schedule(draft);
       },
     };
@@ -64,20 +66,23 @@ export function useDraftAutosave(
       draftSave.flush();
       draftSaveRef.current = null;
     };
-  }, [form]);
+  }, [form, status]);
 
-  function changeSettings(action: SetStateAction<Settings>): Settings {
-    const current = settingsRef.current;
-    const next = typeof action === "function" ? action(current) : action;
-    if (next !== current) {
-      settingsRef.current = next;
-      draftSaveRef.current?.schedule({
-        resume: form.state.values,
-        settings: next,
-      });
-    }
-    return next;
-  }
+  const changeSettings = useCallback(
+    (action: SetStateAction<Settings>): Settings => {
+      const current = settingsRef.current;
+      const next = typeof action === "function" ? action(current) : action;
+      if (next !== current) {
+        settingsRef.current = next;
+        draftSaveRef.current?.schedule({
+          resume: form.state.values,
+          settings: next,
+        });
+      }
+      return next;
+    },
+    [form],
+  );
 
   return {
     status,
