@@ -41,7 +41,8 @@ const ProjectFields = withFieldGroup({
         </group.AppField>
         <group.AppField name="description">
           {(field) => (
-            <field.TextareaField
+            <field.TextField
+              multiline
               label={m.form_project_description_label()}
               placeholder={m.form_project_description_placeholder()}
               description={m.form_project_description_tip()}

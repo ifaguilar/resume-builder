@@ -1,0 +1,44 @@
+import type { ReactNode } from "react";
+
+import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import type { FieldWarning } from "#/features/resume-form/resume-warnings-validator";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+  FieldTitle,
+} from "#/shared/components/ui/field";
+
+type FieldShellProps = {
+  label: string;
+  htmlFor?: string;
+  description?: string;
+  warnings: FieldWarning[];
+  isInvalid: boolean;
+  children: ReactNode;
+};
+
+export function FieldShell({
+  label,
+  htmlFor,
+  description,
+  warnings,
+  isInvalid,
+  children,
+}: FieldShellProps) {
+  return (
+    <Field
+      data-invalid={isInvalid || undefined}
+      className="gap-1.5 data-[invalid=true]:text-warning"
+    >
+      {htmlFor === undefined ? (
+        <FieldTitle>{label}</FieldTitle>
+      ) : (
+        <FieldLabel htmlFor={htmlFor}>{label}</FieldLabel>
+      )}
+      {children}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldWarnings warnings={warnings} />
+    </Field>
+  );
+}

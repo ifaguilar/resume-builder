@@ -7,17 +7,12 @@ import {
   POPUP_SIDE_OFFSET_PX,
 } from "#/features/resume-form/constants";
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { textValue } from "#/features/resume/stored-value";
 import { PopupScrollArea } from "#/shared/components/popup-scroll-area";
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "#/shared/components/ui/field";
 import {
   InputGroup,
   InputGroupInput,
@@ -47,11 +42,13 @@ export function AutocompleteField({
   const id = useId();
 
   return (
-    <Field
-      data-invalid={isInvalid || undefined}
-      className="gap-1.5 data-[invalid=true]:text-warning"
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      description={description}
+      warnings={warnings}
+      isInvalid={isInvalid}
     >
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Autocomplete.Root
         items={suggestions}
         value={toInput(field.state.value)}
@@ -112,8 +109,6 @@ export function AutocompleteField({
           </Autocomplete.Positioner>
         </Autocomplete.Portal>
       </Autocomplete.Root>
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
-      <FieldWarnings warnings={warnings} />
-    </Field>
+    </FieldShell>
   );
 }

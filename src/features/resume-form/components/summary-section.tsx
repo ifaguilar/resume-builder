@@ -21,7 +21,8 @@ export const SummarySection = withForm({
         {isRecordOrMissing(basics) ? (
           <form.AppField name="basics.summary">
             {(field) => (
-              <field.TextareaField
+              <field.TextField
+                multiline
                 label={m.form_summary_label()}
                 placeholder={m.form_summary_placeholder()}
                 description={m.form_summary_tip()}

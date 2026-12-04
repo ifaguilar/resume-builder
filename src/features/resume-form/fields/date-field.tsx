@@ -28,7 +28,7 @@ import {
   toMonthValue,
   yearPageStart,
 } from "#/features/resume-form/fields/date-picker-utils";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { DATE_RANGE_YEARS } from "#/features/resume/constants";
@@ -37,11 +37,6 @@ import { textValue } from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "#/shared/components/ui/field";
 import {
   Popover,
   PopoverContent,
@@ -201,11 +196,13 @@ export function DateField({
   }
 
   return (
-    <Field
-      data-invalid={isInvalid || undefined}
-      className="gap-1.5 data-[invalid=true]:text-warning"
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      description={description}
+      warnings={warnings}
+      isInvalid={isInvalid}
     >
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Popover open={isOpen} onOpenChange={handleOpenChange}>
         <PopoverTrigger
           render={
@@ -388,9 +385,7 @@ export function DateField({
           </div>
         </PopoverContent>
       </Popover>
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
-      <FieldWarnings warnings={warnings} />
-    </Field>
+    </FieldShell>
   );
 }
 

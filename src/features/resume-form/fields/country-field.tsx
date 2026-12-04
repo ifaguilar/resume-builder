@@ -3,7 +3,7 @@ import { useId } from "react";
 
 import { countryName, listCountries } from "#/features/languages/countries";
 import type { Country } from "#/features/languages/countries";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { textValue } from "#/features/resume/stored-value";
@@ -18,7 +18,6 @@ import {
   ComboboxList,
   useComboboxAnchor,
 } from "#/shared/components/ui/combobox";
-import { Field, FieldLabel } from "#/shared/components/ui/field";
 
 const COUNTRIES = listCountries(getLocale());
 
@@ -38,11 +37,12 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
     : null;
 
   return (
-    <Field
-      data-invalid={isInvalid || undefined}
-      className="gap-1.5 data-[invalid=true]:text-warning"
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      warnings={warnings}
+      isInvalid={isInvalid}
     >
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Combobox
         items={COUNTRIES}
         value={selected}
@@ -78,7 +78,6 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldWarnings warnings={warnings} />
-    </Field>
+    </FieldShell>
   );
 }
