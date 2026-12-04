@@ -137,14 +137,14 @@ export default function PdfPreview({
   settings,
   zoom,
   fallback,
-  onStatusChange,
+  overlay,
   drawerOpen,
 }: {
   resume: Resume;
   settings: Settings;
   zoom: Zoom;
   fallback: ReactNode;
-  onStatusChange: (status: PreviewStatus) => void;
+  overlay: (status: PreviewStatus) => ReactNode;
   drawerOpen: boolean;
 }) {
   const column = usePageWidth();
@@ -162,62 +162,61 @@ export default function PdfPreview({
   const rememberReadingSpot = useReadingSpot(scrollRef, zoom);
   const zoomed = zoom !== FIT_ZOOM;
 
-  useEffect(() => {
-    onStatusChange({ current: current + 1, total: pageCount, stale, fit });
-  }, [onStatusChange, current, pageCount, stale, fit]);
-
   return (
-    <div className="relative h-full">
-      <section
-        ref={scrollRef}
-        onScroll={rememberReadingSpot}
-        aria-label={m.preview_title()}
-        aria-describedby={multiPage ? descriptionId : undefined}
-        className="h-full scrollbar-gutter-stable overflow-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
-      >
-        <div ref={column.ref} aria-hidden className="h-0 px-4 xl:px-8" />
-        <div
-          className={cn(
-            "flex flex-col gap-4 px-4 pt-4 pb-20 xl:px-8 xl:pt-8",
-            zoomed && "w-max min-w-full",
-          )}
+    <>
+      <div className="relative h-full">
+        <section
+          ref={scrollRef}
+          onScroll={rememberReadingSpot}
+          aria-label={m.preview_title()}
+          aria-describedby={multiPage ? descriptionId : undefined}
+          className="h-full scrollbar-gutter-stable overflow-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
         >
-          {pages?.map((page, index) => (
-            <PreviewPage
-              key={page.number}
-              page={page}
-              width={
-                zoomed
-                  ? page.width * pageScale(column.width, page.width, zoom)
-                  : undefined
-              }
-              ref={(element) => {
-                pageRefs.current[index] = element;
-              }}
-            />
-          ))}
-        </div>
-        {drawerOpen ? <div aria-hidden className="h-1/2" /> : null}
-      </section>
-      {multiPage ? (
-        <p id={descriptionId} className="sr-only">
-          {m.preview_page_indicator({
-            current: current + 1,
-            total: pageCount,
-          })}
-        </p>
-      ) : null}
-      {pages ? null : (
-        <div className="absolute inset-0">
-          {error ? (
-            <div className="flex h-full items-center justify-center p-4">
-              <PreviewError />
-            </div>
-          ) : (
-            fallback
-          )}
-        </div>
-      )}
-    </div>
+          <div ref={column.ref} aria-hidden className="h-0 px-4 xl:px-8" />
+          <div
+            className={cn(
+              "flex flex-col gap-4 px-4 pt-4 pb-20 xl:px-8 xl:pt-8",
+              zoomed && "w-max min-w-full",
+            )}
+          >
+            {pages?.map((page, index) => (
+              <PreviewPage
+                key={page.number}
+                page={page}
+                width={
+                  zoomed
+                    ? page.width * pageScale(column.width, page.width, zoom)
+                    : undefined
+                }
+                ref={(element) => {
+                  pageRefs.current[index] = element;
+                }}
+              />
+            ))}
+          </div>
+          {drawerOpen ? <div aria-hidden className="h-1/2" /> : null}
+        </section>
+        {multiPage ? (
+          <p id={descriptionId} className="sr-only">
+            {m.preview_page_indicator({
+              current: current + 1,
+              total: pageCount,
+            })}
+          </p>
+        ) : null}
+        {pages ? null : (
+          <div className="absolute inset-0">
+            {error ? (
+              <div className="flex h-full items-center justify-center p-4">
+                <PreviewError />
+              </div>
+            ) : (
+              fallback
+            )}
+          </div>
+        )}
+      </div>
+      {overlay({ current: current + 1, total: pageCount, stale, fit })}
+    </>
   );
 }

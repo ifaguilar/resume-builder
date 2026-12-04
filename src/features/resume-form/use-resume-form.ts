@@ -1,5 +1,4 @@
 import { createFormHook, formOptions } from "@tanstack/react-form";
-import { useEffect } from "react";
 
 import { EMPTY_RESUME } from "#/features/resume-form/constants";
 import { fieldContext, formContext } from "#/features/resume-form/form-context";
@@ -16,19 +15,16 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
 export const resumeFormOptions = formOptions({
   defaultValues: EMPTY_RESUME,
   validators: { onChange: resumeWarningsValidator },
+  listeners: {
+    onMount: ({ formApi }) => void formApi.validate("change"),
+  },
 });
 
 export function useResumeForm(initialResume: Resume = EMPTY_RESUME) {
-  const form = useAppForm({
+  return useAppForm({
     ...resumeFormOptions,
     defaultValues: initialResume,
   });
-
-  useEffect(() => {
-    void form.validate("change");
-  }, [form]);
-
-  return form;
 }
 
 export type ResumeForm = ReturnType<typeof useResumeForm>;

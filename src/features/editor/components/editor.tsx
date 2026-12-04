@@ -1,6 +1,7 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
 import { useRef, useState } from "react";
+import type { SetStateAction } from "react";
 
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
@@ -17,6 +18,7 @@ import { FormPanel } from "#/features/resume-form/components/form-panel";
 import { withPresentSections } from "#/features/resume-form/optional-sections";
 import { useResumeForm } from "#/features/resume-form/use-resume-form";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
 import { MotionProvider } from "#/shared/components/motion-provider";
@@ -50,6 +52,10 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
     onReplace(next, replacement);
   }
 
+  function changeSettings(action: SetStateAction<Settings>) {
+    setSettings(autosave.changeSettings(action));
+  }
+
   function show(next: EditorView) {
     void navigate({
       search: (prev) => ({ ...prev, view: next }),
@@ -67,13 +73,17 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
     />
   );
   const formPanel = (
-    <FormPanel form={form} settings={settings} onSettingsChange={setSettings} />
+    <FormPanel
+      form={form}
+      settings={settings}
+      onSettingsChange={changeSettings}
+    />
   );
   const designPanel = (
     <DesignPanel
       form={form}
       settings={settings}
-      onSettingsChange={setSettings}
+      onSettingsChange={changeSettings}
     />
   );
 

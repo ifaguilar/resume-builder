@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { SetStateAction } from "react";
 
 import { DRAFT_SAVE_DEBOUNCE_MS } from "#/features/editor/constants";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
@@ -12,10 +13,14 @@ export type SaveStatus = "idle" | "saving" | SaveResult;
 
 export function useDraftAutosave(
   form: ResumeForm,
-  settings: Settings,
-): { status: SaveStatus; cancel: () => void } {
+  initialSettings: Settings,
+): {
+  status: SaveStatus;
+  cancel: () => void;
+  changeSettings: (action: SetStateAction<Settings>) => Settings;
+} {
   const [status, setStatus] = useState<SaveStatus>("idle");
-  const settingsRef = useRef(settings);
+  const settingsRef = useRef(initialSettings);
   const draftSaveRef = useRef<ReturnType<
     typeof createDebouncedSave<Draft>
   > | null>(null);
@@ -61,13 +66,22 @@ export function useDraftAutosave(
     };
   }, [form]);
 
-  useEffect(() => {
-    if (settingsRef.current === settings) {
-      return;
+  function changeSettings(action: SetStateAction<Settings>): Settings {
+    const current = settingsRef.current;
+    const next = typeof action === "function" ? action(current) : action;
+    if (next !== current) {
+      settingsRef.current = next;
+      draftSaveRef.current?.schedule({
+        resume: form.state.values,
+        settings: next,
+      });
     }
-    settingsRef.current = settings;
-    draftSaveRef.current?.schedule({ resume: form.state.values, settings });
-  }, [form, settings]);
+    return next;
+  }
 
-  return { status, cancel: () => draftSaveRef.current?.cancel() };
+  return {
+    status,
+    cancel: () => draftSaveRef.current?.cancel(),
+    changeSettings,
+  };
 }
