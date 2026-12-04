@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { SetStateAction } from "react";
 
 import { DRAFT_SAVE_DEBOUNCE_MS } from "#/features/editor/constants";
@@ -66,18 +66,21 @@ export function useDraftAutosave(
     };
   }, [form]);
 
-  function changeSettings(action: SetStateAction<Settings>): Settings {
-    const current = settingsRef.current;
-    const next = typeof action === "function" ? action(current) : action;
-    if (next !== current) {
-      settingsRef.current = next;
-      draftSaveRef.current?.schedule({
-        resume: form.state.values,
-        settings: next,
-      });
-    }
-    return next;
-  }
+  const changeSettings = useCallback(
+    (action: SetStateAction<Settings>): Settings => {
+      const current = settingsRef.current;
+      const next = typeof action === "function" ? action(current) : action;
+      if (next !== current) {
+        settingsRef.current = next;
+        draftSaveRef.current?.schedule({
+          resume: form.state.values,
+          settings: next,
+        });
+      }
+      return next;
+    },
+    [form],
+  );
 
   return {
     status,

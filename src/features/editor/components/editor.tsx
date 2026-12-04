@@ -1,6 +1,6 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { SetStateAction } from "react";
 
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
@@ -51,9 +51,11 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
     onReplace(next, replacement);
   }
 
-  function changeSettings(action: SetStateAction<Settings>) {
-    setSettings(autosave.changeSettings(action));
-  }
+  const saveSettings = autosave.changeSettings;
+  const changeSettings = useCallback(
+    (action: SetStateAction<Settings>) => setSettings(saveSettings(action)),
+    [saveSettings],
+  );
 
   function show(next: EditorView) {
     void navigate({

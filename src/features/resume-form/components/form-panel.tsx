@@ -1,6 +1,6 @@
 import { useStore } from "@tanstack/react-form";
 import { getRouteApi } from "@tanstack/react-router";
-import { useEffect, useId, useRef } from "react";
+import { memo, useCallback, useEffect, useId, useRef } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 import { withSectionTitle } from "#/features/design/section-settings";
@@ -50,7 +50,7 @@ const STEP_COMPONENTS = {
 
 const editorRoute = getRouteApi("/");
 
-function StepBody({
+const StepBody = memo(function StepBody({
   step,
   form,
   onRemove,
@@ -68,7 +68,7 @@ function StepBody({
       ) : null}
     </>
   );
-}
+});
 
 export function FormPanel({
   form,
@@ -105,22 +105,27 @@ export function FormPanel({
       ?.focus({ preventScroll: true });
   }, [active]);
 
-  function select(next: StepId) {
-    void navigate({
-      search: (prev) => ({ ...prev, step: next }),
-      replace: true,
-    });
-  }
+  const select = useCallback(
+    (next: StepId) =>
+      void navigate({
+        search: (prev) => ({ ...prev, step: next }),
+        replace: true,
+      }),
+    [navigate],
+  );
 
   function add(section: OptionalSectionId) {
     onSettingsChange((current) => withAddedSection(current, section));
     select(section);
   }
 
-  function remove(section: OptionalSectionId) {
-    onSettingsChange((current) => withoutSection(current, section));
-    select(ADD_SECTION_STEP);
-  }
+  const remove = useCallback(
+    (section: OptionalSectionId) => {
+      onSettingsChange((current) => withoutSection(current, section));
+      select(ADD_SECTION_STEP);
+    },
+    [onSettingsChange, select],
+  );
 
   function renameFor(formStep: StepId): SectionRename | undefined {
     const section = stepCvSection(formStep);
