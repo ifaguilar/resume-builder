@@ -1,4 +1,4 @@
-import { use, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
 import { readImportFile } from "#/features/import/json-import";
@@ -6,29 +6,15 @@ import { hasResumeContent } from "#/features/resume-form/has-content";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
-import { AnnounceContext } from "#/shared/components/announce-context";
 import type { Notice } from "#/shared/components/notice-dialog";
-import type { ActionStatus } from "#/shared/components/status-icon";
-import { useFeedback } from "#/shared/lib/use-feedback";
 
 export function useImportJson({
   form,
-  imported,
   onImport,
 }: {
   form: ResumeForm;
-  imported: boolean;
   onImport: (draft: Draft) => void;
 }) {
-  const done = useFeedback(imported);
-  const announce = use(AnnounceContext);
-
-  useEffect(() => {
-    if (imported) {
-      announce(m.import_json_done());
-    }
-  }, [imported, announce]);
-
   const inputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Draft | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -51,10 +37,7 @@ export function useImportJson({
     }
   }
 
-  const status: ActionStatus = done.shown ? "done" : "idle";
-
   return {
-    status,
     inputRef,
     pick: () => inputRef.current?.click(),
     handleFile,

@@ -13,7 +13,7 @@ export type SaveStatus = "idle" | "saving" | SaveResult;
 export function useDraftAutosave(
   form: ResumeForm,
   settings: Settings,
-): SaveStatus {
+): { status: SaveStatus; cancel: () => void } {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const settingsRef = useRef(settings);
   const draftSaveRef = useRef<ReturnType<
@@ -69,5 +69,5 @@ export function useDraftAutosave(
     draftSaveRef.current?.schedule({ resume: form.state.values, settings });
   }, [form, settings]);
 
-  return status;
+  return { status, cancel: () => draftSaveRef.current?.cancel() };
 }

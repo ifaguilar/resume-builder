@@ -32,7 +32,6 @@ import type { StepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import type { Settings } from "#/features/resume/settings-schema";
-import { LiveAnnouncer } from "#/shared/components/live-announcer";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
 
 const STEP_COMPONENTS = {
@@ -124,49 +123,47 @@ export function FormPanel({
   }
 
   return (
-    <LiveAnnouncer>
-      <div
-        ref={panelRef}
-        className="@container/form flex h-full flex-col bg-background"
-      >
-        <ScrollArea className="min-h-0 flex-1">
-          <div className="px-3 py-4 @lg/form:px-6">
-            {FORM_STEPS.map((formStep) => {
-              const headingId = `${idPrefix}-${formStep}`;
-              return (
-                <section
-                  key={formStep}
-                  hidden={formStep !== active}
-                  aria-labelledby={headingId}
-                  className="flex flex-col gap-6 pb-6"
-                >
-                  <StepHeading
-                    step={formStep}
-                    headingId={headingId}
-                    settings={settings}
-                    defaultTitles={defaultTitles}
-                    onSettingsChange={onSettingsChange}
+    <div
+      ref={panelRef}
+      className="@container/form flex h-full flex-col bg-background"
+    >
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="px-3 py-4 @lg/form:px-6">
+          {FORM_STEPS.map((formStep) => {
+            const headingId = `${idPrefix}-${formStep}`;
+            return (
+              <section
+                key={formStep}
+                hidden={formStep !== active}
+                aria-labelledby={headingId}
+                className="flex flex-col gap-6 pb-6"
+              >
+                <StepHeading
+                  step={formStep}
+                  headingId={headingId}
+                  settings={settings}
+                  defaultTitles={defaultTitles}
+                  onSettingsChange={onSettingsChange}
+                />
+                {formStep === ADD_SECTION_STEP ? (
+                  <AddSectionPage
+                    addedSections={settings.addedSections}
+                    onAdd={add}
                   />
-                  {formStep === ADD_SECTION_STEP ? (
-                    <AddSectionPage
-                      addedSections={settings.addedSections}
-                      onAdd={add}
-                    />
-                  ) : (
-                    <StepBody step={formStep} form={form} onRemove={remove} />
-                  )}
-                </section>
-              );
-            })}
-          </div>
-        </ScrollArea>
-        <StepNav
-          steps={steps}
-          active={active}
-          statuses={statuses}
-          onSelect={select}
-        />
-      </div>
-    </LiveAnnouncer>
+                ) : (
+                  <StepBody step={formStep} form={form} onRemove={remove} />
+                )}
+              </section>
+            );
+          })}
+        </div>
+      </ScrollArea>
+      <StepNav
+        steps={steps}
+        active={active}
+        statuses={statuses}
+        onSelect={select}
+      />
+    </div>
   );
 }

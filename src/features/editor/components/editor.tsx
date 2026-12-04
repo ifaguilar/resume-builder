@@ -5,11 +5,10 @@ import { useRef, useState } from "react";
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
-import type { Replacement } from "#/features/editor/components/editor-page";
 import { EditorPanes } from "#/features/editor/components/editor-panes";
 import { PhoneLayout } from "#/features/editor/components/phone-layout";
 import { DESKTOP_QUERY } from "#/features/editor/constants";
-import type { EditorView } from "#/features/editor/constants";
+import type { EditorView, Replacement } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
 import { useExportPdf } from "#/features/export/use-export-pdf";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
@@ -20,7 +19,6 @@ import { useResumeForm } from "#/features/resume-form/use-resume-form";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
-import { LiveAnnouncer } from "#/shared/components/live-announcer";
 import { MotionProvider } from "#/shared/components/motion-provider";
 import { Button } from "#/shared/components/ui/button";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
@@ -30,16 +28,15 @@ const editorRoute = getRouteApi("/");
 
 type EditorProps = {
   draft: Draft | undefined;
-  replacement: Replacement | null;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 };
 
-function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
+function EditorLayout({ draft, onReplace }: EditorProps) {
   const form = useResumeForm(draft?.resume);
   const [settings, setSettings] = useState(() =>
     withPresentSections(draft?.settings ?? DEFAULT_SETTINGS, draft?.resume),
   );
-  const saveStatus = useDraftAutosave(form, settings);
+  const autosave = useDraftAutosave(form, settings);
   const previewResume = usePreviewResume(form);
   const pdf = useExportPdf(form, settings);
   const { view } = editorRoute.useSearch();
@@ -47,6 +44,11 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
   const customize = view === "customize";
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const customizeButtonRef = useRef<HTMLButtonElement>(null);
+
+  function replace(next: Draft, replacement: Replacement) {
+    autosave.cancel();
+    onReplace(next, replacement);
+  }
 
   function show(next: EditorView) {
     void navigate({
@@ -60,9 +62,8 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
       form={form}
       settings={settings}
       pdf={pdf}
-      saveStatus={saveStatus}
-      replacement={replacement}
-      onReplace={onReplace}
+      saveStatus={autosave.status}
+      onReplace={replace}
     />
   );
   const formPanel = (
@@ -82,7 +83,7 @@ function EditorLayout({ draft, replacement, onReplace }: EditorProps) {
         view={view}
         onShow={show}
         header={header}
-        saveStatus={saveStatus}
+        saveStatus={autosave.status}
         edit={formPanel}
         preview={
           <PreviewPanel
@@ -153,9 +154,7 @@ export function Editor(props: EditorProps) {
   return (
     <MotionProvider>
       <TooltipProvider>
-        <LiveAnnouncer>
-          <EditorLayout {...props} />
-        </LiveAnnouncer>
+        <EditorLayout {...props} />
       </TooltipProvider>
     </MotionProvider>
   );
