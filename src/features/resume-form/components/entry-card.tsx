@@ -6,10 +6,7 @@ import { use } from "react";
 import type { ReactNode } from "react";
 
 import { WarningCount } from "#/features/resume-form/components/step-mark";
-import { useEntryWarningCount } from "#/features/resume-form/components/use-entry-warning-count";
 import type { EntryMessages } from "#/features/resume-form/constants";
-import type { SectionStepId } from "#/features/resume-form/steps";
-import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { ReorderMenu } from "#/shared/components/reorder-menu";
 import { SortableItemContext } from "#/shared/components/sortable-item-context";
 import { fadeIn } from "#/shared/lib/motion-transitions";
@@ -31,17 +28,12 @@ export function EntryHeader({ title, messages }: EntryHeaderProps) {
 export function CollapsibleEntryHeader({
   title,
   subtitle,
-  store,
-  step,
-  index,
+  warnings,
   messages,
 }: EntryHeaderProps & {
   subtitle: string;
-  store: ResumeForm["store"];
-  step: SectionStepId;
-  index: number;
+  warnings: number;
 }) {
-  const warnings = useEntryWarningCount(store, step, index);
   return (
     <div className="flex items-center gap-2 pr-3 group-data-open/card:border-b @lg/form:pr-4">
       <h3 className="flex min-w-0 flex-1">

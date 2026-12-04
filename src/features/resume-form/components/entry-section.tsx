@@ -9,6 +9,7 @@ import {
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
+import { useEntryWarningCount } from "#/features/resume-form/components/use-entry-warning-count";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { isEntrySection } from "#/features/resume-form/field-layouts";
 import type { EntrySectionId } from "#/features/resume-form/field-layouts";
@@ -73,6 +74,11 @@ function EntrySectionCard<K extends EntryKey>({
   const entry = useStore(form.store, (state) => entries(state.values)?.[index]);
   const entryTitle = title(entry);
   const key: EntryKey = name;
+  const warnings = useEntryWarningCount(
+    form.store,
+    isEntrySection(key) ? key : PROFILES_STEP,
+    index,
+  );
 
   return (
     <EntryCard
@@ -92,9 +98,7 @@ function EntrySectionCard<K extends EntryKey>({
           <CollapsibleEntryHeader
             title={entryTitle}
             subtitle={subtitle(entry)}
-            store={form.store}
-            step={isEntrySection(key) ? key : PROFILES_STEP}
-            index={index}
+            warnings={warnings}
             messages={messages}
           />
         )
