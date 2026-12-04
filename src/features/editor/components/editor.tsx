@@ -13,7 +13,6 @@ import { DESKTOP_QUERY } from "#/features/editor/constants";
 import type { EditorView, Replacement } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
-import { usePreviewResume } from "#/features/pdf-preview/use-preview-resume";
 import { FormPanel } from "#/features/resume-form/components/form-panel";
 import { withPresentSections } from "#/features/resume-form/optional-sections";
 import { useResumeForm } from "#/features/resume-form/use-resume-form";
@@ -39,7 +38,6 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
     withPresentSections(draft?.settings ?? DEFAULT_SETTINGS, draft?.resume),
   );
   const autosave = useDraftAutosave(form, settings);
-  const previewResume = usePreviewResume(form);
   const { view } = editorRoute.useSearch();
   const navigate = editorRoute.useNavigate();
   const customize = view === "customize";
@@ -97,7 +95,7 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
         edit={formPanel}
         preview={
           <PreviewPanel
-            resume={previewResume}
+            form={form}
             settings={settings}
             drawerOpen={customize}
             actions={
@@ -140,7 +138,7 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
         </div>
         <div className="min-w-0 flex-1">
           <PreviewPanel
-            resume={previewResume}
+            form={form}
             settings={settings}
             actions={
               <Button
