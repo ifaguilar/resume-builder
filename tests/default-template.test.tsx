@@ -20,7 +20,6 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
 });
 
 beforeAll(() => {
-  // Node can't fetch the browser's /fonts/… URLs, so read the same files.
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, src }) => ({

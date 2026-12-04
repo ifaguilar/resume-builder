@@ -7,6 +7,7 @@
   "shared_move_to_top": "Move to top",
   "shared_move_to_bottom": "Move to bottom",
   "shared_export_json_first": "Export JSON first",
+  "shared_done": "Done",
 
   "editor_save_saving": "Saving…",
   "editor_save_saved": "Saved",
@@ -14,6 +15,9 @@
   "editor_customize_button": "Customize",
   "editor_customize_title": "Customize",
   "editor_customize_back": "Back to editing",
+  "editor_tab_edit": "Edit",
+  "editor_tab_preview": "Preview",
+  "editor_view_tabs": "Editor view",
   "editor_file_menu": "File",
   "editor_new_blank": "New blank CV",
   "editor_new_blank_title": "Start a blank CV?",
@@ -34,6 +38,7 @@
   "import_error_not_json": "It isn't a valid JSON file.",
   "import_error_not_a_resume": "It doesn't contain a resume.",
   "import_error_unreadable": "The file couldn't be read.",
+  "import_error_too_large": "It's larger than {megabytes} MB, too large for a resume.",
   "import_replace_title": "Replace your current CV?",
   "import_replace_description": "Everything in the editor will be replaced by the imported file. Export JSON first if you want to keep it.",
   "import_replace_confirm": "Replace",
@@ -135,6 +140,7 @@
   "form_step_position": "Step {current} of {total}: {step}",
   "form_step_complete": "Complete",
   "form_step_next": "Next: {step}",
+  "form_step_next_short": "Next",
   "form_optional": "Optional",
   "form_step_back": "Back",
   "form_step_back_to": "Back to {step}",
@@ -162,7 +168,6 @@
   "form_add_projects_description": "Side projects, open source or coursework that show your skills.",
   "form_add_languages_description": "The languages you speak and how well. Shown in Skills.",
   "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
-  "form_add_all_added": "Every optional section is already on your CV.",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",
@@ -333,5 +338,14 @@
   "form_date_choose_year": "Choose year, {year}",
   "form_date_previous_years": "Previous years",
   "form_date_next_years": "Next years",
-  "form_date_back_to_months": "Back to months"
+  "form_date_back_to_months": "Back to months",
+
+  "app_errors_error_title": "The editor hit an error",
+  "app_errors_error_text": "Your resume is saved in this browser. Reload to pick up where you left off.",
+  "app_errors_error_text_no_draft": "Nothing was saved yet, so nothing is lost. Reload to start again.",
+  "app_errors_reload": "Reload",
+  "app_errors_download": "Download a copy (JSON)",
+  "app_errors_not_found_title": "There's no page here",
+  "app_errors_not_found_text": "This address doesn't match any page.",
+  "app_errors_open_editor": "Open the editor"
 }

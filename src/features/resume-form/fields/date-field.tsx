@@ -7,8 +7,9 @@ import {
 } from "lucide-react";
 import { PresenceContext } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { ComponentProps, KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 
 import {
   MAX_PICKER_YEAR,
@@ -27,20 +28,20 @@ import {
   toMonthValue,
   yearPageStart,
 } from "#/features/resume-form/fields/date-picker-utils";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
-import { DATE_RANGE_YEARS } from "#/features/resume/constants";
+import {
+  dateYearBounds,
+  isFutureDate,
+  PAST_ONLY_DATE_FIELDS,
+} from "#/features/resume/date-rules";
+import { fieldNamePattern } from "#/features/resume/field-pattern";
 import { parsePartialDate } from "#/features/resume/partial-date";
 import { textValue } from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "#/shared/components/ui/field";
 import {
   Popover,
   PopoverContent,
@@ -55,22 +56,15 @@ type View = "months" | "years";
 
 type DateFieldProps = {
   label: string;
-  // An empty "end" date means "Present" in JSON Resume.
   kind: "start" | "end" | "single";
   description?: string;
-  allowFuture?: boolean;
 };
 
 function currentYear(): number {
   return Temporal.Now.plainDateISO().year;
 }
 
-export function DateField({
-  label,
-  kind,
-  description,
-  allowFuture = false,
-}: DateFieldProps) {
+export function DateField({ label, kind, description }: DateFieldProps) {
   const field = useFieldContext<string | undefined>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field, {
     hideWhileFocused: false,
@@ -83,37 +77,28 @@ export function DateField({
   const date = parsePartialDate(value);
   const [shownYear, setShownYear] = useState(() => date?.year ?? currentYear());
 
-  // Set when the picker opens: reading the clock during render isn't pure,
-  // and year navigation shouldn't move the focus.
   const [activeMonth, setActiveMonth] = useState(1);
   const [activeYear, setActiveYear] = useState(shownYear);
   const [today, setToday] = useState<Temporal.PlainDate>();
   const monthButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const yearButtons = useRef(new Map<number, HTMLButtonElement | null>());
-  const pendingFocus = useRef<View | null>(null);
 
-  useEffect(() => {
-    const target = pendingFocus.current;
-    if (!target) {
-      return;
-    }
-    pendingFocus.current = null;
-    if (target === "months") {
-      monthButtons.current[activeMonth - 1]?.focus();
-    } else {
-      yearButtons.current.get(activeYear)?.focus();
-    }
-  });
+  function focusMonth(month: number) {
+    monthButtons.current[month - 1]?.focus();
+  }
+
+  function focusYear(year: number) {
+    yearButtons.current.get(year)?.focus();
+  }
 
   const isEnd = kind === "end";
-  // The stored year stays reachable even outside the range, so an imported
-  // date still opens on its own month.
+  const pastOnly = PAST_ONLY_DATE_FIELDS.has(fieldNamePattern(field.name));
   const minYear = today
-    ? Math.min(today.year - DATE_RANGE_YEARS, date?.year ?? today.year)
+    ? Math.min(dateYearBounds(today).min, date?.year ?? today.year)
     : MIN_PICKER_YEAR;
   const maxYear = today
     ? Math.max(
-        allowFuture ? today.year + DATE_RANGE_YEARS : today.year,
+        pastOnly ? today.year : dateYearBounds(today).max,
         date?.year ?? today.year,
       )
     : MAX_PICKER_YEAR;
@@ -126,12 +111,10 @@ export function DateField({
   );
 
   function isFutureMonth(month: number): boolean {
-    if (allowFuture || !today) {
-      return false;
-    }
     return (
-      shownYear > today.year ||
-      (shownYear === today.year && month > today.month)
+      pastOnly &&
+      today !== undefined &&
+      isFutureDate({ year: shownYear, month }, today)
     );
   }
 
@@ -158,9 +141,11 @@ export function DateField({
       return;
     }
     event.preventDefault();
-    setShownYear(next.year);
-    setActiveMonth(next.month);
-    pendingFocus.current = "months";
+    flushSync(() => {
+      setShownYear(next.year);
+      setActiveMonth(next.month);
+    });
+    focusMonth(next.month);
   }
 
   function handleYearKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -173,25 +158,28 @@ export function DateField({
       return;
     }
     event.preventDefault();
-    setActiveYear(next);
-    pendingFocus.current = "years";
+    flushSync(() => setActiveYear(next));
+    focusYear(next);
   }
 
   function showYears() {
-    setActiveYear(shownYear);
-    setView("years");
-    setViewSwitched(true);
-    pendingFocus.current = "years";
+    flushSync(() => {
+      setActiveYear(shownYear);
+      setView("years");
+      setViewSwitched(true);
+    });
+    focusYear(shownYear);
   }
 
   function showMonths(year: number) {
-    setShownYear(year);
-    if (today) {
-      setActiveMonth(initialFocusMonth(date, year, today));
-    }
-    setView("months");
-    setViewSwitched(true);
-    pendingFocus.current = "months";
+    const month = today ? initialFocusMonth(date, year, today) : activeMonth;
+    flushSync(() => {
+      setShownYear(year);
+      setActiveMonth(month);
+      setView("months");
+      setViewSwitched(true);
+    });
+    focusMonth(month);
   }
 
   function turnYearPage(direction: -1 | 1) {
@@ -206,11 +194,13 @@ export function DateField({
   }
 
   return (
-    <Field
-      data-invalid={isInvalid || undefined}
-      className="gap-1.5 data-[invalid=true]:text-warning"
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      description={description}
+      warnings={warnings}
+      isInvalid={isInvalid}
     >
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Popover open={isOpen} onOpenChange={handleOpenChange}>
         <PopoverTrigger
           render={
@@ -308,15 +298,10 @@ export function DateField({
             </div>
           )}
           <Separator />
-          {/* Inside a list row, the list's AnimatePresence initial={false}
-              would block this grid's enter animation; null lifts it. */}
           <PresenceContext value={null}>
-            {/* A click on a disabled cell or a gap would move focus to the
-              popup and leave the arrow keys with no cell to start from. */}
             <motion.div
               key={view}
               {...viewEnter}
-              // The popup animates its own opening; only a switch animates here.
               initial={viewSwitched ? viewEnter.initial : false}
               role="presentation"
               className="grid grid-cols-3 gap-1 p-2"
@@ -398,9 +383,7 @@ export function DateField({
           </div>
         </PopoverContent>
       </Popover>
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
-      <FieldWarnings warnings={warnings} />
-    </Field>
+    </FieldShell>
   );
 }
 
@@ -419,13 +402,9 @@ function GridCell({
 }: GridCellProps) {
   return (
     <Button
-      // Not Base UI's `disabled`: it skips our onKeyDown on a disabled
-      // button, so arrow keys would stop on it.
       aria-disabled={isDisabled || undefined}
       aria-pressed={isSelected}
       variant={isSelected ? "default" : "ghost"}
-      // The popup focuses a cell even when opened by a click, where
-      // :focus-visible would hide where the arrow keys start.
       className={cn(
         "focus:border-ring focus:ring-[3px] focus:ring-ring/50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
         isCurrent && !isSelected && "font-semibold text-primary",

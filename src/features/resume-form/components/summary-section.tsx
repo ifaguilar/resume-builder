@@ -1,12 +1,48 @@
 import { useStore } from "@tanstack/react-form";
 
+import { FieldRows } from "#/features/resume-form/components/field-rows";
+import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
+import { SUMMARY_LAYOUT } from "#/features/resume-form/field-layouts";
+import type { LayoutName } from "#/features/resume-form/field-layouts";
+import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
+  withFieldGroup,
   withForm,
 } from "#/features/resume-form/use-resume-form";
+import type { Basics } from "#/features/resume/resume-schema";
 import { isRecordOrMissing } from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
+
+const SUMMARY_FIELDS = {
+  summary: () => (
+    <TextField
+      multiline
+      label={m.form_summary_label()}
+      placeholder={m.form_summary_placeholder()}
+      description={m.form_summary_tip()}
+    />
+  ),
+} satisfies FieldRenderers<LayoutName<typeof SUMMARY_LAYOUT>>;
+
+const EMPTY_BASICS: Basics = {};
+
+const SummaryFields = withFieldGroup({
+  defaultValues: EMPTY_BASICS,
+  render: function SummaryFields({ group }) {
+    return (
+      <FieldRows
+        rows={SUMMARY_LAYOUT}
+        renderField={(name) => (
+          <group.AppField name={name}>
+            {() => SUMMARY_FIELDS[name]()}
+          </group.AppField>
+        )}
+      />
+    );
+  },
+});
 
 export const SummarySection = withForm({
   ...resumeFormOptions,
@@ -18,18 +54,8 @@ export const SummarySection = withForm({
     return (
       <div className="flex flex-col gap-6">
         <SectionWarnings store={form.store} step="summary" />
-        {/* Typing would replace a `basics` that isn't an object; Personal
-            details shows it and offers to clear it. */}
         {isRecordOrMissing(basics) ? (
-          <form.AppField name="basics.summary">
-            {(field) => (
-              <field.TextareaField
-                label={m.form_summary_label()}
-                placeholder={m.form_summary_placeholder()}
-                description={m.form_summary_tip()}
-              />
-            )}
-          </form.AppField>
+          <SummaryFields form={form} fields="basics" />
         ) : null}
       </div>
     );

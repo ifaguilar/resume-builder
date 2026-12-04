@@ -31,8 +31,6 @@ function toWarnings(
   }
 
   if (issue.code === "invalid_union") {
-    // When only one branch matched the value's type (e.g. a location object),
-    // report that branch's real problems instead of a generic union error.
     const relevant = issue.errors.filter(
       (branch) => !branch.every(isRootTypeMismatch),
     );

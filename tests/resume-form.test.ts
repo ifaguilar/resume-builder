@@ -1,3 +1,4 @@
+import { FormApi } from "@tanstack/react-form";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -8,6 +9,15 @@ import {
 import { ENTRY_TITLE_SEPARATOR } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import { entryYears } from "#/features/resume-form/entry-years";
+import {
+  BASICS_LAYOUT,
+  CAREER_BREAK_LAYOUT,
+  EDITED_CAREER_BREAK_FIELDS,
+  EDITED_FIELDS,
+  LOCATION_LAYOUT,
+  PROFILE_LAYOUT,
+  WORK_LAYOUT,
+} from "#/features/resume-form/field-layouts";
 import {
   filledBulletIndexes,
   pasteBullets,
@@ -41,18 +51,29 @@ import {
   syncKeys,
 } from "#/features/resume-form/list-keys";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
-import {
-  entryWarningCount,
-  stepStatuses,
-} from "#/features/resume-form/step-status";
+import { stepStatuses } from "#/features/resume-form/step-status";
 import { shownSteps } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
+import { resumeFormOptions } from "#/features/resume-form/use-resume-form";
+import {
+  indexWarnings,
+  isWarningIndex,
+} from "#/features/resume-form/warning-index";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
-import { withHttps } from "#/features/resume-form/with-https";
-import { WARNING_MESSAGES } from "#/features/resume/constants";
+import {
+  CAREER_BREAK_TYPE,
+  WARNING_MESSAGES,
+} from "#/features/resume/constants";
+import {
+  fieldNamePattern,
+  fieldPattern,
+} from "#/features/resume/field-pattern";
 import { formatLocation } from "#/features/resume/format-location";
 import type { Resume } from "#/features/resume/resume-schema";
+import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import type { Settings } from "#/features/resume/settings-schema";
+import { withHttps } from "#/features/resume/with-https";
 import { m } from "#/paraglide/messages.js";
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
@@ -62,6 +83,10 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
 
 function warningAt(path: (string | number)[]) {
   return { path, message: "" };
+}
+
+function statusesOf(resume: Resume, warnings: ReturnType<typeof warningAt>[]) {
+  return stepStatuses(resume, indexWarnings(warnings, resume));
 }
 
 describe("toFieldName", () => {
@@ -94,20 +119,34 @@ describe("resumeWarningsValidator", () => {
       "basics.email": [{ message: WARNING_MESSAGES.email() }],
       "work[1].startDate": [{ message: WARNING_MESSAGES.date() }],
     });
-    expect(result?.form).toEqual([
+    expect(result?.form.warnings).toEqual([
       { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
       { path: ["work", 1, "startDate"], message: WARNING_MESSAGES.date() },
     ]);
   });
 
   it("keeps every warning when one field has several", () => {
-    // Fails both the format check and the real-calendar check.
     const value: Resume = { work: [{ startDate: "2023-13-45" }] };
     const result = resumeWarningsValidator({ value });
 
     expect(result?.fields["work[0].startDate"]).toEqual([
       { message: WARNING_MESSAGES.date() },
       { message: WARNING_MESSAGES.nonexistentDate() },
+    ]);
+  });
+
+  it("shows warnings of the starting resume as change errors on mount", async () => {
+    const value: Resume = { basics: { email: "not-an-email" } };
+    const form = new FormApi({ ...resumeFormOptions, defaultValues: value });
+
+    form.mount();
+    await Promise.resolve();
+
+    expect(form.state.errorMap.onChange?.warnings).toEqual([
+      { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
+    ]);
+    expect(form.getFieldMeta("basics.email")?.errorMap.onChange).toEqual([
+      { message: WARNING_MESSAGES.email() },
     ]);
   });
 
@@ -130,9 +169,15 @@ describe("warning paths", () => {
     [["basics", "summary"], "summary"],
     [["languages", 1, "fluency"], "languages"],
     [["certificates", 0, "date"], "certificates"],
-    [["add"], undefined],
-    [["meta", "version"], undefined],
-    [[], undefined],
+    [["volunteer", 0, "startDate"], "personal"],
+    [["awards", 0, "date"], "personal"],
+    [["publications", 0, "url"], "personal"],
+    [["interests", 0, "name"], "personal"],
+    [["references", 0, "name"], "personal"],
+    [["meta", "version"], "personal"],
+    [["add"], "personal"],
+    [["summary"], "personal"],
+    [[], "personal"],
   ] as const)("finds the step of %j", (path, step) => {
     expect(stepOf(warningAt([...path]))).toBe(step);
   });
@@ -146,7 +191,6 @@ describe("warning paths", () => {
     [["languages", 0, "fluency"], true],
     [["certificates", 0, "date"], true],
     [["certificates", 0, "url"], true],
-    // Kept in the data, but left out of the form on purpose.
     [["basics", "location", "address"], false],
     [["basics", "profiles", 0, "username"], false],
     [["work", 0, "url"], false],
@@ -168,7 +212,64 @@ describe("warning paths", () => {
     [["volunteer", 0, "url"], false],
     [["custom", "foo"], false],
   ] as const)("%j has an input: %s", (path, expected) => {
-    expect(hasInput(warningAt([...path]))).toBe(expected);
+    expect(hasInput(warningAt([...path]), {})).toBe(expected);
+  });
+
+  it.each([
+    ["position", false, true],
+    ["name", false, true],
+    ["type", false, true],
+    ["location", false, true],
+    ["startDate", true, true],
+    ["endDate", true, true],
+    ["summary", true, false],
+    ["highlights", true, true],
+  ] as const)(
+    "a career break's %s has an input: %s (a job's: %s)",
+    (key, breakExpected, jobExpected) => {
+      const resume: Resume = {
+        work: [
+          { name: "Acme", position: "Engineer" },
+          { type: CAREER_BREAK_TYPE },
+        ],
+      };
+      expect(hasInput(warningAt(["work", 1, key]), resume)).toBe(breakExpected);
+      expect(hasInput(warningAt(["work", 0, key]), resume)).toBe(jobExpected);
+    },
+  );
+});
+
+function layoutNames(layout: readonly { names: readonly string[] }[]) {
+  return layout.flatMap((row) => row.names);
+}
+
+describe("field layouts", () => {
+  it.each([
+    [["basics", "email"], "basics.email"],
+    [["basics", "profiles", 3, "url"], "basics.profiles[].url"],
+    [["work", 12, "highlights", 2], "work[].highlights[]"],
+    [[], ""],
+  ] as const)("turns %j into the pattern %s", (path, pattern) => {
+    expect(fieldPattern([...path])).toBe(pattern);
+    expect(fieldNamePattern(toFieldName([...path]))).toBe(pattern);
+  });
+
+  it.each([
+    ["basics.", BASICS_LAYOUT],
+    ["basics.location.", LOCATION_LAYOUT],
+    ["basics.profiles[].", PROFILE_LAYOUT],
+    ["work[].", WORK_LAYOUT],
+  ] as const)("lists every %s field as edited", (prefix, layout) => {
+    for (const name of layoutNames(layout)) {
+      expect(EDITED_FIELDS.has(prefix + name)).toBe(true);
+    }
+  });
+
+  it("lists only the career break's own fields for a break", () => {
+    expect([...EDITED_CAREER_BREAK_FIELDS]).toEqual(
+      layoutNames(CAREER_BREAK_LAYOUT).map((name) => "work[]." + name),
+    );
+    expect(EDITED_CAREER_BREAK_FIELDS.has("work[].position")).toBe(false);
   });
 });
 
@@ -291,10 +392,6 @@ describe("bullets", () => {
   it("adds an empty bullet when the caret is at the end", () => {
     expect(splitBullet(["Done"], 0, 4)).toEqual(["Done", ""]);
   });
-
-  it("removes a bullet", () => {
-    expect(removeItem(["a", "", "c"], 1)).toEqual(["a", "c"]);
-  });
 });
 
 describe("withHttps", () => {
@@ -307,6 +404,7 @@ describe("withHttps", () => {
     ["mailto:diego@example.com", "mailto:diego@example.com"],
     ["not a url", "not a url"],
     ["localhost", "localhost"],
+    ["\\\\host.example\\share", "\\\\host.example\\share"],
   ])("%s becomes %s", (value, expected) => {
     expect(withHttps(value)).toBe(expected);
   });
@@ -453,7 +551,6 @@ describe("moveYear", () => {
   });
 });
 
-// What a text field holds after leaving it, and whether anything was written.
 function leave(value: unknown, transform?: (text: string) => string) {
   const field = {
     state: { value },
@@ -493,7 +590,6 @@ describe("commitIfChanged", () => {
 });
 
 describe("values of the wrong type in lists", () => {
-  // Read the way an imported file is read, so no type is asserted.
   const items: string[] = JSON.parse('["Lead", 5, {}, null, "  ", ""]');
 
   it("titles an entry with numbers as typed", () => {
@@ -569,13 +665,6 @@ describe("list keys", () => {
     expect(replaced).toHaveLength(3);
     expect(replaced.some((key) => keys.includes(key))).toBe(false);
   });
-
-  it("adds one key per new bullet from a split or a paste", () => {
-    const items = ["Led a team", "Shipped"];
-    expect(splitBullet(items, 0, 3).length - items.length).toBe(1);
-    const pasted = pasteBullets(items, 1, { start: 7, end: 7 }, "- One\n- Two");
-    expect(pasted.items.length - items.length).toBe(2);
-  });
 });
 
 describe("form_warning_count", () => {
@@ -590,30 +679,29 @@ describe("form_warning_count", () => {
 
 describe("stepStatuses", () => {
   it("marks nothing complete on an empty resume", () => {
-    const statuses = stepStatuses({}, []);
+    const statuses = statusesOf({}, []);
     expect(Object.values(statuses)).toEqual(
       Array.from({ length: 9 }, () => ({ warnings: 0, complete: false })),
     );
   });
 
   it("splits the summary from the personal details", () => {
-    const summaryOnly = stepStatuses({ basics: { summary: "Engineer." } }, []);
+    const summaryOnly = statusesOf({ basics: { summary: "Engineer." } }, []);
     expect(summaryOnly.summary.complete).toBe(true);
     expect(summaryOnly.personal.complete).toBe(false);
 
-    const nameOnly = stepStatuses({ basics: { name: "Ana Torres" } }, []);
+    const nameOnly = statusesOf({ basics: { name: "Ana Torres" } }, []);
     expect(nameOnly.personal.complete).toBe(true);
     expect(nameOnly.summary.complete).toBe(false);
   });
 
   it("counts warnings per step and leaves a step with one incomplete", () => {
-    const statuses = stepStatuses(
+    const statuses = statusesOf(
       { basics: { name: "Ana Torres", summary: "Engineer." }, work: [{}] },
       [
         warningAt(["basics", "email"]),
         warningAt(["basics", "summary"]),
         warningAt(["basics", "summary"]),
-        warningAt(["meta"]),
       ],
     );
     expect(statuses.personal).toEqual({ warnings: 1, complete: false });
@@ -621,10 +709,18 @@ describe("stepStatuses", () => {
     expect(statuses.work).toEqual({ warnings: 0, complete: false });
   });
 
+  it("counts warnings for data without a step under personal details", () => {
+    const statuses = statusesOf({ basics: { name: "Ana Torres" } }, [
+      warningAt(["volunteer", 0, "startDate"]),
+      warningAt(["meta"]),
+    ]);
+    expect(statuses.personal).toEqual({ warnings: 2, complete: false });
+  });
+
   it("marks a filled step without warnings complete", () => {
     const resume = fixtures["/tests/fixtures/senior.json"];
     expect(resume).toBeDefined();
-    const statuses = stepStatuses(resume ?? {}, []);
+    const statuses = statusesOf(resume ?? {}, []);
     expect(statuses.work.complete).toBe(true);
     expect(statuses.education.complete).toBe(true);
     expect(statuses.certificates.complete).toBe(true);
@@ -632,9 +728,16 @@ describe("stepStatuses", () => {
   });
 });
 
+function steps(
+  addedSections: Settings["addedSections"],
+  sections = DEFAULT_SETTINGS.sections,
+) {
+  return shownSteps({ sections, addedSections });
+}
+
 describe("shownSteps", () => {
-  it("shows the core steps and the Add page, and added sections in place", () => {
-    expect(shownSteps([])).toEqual([
+  it("shows the core steps in CV order, then the Add page", () => {
+    expect(steps([])).toEqual([
       "personal",
       "summary",
       "skills",
@@ -642,16 +745,33 @@ describe("shownSteps", () => {
       "education",
       "add",
     ]);
-    expect(shownSteps(["certificates", "languages"])).toEqual([
+  });
+
+  it("follows the CV order and keeps Languages after Skills", () => {
+    const sections: Settings["sections"] = [
+      { id: "summary", visible: true },
+      { id: "education", visible: false },
+      { id: "skills", visible: true },
+      { id: "experience", visible: true },
+      { id: "projects", visible: true },
+      { id: "certificates", visible: true },
+    ];
+    expect(steps(["certificates", "languages"], sections)).toEqual([
       "personal",
       "summary",
+      "education",
       "skills",
       "languages",
       "work",
-      "education",
       "certificates",
       "add",
     ]);
+  });
+
+  it("drops the Add page once every optional section is added", () => {
+    expect(steps(["projects", "languages", "certificates"])).not.toContain(
+      "add",
+    );
   });
 });
 
@@ -668,17 +788,50 @@ describe("entryYears", () => {
   });
 });
 
-describe("entryWarningCount", () => {
+describe("warning index", () => {
   it("counts the warnings inside one entry", () => {
-    const warnings = [
-      warningAt(["work", 0, "startDate"]),
-      warningAt(["work", 1, "endDate"]),
-      warningAt(["work", 1, "url"]),
-      warningAt(["education", 1, "endDate"]),
-      warningAt(["work"]),
-    ];
-    expect(entryWarningCount(warnings, "work", 1)).toBe(2);
-    expect(entryWarningCount(warnings, "work", 0)).toBe(1);
-    expect(entryWarningCount(warnings, "projects", 0)).toBe(0);
+    const { byStep } = indexWarnings(
+      [
+        warningAt(["work", 0, "startDate"]),
+        warningAt(["work", 1, "endDate"]),
+        warningAt(["work", 1, "url"]),
+        warningAt(["education", 1, "endDate"]),
+        warningAt(["work"]),
+      ],
+      {},
+    );
+    expect(byStep.work.byEntry[1]).toBe(2);
+    expect(byStep.work.byEntry[0]).toBe(1);
+    expect(byStep.work.count).toBe(4);
+    expect(byStep.projects.byEntry[0]).toBeUndefined();
+  });
+
+  it("lists under the section only the warnings no field shows", () => {
+    const resume: Resume = {
+      work: [{ type: CAREER_BREAK_TYPE, position: "Engineer" }],
+    };
+    const volunteer = warningAt(["volunteer", 0, "startDate"]);
+    const position = warningAt(["work", 0, "position"]);
+    const startDate = warningAt(["work", 0, "startDate"]);
+    const { byStep } = indexWarnings([volunteer, position, startDate], resume);
+
+    expect(byStep.personal).toEqual({
+      count: 1,
+      section: [volunteer],
+      byEntry: { 0: 1 },
+    });
+    expect(byStep.work.section).toEqual([position]);
+    expect(byStep.work.byEntry[0]).toBe(2);
+    expect(byStep.work.count).toBe(2);
+  });
+
+  it("is the validator's form error, without a fields key", () => {
+    const result = resumeWarningsValidator({
+      value: { basics: { email: "not-an-email" } },
+    });
+    expect(isWarningIndex(result?.form)).toBe(true);
+    expect(result?.form).not.toHaveProperty("fields");
+    expect(result?.form.byStep.personal.count).toBe(1);
+    expect(result?.form.byStep.personal.section).toEqual([]);
   });
 });

@@ -4,7 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The same files react-pdf registers in features/templates/fonts. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -77,18 +76,17 @@
   --card-foreground: var(--color-neutral-950);
   --popover: var(--color-white);
   --popover-foreground: var(--color-neutral-950);
-  --primary: var(--color-blue-600);
-  --primary-foreground: var(--color-blue-50);
+  --primary: var(--color-purple-700);
+  --primary-foreground: var(--color-purple-50);
   --secondary: var(--color-neutral-100);
   --secondary-foreground: var(--color-neutral-900);
   --muted: var(--color-neutral-100);
   --muted-foreground: var(--color-neutral-500);
-  --accent: var(--color-blue-600);
-  --accent-foreground: var(--color-blue-50);
+  --accent: var(--color-purple-700);
+  --accent-foreground: var(--color-purple-50);
   --destructive: var(--color-red-600);
   --destructive-strong: var(--color-red-600);
   --destructive-strong-foreground: var(--color-white);
-  /* Amber: non-blocking resume warnings. */
   --warning: var(--color-amber-700);
   --border: var(--color-neutral-200);
   --input: var(--color-neutral-200);
@@ -103,14 +101,14 @@
   --card-foreground: var(--color-neutral-50);
   --popover: var(--color-neutral-900);
   --popover-foreground: var(--color-neutral-50);
-  --primary: var(--color-blue-600);
-  --primary-foreground: var(--color-blue-50);
+  --primary: var(--color-purple-400);
+  --primary-foreground: var(--color-purple-950);
   --secondary: var(--color-neutral-800);
   --secondary-foreground: var(--color-neutral-50);
   --muted: var(--color-neutral-800);
   --muted-foreground: var(--color-neutral-400);
-  --accent: var(--color-blue-600);
-  --accent-foreground: var(--color-blue-50);
+  --accent: var(--color-purple-400);
+  --accent-foreground: var(--color-purple-950);
   --destructive: var(--color-red-400);
   --destructive-strong: var(--color-red-600);
   --destructive-strong-foreground: var(--color-white);
@@ -123,11 +121,9 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    /* Not inherited, unlike scrollbar-color. */
     scrollbar-width: thin;
   }
 
-  /* Native scrollbars match the ScrollArea thumb. */
   :root {
     color-scheme: light;
     scrollbar-color: --alpha(var(--color-muted-foreground) / 40%) transparent;
@@ -139,13 +135,9 @@
 
   body {
     @apply min-h-dvh bg-background text-foreground;
-    /* Matches the PDF, which turns Inter's arrow alternates (-> as →) off. */
     font-variant-ligatures: none;
   }
 
-  /* Popups and spinners animate in CSS; Motion and dnd-kit check this
-     setting themselves. A near-zero time, not none: Base UI waits for a
-     popup's closing animation to end before removing it. */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -162,9 +154,6 @@
   }
 }
 
-/* pdf.js's text layer over the preview's canvases, trimmed from
-   pdfjs-dist/web/pdf_viewer.css (169 KB, nearly all for its full viewer).
-   The text is transparent: only a selection shows. */
 @layer components {
   .textLayer {
     color-scheme: only light;

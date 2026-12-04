@@ -1,11 +1,12 @@
 import { toFieldName } from "#/features/resume-form/to-field-name";
+import { indexWarnings } from "#/features/resume-form/warning-index";
+import type { WarningIndex } from "#/features/resume-form/warning-index";
 import { validateResume } from "#/features/resume/validate-resume";
-import type { ResumeWarning } from "#/features/resume/validate-resume";
 
 export type FieldWarning = { message: string };
 
 export type ResumeWarnings = {
-  form: ResumeWarning[];
+  form: WarningIndex;
   fields: Record<string, FieldWarning[]>;
 };
 
@@ -16,14 +17,6 @@ export function isFieldWarning(value: unknown): value is FieldWarning {
     "message" in value &&
     typeof value.message === "string"
   );
-}
-
-function isResumeWarning(value: unknown): value is ResumeWarning {
-  return isFieldWarning(value) && "path" in value && Array.isArray(value.path);
-}
-
-export function isResumeWarningList(value: unknown): value is ResumeWarning[] {
-  return Array.isArray(value) && value.every(isResumeWarning);
 }
 
 export function resumeWarningsValidator({
@@ -41,5 +34,5 @@ export function resumeWarningsValidator({
     const name = toFieldName(warning.path);
     fields[name] = [...(fields[name] ?? []), { message: warning.message }];
   }
-  return { form: warnings, fields };
+  return { form: indexWarnings(warnings, value), fields };
 }

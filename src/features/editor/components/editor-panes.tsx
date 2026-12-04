@@ -8,8 +8,6 @@ import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 import { fadeTransition } from "#/shared/lib/motion-transitions";
 
-// Edit and Customize share the column. Both stay mounted, so the form keeps
-// its step, scroll position and open cards; the hidden one is inert.
 export function EditorPanes({
   customize,
   onBack,
@@ -25,8 +23,6 @@ export function EditorPanes({
   const titleRef = useRef<HTMLHeadingElement>(null);
   const shown = useRef(customize);
 
-  // Like a page change, focus moves to the heading of the pane shown. Not on
-  // load, where focus belongs to the page.
   useEffect(() => {
     if (shown.current === customize) {
       return;
@@ -36,7 +32,6 @@ export function EditorPanes({
       titleRef.current?.focus();
       return;
     }
-    // Every step is mounted; only the open one's heading is visible.
     [
       ...(editRef.current?.querySelectorAll<HTMLElement>(
         "[data-step-heading]",

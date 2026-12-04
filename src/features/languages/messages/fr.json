@@ -7,6 +7,7 @@
   "shared_move_to_top": "Placer en premier",
   "shared_move_to_bottom": "Placer en dernier",
   "shared_export_json_first": "Exporter le JSON d’abord",
+  "shared_done": "Terminé",
 
   "editor_save_saving": "Enregistrement…",
   "editor_save_saved": "Enregistré",
@@ -14,6 +15,9 @@
   "editor_customize_button": "Personnaliser",
   "editor_customize_title": "Personnaliser",
   "editor_customize_back": "Retour à l’édition",
+  "editor_tab_edit": "Modifier",
+  "editor_tab_preview": "Aperçu",
+  "editor_view_tabs": "Vue de l’éditeur",
   "editor_file_menu": "Fichier",
   "editor_new_blank": "Nouveau CV vierge",
   "editor_new_blank_title": "Commencer un CV vierge ?",
@@ -34,6 +38,7 @@
   "import_error_not_json": "Ce n’est pas un fichier JSON valide.",
   "import_error_not_a_resume": "Il ne contient pas de CV.",
   "import_error_unreadable": "Le fichier n’a pas pu être lu.",
+  "import_error_too_large": "Il dépasse {megabytes} Mo, c’est trop pour un CV.",
   "import_replace_title": "Remplacer votre CV actuel ?",
   "import_replace_description": "Tout le contenu de l’éditeur sera remplacé par le fichier importé. Exportez le JSON avant si vous voulez le garder.",
   "import_replace_confirm": "Remplacer",
@@ -135,6 +140,7 @@
   "form_step_position": "Étape {current} sur {total} : {step}",
   "form_step_complete": "Terminé",
   "form_step_next": "Suivant : {step}",
+  "form_step_next_short": "Suivant",
   "form_optional": "Facultatif",
   "form_step_back": "Retour",
   "form_step_back_to": "Retour à {step}",
@@ -162,7 +168,6 @@
   "form_add_projects_description": "Projets personnels, open source ou travaux de cours qui montrent vos compétences.",
   "form_add_languages_description": "Les langues que vous parlez et votre niveau. Affichées dans Compétences.",
   "form_add_certificates_description": "Certifications et licences, avec l’organisme et la date.",
-  "form_add_all_added": "Toutes les sections facultatives sont déjà dans votre CV.",
 
   "form_name_label": "Nom complet",
   "form_name_placeholder": "p. ex. Camille Martin",
@@ -333,5 +338,14 @@
   "form_date_choose_year": "Choisir l’année, {year}",
   "form_date_previous_years": "Années précédentes",
   "form_date_next_years": "Années suivantes",
-  "form_date_back_to_months": "Revenir aux mois"
+  "form_date_back_to_months": "Revenir aux mois",
+
+  "app_errors_error_title": "L’éditeur a rencontré une erreur",
+  "app_errors_error_text": "Votre CV est enregistré dans ce navigateur. Rechargez pour reprendre là où vous en étiez.",
+  "app_errors_error_text_no_draft": "Rien n’était encore enregistré, donc rien n’est perdu. Rechargez pour recommencer.",
+  "app_errors_reload": "Recharger",
+  "app_errors_download": "Télécharger une copie (JSON)",
+  "app_errors_not_found_title": "Il n’y a pas de page ici",
+  "app_errors_not_found_text": "Cette adresse ne correspond à aucune page.",
+  "app_errors_open_editor": "Ouvrir l’éditeur"
 }

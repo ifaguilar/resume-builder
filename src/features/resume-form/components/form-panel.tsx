@@ -1,8 +1,9 @@
 import { useStore } from "@tanstack/react-form";
 import { getRouteApi } from "@tanstack/react-router";
-import { useEffect, useId, useMemo, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
+import { withSectionTitle } from "#/features/design/section-settings";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
@@ -12,9 +13,9 @@ import { LanguagesSection } from "#/features/resume-form/components/languages-se
 import { ProjectsSection } from "#/features/resume-form/components/projects-section";
 import { RemoveSectionButton } from "#/features/resume-form/components/remove-section-button";
 import { SkillsSection } from "#/features/resume-form/components/skills-section";
-import { StepFooter } from "#/features/resume-form/components/step-footer";
 import { StepHeading } from "#/features/resume-form/components/step-heading";
-import { StepSelector } from "#/features/resume-form/components/step-selector";
+import type { SectionRename } from "#/features/resume-form/components/step-heading";
+import { StepNav } from "#/features/resume-form/components/step-nav";
 import { SummarySection } from "#/features/resume-form/components/summary-section";
 import { useStepStatuses } from "#/features/resume-form/components/use-step-statuses";
 import { WorkSection } from "#/features/resume-form/components/work-section";
@@ -24,15 +25,16 @@ import {
 } from "#/features/resume-form/optional-sections";
 import {
   ADD_SECTION_STEP,
+  DEFAULT_STEP,
   FORM_STEPS,
   isOptionalStep,
   shownSteps,
+  stepCvSection,
 } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import type { Settings } from "#/features/resume/settings-schema";
-import { LiveAnnouncer } from "#/shared/components/live-announcer";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
 
 const STEP_COMPONENTS = {
@@ -78,12 +80,9 @@ export function FormPanel({
   onSettingsChange: Dispatch<SetStateAction<Settings>>;
 }) {
   const { step } = editorRoute.useSearch();
-  const steps = useMemo(
-    () => shownSteps(settings.addedSections),
-    [settings.addedSections],
-  );
-  // A link to a section that isn't added opens the page that adds it.
-  const active = steps.includes(step) ? step : ADD_SECTION_STEP;
+  const { sections, addedSections } = settings;
+  const steps = shownSteps({ sections, addedSections });
+  const active = steps.includes(step) ? step : (steps.at(-1) ?? DEFAULT_STEP);
   const navigate = editorRoute.useNavigate();
   const statuses = useStepStatuses(form.store);
   const meta = useStore(form.store, (state) => state.values.meta);
@@ -92,8 +91,6 @@ export function FormPanel({
   const shownStep = useRef(active);
   const idPrefix = useId();
 
-  // Like a page change: start at the top and move focus to the new heading.
-  // Not on load, where focus belongs to the page.
   useEffect(() => {
     if (shownStep.current === active) {
       return;
@@ -125,55 +122,64 @@ export function FormPanel({
     select(ADD_SECTION_STEP);
   }
 
+  function renameFor(formStep: StepId): SectionRename | undefined {
+    const section = stepCvSection(formStep);
+    if (section === undefined) {
+      return undefined;
+    }
+    const defaultTitle = defaultTitles[section];
+    return {
+      title:
+        settings.sections.find(({ id }) => id === section)?.title ??
+        defaultTitle,
+      defaultTitle,
+      onRename: (text) =>
+        onSettingsChange((current) =>
+          withSectionTitle(current, section, text, defaultTitle),
+        ),
+    };
+  }
+
   return (
-    <LiveAnnouncer>
-      {/* A container query can't style its own element, and the padding
-          below depends on the width. */}
-      <div
-        ref={panelRef}
-        className="@container/form flex h-full flex-col bg-background"
-      >
-        <StepSelector
-          steps={steps}
-          active={active}
-          statuses={statuses}
-          onSelect={select}
-        />
-        <ScrollArea className="min-h-0 flex-1">
-          <div className="px-3 py-4 @lg/form:px-6">
-            {/* Every step stays mounted: TanStack Form clears the warnings of
-                a field that unmounts. */}
-            {FORM_STEPS.map((formStep) => {
-              const headingId = `${idPrefix}-${formStep}`;
-              return (
-                <section
-                  key={formStep}
-                  hidden={formStep !== active}
-                  aria-labelledby={headingId}
-                  className="flex flex-col gap-6 pb-6"
-                >
-                  <StepHeading
-                    step={formStep}
-                    headingId={headingId}
-                    settings={settings}
-                    defaultTitles={defaultTitles}
-                    onSettingsChange={onSettingsChange}
+    <div
+      ref={panelRef}
+      className="@container/form flex h-full flex-col bg-background"
+    >
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="px-3 py-4 @lg/form:px-6">
+          {FORM_STEPS.map((formStep) => {
+            const headingId = `${idPrefix}-${formStep}`;
+            return (
+              <section
+                key={formStep}
+                hidden={formStep !== active}
+                aria-labelledby={headingId}
+                className="flex flex-col gap-6 pb-6"
+              >
+                <StepHeading
+                  step={formStep}
+                  headingId={headingId}
+                  rename={renameFor(formStep)}
+                />
+                {formStep === ADD_SECTION_STEP ? (
+                  <AddSectionPage
+                    addedSections={settings.addedSections}
+                    onAdd={add}
                   />
-                  {formStep === ADD_SECTION_STEP ? (
-                    <AddSectionPage
-                      addedSections={settings.addedSections}
-                      onAdd={add}
-                    />
-                  ) : (
-                    <StepBody step={formStep} form={form} onRemove={remove} />
-                  )}
-                </section>
-              );
-            })}
-          </div>
-        </ScrollArea>
-        <StepFooter steps={steps} active={active} onSelect={select} />
-      </div>
-    </LiveAnnouncer>
+                ) : (
+                  <StepBody step={formStep} form={form} onRemove={remove} />
+                )}
+              </section>
+            );
+          })}
+        </div>
+      </ScrollArea>
+      <StepNav
+        steps={steps}
+        active={active}
+        statuses={statuses}
+        onSelect={select}
+      />
+    </div>
   );
 }

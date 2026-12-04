@@ -1,4 +1,8 @@
-import { OPTIONAL_SECTION_IDS } from "#/features/resume/constants";
+import { isShownSection } from "#/features/design/section-settings";
+import {
+  CV_SECTION_IDS,
+  OPTIONAL_SECTION_IDS,
+} from "#/features/resume/constants";
 import type {
   CvSectionId,
   OptionalSectionId,
@@ -6,7 +10,6 @@ import type {
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 
-// The order is fixed, whatever order the CV draws its sections in.
 export const FORM_STEPS = [
   "personal",
   "summary",
@@ -23,6 +26,7 @@ export type StepId = (typeof FORM_STEPS)[number];
 
 export const DEFAULT_STEP: StepId = "personal";
 export const ADD_SECTION_STEP = "add" satisfies StepId;
+export type SectionStepId = Exclude<StepId, typeof ADD_SECTION_STEP>;
 
 export const STEP_TEXT = {
   personal: { title: m.form_personal_title, intro: m.form_personal_intro },
@@ -42,26 +46,45 @@ export const STEP_TEXT = {
   { title: () => string; intro: () => string }
 >;
 
-// Steps that draw a CV section show its heading and can rename it.
-export const STEP_CV_SECTIONS: Partial<Record<StepId, CvSectionId>> = {
+const SECTION_STEPS = {
   summary: "summary",
   skills: "skills",
-  work: "experience",
+  experience: "work",
   projects: "projects",
   education: "education",
   certificates: "certificates",
-};
+} as const satisfies Record<CvSectionId, StepId>;
 
-export function isStep(value: unknown): value is StepId {
-  return FORM_STEPS.some((step) => step === value);
+export function stepCvSection(step: StepId): CvSectionId | undefined {
+  return CV_SECTION_IDS.find((section) => SECTION_STEPS[section] === step);
 }
+
+const LANGUAGES_STEP = "languages" satisfies OptionalSectionId;
+const LANGUAGES_PARENT_SECTION = "skills" satisfies CvSectionId;
 
 export function isOptionalStep(step: StepId): step is OptionalSectionId {
   return OPTIONAL_SECTION_IDS.some((id) => id === step);
 }
 
-export function shownSteps(addedSections: Settings["addedSections"]): StepId[] {
-  return FORM_STEPS.filter(
-    (step) => !isOptionalStep(step) || addedSections.includes(step),
-  );
+export function shownSteps(
+  settings: Pick<Settings, "sections" | "addedSections">,
+): StepId[] {
+  const { sections, addedSections } = settings;
+  const steps: StepId[] = [DEFAULT_STEP];
+  for (const { id } of sections) {
+    if (!isShownSection(id, addedSections)) {
+      continue;
+    }
+    steps.push(SECTION_STEPS[id]);
+    if (
+      id === LANGUAGES_PARENT_SECTION &&
+      addedSections.includes(LANGUAGES_STEP)
+    ) {
+      steps.push(LANGUAGES_STEP);
+    }
+  }
+  if (OPTIONAL_SECTION_IDS.some((id) => !addedSections.includes(id))) {
+    steps.push(ADD_SECTION_STEP);
+  }
+  return steps;
 }

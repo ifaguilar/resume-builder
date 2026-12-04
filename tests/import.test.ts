@@ -1,9 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { SETTINGS_META_KEY } from "#/features/export/constants";
 import { toJson } from "#/features/export/json-export";
-import { IMPORT_ERROR_MESSAGES } from "#/features/import/constants";
-import { fromJson } from "#/features/import/json-import";
+import {
+  IMPORT_ERROR_MESSAGES,
+  MAX_IMPORT_BYTES,
+  MAX_IMPORT_MEGABYTES,
+} from "#/features/import/constants";
+import { fromJson, readImportFile } from "#/features/import/json-import";
 import { WARNING_MESSAGES } from "#/features/resume/constants";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import { validateResume } from "#/features/resume/validate-resume";
@@ -11,6 +15,31 @@ import { validateResume } from "#/features/resume/validate-resume";
 function json(value: unknown): string {
   return JSON.stringify(value);
 }
+
+describe("readImportFile", () => {
+  it("rejects a file over the size limit without reading it", async () => {
+    const file = new Blob([json({})]);
+    Object.defineProperty(file, "size", { value: MAX_IMPORT_BYTES + 1 });
+    const text = vi.spyOn(file, "text");
+    expect(await readImportFile(file)).toEqual({
+      ok: false,
+      message: IMPORT_ERROR_MESSAGES.tooLarge(),
+    });
+    expect(text).not.toHaveBeenCalled();
+  });
+
+  it("reads a file at the size limit", async () => {
+    const file = new Blob([json({ basics: { name: "Ana" } })]);
+    Object.defineProperty(file, "size", { value: MAX_IMPORT_BYTES });
+    expect(await readImportFile(file)).toMatchObject({ ok: true });
+  });
+
+  it("names the limit in the message", () => {
+    expect(IMPORT_ERROR_MESSAGES.tooLarge()).toContain(
+      String(MAX_IMPORT_MEGABYTES),
+    );
+  });
+});
 
 describe("fromJson", () => {
   it.each(["{", "", "not json", "{'a': 1}"])(

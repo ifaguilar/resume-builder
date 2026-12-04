@@ -22,9 +22,6 @@ import { getLocale } from "#/paraglide/runtime.js";
 const shortMonthNames = new Map<string, readonly string[]>();
 const formattedDates = new Map<string, string>();
 
-// Formatting a Temporal date with Intl is slow (tens of µs), so every result
-// is kept. Intl can't format a PlainYearMonth without an explicit calendar,
-// hence the day.
 function shortMonthName(month: number): string {
   const locale = getLocale();
   let names = shortMonthNames.get(locale);
@@ -41,8 +38,6 @@ function shortMonthName(month: number): string {
   return names[month - 1] ?? String(month);
 }
 
-// The UI language decides the word order and joiners: "September 2023",
-// "septiembre de 2023", "5. Sept. 2023".
 function formatDate(
   date: { year: number; month: number; day?: number },
   monthWidth: "short" | "long",
@@ -141,8 +136,6 @@ export function formatDisplayDate(value: string): string {
   return formatDate({ year, month, day }, "short");
 }
 
-// Pages end on the current year, so the first page a work date opens on has
-// no future years.
 export function yearPageStart(year: number, anchorYear: number): number {
   const firstOfAnchorPage = anchorYear - YEARS_PER_PAGE + 1;
   const pages = Math.floor((year - firstOfAnchorPage) / YEARS_PER_PAGE);

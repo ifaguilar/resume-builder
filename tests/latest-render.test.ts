@@ -10,6 +10,7 @@ function setup() {
   }[] = [];
   const onResult = vi.fn<(result: string) => void>();
   const onError = vi.fn<() => void>();
+  const onDiscard = vi.fn<(result: string) => void>();
   const preview = createLatestRender<string, string>({
     render: (value) =>
       new Promise<string>((resolve, reject) => {
@@ -17,8 +18,9 @@ function setup() {
       }),
     onResult,
     onError,
+    onDiscard,
   });
-  return { preview, pending, onResult, onError };
+  return { preview, pending, onResult, onError, onDiscard };
 }
 
 async function settle() {
@@ -69,5 +71,41 @@ describe("createLatestRender", () => {
     await settle();
     expect(pending).toHaveLength(1);
     expect(onResult).not.toHaveBeenCalled();
+  });
+
+  it("discards a result that a newer request replaced", async () => {
+    const { preview, pending, onResult, onDiscard } = setup();
+    preview.request("a");
+    preview.request("b");
+    pending[0]?.resolve("A");
+    await settle();
+    expect(onDiscard).toHaveBeenCalledExactlyOnceWith("A");
+
+    pending[1]?.resolve("B");
+    await settle();
+    expect(onResult).toHaveBeenCalledExactlyOnceWith("B");
+    expect(onDiscard).toHaveBeenCalledOnce();
+  });
+
+  it("discards a result that arrives after it is disposed", async () => {
+    const { preview, pending, onResult, onDiscard } = setup();
+    preview.request("a");
+    preview.dispose();
+    pending[0]?.resolve("A");
+    await settle();
+    expect(onDiscard).toHaveBeenCalledExactlyOnceWith("A");
+    expect(onResult).not.toHaveBeenCalled();
+  });
+
+  it("never discards a delivered result or a failed render", async () => {
+    const { preview, pending, onDiscard } = setup();
+    preview.request("a");
+    pending[0]?.resolve("A");
+    await settle();
+    preview.request("b");
+    preview.request("c");
+    pending[1]?.reject(new Error("render failed"));
+    await settle();
+    expect(onDiscard).not.toHaveBeenCalled();
   });
 });

@@ -3,22 +3,22 @@ import { countryName } from "#/features/languages/countries";
 import { parsePartialDate } from "#/features/resume/partial-date";
 import type { Location } from "#/features/resume/resume-schema";
 import { cleanText } from "#/features/resume/stored-value";
+import { withHttps } from "#/features/resume/with-https";
 import {
   DATE_RANGE_SEPARATOR,
   LIST_SEPARATOR,
+  MAILTO_PREFIX,
   PLACE_SEPARATOR,
 } from "#/features/templates/constants";
 import { isRecord } from "#/shared/lib/is-record";
 
 const URL_SCHEME = /^https?:\/\//i;
+const MAIL_HEADER_OR_SPACE = /[?&#\s]/;
 const TRAILING_SLASH = /\/$/;
 const FIRST_DAY = 1;
 
-// Formatting a Temporal date through Intl is slow, so dates are cached.
 const monthDates = new Map<string, string>();
 
-// Month and year together: a month alone gets its stand-alone form, which in
-// German is "Mär" and "Jun" instead of "März 2024" and "Juni 2024".
 function monthDate(year: number, month: number, locale: string): string {
   const key = `${locale}-${year}-${month}`;
   const cached = monthDates.get(key);
@@ -65,7 +65,6 @@ export function formatDateRange(
   return [from, to === "" ? words.present : to].join(DATE_RANGE_SEPARATOR);
 }
 
-// Street address and postal code stay off the CV on purpose.
 export function formatPlace(
   location: Location | string | undefined,
   locale: string,
@@ -81,6 +80,15 @@ export function formatPlace(
   ]
     .filter((part) => part !== "")
     .join(PLACE_SEPARATOR);
+}
+
+export function webHref(url: string): string | undefined {
+  const href = withHttps(url);
+  return URL_SCHEME.test(href) ? href : undefined;
+}
+
+export function mailHref(email: string): string | undefined {
+  return MAIL_HEADER_OR_SPACE.test(email) ? undefined : MAILTO_PREFIX + email;
 }
 
 export function displayUrl(url: unknown): string {

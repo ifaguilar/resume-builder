@@ -8,9 +8,6 @@ type TextField = {
 
 const unchanged = (text: string) => text;
 
-// TanStack Form builds a new values object on every write, even an equal one,
-// which re-renders the preview and saves the draft. An imported value of the
-// wrong type (a number, an object) stays as stored until the user edits it.
 export function commitIfChanged(
   field: TextField,
   transform: (text: string) => string = unchanged,

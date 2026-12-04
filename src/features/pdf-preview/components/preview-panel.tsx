@@ -1,7 +1,7 @@
-import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import type { ReactNode } from "react";
 
+import { PageCountPill } from "#/features/pdf-preview/components/page-count-pill";
 import type { PreviewStatus } from "#/features/pdf-preview/components/pdf-preview";
 import { PreviewBar } from "#/features/pdf-preview/components/preview-bar";
 import { PreviewError } from "#/features/pdf-preview/components/preview-error";
@@ -36,39 +36,59 @@ export function PreviewPanel({
   resume,
   settings,
   actions,
+  drawerOpen = false,
 }: {
   resume: Resume;
   settings: Settings;
   actions: ReactNode;
+  drawerOpen?: boolean;
 }) {
-  const [status, setStatus] = useState(NO_PAGES);
   const [zoom, setZoom] = useState<Zoom>(FIT_ZOOM);
+
+  function overlay(status: PreviewStatus) {
+    return (
+      <>
+        <PageCountPill current={status.current} total={status.total} />
+        <div
+          hidden={drawerOpen}
+          className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto"
+        >
+          {status.stale ? <PreviewError /> : null}
+          <PreviewBar
+            zoom={
+              <ZoomControls
+                zoom={zoom}
+                fit={status.fit}
+                onZoomChange={setZoom}
+              />
+            }
+          >
+            {actions}
+          </PreviewBar>
+        </div>
+      </>
+    );
+  }
 
   return (
     <div className="relative h-full bg-muted">
-      <ClientOnly fallback={<PreviewSkeleton />}>
-        <Suspense fallback={<PreviewSkeleton />}>
-          <PdfPreview
-            resume={resume}
-            settings={settings}
-            zoom={zoom}
-            fallback={<PreviewSkeleton />}
-            onStatusChange={setStatus}
-          />
-        </Suspense>
-      </ClientOnly>
-      <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto">
-        {status.stale ? <PreviewError /> : null}
-        <PreviewBar
-          current={status.current}
-          total={status.total}
-          zoom={
-            <ZoomControls zoom={zoom} fit={status.fit} onZoomChange={setZoom} />
-          }
-        >
-          {actions}
-        </PreviewBar>
-      </div>
+      <Suspense
+        fallback={
+          <>
+            <PreviewSkeleton />
+            {overlay(NO_PAGES)}
+          </>
+        }
+      >
+        <PdfPreview
+          resume={resume}
+          settings={settings}
+          zoom={zoom}
+          fallback={<PreviewSkeleton />}
+          overlay={overlay}
+          drawerOpen={drawerOpen}
+        />
+      </Suspense>
     </div>
   );
 }

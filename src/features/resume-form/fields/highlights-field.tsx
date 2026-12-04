@@ -1,8 +1,9 @@
 import { cn } from "cn";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 import * as motion from "motion/react-m";
-import { use, useEffect, useRef } from "react";
+import { use, useRef } from "react";
 import type { ClipboardEvent, KeyboardEvent, Ref } from "react";
+import { flushSync } from "react-dom";
 
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
 import { RemoveButton } from "#/features/resume-form/components/remove-button";
@@ -37,7 +38,7 @@ type HighlightsFieldProps = {
   placeholder?: string;
 };
 
-type PendingFocus = { index: number; caret: "start" | "end" };
+type Caret = "start" | "end";
 
 export function HighlightsField(props: HighlightsFieldProps) {
   const field = useFieldContext<string[] | undefined>();
@@ -75,24 +76,18 @@ function BulletList({
   const keys = useListKeys(items.length);
   const announce = use(AnnounceContext);
   const textareas = useRef<(HTMLTextAreaElement | null)[]>([]);
-  const pendingFocus = useRef<PendingFocus | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // The bullet to focus only exists after the list re-renders.
-  useEffect(() => {
-    const pending = pendingFocus.current;
-    if (!pending) {
-      return;
-    }
-    pendingFocus.current = null;
-    const textarea = textareas.current[pending.index];
+  function changeAndFocus(change: () => void, index: number, caret: Caret) {
+    flushSync(change);
+    const textarea = textareas.current[index];
     if (!textarea) {
       return;
     }
     textarea.focus();
-    const caret = pending.caret === "start" ? 0 : textarea.value.length;
-    textarea.setSelectionRange(caret, caret);
-  });
+    const position = caret === "start" ? 0 : textarea.value.length;
+    textarea.setSelectionRange(position, position);
+  }
 
   function update(index: number, text: string) {
     field.handleChange(
@@ -101,9 +96,14 @@ function BulletList({
   }
 
   function add() {
-    pendingFocus.current = { index: items.length, caret: "start" };
-    field.handleChange([...items, ""]);
-    keys.insert(items.length);
+    changeAndFocus(
+      () => {
+        field.handleChange([...items, ""]);
+        keys.insert(items.length);
+      },
+      items.length,
+      "start",
+    );
   }
 
   function remove(index: number) {
@@ -124,10 +124,6 @@ function BulletList({
     }
   }
 
-  // Empty bullets are dropped only once focus leaves the whole list, so moving
-  // between bullets, or adding one, never removes a bullet in use. The check
-  // waits a frame because a removed bullet moves focus only after React
-  // re-renders.
   function dropEmptyOnLeave() {
     requestAnimationFrame(() => {
       if (listRef.current?.contains(document.activeElement)) {
@@ -154,9 +150,14 @@ function BulletList({
       if (value.trim() === "") {
         return;
       }
-      pendingFocus.current = { index: index + 1, caret: "start" };
-      field.handleChange(splitBullet(items, index, selectionStart));
-      keys.insert(index + 1);
+      changeAndFocus(
+        () => {
+          field.handleChange(splitBullet(items, index, selectionStart));
+          keys.insert(index + 1);
+        },
+        index + 1,
+        "start",
+      );
     } else if (
       event.key === BACKSPACE_KEY &&
       value === "" &&
@@ -164,8 +165,7 @@ function BulletList({
       index > 0
     ) {
       event.preventDefault();
-      pendingFocus.current = { index: index - 1, caret: "end" };
-      remove(index);
+      changeAndFocus(() => remove(index), index - 1, "end");
     }
   }
 
@@ -185,9 +185,14 @@ function BulletList({
       { start: selectionStart, end: selectionEnd },
       pasted,
     );
-    pendingFocus.current = { index: result.lastIndex, caret: "end" };
-    field.handleChange(result.items);
-    keys.insert(index + 1, result.items.length - items.length);
+    changeAndFocus(
+      () => {
+        field.handleChange(result.items);
+        keys.insert(index + 1, result.items.length - items.length);
+      },
+      result.lastIndex,
+      "end",
+    );
   }
 
   return (
@@ -207,8 +212,6 @@ function BulletList({
               onMove={move}
             >
               <BulletRow
-                // A removed row unmounts only after its exit animation, when
-                // another row may already use its index.
                 textareaRef={(element) => {
                   textareas.current[index] = element;
                   return () => {

@@ -1,42 +1,32 @@
-import { useEffect, useState } from "react";
+import { use, useState } from "react";
 
 import { Editor } from "#/features/editor/components/editor";
+import { REPLACEMENT_MESSAGES } from "#/features/editor/constants";
+import type { Replacement } from "#/features/editor/constants";
 import type { Draft } from "#/features/storage/draft-format";
 import { storage } from "#/features/storage/storage";
+import { AnnounceContext } from "#/shared/components/announce-context";
+import { LiveAnnouncer } from "#/shared/components/live-announcer";
 
-// Why the editor's draft was swapped out, so the new editor can confirm it.
-export type Replacement = "import" | "new";
+function ReplaceableEditor({ draft }: { draft: Draft | undefined }) {
+  const announce = use(AnnounceContext);
+  const [current, setCurrent] = useState({ draft, count: 0 });
+
+  function replace(next: Draft, replacement: Replacement) {
+    void storage.saveDraft(next);
+    announce(REPLACEMENT_MESSAGES[replacement]());
+    setCurrent(({ count }) => ({ draft: next, count: count + 1 }));
+  }
+
+  return (
+    <Editor key={current.count} draft={current.draft} onReplace={replace} />
+  );
+}
 
 export function EditorPage({ draft }: { draft: Draft | undefined }) {
-  const [current, setCurrent] = useState<{
-    draft: Draft | undefined;
-    count: number;
-    replacement: Replacement | null;
-  }>({ draft, count: 0, replacement: null });
-
-  // An effect, not the click handler: the old editor's autosave flushes on
-  // unmount, and React runs every unmount cleanup before mount effects, so
-  // this save comes last and the new draft wins.
-  useEffect(() => {
-    if (current.replacement && current.draft) {
-      void storage.saveDraft(current.draft);
-    }
-  }, [current]);
-
-  // A new key gives the new draft a fresh form: list keys, field state and
-  // warnings all start from it.
   return (
-    <Editor
-      key={current.count}
-      draft={current.draft}
-      replacement={current.replacement}
-      onReplace={(next, replacement) =>
-        setCurrent(({ count }) => ({
-          draft: next,
-          count: count + 1,
-          replacement,
-        }))
-      }
-    />
+    <LiveAnnouncer>
+      <ReplaceableEditor draft={draft} />
+    </LiveAnnouncer>
   );
 }

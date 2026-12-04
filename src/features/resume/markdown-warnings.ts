@@ -14,8 +14,6 @@ type EntryField = {
   drawn?: (entry: unknown) => boolean;
 };
 
-// The entry fields the CV reads as inline Markdown; a work summary is drawn
-// only for a career break.
 const ENTRY_MARKDOWN_FIELDS: readonly EntryField[] = [
   { section: "work", key: "summary", drawn: isCareerBreak },
   { section: "work", key: "highlights" },
@@ -31,7 +29,6 @@ function hasBlockLine(value: unknown): boolean {
   );
 }
 
-// One warning per field, on the whole bullet list, where the form shows it.
 export function markdownWarnings(input: unknown): ResumeWarning[] {
   if (!isRecord(input)) {
     return [];

@@ -2,6 +2,7 @@ import {
   DATE_RANGE_YEARS,
   WARNING_MESSAGES,
 } from "#/features/resume/constants";
+import { fieldPattern } from "#/features/resume/field-pattern";
 import {
   compareDates,
   isRealCalendarDate,
@@ -35,9 +36,6 @@ const PERIOD: DateRange = {
   message: WARNING_MESSAGES.endBeforeStart,
 };
 
-// Only the sections recruiters read get date rules. An education end date
-// is a graduation date, and a certificate expiry date, both of which can lie
-// ahead.
 const DATE_RULES: readonly {
   section: keyof Resume;
   pastOnly: readonly DateKey[];
@@ -59,27 +57,45 @@ const DATE_RULES: readonly {
 
 function dateAt(entry: Record<string, unknown>, key: DateKey) {
   const value = entry[key];
-  // Malformed and nonexistent dates already have their own warning.
   if (typeof value !== "string" || !isRealCalendarDate(value)) {
     return undefined;
   }
   return parsePartialDate(value);
 }
 
-// Month precision at most, because the picker works in months.
-function isFutureDate(date: PartialDate, today: Temporal.PlainDate): boolean {
+export function isFutureDate(
+  date: PartialDate,
+  today: Temporal.PlainDate,
+): boolean {
   const thisMonth = { year: today.year, month: today.month };
   return compareDates({ year: date.year, month: date.month }, thisMonth) > 0;
 }
+
+export function dateYearBounds(today: Temporal.PlainDate): {
+  min: number;
+  max: number;
+} {
+  return {
+    min: today.year - DATE_RANGE_YEARS,
+    max: today.year + DATE_RANGE_YEARS,
+  };
+}
+
+export const PAST_ONLY_DATE_FIELDS: ReadonlySet<string> = new Set(
+  DATE_RULES.flatMap(({ section, pastOnly }) =>
+    pastOnly.map((key) => fieldPattern([section, 0, key])),
+  ),
+);
 
 function outOfRangeMessage(
   date: PartialDate,
   today: Temporal.PlainDate,
 ): string | undefined {
-  if (date.year < today.year - DATE_RANGE_YEARS) {
+  const { min, max } = dateYearBounds(today);
+  if (date.year < min) {
     return WARNING_MESSAGES.dateTooOld();
   }
-  if (date.year > today.year + DATE_RANGE_YEARS) {
+  if (date.year > max) {
     return WARNING_MESSAGES.dateTooFar();
   }
   return undefined;
@@ -115,8 +131,6 @@ export function dateWarnings(
         if (!date) {
           continue;
         }
-        // A date this far off is most likely a typo, which is the one
-        // thing worth saying about it.
         const rangeMessage = outOfRangeMessage(date, today);
         if (rangeMessage) {
           isInRange = false;

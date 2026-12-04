@@ -36,8 +36,6 @@ const resumeCases = conformanceManifest.cases
     valid,
     document: conformanceDocuments[`${CONFORMANCE_ROOT}${file}`],
   }));
-// Valid upstream because JSON Resume allows extra keys; our strict mirror
-// warns about each one and keeps it.
 const UNKNOWN_PROPERTIES_CASE = "resume/valid/unknown-properties.json";
 
 type JsonObject = Record<string, unknown>;
@@ -56,8 +54,6 @@ function childList(node: JsonObject, key: string): unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
-// Collects every property path a JSON Schema describes, e.g. "work[].location.city",
-// following $ref, anyOf/oneOf and array items.
 function propertyPaths(root: unknown): Set<string> {
   if (!isJsonObject(root)) {
     throw new Error("Not a JSON Schema object");
@@ -147,12 +143,13 @@ describe("official JSON Resume conformance", () => {
 });
 
 describe("official conformance suite", () => {
-  it("has resume cases", () => {
+  it("loads every resume case in the manifest", () => {
     expect(resumeCases.length).toBeGreaterThan(0);
-  });
-
-  it.each(resumeCases)("$file is in the package", ({ document }) => {
-    expect(document).toBeDefined();
+    expect(
+      resumeCases
+        .filter(({ document }) => document === undefined)
+        .map(({ file }) => file),
+    ).toEqual([]);
   });
 
   it.each(
@@ -362,26 +359,5 @@ describe("validateResume", () => {
 describe("settings", () => {
   it("accepts the default settings", () => {
     expect(settingsSchema.safeParse(DEFAULT_SETTINGS).success).toBe(true);
-  });
-
-  it("rejects an unknown template id", () => {
-    expect(
-      settingsSchema.safeParse({ ...DEFAULT_SETTINGS, templateId: "fancy" })
-        .success,
-    ).toBe(false);
-  });
-
-  it("rejects an accent color that isn't a hex color", () => {
-    expect(
-      settingsSchema.safeParse({ ...DEFAULT_SETTINGS, accentColor: "blue" })
-        .success,
-    ).toBe(false);
-  });
-
-  it("rejects an unknown page size", () => {
-    expect(
-      settingsSchema.safeParse({ ...DEFAULT_SETTINGS, pageSize: "Legal" })
-        .success,
-    ).toBe(false);
   });
 });

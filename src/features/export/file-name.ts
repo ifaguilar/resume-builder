@@ -6,8 +6,6 @@ import {
 } from "#/features/export/constants";
 import { cleanText } from "#/features/resume/stored-value";
 
-// Recruiters see the file name, so it carries the candidate's name and the
-// word they use for the document ("Resume" or "CV").
 export function pdfFileName(name: unknown, documentWord: string): string {
   const words = cleanText(name)
     .replace(FILE_NAME_UNSAFE, "")

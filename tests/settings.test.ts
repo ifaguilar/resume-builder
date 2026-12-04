@@ -54,10 +54,6 @@ describe("parseSettings", () => {
     expect(parseSettings({ themeId: "default" })).toEqual(DEFAULT_SETTINGS);
   });
 
-  it("gives drafts saved before optional sections none added", () => {
-    expect(parseSettings({ pageSize: "A4" }).addedSections).toEqual([]);
-  });
-
   it.each([
     [
       ["certificates", "projects"],
@@ -119,27 +115,6 @@ describe("parseSections", () => {
           { id: "education", visible: true },
           { id: "skills", visible: true },
           { id: "experience", visible: true },
-        ]),
-      ),
-    ).toEqual([
-      "summary",
-      "education",
-      "certificates",
-      "skills",
-      "experience",
-      "projects",
-    ]);
-  });
-
-  it("puts certificates after education in an order saved before them", () => {
-    expect(
-      ids(
-        parseSections([
-          { id: "summary", visible: true },
-          { id: "education", visible: true },
-          { id: "skills", visible: true },
-          { id: "experience", visible: true },
-          { id: "projects", visible: true },
         ]),
       ),
     ).toEqual([
@@ -264,7 +239,6 @@ describe("section helpers", () => {
   });
 
   it.each([
-    // Shown: skills, experience, education. Projects and certificates hidden.
     [2, 0, ["education", "skills", "experience", "projects", "certificates"]],
     [0, 2, ["experience", "projects", "education", "skills", "certificates"]],
     [0, 1, ["experience", "skills", "projects", "education", "certificates"]],

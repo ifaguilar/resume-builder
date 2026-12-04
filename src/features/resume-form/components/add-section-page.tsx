@@ -1,4 +1,9 @@
-import { FileBadgeIcon, FolderGit2Icon, LanguagesIcon } from "lucide-react";
+import {
+  FileBadgeIcon,
+  FolderGit2Icon,
+  LanguagesIcon,
+  PlusIcon,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useId } from "react";
 
@@ -8,6 +13,7 @@ import type { OptionalSectionId } from "#/features/resume/constants";
 import { m } from "#/paraglide/messages.js";
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemMedia,
@@ -55,19 +61,22 @@ function SectionCard({
           onClick={() => onAdd(id)}
         />
       }
-      className="text-left hover:bg-muted"
+      className="text-left hover:bg-muted/50"
     >
-      <ItemMedia variant="icon">
-        <Icon aria-hidden />
+      <ItemMedia className="size-10 rounded-lg bg-muted text-foreground">
+        <Icon aria-hidden className="size-5" />
       </ItemMedia>
       <ItemContent>
         <ItemTitle id={titleId}>{STEP_TEXT[id].title()}</ItemTitle>
-        {/* The card is wide enough at the 360 px panel only for two lines in
-            English; French and German need three. */}
         <ItemDescription id={descriptionId} className="line-clamp-none">
           {description()}
         </ItemDescription>
       </ItemContent>
+      <ItemActions>
+        <span className="flex size-8 items-center justify-center rounded-full border text-muted-foreground transition-colors group-hover/item:border-primary group-hover/item:bg-primary group-hover/item:text-primary-foreground">
+          <PlusIcon aria-hidden className="size-4" />
+        </span>
+      </ItemActions>
     </Item>
   );
 }
@@ -82,12 +91,6 @@ export function AddSectionPage({
   const available = OPTIONAL_SECTION_IDS.filter(
     (id) => !addedSections.includes(id),
   );
-
-  if (available.length === 0) {
-    return (
-      <p className="text-sm text-muted-foreground">{m.form_add_all_added()}</p>
-    );
-  }
 
   return (
     <ul className="flex flex-col gap-2">

@@ -1,7 +1,7 @@
-import { HTTPS_PREFIX } from "#/features/resume-form/constants";
+import { HTTPS_PREFIX } from "#/features/resume/constants";
 
 const HAS_SCHEME = /^[a-z][a-z\d+.-]*:/i;
-const LOOKS_LIKE_DOMAIN = /^[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/;
+const LOOKS_LIKE_DOMAIN = /^[^\s/.\\]+(\.[^\s/.\\]+)+(\/\S*)?$/;
 
 export function withHttps(value: string): string {
   const trimmed = value.trim();

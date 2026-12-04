@@ -3,7 +3,7 @@ import { useId } from "react";
 
 import { countryName, listCountries } from "#/features/languages/countries";
 import type { Country } from "#/features/languages/countries";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { textValue } from "#/features/resume/stored-value";
@@ -18,9 +18,7 @@ import {
   ComboboxList,
   useComboboxAnchor,
 } from "#/shared/components/ui/combobox";
-import { Field, FieldLabel } from "#/shared/components/ui/field";
 
-// The UI language is fixed for the page's life: switching it reloads.
 const COUNTRIES = listCountries(getLocale());
 
 type CountryFieldProps = { label: string; placeholder?: string };
@@ -39,11 +37,12 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
     : null;
 
   return (
-    <Field
-      data-invalid={isInvalid || undefined}
-      className="gap-1.5 data-[invalid=true]:text-warning"
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      warnings={warnings}
+      isInvalid={isInvalid}
     >
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Combobox
         items={COUNTRIES}
         value={selected}
@@ -52,7 +51,6 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
         isItemEqualToValue={(a, b) => a.code === b.code}
         autoHighlight
       >
-        {/* The popup anchors to this box; the input inside it is narrower. */}
         <div ref={anchor}>
           <ComboboxInput
             id={id}
@@ -80,7 +78,6 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldWarnings warnings={warnings} />
-    </Field>
+    </FieldShell>
   );
 }

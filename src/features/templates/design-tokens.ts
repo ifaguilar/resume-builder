@@ -4,8 +4,6 @@ import { DEFAULT_ACCENT_COLOR } from "#/features/resume/constants";
 import { PT_PER_REM } from "#/features/templates/constants";
 import { FONT_FAMILY } from "#/features/templates/fonts/constants";
 
-// The library keeps Tailwind's palette as hex internally without exporting
-// it, and tailwindcss/colors is OKLCH, which react-pdf can't parse.
 const palette = createTw({});
 const colorOf = (className: string) => String(palette(className).color);
 

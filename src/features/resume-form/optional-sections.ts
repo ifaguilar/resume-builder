@@ -13,8 +13,6 @@ import type {
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 
-// A value of the wrong type, or an entry with nothing the form edits, still
-// needs its step so it can be seen and cleared.
 export function isSectionPresent(value: unknown): boolean {
   return value !== undefined && !(Array.isArray(value) && value.length === 0);
 }
@@ -41,11 +39,17 @@ export function withAddedSection(
   settings: Settings,
   id: OptionalSectionId,
 ): Settings {
-  return withAddedSections(settings, [id]);
+  const next = withAddedSections(settings, [id]);
+  const section = next.sections.find((item) => item.id === id);
+  if (next === settings || section === undefined) {
+    return next;
+  }
+  return {
+    ...next,
+    sections: [...next.sections.filter((item) => item !== section), section],
+  };
 }
 
-// Sections with data count as added, so a step doesn't vanish when its last
-// entry is deleted; only Remove takes it out.
 export function withPresentSections(
   settings: Settings,
   resume: Resume | undefined,
@@ -56,7 +60,6 @@ export function withPresentSections(
   );
 }
 
-// A section added again later starts with the default title, shown.
 export function withoutSection(
   settings: Settings,
   id: OptionalSectionId,

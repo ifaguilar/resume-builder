@@ -30,3 +30,6 @@ export const SECTION_NAMES = {
   education: m.design_section_education,
   certificates: m.design_section_certificates,
 } as const satisfies Record<CvSectionId, () => string>;
+
+export const PEEK_SNAP_POINT = 0.45;
+export const FULL_SNAP_POINT = 1;

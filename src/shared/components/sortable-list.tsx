@@ -21,15 +21,12 @@ import {
 } from "#/shared/constants";
 import { cssEasing } from "#/shared/lib/motion-transitions";
 
-// idle: a move from the grip's menu slides too, not only a drag.
 const SORTABLE_TRANSITION = {
   duration: LIST_DURATION_MS,
   easing: cssEasing(LIST_EASING),
   idle: true,
 };
 
-// No keyboard sensor: keyboard users reorder through the grip's menu, which
-// needs Enter and Space to open.
 const SENSORS = [
   PointerSensor.configure({
     activationConstraints: (event) =>
@@ -48,8 +45,6 @@ const SENSORS = [
   }),
 ];
 
-// Its announcements read out internal ids and describe keyboard dragging;
-// lists announce their moves themselves.
 function withoutAccessibility<T>(plugins: T[]): T[] {
   return plugins.filter((plugin) => plugin !== Accessibility);
 }
@@ -74,7 +69,6 @@ export function SortableList({ onMove, children }: SortableListProps) {
         }
       }}
     >
-      {/* initial={false}: rows already there when a list mounts don't grow in. */}
       <AnimatePresence initial={false}>{children}</AnimatePresence>
     </DragDropProvider>
   );
@@ -100,9 +94,6 @@ export function SortableItem({
     id,
     index,
     transition: SORTABLE_TRANSITION,
-    // A single item has no grip, and without one the whole item would drag.
-    // A removed item still on screen keeps its old index, so it leaves the
-    // sorting at once.
     disabled: count < MIN_SORTABLE_ITEMS || !isPresent,
   });
 

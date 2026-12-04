@@ -1,12 +1,10 @@
 import { useEffect, useSyncExternalStore } from "react";
-import type { ReactNode } from "react";
 
 import {
   applyColorScheme,
   parseColorScheme,
   resolveColorScheme,
 } from "#/features/color-scheme/color-scheme";
-import { ColorSchemeContext } from "#/features/color-scheme/color-scheme-context";
 import {
   COLOR_SCHEME_STORAGE_KEY,
   DARK_SCHEME_QUERY,
@@ -15,12 +13,10 @@ import {
 import type { ColorScheme } from "#/features/color-scheme/constants";
 
 const listeners = new Set<() => void>();
-// Used when storage is blocked, so a choice still applies until reload.
 let unsavedScheme: ColorScheme | null = null;
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  // Fires when another tab changes the choice.
   window.addEventListener("storage", listener);
   return () => {
     listeners.delete(listener);
@@ -36,30 +32,34 @@ function getSnapshot(): ColorScheme {
   }
 }
 
-// The server can't read the device's choice. Null means "not read yet", so
-// nothing is applied over what the inline script set before paint.
 function getServerSnapshot(): ColorScheme | null {
   return null;
 }
 
-function setScheme(scheme: ColorScheme) {
+export function setColorScheme(scheme: ColorScheme) {
   unsavedScheme = scheme;
   try {
     localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, scheme);
-  } catch {
-    // Blocked storage: unsavedScheme keeps the choice for this page.
-  }
+  } catch {}
   for (const listener of listeners) {
     listener();
   }
 }
 
-export function ColorSchemeProvider({ children }: { children: ReactNode }) {
-  const stored = useSyncExternalStore<ColorScheme | null>(
+function useStoredColorScheme(): ColorScheme | null {
+  return useSyncExternalStore<ColorScheme | null>(
     subscribe,
     getSnapshot,
     getServerSnapshot,
   );
+}
+
+export function useColorScheme(): ColorScheme {
+  return useStoredColorScheme() ?? DEFAULT_COLOR_SCHEME;
+}
+
+export function useApplyColorScheme() {
+  const stored = useStoredColorScheme();
 
   useEffect(() => {
     if (stored === null) {
@@ -75,12 +75,4 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
   }, [stored]);
-
-  return (
-    <ColorSchemeContext
-      value={{ scheme: stored ?? DEFAULT_COLOR_SCHEME, setScheme }}
-    >
-      {children}
-    </ColorSchemeContext>
-  );
 }

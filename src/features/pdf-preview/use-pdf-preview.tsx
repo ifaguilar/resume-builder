@@ -22,7 +22,6 @@ export type DrawnPage = {
   canvas: HTMLCanvasElement;
   textLayer: HTMLDivElement;
   number: number;
-  // The page size in PDF points, and the scale it was drawn at.
   width: number;
   height: number;
   scale: number;
@@ -30,10 +29,6 @@ export type DrawnPage = {
 
 const FIRST_PAGE = 1;
 
-// Each update renders a new document, as Export PDF does. usePDF keeps one
-// react-pdf tree between updates, and react-pdf 4.9 adds a moved child at its
-// new place without removing it from the old one, so reordered sections and
-// entries showed twice (still so in 4.9.2).
 async function loadPreviewDocument({
   resume,
   settings,
@@ -91,8 +86,6 @@ async function drawPage(
   };
 }
 
-// Pages are drawn off-screen and handed over together, so the preview never
-// shows a blank or half-drawn page and keeps its scroll position.
 function drawPages({ document, layout }: DrawInput): Promise<DrawnPage[]> {
   return Promise.all(
     Array.from({ length: document.proxy.numPages }, (_, index) =>
@@ -118,7 +111,6 @@ export function usePdfPreview(
   } | null>(null);
 
   useEffect(() => {
-    // Loads pdf.js and its worker while react-pdf renders the first document.
     void loadPdfjs();
     const draw = createLatestRender<DrawInput, DrawnPage[]>({
       render: drawPages,
@@ -137,11 +129,10 @@ export function usePdfPreview(
         if (layoutRef.current.width > 0) {
           draw.request({ document: loaded, layout: layoutRef.current });
         }
-        // A draw of the previous document still running fails and is
-        // dropped, since the new one is already queued.
         void previous?.task.destroy();
       },
       onError: () => setDocumentError(true),
+      onDiscard: (loaded) => void loaded.task.destroy(),
     });
     stagesRef.current = { load, draw };
     return () => {

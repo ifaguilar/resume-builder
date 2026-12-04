@@ -7,6 +7,7 @@
   "shared_move_to_top": "An den Anfang",
   "shared_move_to_bottom": "An das Ende",
   "shared_export_json_first": "Zuerst JSON exportieren",
+  "shared_done": "Fertig",
 
   "editor_save_saving": "Wird gespeichert…",
   "editor_save_saved": "Gespeichert",
@@ -14,6 +15,9 @@
   "editor_customize_button": "Anpassen",
   "editor_customize_title": "Anpassen",
   "editor_customize_back": "Zurück zur Bearbeitung",
+  "editor_tab_edit": "Bearbeiten",
+  "editor_tab_preview": "Vorschau",
+  "editor_view_tabs": "Editoransicht",
   "editor_file_menu": "Datei",
   "editor_new_blank": "Neuer leerer Lebenslauf",
   "editor_new_blank_title": "Leeren Lebenslauf beginnen?",
@@ -34,6 +38,7 @@
   "import_error_not_json": "Sie ist keine gültige JSON-Datei.",
   "import_error_not_a_resume": "Sie enthält keinen Lebenslauf.",
   "import_error_unreadable": "Die Datei konnte nicht gelesen werden.",
+  "import_error_too_large": "Sie ist größer als {megabytes} MB, zu groß für einen Lebenslauf.",
   "import_replace_title": "Aktuellen Lebenslauf ersetzen?",
   "import_replace_description": "Alles im Editor wird durch die importierte Datei ersetzt. Exportieren Sie vorher das JSON, wenn Sie es behalten möchten.",
   "import_replace_confirm": "Ersetzen",
@@ -135,6 +140,7 @@
   "form_step_position": "Schritt {current} von {total}: {step}",
   "form_step_complete": "Vollständig",
   "form_step_next": "Weiter: {step}",
+  "form_step_next_short": "Weiter",
   "form_optional": "Optional",
   "form_step_back": "Zurück",
   "form_step_back_to": "Zurück zu {step}",
@@ -162,7 +168,6 @@
   "form_add_projects_description": "Eigene Projekte, Open Source oder Studienarbeiten, die Ihre Kenntnisse zeigen.",
   "form_add_languages_description": "Ihre Sprachen und wie gut Sie sie sprechen. Erscheinen unter Kenntnisse.",
   "form_add_certificates_description": "Zertifizierungen und Lizenzen, mit Aussteller und Datum.",
-  "form_add_all_added": "Alle optionalen Abschnitte sind bereits in Ihrem Lebenslauf.",
 
   "form_name_label": "Vollständiger Name",
   "form_name_placeholder": "z. B. Lena Schmidt",
@@ -333,5 +338,14 @@
   "form_date_choose_year": "Jahr wählen, {year}",
   "form_date_previous_years": "Vorherige Jahre",
   "form_date_next_years": "Nächste Jahre",
-  "form_date_back_to_months": "Zurück zu den Monaten"
+  "form_date_back_to_months": "Zurück zu den Monaten",
+
+  "app_errors_error_title": "Im Editor ist ein Fehler aufgetreten",
+  "app_errors_error_text": "Ihr Lebenslauf ist in diesem Browser gespeichert. Laden Sie neu, um dort weiterzumachen, wo Sie aufgehört haben.",
+  "app_errors_error_text_no_draft": "Es war noch nichts gespeichert, also geht nichts verloren. Laden Sie neu, um neu zu beginnen.",
+  "app_errors_reload": "Neu laden",
+  "app_errors_download": "Kopie herunterladen (JSON)",
+  "app_errors_not_found_title": "Hier gibt es keine Seite",
+  "app_errors_not_found_text": "Diese Adresse führt zu keiner Seite.",
+  "app_errors_open_editor": "Editor öffnen"
 }

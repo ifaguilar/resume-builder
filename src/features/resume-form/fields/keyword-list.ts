@@ -22,8 +22,6 @@ export function addKeywords(
   return next;
 }
 
-// An edit can split into several keywords, merge into an existing one or
-// clear the keyword; `count` is how many keywords now stand at `index`.
 export function replaceKeyword(
   current: readonly string[],
   index: number,

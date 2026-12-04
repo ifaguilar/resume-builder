@@ -7,6 +7,7 @@
   "shared_move_to_top": "Mover al principio",
   "shared_move_to_bottom": "Mover al final",
   "shared_export_json_first": "Exportar JSON antes",
+  "shared_done": "Listo",
 
   "editor_save_saving": "Guardando…",
   "editor_save_saved": "Guardado",
@@ -14,6 +15,9 @@
   "editor_customize_button": "Personalizar",
   "editor_customize_title": "Personalizar",
   "editor_customize_back": "Volver a editar",
+  "editor_tab_edit": "Editar",
+  "editor_tab_preview": "Vista previa",
+  "editor_view_tabs": "Vista del editor",
   "editor_file_menu": "Archivo",
   "editor_new_blank": "Nuevo CV en blanco",
   "editor_new_blank_title": "¿Empezar un CV en blanco?",
@@ -34,6 +38,7 @@
   "import_error_not_json": "No es un archivo JSON válido.",
   "import_error_not_a_resume": "No contiene un currículum.",
   "import_error_unreadable": "No se pudo leer el archivo.",
+  "import_error_too_large": "Pesa más de {megabytes} MB, demasiado para un currículum.",
   "import_replace_title": "¿Reemplazar tu CV actual?",
   "import_replace_description": "Todo lo que hay en el editor se reemplazará por el archivo importado. Exporta el JSON antes si quieres conservarlo.",
   "import_replace_confirm": "Reemplazar",
@@ -135,6 +140,7 @@
   "form_step_position": "Paso {current} de {total}: {step}",
   "form_step_complete": "Completo",
   "form_step_next": "Siguiente: {step}",
+  "form_step_next_short": "Siguiente",
   "form_optional": "Opcional",
   "form_step_back": "Volver",
   "form_step_back_to": "Volver a {step}",
@@ -162,7 +168,6 @@
   "form_add_projects_description": "Proyectos personales, código abierto o trabajos de curso que muestren tus habilidades.",
   "form_add_languages_description": "Los idiomas que hablas y tu nivel. Aparecen en Habilidades.",
   "form_add_certificates_description": "Certificaciones y licencias, con la entidad emisora y la fecha.",
-  "form_add_all_added": "Ya están todas las secciones opcionales en tu CV.",
 
   "form_name_label": "Nombre completo",
   "form_name_placeholder": "p. ej., Ana Torres",
@@ -333,5 +338,14 @@
   "form_date_choose_year": "Elegir año, {year}",
   "form_date_previous_years": "Años anteriores",
   "form_date_next_years": "Años siguientes",
-  "form_date_back_to_months": "Volver a los meses"
+  "form_date_back_to_months": "Volver a los meses",
+
+  "app_errors_error_title": "El editor tuvo un error",
+  "app_errors_error_text": "Tu currículum está guardado en este navegador. Recarga para seguir donde lo dejaste.",
+  "app_errors_error_text_no_draft": "Aún no había nada guardado, así que no se perdió nada. Recarga para empezar de nuevo.",
+  "app_errors_reload": "Recargar",
+  "app_errors_download": "Descargar una copia (JSON)",
+  "app_errors_not_found_title": "Aquí no hay ninguna página",
+  "app_errors_not_found_text": "Esta dirección no corresponde a ninguna página.",
+  "app_errors_open_editor": "Abrir el editor"
 }

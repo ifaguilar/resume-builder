@@ -1,8 +1,6 @@
 import { Trash2Icon } from "lucide-react";
-import { use } from "react";
 import type { ComponentProps } from "react";
 
-import { AddEntryButtonContext } from "#/features/resume-form/components/entry-list-context";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { hasContent } from "#/features/resume-form/has-content";
 import { m } from "#/paraglide/messages.js";
@@ -37,14 +35,6 @@ export function RemoveEntryButton({
   onRemove,
 }: RemoveEntryButtonProps) {
   const label = messages.remove();
-  const addButtonRef = use(AddEntryButtonContext);
-
-  // The card (and the dialog inside it) unmounts on removal, so wait a frame
-  // for React and the dialog's own focus handling to finish.
-  function removeAndMoveFocus() {
-    onRemove();
-    requestAnimationFrame(() => addButtonRef?.current?.focus());
-  }
 
   const content = (
     <>
@@ -54,7 +44,7 @@ export function RemoveEntryButton({
   );
 
   if (!hasContent(entry)) {
-    return <RemoveButton onClick={removeAndMoveFocus}>{content}</RemoveButton>;
+    return <RemoveButton onClick={onRemove}>{content}</RemoveButton>;
   }
 
   return (
@@ -71,7 +61,7 @@ export function RemoveEntryButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-          <DestructiveAction onClick={removeAndMoveFocus}>
+          <DestructiveAction onClick={onRemove}>
             <Trash2Icon data-icon="inline-start" />
             {m.form_remove_entry_confirm()}
           </DestructiveAction>

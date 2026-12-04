@@ -4,7 +4,7 @@ import {
   cefrLevel,
   formatLanguageScale,
 } from "#/features/languages/language-scale";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
@@ -18,10 +18,8 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "#/shared/components/ui/combobox";
-import { Field, FieldLabel } from "#/shared/components/ui/field";
 import { isRecord } from "#/shared/lib/is-record";
 
-// Picking it removes the scale.
 const NO_LEVEL = "";
 type LevelItem = CefrLevel | typeof NO_LEVEL;
 const LEVEL_ITEMS: readonly LevelItem[] = [NO_LEVEL, ...CEFR_LEVELS];
@@ -35,8 +33,6 @@ const LEVEL_NAMES = {
   C2: m.form_cefr_c2,
 } satisfies Record<CefrLevel, () => string>;
 
-// Bound to `languages[i].scale`. Another framework or level the picker
-// doesn't offer ("JLPT N2", "C1+") stays as stored until cleared.
 export function CefrLevelField({ label }: { label: string }) {
   const field = useFieldContext<unknown>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
@@ -56,11 +52,12 @@ export function CefrLevelField({ label }: { label: string }) {
   }
 
   return (
-    <Field
-      data-invalid={isInvalid || undefined}
-      className="gap-1.5 data-[invalid=true]:text-warning"
+    <FieldShell
+      label={label}
+      htmlFor={id}
+      warnings={warnings}
+      isInvalid={isInvalid}
     >
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Combobox
         items={LEVEL_ITEMS}
         value={level ?? NO_LEVEL}
@@ -106,7 +103,6 @@ export function CefrLevelField({ label }: { label: string }) {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldWarnings warnings={warnings} />
-    </Field>
+    </FieldShell>
   );
 }

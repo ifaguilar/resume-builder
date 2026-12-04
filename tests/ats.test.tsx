@@ -24,13 +24,9 @@ import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIXTURE_NAME = /([^/]+)\.json$/;
-// The fixture that must run past one page, so page breaks stay tested.
 const MULTI_PAGE_FIXTURE = "senior";
 const MULTI_PAGE_FIXTURE_PATH = `/tests/fixtures/${MULTI_PAGE_FIXTURE}.json`;
 
-// A layout far from the default: Certifications and Education first, a
-// hidden section and custom titles, so order, visibility and titles stay
-// tested.
 const CUSTOM_SECTIONS: Settings["sections"] = [
   { id: "summary", visible: true },
   { id: "certificates", visible: true, title: "Licenses" },
@@ -41,9 +37,10 @@ const CUSTOM_SECTIONS: Settings["sections"] = [
 ];
 
 const CUSTOM_ACCENT_COLOR = "#c0392b";
-// A Markdown link in a senior.json bullet, as pdf.js normalizes it.
 const MARKDOWN_LINK = "https://go.dev/";
 const FIRST_PAGE = 1;
+const ARROW_SUMMARY = "Moved billing -> payments";
+const MULTI_CHARACTER = /^.{2,}$/u;
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
   eager: true,
@@ -60,7 +57,6 @@ async function renderPages(resume: Resume, settings: Settings) {
   return extractText(await renderPdf(resume, settings));
 }
 
-// Every fill color the PDF draws with, read back through pdf.js.
 async function fillColors(pdf: Uint8Array): Promise<Set<unknown>> {
   const task = getDocument({ data: new Uint8Array(pdf) });
   try {
@@ -75,6 +71,39 @@ async function fillColors(pdf: Uint8Array): Promise<Set<unknown>> {
       }),
     );
     return new Set(pages.flat());
+  } finally {
+    await task.destroy();
+  }
+}
+
+function glyphTexts(glyphs: unknown): string[] {
+  if (!Array.isArray(glyphs)) {
+    return [];
+  }
+  return glyphs.flatMap((glyph: unknown) =>
+    typeof glyph === "object" &&
+    glyph !== null &&
+    "unicode" in glyph &&
+    typeof glyph.unicode === "string"
+      ? [glyph.unicode]
+      : [],
+  );
+}
+
+async function drawnGlyphTexts(pdf: Uint8Array): Promise<string[]> {
+  const task = getDocument({ data: new Uint8Array(pdf) });
+  try {
+    const document = await task.promise;
+    const pages = await Promise.all(
+      Array.from({ length: document.numPages }, async (_, index) => {
+        const page = await document.getPage(index + FIRST_PAGE);
+        const { fnArray, argsArray } = await page.getOperatorList();
+        return fnArray.flatMap((fn, at) =>
+          fn === OPS.showText ? glyphTexts(argsArray[at]?.[0]) : [],
+        );
+      }),
+    );
+    return pages.flat();
   } finally {
     await task.destroy();
   }
@@ -116,7 +145,6 @@ function snapshotPath(name: string, pageSize: PageSize): string {
 }
 
 beforeAll(() => {
-  // Node can't fetch the browser's /fonts/… URLs, so read the same files.
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, src }) => ({
@@ -188,6 +216,27 @@ describe("DefaultTemplate text layer", () => {
       expect(await linkTargets(pdf)).toContain(MARKDOWN_LINK);
     },
   );
+
+  it("draws one glyph per character, so an arrow stays two characters", async () => {
+    const pdf = await renderPdf(
+      { basics: { summary: ARROW_SUMMARY } },
+      DEFAULT_SETTINGS,
+    );
+    expect(await drawnGlyphTexts(pdf)).not.toContainEqual(
+      expect.stringMatching(MULTI_CHARACTER),
+    );
+  });
+
+  it("extracts the same text from one buffer twice", async () => {
+    const pdf = new Uint8Array(
+      await renderPdf(
+        fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {},
+        DEFAULT_SETTINGS,
+      ),
+    );
+    const first = await extractText(pdf);
+    expect(await extractText(pdf)).toEqual(first);
+  });
 
   it.each(PAGE_SIZES)(
     `${MULTI_PAGE_FIXTURE} runs past one page on %s`,

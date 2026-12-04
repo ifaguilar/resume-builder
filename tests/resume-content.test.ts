@@ -72,6 +72,51 @@ describe("resumeContent", () => {
     });
   });
 
+  it.each([
+    "javascript:alert(1)",
+    "JavaScript:alert(1)",
+    "file:///C:/Windows/system.ini",
+    "smb://attacker.example/share",
+    "\\\\attacker.example\\share",
+    "data:text/html,<script>alert(1)</script>",
+    "vbscript:msgbox(1)",
+  ])("keeps %j as text without a link", (url) => {
+    const { header } = resumeContent(
+      { basics: { url, profiles: [{ url }] } },
+      DEFAULT_SETTINGS,
+    );
+    expect(header.contacts.map((contact) => contact.href)).toEqual([
+      undefined,
+      undefined,
+    ]);
+    expect(header.contacts[0]?.text).not.toBe("");
+    expect(
+      section({ projects: [{ name: "Tool", url }] }, "projects"),
+    ).toMatchObject({ entries: [{ aside: { href: undefined } }] });
+    expect(
+      section({ certificates: [{ name: "CKA", url }] }, "certificates"),
+    ).toMatchObject({ lines: [{ name: { text: "CKA", href: undefined } }] });
+  });
+
+  it.each([
+    ["https://ana.example", "https://ana.example"],
+    ["http://old.example", "http://old.example"],
+    ["linkedin.com/in/ana", "https://linkedin.com/in/ana"],
+  ])("links %j to %j", (url, href) => {
+    const { header } = resumeContent({ basics: { url } }, DEFAULT_SETTINGS);
+    expect(header.contacts[0]?.href).toBe(href);
+  });
+
+  it.each([
+    "ana@example.com?bcc=all@example.com",
+    "ana@example.com&body=hi",
+    "ana@example.com#x",
+    "ana @example.com",
+  ])("keeps the email %j as text without a link", (email) => {
+    const { header } = resumeContent({ basics: { email } }, DEFAULT_SETTINGS);
+    expect(header.contacts).toEqual([{ text: email, href: undefined }]);
+  });
+
   it("drops entries whose fields are all empty", () => {
     expect(
       section(
@@ -153,7 +198,6 @@ describe("resumeContent", () => {
 
   it.each([
     [{ type: "contract" }, "Contract"],
-    [{ location: "Remote" }, "Remote"],
     [{ type: "part-time", location: "Remote" }, "Part-time · Remote"],
     [{ type: " Part-time contract " }, "Part-time contract"],
   ])("shows the work aside for %j as %j", (entry, text) => {

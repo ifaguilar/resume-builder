@@ -24,16 +24,12 @@ export function ReorderMenu({ label }: { label: string }) {
   const item = use(SortableItemContext);
   const [isOpen, setIsOpen] = useState(false);
 
-  // A drag can start from the grip of an open menu, which would otherwise
-  // stay open and follow the moving item.
   useDragDropMonitor({ onDragStart: () => setIsOpen(false) });
 
   if (!item) {
     return null;
   }
 
-  // Still shown for a single item, so the title doesn't shift when a second
-  // one is added.
   if (item.count < MIN_SORTABLE_ITEMS) {
     return (
       <Button
@@ -57,8 +53,6 @@ export function ReorderMenu({ label }: { label: string }) {
       <IconTooltip label={label}>
         <DropdownMenuTrigger
           ref={handleRef}
-          // Base UI opens menus on press, so every drag would open it too.
-          // Open on click instead, which a drag never fires.
           onMouseDown={(event) => event.preventBaseUIHandler()}
           onClick={() => setIsOpen(true)}
           render={

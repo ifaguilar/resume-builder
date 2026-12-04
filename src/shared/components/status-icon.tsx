@@ -7,10 +7,6 @@ import { fadeTransition } from "#/shared/lib/motion-transitions";
 
 export type ActionStatus = "idle" | "busy" | "done";
 
-// A button's leading icon that turns into a spinner while its action runs
-// and a check once it's done. The label stays, so the button never resizes.
-// Keyed without AnimatePresence, so the old icon goes at once instead of
-// sitting beside the new one; the resting icon appears without a pop.
 export function StatusIcon({
   status,
   icon,

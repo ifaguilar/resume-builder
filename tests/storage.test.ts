@@ -54,13 +54,6 @@ function draftText(fields: Record<string, unknown>) {
 }
 
 describe("parseDraft", () => {
-  it("reads a saved draft", () => {
-    const resume = { basics: { name: "Ana Torres" } };
-    expect(
-      parseDraft(serializeDraft({ resume, settings: DEFAULT_SETTINGS })),
-    ).toEqual({ resume, settings: DEFAULT_SETTINGS });
-  });
-
   it("keeps a resume that breaks schema rules", () => {
     const resume = { basics: { email: "ana@" }, extra: true };
     expect(

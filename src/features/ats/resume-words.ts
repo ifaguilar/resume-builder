@@ -40,8 +40,6 @@ function sectionTexts(section: ResumeSection): string[] {
   }
 }
 
-// Every word the CV draws, in its reading order. Headings are upper-cased
-// like the drawn ones, so a parser should read exactly these words.
 export function expectedWords(resume: Resume, settings: Settings): string[] {
   const { header, sections } = resumeContent(resume, settings);
   return [

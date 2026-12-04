@@ -1,10 +1,17 @@
+import { m } from "#/paraglide/messages.js";
+
 export const DRAFT_SAVE_DEBOUNCE_MS = 500;
 export const PREVIEW_DEBOUNCE_MS = 1000;
-// "preview" is the phone layout's preview; wider screens show it beside Edit.
 export const EDITOR_VIEWS = ["edit", "customize", "preview"] as const;
 export type EditorView = (typeof EDITOR_VIEWS)[number];
 export const DEFAULT_EDITOR_VIEW: EditorView = "edit";
-// How far a pane slides while Edit and Customize swap.
 export const PANE_SLIDE_PX = 8;
-// A placeholder until the project is named, so it isn't translated.
-export const APP_NAME = "Resume Builder";
+export const DESKTOP_QUERY = "(min-width: 64rem)";
+export const WIDE_BAR_QUERY = "(min-width: 40rem)";
+export const SHORT_SCREEN_QUERY = "(max-height: 30rem)";
+
+export type Replacement = "import" | "new";
+export const REPLACEMENT_MESSAGES = {
+  import: m.import_json_done,
+  new: m.editor_new_blank_done,
+} as const satisfies Record<Replacement, () => string>;
