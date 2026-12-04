@@ -3,15 +3,21 @@ import {
   EntryCard,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { FieldRows } from "#/features/resume-form/components/field-rows";
+import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import { entryYears } from "#/features/resume-form/entry-years";
+import { CERTIFICATE_LAYOUT } from "#/features/resume-form/field-layouts";
+import type { LayoutName } from "#/features/resume-form/field-layouts";
+import { DateField } from "#/features/resume-form/fields/date-field";
 import {
   StoredValue,
   StoredValueCard,
 } from "#/features/resume-form/fields/stored-value-card";
+import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -26,47 +32,43 @@ import { m } from "#/paraglide/messages.js";
 
 const EMPTY_CERTIFICATE: Certificate = {};
 
+const CERTIFICATE_FIELDS = {
+  name: () => (
+    <TextField
+      label={m.form_certificate_name_label()}
+      placeholder={m.form_certificate_name_placeholder()}
+    />
+  ),
+  issuer: () => (
+    <TextField
+      label={m.form_certificate_issuer_label()}
+      placeholder={m.form_certificate_issuer_placeholder()}
+    />
+  ),
+  date: () => (
+    <DateField label={m.form_certificate_date_label()} kind="single" />
+  ),
+  url: () => (
+    <TextField
+      label={m.form_certificate_url_label()}
+      type="url"
+      placeholder={m.form_certificate_url_placeholder()}
+    />
+  ),
+} satisfies FieldRenderers<LayoutName<typeof CERTIFICATE_LAYOUT>>;
+
 const CertificateFields = withFieldGroup({
   defaultValues: EMPTY_CERTIFICATE,
   render: function CertificateFields({ group }) {
     return (
-      <>
-        <group.AppField name="name">
-          {(field) => (
-            <field.TextField
-              label={m.form_certificate_name_label()}
-              placeholder={m.form_certificate_name_placeholder()}
-            />
-          )}
-        </group.AppField>
-        <div className="grid grid-cols-1 gap-x-4 gap-y-6 @2xl/form:grid-cols-2">
-          <group.AppField name="issuer">
-            {(field) => (
-              <field.TextField
-                label={m.form_certificate_issuer_label()}
-                placeholder={m.form_certificate_issuer_placeholder()}
-              />
-            )}
+      <FieldRows
+        rows={CERTIFICATE_LAYOUT}
+        renderField={(name) => (
+          <group.AppField name={name}>
+            {() => CERTIFICATE_FIELDS[name]()}
           </group.AppField>
-          <group.AppField name="date">
-            {(field) => (
-              <field.DateField
-                label={m.form_certificate_date_label()}
-                kind="single"
-              />
-            )}
-          </group.AppField>
-        </div>
-        <group.AppField name="url">
-          {(field) => (
-            <field.TextField
-              label={m.form_certificate_url_label()}
-              type="url"
-              placeholder={m.form_certificate_url_placeholder()}
-            />
-          )}
-        </group.AppField>
-      </>
+        )}
+      />
     );
   },
 });

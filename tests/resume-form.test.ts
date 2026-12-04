@@ -9,6 +9,15 @@ import { ENTRY_TITLE_SEPARATOR } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import { entryYears } from "#/features/resume-form/entry-years";
 import {
+  BASICS_LAYOUT,
+  CAREER_BREAK_LAYOUT,
+  EDITED_CAREER_BREAK_FIELDS,
+  EDITED_FIELDS,
+  LOCATION_LAYOUT,
+  PROFILE_LAYOUT,
+  WORK_LAYOUT,
+} from "#/features/resume-form/field-layouts";
+import {
   filledBulletIndexes,
   pasteBullets,
   splitBullet,
@@ -53,6 +62,10 @@ import {
   CAREER_BREAK_TYPE,
   WARNING_MESSAGES,
 } from "#/features/resume/constants";
+import {
+  fieldNamePattern,
+  fieldPattern,
+} from "#/features/resume/field-pattern";
 import { formatLocation } from "#/features/resume/format-location";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
@@ -181,23 +194,60 @@ describe("warning paths", () => {
   });
 
   it.each([
-    ["position", false],
-    ["name", false],
-    ["type", false],
-    ["location", false],
-    ["startDate", true],
-    ["endDate", true],
-    ["summary", true],
-    ["highlights", true],
-  ] as const)("a career break's %s has an input: %s", (key, expected) => {
-    const resume: Resume = {
-      work: [
-        { name: "Acme", position: "Engineer" },
-        { type: CAREER_BREAK_TYPE },
-      ],
-    };
-    expect(hasInput(warningAt(["work", 1, key]), resume)).toBe(expected);
-    expect(hasInput(warningAt(["work", 0, key]), resume)).toBe(true);
+    ["position", false, true],
+    ["name", false, true],
+    ["type", false, true],
+    ["location", false, true],
+    ["startDate", true, true],
+    ["endDate", true, true],
+    ["summary", true, false],
+    ["highlights", true, true],
+  ] as const)(
+    "a career break's %s has an input: %s (a job's: %s)",
+    (key, breakExpected, jobExpected) => {
+      const resume: Resume = {
+        work: [
+          { name: "Acme", position: "Engineer" },
+          { type: CAREER_BREAK_TYPE },
+        ],
+      };
+      expect(hasInput(warningAt(["work", 1, key]), resume)).toBe(breakExpected);
+      expect(hasInput(warningAt(["work", 0, key]), resume)).toBe(jobExpected);
+    },
+  );
+});
+
+function layoutNames(layout: readonly { names: readonly string[] }[]) {
+  return layout.flatMap((row) => row.names);
+}
+
+describe("field layouts", () => {
+  it.each([
+    [["basics", "email"], "basics.email"],
+    [["basics", "profiles", 3, "url"], "basics.profiles[].url"],
+    [["work", 12, "highlights", 2], "work[].highlights[]"],
+    [[], ""],
+  ] as const)("turns %j into the pattern %s", (path, pattern) => {
+    expect(fieldPattern([...path])).toBe(pattern);
+    expect(fieldNamePattern(toFieldName([...path]))).toBe(pattern);
+  });
+
+  it.each([
+    ["basics.", BASICS_LAYOUT],
+    ["basics.location.", LOCATION_LAYOUT],
+    ["basics.profiles[].", PROFILE_LAYOUT],
+    ["work[].", WORK_LAYOUT],
+  ] as const)("lists every %s field as edited", (prefix, layout) => {
+    for (const name of layoutNames(layout)) {
+      expect(EDITED_FIELDS.has(prefix + name)).toBe(true);
+    }
+  });
+
+  it("lists only the career break's own fields for a break", () => {
+    expect([...EDITED_CAREER_BREAK_FIELDS]).toEqual(
+      layoutNames(CAREER_BREAK_LAYOUT).map((name) => "work[]." + name),
+    );
+    expect(EDITED_CAREER_BREAK_FIELDS.has("work[].position")).toBe(false);
   });
 });
 

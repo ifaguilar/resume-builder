@@ -6,14 +6,21 @@ import {
   EntryHeader,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { FieldRows } from "#/features/resume-form/components/field-rows";
+import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
+import { LANGUAGE_LAYOUT } from "#/features/resume-form/field-layouts";
+import type { LayoutName } from "#/features/resume-form/field-layouts";
+import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-field";
+import { CefrLevelField } from "#/features/resume-form/fields/cefr-level-field";
 import {
   StoredValue,
   StoredValueCard,
 } from "#/features/resume-form/fields/stored-value-card";
+import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -31,35 +38,36 @@ const EMPTY_LANGUAGE: Language = {};
 type SuggestionProps = { suggestions: readonly string[]; placeholder: string };
 const NO_SUGGESTIONS: SuggestionProps = { suggestions: [], placeholder: "" };
 
+const LANGUAGE_FIELDS = {
+  language: () => (
+    <TextField
+      label={m.form_language_label()}
+      placeholder={m.form_language_placeholder()}
+    />
+  ),
+  fluency: ({ suggestions, placeholder }) => (
+    <AutocompleteField
+      label={m.form_fluency_label()}
+      placeholder={placeholder}
+      suggestions={suggestions}
+    />
+  ),
+  scale: () => <CefrLevelField label={m.form_cefr_level_label()} />,
+} satisfies FieldRenderers<LayoutName<typeof LANGUAGE_LAYOUT>, SuggestionProps>;
+
 const LanguageFields = withFieldGroup({
   defaultValues: EMPTY_LANGUAGE,
   props: NO_SUGGESTIONS,
   render: function LanguageFields({ group, suggestions, placeholder }) {
     return (
-      <div className="grid grid-cols-1 gap-x-4 gap-y-6 @2xl/form:grid-cols-[2fr_3fr_1fr]">
-        <group.AppField name="language">
-          {(field) => (
-            <field.TextField
-              label={m.form_language_label()}
-              placeholder={m.form_language_placeholder()}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="fluency">
-          {(field) => (
-            <field.AutocompleteField
-              label={m.form_fluency_label()}
-              placeholder={placeholder}
-              suggestions={suggestions}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="scale">
-          {(field) => (
-            <field.CefrLevelField label={m.form_cefr_level_label()} />
-          )}
-        </group.AppField>
-      </div>
+      <FieldRows
+        rows={LANGUAGE_LAYOUT}
+        renderField={(name) => (
+          <group.AppField name={name}>
+            {() => LANGUAGE_FIELDS[name]({ suggestions, placeholder })}
+          </group.AppField>
+        )}
+      />
     );
   },
 });

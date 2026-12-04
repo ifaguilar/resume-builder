@@ -6,15 +6,22 @@ import {
   EntryCard,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { FieldRows } from "#/features/resume-form/components/field-rows";
+import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import { entryYears } from "#/features/resume-form/entry-years";
+import { EDUCATION_LAYOUT } from "#/features/resume-form/field-layouts";
+import type { LayoutName } from "#/features/resume-form/field-layouts";
+import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-field";
+import { DateField } from "#/features/resume-form/fields/date-field";
 import {
   StoredValue,
   StoredValueCard,
 } from "#/features/resume-form/fields/stored-value-card";
+import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -32,49 +39,51 @@ const EMPTY_EDUCATION_ENTRY: EducationEntry = {};
 type SuggestionProps = { suggestions: readonly string[]; placeholder: string };
 const NO_SUGGESTIONS: SuggestionProps = { suggestions: [], placeholder: "" };
 
+const EDUCATION_FIELDS = {
+  institution: () => (
+    <TextField
+      label={m.form_institution_label()}
+      placeholder={m.form_institution_placeholder()}
+    />
+  ),
+  studyType: ({ suggestions, placeholder }) => (
+    <AutocompleteField
+      label={m.form_degree_label()}
+      placeholder={placeholder}
+      suggestions={suggestions}
+    />
+  ),
+  area: () => (
+    <TextField
+      label={m.form_study_area_label()}
+      placeholder={m.form_study_area_placeholder()}
+    />
+  ),
+  endDate: () => (
+    <DateField
+      label={m.form_graduation_date_label()}
+      kind="single"
+      allowFuture
+    />
+  ),
+} satisfies FieldRenderers<
+  LayoutName<typeof EDUCATION_LAYOUT>,
+  SuggestionProps
+>;
+
 const EducationEntryFields = withFieldGroup({
   defaultValues: EMPTY_EDUCATION_ENTRY,
   props: NO_SUGGESTIONS,
   render: function EducationEntryFields({ group, suggestions, placeholder }) {
     return (
-      <>
-        <group.AppField name="institution">
-          {(field) => (
-            <field.TextField
-              label={m.form_institution_label()}
-              placeholder={m.form_institution_placeholder()}
-            />
-          )}
-        </group.AppField>
-        <div className="grid grid-cols-1 gap-x-4 gap-y-6 @2xl/form:grid-cols-2">
-          <group.AppField name="studyType">
-            {(field) => (
-              <field.AutocompleteField
-                label={m.form_degree_label()}
-                placeholder={placeholder}
-                suggestions={suggestions}
-              />
-            )}
+      <FieldRows
+        rows={EDUCATION_LAYOUT}
+        renderField={(name) => (
+          <group.AppField name={name}>
+            {() => EDUCATION_FIELDS[name]({ suggestions, placeholder })}
           </group.AppField>
-          <group.AppField name="area">
-            {(field) => (
-              <field.TextField
-                label={m.form_study_area_label()}
-                placeholder={m.form_study_area_placeholder()}
-              />
-            )}
-          </group.AppField>
-        </div>
-        <group.AppField name="endDate">
-          {(field) => (
-            <field.DateField
-              label={m.form_graduation_date_label()}
-              kind="single"
-              allowFuture
-            />
-          )}
-        </group.AppField>
-      </>
+        )}
+      />
     );
   },
 });

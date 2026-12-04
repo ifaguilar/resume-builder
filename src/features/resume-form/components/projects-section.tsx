@@ -3,15 +3,22 @@ import {
   EntryCard,
 } from "#/features/resume-form/components/entry-card";
 import { EntryList } from "#/features/resume-form/components/entry-list";
+import { FieldRows } from "#/features/resume-form/components/field-rows";
+import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
 import { entryYears } from "#/features/resume-form/entry-years";
+import { PROJECT_LAYOUT } from "#/features/resume-form/field-layouts";
+import type { LayoutName } from "#/features/resume-form/field-layouts";
+import { HighlightsField } from "#/features/resume-form/fields/highlights-field";
+import { KeywordsField } from "#/features/resume-form/fields/keywords-field";
 import {
   StoredValue,
   StoredValueCard,
 } from "#/features/resume-form/fields/stored-value-card";
+import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -26,57 +33,56 @@ import { m } from "#/paraglide/messages.js";
 
 const EMPTY_PROJECT: Project = {};
 
+const PROJECT_FIELDS = {
+  name: () => (
+    <TextField
+      label={m.form_project_name_label()}
+      placeholder={m.form_project_name_placeholder()}
+    />
+  ),
+  description: () => (
+    <TextField
+      multiline
+      label={m.form_project_description_label()}
+      placeholder={m.form_project_description_placeholder()}
+      description={m.form_project_description_tip()}
+    />
+  ),
+  url: () => (
+    <TextField
+      label={m.form_project_url_label()}
+      type="url"
+      placeholder={m.form_project_url_placeholder()}
+    />
+  ),
+  highlights: () => (
+    <HighlightsField
+      label={m.form_achievements_label()}
+      addLabel={m.form_add_bullet()}
+      placeholder={m.form_project_achievements_placeholder()}
+      description={m.form_project_achievements_tip()}
+    />
+  ),
+  keywords: () => (
+    <KeywordsField
+      label={m.form_technologies_label()}
+      placeholder={m.form_technologies_placeholder()}
+    />
+  ),
+} satisfies FieldRenderers<LayoutName<typeof PROJECT_LAYOUT>>;
+
 const ProjectFields = withFieldGroup({
   defaultValues: EMPTY_PROJECT,
   render: function ProjectFields({ group }) {
     return (
-      <>
-        <group.AppField name="name">
-          {(field) => (
-            <field.TextField
-              label={m.form_project_name_label()}
-              placeholder={m.form_project_name_placeholder()}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="description">
-          {(field) => (
-            <field.TextField
-              multiline
-              label={m.form_project_description_label()}
-              placeholder={m.form_project_description_placeholder()}
-              description={m.form_project_description_tip()}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="url">
-          {(field) => (
-            <field.TextField
-              label={m.form_project_url_label()}
-              type="url"
-              placeholder={m.form_project_url_placeholder()}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="highlights">
-          {(field) => (
-            <field.HighlightsField
-              label={m.form_achievements_label()}
-              addLabel={m.form_add_bullet()}
-              placeholder={m.form_project_achievements_placeholder()}
-              description={m.form_project_achievements_tip()}
-            />
-          )}
-        </group.AppField>
-        <group.AppField name="keywords">
-          {(field) => (
-            <field.KeywordsField
-              label={m.form_technologies_label()}
-              placeholder={m.form_technologies_placeholder()}
-            />
-          )}
-        </group.AppField>
-      </>
+      <FieldRows
+        rows={PROJECT_LAYOUT}
+        renderField={(name) => (
+          <group.AppField name={name}>
+            {() => PROJECT_FIELDS[name]()}
+          </group.AppField>
+        )}
+      />
     );
   },
 });
