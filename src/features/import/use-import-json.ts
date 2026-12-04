@@ -1,9 +1,7 @@
 import { use, useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
-import { IMPORT_ERROR_MESSAGES } from "#/features/import/constants";
-import { fromJson } from "#/features/import/json-import";
-import type { ImportResult } from "#/features/import/json-import";
+import { readImportFile } from "#/features/import/json-import";
 import { hasResumeContent } from "#/features/resume-form/has-content";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Draft } from "#/features/storage/draft-format";
@@ -12,14 +10,6 @@ import { AnnounceContext } from "#/shared/components/announce-context";
 import type { Notice } from "#/shared/components/notice-dialog";
 import type { ActionStatus } from "#/shared/components/status-icon";
 import { useFeedback } from "#/shared/lib/use-feedback";
-
-async function readImport(file: File): Promise<ImportResult> {
-  try {
-    return fromJson(await file.text());
-  } catch {
-    return { ok: false, message: IMPORT_ERROR_MESSAGES.unreadable() };
-  }
-}
 
 export function useImportJson({
   form,
@@ -51,7 +41,7 @@ export function useImportJson({
       return;
     }
 
-    const result = await readImport(file);
+    const result = await readImportFile(file);
     if (!result.ok) {
       setNotice({ title: m.import_error_title(), message: result.message });
     } else if (hasResumeContent(form.state.values)) {

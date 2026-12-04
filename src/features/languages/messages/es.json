@@ -38,6 +38,7 @@
   "import_error_not_json": "No es un archivo JSON válido.",
   "import_error_not_a_resume": "No contiene un currículum.",
   "import_error_unreadable": "No se pudo leer el archivo.",
+  "import_error_too_large": "Pesa más de {megabytes} MB, demasiado para un currículum.",
   "import_replace_title": "¿Reemplazar tu CV actual?",
   "import_replace_description": "Todo lo que hay en el editor se reemplazará por el archivo importado. Exporta el JSON antes si quieres conservarlo.",
   "import_replace_confirm": "Reemplazar",

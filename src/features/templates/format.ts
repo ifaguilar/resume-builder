@@ -3,14 +3,17 @@ import { countryName } from "#/features/languages/countries";
 import { parsePartialDate } from "#/features/resume/partial-date";
 import type { Location } from "#/features/resume/resume-schema";
 import { cleanText } from "#/features/resume/stored-value";
+import { withHttps } from "#/features/resume/with-https";
 import {
   DATE_RANGE_SEPARATOR,
   LIST_SEPARATOR,
+  MAILTO_PREFIX,
   PLACE_SEPARATOR,
 } from "#/features/templates/constants";
 import { isRecord } from "#/shared/lib/is-record";
 
 const URL_SCHEME = /^https?:\/\//i;
+const MAIL_HEADER_OR_SPACE = /[?&#\s]/;
 const TRAILING_SLASH = /\/$/;
 const FIRST_DAY = 1;
 
@@ -77,6 +80,15 @@ export function formatPlace(
   ]
     .filter((part) => part !== "")
     .join(PLACE_SEPARATOR);
+}
+
+export function webHref(url: string): string | undefined {
+  const href = withHttps(url);
+  return URL_SCHEME.test(href) ? href : undefined;
+}
+
+export function mailHref(email: string): string | undefined {
+  return MAIL_HEADER_OR_SPACE.test(email) ? undefined : MAILTO_PREFIX + email;
 }
 
 export function displayUrl(url: unknown): string {

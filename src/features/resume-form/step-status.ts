@@ -1,12 +1,10 @@
 import { hasContent } from "#/features/resume-form/has-content";
-import { ADD_SECTION_STEP, FORM_STEPS } from "#/features/resume-form/steps";
-import type { StepId } from "#/features/resume-form/steps";
+import { FORM_STEPS } from "#/features/resume-form/steps";
+import type { SectionStepId, StepId } from "#/features/resume-form/steps";
 import { stepOf } from "#/features/resume-form/warning-paths";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/validate-resume";
 import { isRecord } from "#/shared/lib/is-record";
-
-type SectionStepId = Exclude<StepId, typeof ADD_SECTION_STEP>;
 
 export type StepStatus = { warnings: number; complete: boolean };
 export type StepStatuses = Record<StepId, StepStatus>;
@@ -33,9 +31,7 @@ export function stepStatuses(
   const counts = new Map<StepId, number>();
   for (const warning of warnings) {
     const step = stepOf(warning);
-    if (step !== undefined) {
-      counts.set(step, (counts.get(step) ?? 0) + 1);
-    }
+    counts.set(step, (counts.get(step) ?? 0) + 1);
   }
   const status = (step: SectionStepId): StepStatus => {
     const count = counts.get(step) ?? 0;

@@ -49,12 +49,15 @@ import { shownSteps } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
-import { withHttps } from "#/features/resume-form/with-https";
-import { WARNING_MESSAGES } from "#/features/resume/constants";
+import {
+  CAREER_BREAK_TYPE,
+  WARNING_MESSAGES,
+} from "#/features/resume/constants";
 import { formatLocation } from "#/features/resume/format-location";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
+import { withHttps } from "#/features/resume/with-https";
 import { m } from "#/paraglide/messages.js";
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
@@ -131,9 +134,15 @@ describe("warning paths", () => {
     [["basics", "summary"], "summary"],
     [["languages", 1, "fluency"], "languages"],
     [["certificates", 0, "date"], "certificates"],
-    [["add"], undefined],
-    [["meta", "version"], undefined],
-    [[], undefined],
+    [["volunteer", 0, "startDate"], "personal"],
+    [["awards", 0, "date"], "personal"],
+    [["publications", 0, "url"], "personal"],
+    [["interests", 0, "name"], "personal"],
+    [["references", 0, "name"], "personal"],
+    [["meta", "version"], "personal"],
+    [["add"], "personal"],
+    [["summary"], "personal"],
+    [[], "personal"],
   ] as const)("finds the step of %j", (path, step) => {
     expect(stepOf(warningAt([...path]))).toBe(step);
   });
@@ -168,7 +177,27 @@ describe("warning paths", () => {
     [["volunteer", 0, "url"], false],
     [["custom", "foo"], false],
   ] as const)("%j has an input: %s", (path, expected) => {
-    expect(hasInput(warningAt([...path]))).toBe(expected);
+    expect(hasInput(warningAt([...path]), {})).toBe(expected);
+  });
+
+  it.each([
+    ["position", false],
+    ["name", false],
+    ["type", false],
+    ["location", false],
+    ["startDate", true],
+    ["endDate", true],
+    ["summary", true],
+    ["highlights", true],
+  ] as const)("a career break's %s has an input: %s", (key, expected) => {
+    const resume: Resume = {
+      work: [
+        { name: "Acme", position: "Engineer" },
+        { type: CAREER_BREAK_TYPE },
+      ],
+    };
+    expect(hasInput(warningAt(["work", 1, key]), resume)).toBe(expected);
+    expect(hasInput(warningAt(["work", 0, key]), resume)).toBe(true);
   });
 });
 
@@ -303,6 +332,7 @@ describe("withHttps", () => {
     ["mailto:diego@example.com", "mailto:diego@example.com"],
     ["not a url", "not a url"],
     ["localhost", "localhost"],
+    ["\\\\host.example\\share", "\\\\host.example\\share"],
   ])("%s becomes %s", (value, expected) => {
     expect(withHttps(value)).toBe(expected);
   });
@@ -600,12 +630,19 @@ describe("stepStatuses", () => {
         warningAt(["basics", "email"]),
         warningAt(["basics", "summary"]),
         warningAt(["basics", "summary"]),
-        warningAt(["meta"]),
       ],
     );
     expect(statuses.personal).toEqual({ warnings: 1, complete: false });
     expect(statuses.summary).toEqual({ warnings: 2, complete: false });
     expect(statuses.work).toEqual({ warnings: 0, complete: false });
+  });
+
+  it("counts warnings for data without a step under personal details", () => {
+    const statuses = stepStatuses({ basics: { name: "Ana Torres" } }, [
+      warningAt(["volunteer", 0, "startDate"]),
+      warningAt(["meta"]),
+    ]);
+    expect(statuses.personal).toEqual({ warnings: 2, complete: false });
   });
 
   it("marks a filled step without warnings complete", () => {

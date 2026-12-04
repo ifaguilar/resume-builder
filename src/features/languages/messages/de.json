@@ -38,6 +38,7 @@
   "import_error_not_json": "Sie ist keine gültige JSON-Datei.",
   "import_error_not_a_resume": "Sie enthält keinen Lebenslauf.",
   "import_error_unreadable": "Die Datei konnte nicht gelesen werden.",
+  "import_error_too_large": "Sie ist größer als {megabytes} MB, zu groß für einen Lebenslauf.",
   "import_replace_title": "Aktuellen Lebenslauf ersetzen?",
   "import_replace_description": "Alles im Editor wird durch die importierte Datei ersetzt. Exportieren Sie vorher das JSON, wenn Sie es behalten möchten.",
   "import_replace_confirm": "Ersetzen",

@@ -1,5 +1,8 @@
 import { SETTINGS_META_KEY } from "#/features/export/constants";
-import { IMPORT_ERROR_MESSAGES } from "#/features/import/constants";
+import {
+  IMPORT_ERROR_MESSAGES,
+  MAX_IMPORT_BYTES,
+} from "#/features/import/constants";
 import { parseSettings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { isRecord } from "#/shared/lib/is-record";
@@ -7,6 +10,17 @@ import { isRecord } from "#/shared/lib/is-record";
 export type ImportResult =
   | { ok: true; draft: Draft }
   | { ok: false; message: string };
+
+export async function readImportFile(file: Blob): Promise<ImportResult> {
+  if (file.size > MAX_IMPORT_BYTES) {
+    return { ok: false, message: IMPORT_ERROR_MESSAGES.tooLarge() };
+  }
+  try {
+    return fromJson(await file.text());
+  } catch {
+    return { ok: false, message: IMPORT_ERROR_MESSAGES.unreadable() };
+  }
+}
 
 export function fromJson(text: string): ImportResult {
   let parsed: unknown;

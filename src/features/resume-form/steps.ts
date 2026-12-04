@@ -26,6 +26,7 @@ export type StepId = (typeof FORM_STEPS)[number];
 
 export const DEFAULT_STEP: StepId = "personal";
 export const ADD_SECTION_STEP = "add" satisfies StepId;
+export type SectionStepId = Exclude<StepId, typeof ADD_SECTION_STEP>;
 
 export const STEP_TEXT = {
   personal: { title: m.form_personal_title, intro: m.form_personal_intro },
@@ -60,10 +61,6 @@ export function stepCvSection(step: StepId): CvSectionId | undefined {
 
 const LANGUAGES_STEP = "languages" satisfies OptionalSectionId;
 const LANGUAGES_PARENT_SECTION = "skills" satisfies CvSectionId;
-
-export function isStep(value: unknown): value is StepId {
-  return FORM_STEPS.some((step) => step === value);
-}
 
 export function isOptionalStep(step: StepId): step is OptionalSectionId {
   return OPTIONAL_SECTION_IDS.some((id) => id === step);
