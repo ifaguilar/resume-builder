@@ -1,6 +1,6 @@
 import { useStore } from "@tanstack/react-form";
 import { getRouteApi } from "@tanstack/react-router";
-import { useEffect, useId, useMemo, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
@@ -78,10 +78,7 @@ export function FormPanel({
 }) {
   const { step } = editorRoute.useSearch();
   const { sections, addedSections } = settings;
-  const steps = useMemo(
-    () => shownSteps({ sections, addedSections }),
-    [sections, addedSections],
-  );
+  const steps = shownSteps({ sections, addedSections });
   const active = steps.includes(step) ? step : (steps.at(-1) ?? DEFAULT_STEP);
   const navigate = editorRoute.useNavigate();
   const statuses = useStepStatuses(form.store);
