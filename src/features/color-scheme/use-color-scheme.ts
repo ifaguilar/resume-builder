@@ -1,12 +1,10 @@
 import { useEffect, useSyncExternalStore } from "react";
-import type { ReactNode } from "react";
 
 import {
   applyColorScheme,
   parseColorScheme,
   resolveColorScheme,
 } from "#/features/color-scheme/color-scheme";
-import { ColorSchemeContext } from "#/features/color-scheme/color-scheme-context";
 import {
   COLOR_SCHEME_STORAGE_KEY,
   DARK_SCHEME_QUERY,
@@ -38,7 +36,7 @@ function getServerSnapshot(): ColorScheme | null {
   return null;
 }
 
-function setScheme(scheme: ColorScheme) {
+export function setColorScheme(scheme: ColorScheme) {
   unsavedScheme = scheme;
   try {
     localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, scheme);
@@ -48,12 +46,20 @@ function setScheme(scheme: ColorScheme) {
   }
 }
 
-export function ColorSchemeProvider({ children }: { children: ReactNode }) {
-  const stored = useSyncExternalStore<ColorScheme | null>(
+function useStoredColorScheme(): ColorScheme | null {
+  return useSyncExternalStore<ColorScheme | null>(
     subscribe,
     getSnapshot,
     getServerSnapshot,
   );
+}
+
+export function useColorScheme(): ColorScheme {
+  return useStoredColorScheme() ?? DEFAULT_COLOR_SCHEME;
+}
+
+export function useApplyColorScheme() {
+  const stored = useStoredColorScheme();
 
   useEffect(() => {
     if (stored === null) {
@@ -69,12 +75,4 @@ export function ColorSchemeProvider({ children }: { children: ReactNode }) {
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
   }, [stored]);
-
-  return (
-    <ColorSchemeContext
-      value={{ scheme: stored ?? DEFAULT_COLOR_SCHEME, setScheme }}
-    >
-      {children}
-    </ColorSchemeContext>
-  );
 }
