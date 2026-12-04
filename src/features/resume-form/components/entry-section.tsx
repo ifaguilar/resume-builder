@@ -16,7 +16,7 @@ import {
   StoredValue,
   StoredValueCard,
 } from "#/features/resume-form/fields/stored-value-card";
-import type { StepId } from "#/features/resume-form/steps";
+import type { SectionStepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Resume } from "#/features/resume/resume-schema";
 import {
@@ -40,7 +40,7 @@ const ENTRIES: {
   "basics.profiles": (resume) => resume.basics?.profiles,
 };
 
-const PROFILES_STEP: StepId = "personal";
+const PROFILES_STEP: SectionStepId = "personal";
 
 type Collapse = { open: boolean; onOpenChange: (open: boolean) => void };
 

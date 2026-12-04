@@ -9,13 +9,14 @@ import { isCareerBreak } from "#/features/resume/career-break";
 import { fieldPattern } from "#/features/resume/field-pattern";
 import type { Basics, Resume } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/validate-resume";
+import { isRecord } from "#/shared/lib/is-record";
 
 const BASICS_SECTION = "basics" satisfies keyof Resume;
 const WORK_SECTION = "work" satisfies EntrySectionId;
 const SUMMARY_KEY = "summary" satisfies keyof Basics;
 
-function isCareerBreakAt(resume: Resume, index: unknown): boolean {
-  const entries: unknown = resume.work;
+function isCareerBreakAt(resume: unknown, index: unknown): boolean {
+  const entries = isRecord(resume) ? resume.work : undefined;
   return (
     typeof index === "number" &&
     Array.isArray(entries) &&
@@ -31,7 +32,7 @@ export function stepOf(warning: ResumeWarning): SectionStepId {
   return isEntrySection(section) ? section : "personal";
 }
 
-export function hasInput(warning: ResumeWarning, resume: Resume): boolean {
+export function hasInput(warning: ResumeWarning, resume: unknown): boolean {
   const [section, index] = warning.path;
   const edited =
     section === WORK_SECTION && isCareerBreakAt(resume, index)

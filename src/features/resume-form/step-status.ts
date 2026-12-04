@@ -1,9 +1,8 @@
 import { hasContent } from "#/features/resume-form/has-content";
 import { FORM_STEPS } from "#/features/resume-form/steps";
 import type { SectionStepId, StepId } from "#/features/resume-form/steps";
-import { stepOf } from "#/features/resume-form/warning-paths";
+import type { WarningIndex } from "#/features/resume-form/warning-index";
 import type { Resume } from "#/features/resume/resume-schema";
-import type { ResumeWarning } from "#/features/resume/validate-resume";
 import { isRecord } from "#/shared/lib/is-record";
 
 export type StepStatus = { warnings: number; complete: boolean };
@@ -26,15 +25,10 @@ function stepData(resume: Resume, step: SectionStepId): unknown {
 
 export function stepStatuses(
   resume: Resume,
-  warnings: readonly ResumeWarning[],
+  index: WarningIndex | undefined,
 ): StepStatuses {
-  const counts = new Map<StepId, number>();
-  for (const warning of warnings) {
-    const step = stepOf(warning);
-    counts.set(step, (counts.get(step) ?? 0) + 1);
-  }
   const status = (step: SectionStepId): StepStatus => {
-    const count = counts.get(step) ?? 0;
+    const count = index?.byStep[step].count ?? 0;
     return {
       warnings: count,
       complete: count === 0 && hasContent(stepData(resume, step)),
@@ -59,14 +53,4 @@ export function sameStepStatuses(a: StepStatuses, b: StepStatuses): boolean {
       a[step].warnings === b[step].warnings &&
       a[step].complete === b[step].complete,
   );
-}
-
-export function entryWarningCount(
-  warnings: readonly ResumeWarning[],
-  step: StepId,
-  index: number,
-): number {
-  return warnings.filter(
-    (warning) => stepOf(warning) === step && warning.path[1] === index,
-  ).length;
 }

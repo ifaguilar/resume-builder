@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { WarningCount } from "#/features/resume-form/components/step-mark";
 import { useEntryWarningCount } from "#/features/resume-form/components/use-entry-warning-count";
 import type { EntryMessages } from "#/features/resume-form/constants";
-import type { StepId } from "#/features/resume-form/steps";
+import type { SectionStepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { ReorderMenu } from "#/shared/components/reorder-menu";
 import { SortableItemContext } from "#/shared/components/sortable-item-context";
@@ -38,7 +38,7 @@ export function CollapsibleEntryHeader({
 }: EntryHeaderProps & {
   subtitle: string;
   store: ResumeForm["store"];
-  step: StepId;
+  step: SectionStepId;
   index: number;
 }) {
   const warnings = useEntryWarningCount(store, step, index);
