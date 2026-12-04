@@ -1,24 +1,23 @@
 import { PencilIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 
-import { withSectionTitle } from "#/features/design/section-settings";
 import { ENTER_KEY, ESCAPE_KEY } from "#/features/resume-form/constants";
-import {
-  ADD_SECTION_STEP,
-  stepCvSection,
-  STEP_TEXT,
-} from "#/features/resume-form/steps";
+import { ADD_SECTION_STEP, STEP_TEXT } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
-import type { CvSectionId } from "#/features/resume/constants";
-import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
 import { Input } from "#/shared/components/ui/input";
 
 type HeadingProps = { step: StepId; headingId: string };
+
+export type SectionRename = {
+  title: string;
+  defaultTitle: string;
+  onRename: (text: string) => void;
+};
 
 function StepTitle({
   step,
@@ -40,18 +39,10 @@ function StepTitle({
 function SectionTitle({
   step,
   headingId,
-  section,
-  settings,
+  title,
   defaultTitle,
-  onSettingsChange,
-}: HeadingProps & {
-  section: CvSectionId;
-  settings: Settings;
-  defaultTitle: string;
-  onSettingsChange: Dispatch<SetStateAction<Settings>>;
-}) {
-  const title =
-    settings.sections.find(({ id }) => id === section)?.title ?? defaultTitle;
+  onRename,
+}: HeadingProps & SectionRename) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(title);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -74,9 +65,7 @@ function SectionTitle({
     }
     open.current = false;
     if (commit) {
-      onSettingsChange((current) =>
-        withSectionTitle(current, section, text, defaultTitle),
-      );
+      onRename(text);
     }
     flushSync(() => setEditing(false));
     pencilRef.current?.focus();
@@ -121,16 +110,8 @@ function SectionTitle({
 export function StepHeading({
   step,
   headingId,
-  settings,
-  defaultTitles,
-  onSettingsChange,
-}: HeadingProps & {
-  settings: Settings;
-  defaultTitles: Record<CvSectionId, string>;
-  onSettingsChange: Dispatch<SetStateAction<Settings>>;
-}) {
-  const section = stepCvSection(step);
-
+  rename,
+}: HeadingProps & { rename?: SectionRename }) {
   return (
     <header className="flex flex-col gap-1">
       {step === ADD_SECTION_STEP ? (
@@ -143,19 +124,12 @@ export function StepHeading({
             {m.form_optional()}
           </span>
         </div>
-      ) : section === undefined ? (
+      ) : rename === undefined ? (
         <StepTitle step={step} headingId={headingId}>
           {STEP_TEXT[step].title()}
         </StepTitle>
       ) : (
-        <SectionTitle
-          step={step}
-          headingId={headingId}
-          section={section}
-          settings={settings}
-          defaultTitle={defaultTitles[section]}
-          onSettingsChange={onSettingsChange}
-        />
+        <SectionTitle step={step} headingId={headingId} {...rename} />
       )}
       <p className="text-sm text-muted-foreground">{STEP_TEXT[step].intro()}</p>
     </header>
