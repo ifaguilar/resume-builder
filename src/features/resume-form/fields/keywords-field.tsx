@@ -88,9 +88,8 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const addInput = useRef<HTMLInputElement>(null);
 
-  function focusKeyword(index: number) {
-    const count = field.state.value?.length ?? 0;
-    const target = index < count ? inputs.current[index] : addInput.current;
+  function focusKeyword(index: number, length: number) {
+    const target = index < length ? inputs.current[index] : addInput.current;
     target?.focus();
   }
 
@@ -145,7 +144,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
       }
     });
     if (refocus) {
-      focusKeyword(count > 1 ? index + count - 1 : index);
+      focusKeyword(count > 1 ? index + count - 1 : index, next.length);
     }
   }
 
@@ -155,7 +154,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
       field.handleChange(next.length > 0 ? next : undefined);
       keys.remove(index);
     });
-    focusKeyword(index);
+    focusKeyword(index, next.length);
   }
 
   function move(from: number, to: number) {
@@ -292,7 +291,9 @@ function KeywordRow({
         onKeyDown={handleKeyDown}
         onFocus={onFocus}
         onBlur={() => {
-          onCommit(text, false);
+          if (item?.isPresent !== false) {
+            onCommit(text, false);
+          }
           onBlur();
         }}
       />
