@@ -1,3 +1,4 @@
+import { FormApi } from "@tanstack/react-form";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -54,6 +55,7 @@ import { stepStatuses } from "#/features/resume-form/step-status";
 import { shownSteps } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
+import { resumeFormOptions } from "#/features/resume-form/use-resume-form";
 import {
   indexWarnings,
   isWarningIndex,
@@ -130,6 +132,21 @@ describe("resumeWarningsValidator", () => {
     expect(result?.fields["work[0].startDate"]).toEqual([
       { message: WARNING_MESSAGES.date() },
       { message: WARNING_MESSAGES.nonexistentDate() },
+    ]);
+  });
+
+  it("shows warnings of the starting resume as change errors on mount", async () => {
+    const value: Resume = { basics: { email: "not-an-email" } };
+    const form = new FormApi({ ...resumeFormOptions, defaultValues: value });
+
+    form.mount();
+    await Promise.resolve();
+
+    expect(form.state.errorMap.onChange?.warnings).toEqual([
+      { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
+    ]);
+    expect(form.getFieldMeta("basics.email")?.errorMap.onChange).toEqual([
+      { message: WARNING_MESSAGES.email() },
     ]);
   });
 
