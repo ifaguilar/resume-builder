@@ -7,12 +7,13 @@ import { SettingsMenu } from "#/features/settings/components/settings-menu";
 import { BrandLockup } from "#/shared/components/brand-lockup";
 import { APP_NAME, LOGOMARK_URL } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
+import type { ValueStore } from "#/shared/lib/value-store";
 
 export function AppHeader({
   saveStatus,
   fileMenu,
 }: {
-  saveStatus: SaveStatus;
+  saveStatus: ValueStore<SaveStatus>;
   fileMenu: ReactNode;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
@@ -30,7 +31,7 @@ export function AppHeader({
             <BrandLockup />
           </h1>
         )}
-        <SaveStatusIndicator status={saveStatus} compact={compact} />
+        <SaveStatusIndicator store={saveStatus} compact={compact} />
       </div>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         {fileMenu}

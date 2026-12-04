@@ -8,6 +8,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "#/shared/components/ui/tooltip";
+import { useValueStore } from "#/shared/lib/value-store";
+import type { ValueStore } from "#/shared/lib/value-store";
 
 function StatusText({ status }: { status: SaveStatus }) {
   if (status === "saving") {
@@ -71,12 +73,13 @@ function StatusIconOnly({ status }: { status: SaveStatus }) {
 }
 
 export function SaveStatusIndicator({
-  status,
+  store,
   compact = false,
 }: {
-  status: SaveStatus;
+  store: ValueStore<SaveStatus>;
   compact?: boolean;
 }) {
+  const status = useValueStore(store);
   return (
     <>
       {compact ? (
@@ -99,7 +102,8 @@ export function SaveStatusIndicator({
   );
 }
 
-export function SaveFailedStrip({ status }: { status: SaveStatus }) {
+export function SaveFailedStrip({ store }: { store: ValueStore<SaveStatus> }) {
+  const status = useValueStore(store);
   if (status !== "failed") {
     return null;
   }
