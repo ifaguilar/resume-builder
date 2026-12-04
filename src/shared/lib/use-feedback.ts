@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 import { FEEDBACK_DURATION_MS } from "#/shared/constants";
 
-export function useFeedback(initiallyShown = false) {
-  const [shown, setShown] = useState(initiallyShown);
+export function useFeedback() {
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     if (!shown) {

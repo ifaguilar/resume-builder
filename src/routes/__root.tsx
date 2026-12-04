@@ -10,8 +10,8 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import type { ReactNode } from "react";
 
-import { ColorSchemeProvider } from "#/features/color-scheme/color-scheme-provider";
 import { colorSchemeScript } from "#/features/color-scheme/color-scheme-script";
+import { useApplyColorScheme } from "#/features/color-scheme/use-color-scheme";
 import { FONT_REGULAR_URL } from "#/features/templates/fonts/constants";
 import { APP_NAME } from "#/shared/constants";
 
@@ -67,6 +67,7 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
+  useApplyColorScheme();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -74,7 +75,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       </head>
       <body>
         <ScriptOnce>{colorSchemeScript}</ScriptOnce>
-        <ColorSchemeProvider>{children}</ColorSchemeProvider>
+        {children}
         <TanStackDevtools
           config={{
             position: "bottom-right",

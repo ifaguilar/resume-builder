@@ -1,6 +1,7 @@
 import { PencilIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { flushSync } from "react-dom";
 
 import { withSectionTitle } from "#/features/design/section-settings";
 import { ENTER_KEY, ESCAPE_KEY } from "#/features/resume-form/constants";
@@ -55,20 +56,17 @@ function SectionTitle({
   const [text, setText] = useState(title);
   const inputRef = useRef<HTMLInputElement>(null);
   const pencilRef = useRef<HTMLButtonElement>(null);
-  const started = useRef(false);
   const open = useRef(false);
 
-  useEffect(() => {
-    if (editing) {
-      started.current = true;
-      open.current = true;
-      inputRef.current?.focus();
-      inputRef.current?.select();
-    } else if (started.current) {
-      started.current = false;
-      pencilRef.current?.focus();
-    }
-  }, [editing]);
+  function start() {
+    open.current = true;
+    flushSync(() => {
+      setText(title);
+      setEditing(true);
+    });
+    inputRef.current?.focus();
+    inputRef.current?.select();
+  }
 
   function finish(commit: boolean) {
     if (!open.current) {
@@ -80,7 +78,8 @@ function SectionTitle({
         withSectionTitle(current, section, text, defaultTitle),
       );
     }
-    setEditing(false);
+    flushSync(() => setEditing(false));
+    pencilRef.current?.focus();
   }
 
   if (editing) {
@@ -111,15 +110,7 @@ function SectionTitle({
         {title}
       </StepTitle>
       <IconTooltip label={m.form_rename_section()}>
-        <Button
-          ref={pencilRef}
-          variant="ghost"
-          size="icon-sm"
-          onClick={() => {
-            setText(title);
-            setEditing(true);
-          }}
-        >
+        <Button ref={pencilRef} variant="ghost" size="icon-sm" onClick={start}>
           <PencilIcon aria-hidden />
         </Button>
       </IconTooltip>

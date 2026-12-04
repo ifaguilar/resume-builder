@@ -1,7 +1,7 @@
-import type { Replacement } from "#/features/editor/components/editor-page";
 import { FileMenu } from "#/features/editor/components/file-menu";
 import { SaveStatusIndicator } from "#/features/editor/components/save-status";
 import { WIDE_BAR_QUERY } from "#/features/editor/constants";
+import type { Replacement } from "#/features/editor/constants";
 import type { SaveStatus } from "#/features/editor/use-draft-autosave";
 import type { PdfExport } from "#/features/export/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
@@ -17,14 +17,12 @@ export function AppHeader({
   settings,
   pdf,
   saveStatus,
-  replacement,
   onReplace,
 }: {
   form: ResumeForm;
   settings: Settings;
   pdf: PdfExport;
   saveStatus: SaveStatus;
-  replacement: Replacement | null;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
@@ -49,7 +47,6 @@ export function AppHeader({
           form={form}
           settings={settings}
           pdf={pdf}
-          replacement={replacement}
           onReplace={onReplace}
           compact={compact}
         />

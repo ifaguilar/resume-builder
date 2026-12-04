@@ -1,6 +1,6 @@
 import { useStore } from "@tanstack/react-form";
 import { getRouteApi } from "@tanstack/react-router";
-import { useEffect, useId, useMemo, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
@@ -32,7 +32,6 @@ import type { StepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import type { Settings } from "#/features/resume/settings-schema";
-import { LiveAnnouncer } from "#/shared/components/live-announcer";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
 
 const STEP_COMPONENTS = {
@@ -79,10 +78,7 @@ export function FormPanel({
 }) {
   const { step } = editorRoute.useSearch();
   const { sections, addedSections } = settings;
-  const steps = useMemo(
-    () => shownSteps({ sections, addedSections }),
-    [sections, addedSections],
-  );
+  const steps = shownSteps({ sections, addedSections });
   const active = steps.includes(step) ? step : (steps.at(-1) ?? DEFAULT_STEP);
   const navigate = editorRoute.useNavigate();
   const statuses = useStepStatuses(form.store);
@@ -124,49 +120,47 @@ export function FormPanel({
   }
 
   return (
-    <LiveAnnouncer>
-      <div
-        ref={panelRef}
-        className="@container/form flex h-full flex-col bg-background"
-      >
-        <ScrollArea className="min-h-0 flex-1">
-          <div className="px-3 py-4 @lg/form:px-6">
-            {FORM_STEPS.map((formStep) => {
-              const headingId = `${idPrefix}-${formStep}`;
-              return (
-                <section
-                  key={formStep}
-                  hidden={formStep !== active}
-                  aria-labelledby={headingId}
-                  className="flex flex-col gap-6 pb-6"
-                >
-                  <StepHeading
-                    step={formStep}
-                    headingId={headingId}
-                    settings={settings}
-                    defaultTitles={defaultTitles}
-                    onSettingsChange={onSettingsChange}
+    <div
+      ref={panelRef}
+      className="@container/form flex h-full flex-col bg-background"
+    >
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="px-3 py-4 @lg/form:px-6">
+          {FORM_STEPS.map((formStep) => {
+            const headingId = `${idPrefix}-${formStep}`;
+            return (
+              <section
+                key={formStep}
+                hidden={formStep !== active}
+                aria-labelledby={headingId}
+                className="flex flex-col gap-6 pb-6"
+              >
+                <StepHeading
+                  step={formStep}
+                  headingId={headingId}
+                  settings={settings}
+                  defaultTitles={defaultTitles}
+                  onSettingsChange={onSettingsChange}
+                />
+                {formStep === ADD_SECTION_STEP ? (
+                  <AddSectionPage
+                    addedSections={settings.addedSections}
+                    onAdd={add}
                   />
-                  {formStep === ADD_SECTION_STEP ? (
-                    <AddSectionPage
-                      addedSections={settings.addedSections}
-                      onAdd={add}
-                    />
-                  ) : (
-                    <StepBody step={formStep} form={form} onRemove={remove} />
-                  )}
-                </section>
-              );
-            })}
-          </div>
-        </ScrollArea>
-        <StepNav
-          steps={steps}
-          active={active}
-          statuses={statuses}
-          onSelect={select}
-        />
-      </div>
-    </LiveAnnouncer>
+                ) : (
+                  <StepBody step={formStep} form={form} onRemove={remove} />
+                )}
+              </section>
+            );
+          })}
+        </div>
+      </ScrollArea>
+      <StepNav
+        steps={steps}
+        active={active}
+        statuses={statuses}
+        onSelect={select}
+      />
+    </div>
   );
 }

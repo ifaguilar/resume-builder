@@ -1,4 +1,3 @@
-import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -49,18 +48,16 @@ export function PreviewPanel({
 
   return (
     <div className="relative h-full bg-muted">
-      <ClientOnly fallback={<PreviewSkeleton />}>
-        <Suspense fallback={<PreviewSkeleton />}>
-          <PdfPreview
-            resume={resume}
-            settings={settings}
-            zoom={zoom}
-            fallback={<PreviewSkeleton />}
-            onStatusChange={setStatus}
-            drawerOpen={drawerOpen}
-          />
-        </Suspense>
-      </ClientOnly>
+      <Suspense fallback={<PreviewSkeleton />}>
+        <PdfPreview
+          resume={resume}
+          settings={settings}
+          zoom={zoom}
+          fallback={<PreviewSkeleton />}
+          onStatusChange={setStatus}
+          drawerOpen={drawerOpen}
+        />
+      </Suspense>
       <PageCountPill current={status.current} total={status.total} />
       <div
         hidden={drawerOpen}

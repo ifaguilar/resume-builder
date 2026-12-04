@@ -6,11 +6,11 @@ import {
   FilePlusIcon,
   Upload,
 } from "lucide-react";
-import { use, useEffect, useState } from "react";
+import { useState } from "react";
 
 import { blankDraft } from "#/features/editor/blank-draft";
-import type { Replacement } from "#/features/editor/components/editor-page";
 import { DEFAULT_EDITOR_VIEW } from "#/features/editor/constants";
+import type { Replacement } from "#/features/editor/constants";
 import { useExportJson } from "#/features/export/use-export-json";
 import type { PdfExport } from "#/features/export/use-export-pdf";
 import { ImportJsonDialogs } from "#/features/import/components/import-json-dialogs";
@@ -21,7 +21,6 @@ import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
-import { AnnounceContext } from "#/shared/components/announce-context";
 import { DestructiveAction } from "#/shared/components/destructive-action";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { NoticeDialog } from "#/shared/components/notice-dialog";
@@ -51,32 +50,22 @@ export function FileMenu({
   form,
   settings,
   pdf,
-  replacement,
   onReplace,
   compact = false,
 }: {
   form: ResumeForm;
   settings: Settings;
   pdf: PdfExport;
-  replacement: Replacement | null;
   onReplace: (draft: Draft, replacement: Replacement) => void;
   compact?: boolean;
 }) {
   const navigate = editorRoute.useNavigate();
-  const announce = use(AnnounceContext);
   const jsonImport = useImportJson({
     form,
-    imported: replacement === "import",
     onImport: (draft) => onReplace(draft, "import"),
   });
   const { exportJson } = useExportJson(form, settings);
   const [confirmingBlank, setConfirmingBlank] = useState(false);
-
-  useEffect(() => {
-    if (replacement === "new") {
-      announce(m.editor_new_blank_done());
-    }
-  }, [replacement, announce]);
 
   function startBlank() {
     setConfirmingBlank(false);

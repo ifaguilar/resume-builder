@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 
 import { DRAFT_SAVE_DEBOUNCE_MS } from "#/features/editor/constants";
-import { createDebouncedSave } from "#/features/editor/debounced-save";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { storage } from "#/features/storage/storage";
 import type { SaveResult } from "#/features/storage/storage";
+import { createDebouncedSave } from "#/shared/lib/debounced-save";
 
 export type SaveStatus = "idle" | "saving" | SaveResult;
 
 export function useDraftAutosave(
   form: ResumeForm,
   settings: Settings,
-): SaveStatus {
+): { status: SaveStatus; cancel: () => void } {
   const [status, setStatus] = useState<SaveStatus>("idle");
   const settingsRef = useRef(settings);
   const draftSaveRef = useRef<ReturnType<
@@ -69,5 +69,5 @@ export function useDraftAutosave(
     draftSaveRef.current?.schedule({ resume: form.state.values, settings });
   }, [form, settings]);
 
-  return status;
+  return { status, cancel: () => draftSaveRef.current?.cancel() };
 }
