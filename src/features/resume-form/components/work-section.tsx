@@ -6,14 +6,9 @@ import {
   employmentTypeInput,
   employmentTypeValue,
 } from "#/features/languages/employment-type";
-import {
-  CollapsibleEntryHeader,
-  EntryCard,
-} from "#/features/resume-form/components/entry-card";
-import { EntryList } from "#/features/resume-form/components/entry-list";
+import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -27,10 +22,6 @@ import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-fi
 import { DateField } from "#/features/resume-form/fields/date-field";
 import { HighlightsField } from "#/features/resume-form/fields/highlights-field";
 import { LocationField } from "#/features/resume-form/fields/location-field";
-import {
-  StoredValue,
-  StoredValueCard,
-} from "#/features/resume-form/fields/stored-value-card";
 import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
@@ -40,10 +31,6 @@ import {
 import { isCareerBreak } from "#/features/resume/career-break";
 import { CAREER_BREAK_TYPE } from "#/features/resume/constants";
 import type { WorkEntry } from "#/features/resume/resume-schema";
-import {
-  isListOrMissing,
-  isRecordOrMissing,
-} from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
 
 const EMPTY_WORK_ENTRY: WorkEntry = {};
@@ -143,85 +130,28 @@ export const WorkSection = withForm({
     return (
       <div className="flex flex-col gap-6">
         <SectionWarnings store={form.store} step="work" />
-        <form.Field name="work" mode="array">
-          {(field) => {
-            const value: unknown = field.state.value;
-            if (!isListOrMissing(value)) {
-              return (
-                <StoredValueCard
-                  value={value}
-                  onClear={() => field.handleChange(undefined)}
-                />
-              );
-            }
-            const entries = field.state.value ?? [];
-            return (
-              <EntryList
-                count={entries.length}
-                messages={ENTRY_MESSAGES.work}
-                onAdd={() => field.pushValue({})}
-                otherAdd={{
-                  label: m.form_work_add_break(),
-                  onAdd: () => field.pushValue({ type: CAREER_BREAK_TYPE }),
-                }}
-                onRemove={(index) => field.removeValue(index)}
-                onMove={(from, to) => field.moveValue(from, to)}
-              >
-                {({ index, remove, collapse }) => (
-                  <EntryCard
-                    collapse={collapse}
-                    remove={
-                      <form.Subscribe
-                        selector={(state) => state.values.work?.[index]}
-                      >
-                        {(entry) => (
-                          <RemoveEntryButton
-                            entry={entry}
-                            entryName={workEntryTitle(entry)}
-                            messages={ENTRY_MESSAGES.work}
-                            onRemove={remove}
-                          />
-                        )}
-                      </form.Subscribe>
-                    }
-                    header={
-                      <form.Subscribe
-                        selector={(state) => state.values.work?.[index]}
-                      >
-                        {(entry) => (
-                          <CollapsibleEntryHeader
-                            title={workEntryTitle(entry)}
-                            subtitle={entryYears(
-                              entry?.startDate,
-                              entry?.endDate,
-                              m.form_date_present(),
-                            )}
-                            store={form.store}
-                            step="work"
-                            index={index}
-                            messages={ENTRY_MESSAGES.work}
-                          />
-                        )}
-                      </form.Subscribe>
-                    }
-                  >
-                    {isRecordOrMissing(entries[index]) ? (
-                      <WorkEntryFields
-                        key={index}
-                        form={form}
-                        fields={`work[${index}]`}
-                        careerBreak={isCareerBreak(entries[index])}
-                        words={words}
-                      />
-                    ) : (
-                      <StoredValue value={entries[index]} />
-                    )}
-                  </EntryCard>
-                )}
-              </EntryList>
-            );
+        <EntrySection
+          form={form}
+          name="work"
+          messages={ENTRY_MESSAGES.work}
+          title={workEntryTitle}
+          subtitle={(entry) =>
+            entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
+          }
+          otherAdd={{
+            label: m.form_work_add_break(),
+            entry: { type: CAREER_BREAK_TYPE },
           }}
-        </form.Field>
+          renderFields={(index, entry) => (
+            <WorkEntryFields
+              key={index}
+              form={form}
+              fields={`work[${index}]`}
+              careerBreak={isCareerBreak(entry)}
+              words={words}
+            />
+          )}
+        />
       </div>
     );
   },

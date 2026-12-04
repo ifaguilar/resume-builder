@@ -1,14 +1,9 @@
 import { useStore } from "@tanstack/react-form";
 
-import {
-  EntryCard,
-  EntryHeader,
-} from "#/features/resume-form/components/entry-card";
-import { EntryList } from "#/features/resume-form/components/entry-list";
+import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
-import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { entryTitle } from "#/features/resume-form/entry-title";
@@ -19,10 +14,7 @@ import {
 } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import { CountryField } from "#/features/resume-form/fields/country-field";
-import {
-  StoredValue,
-  StoredValueCard,
-} from "#/features/resume-form/fields/stored-value-card";
+import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
@@ -34,10 +26,7 @@ import type {
   Location,
   Profile,
 } from "#/features/resume/resume-schema";
-import {
-  isListOrMissing,
-  isRecordOrMissing,
-} from "#/features/resume/stored-value";
+import { isRecordOrMissing } from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
 import { FieldGroup } from "#/shared/components/ui/field";
 
@@ -200,80 +189,21 @@ export const BasicsSection = withForm({
         </LabeledGroup>
 
         <LabeledGroup title={m.form_profiles_title()}>
-          <form.Field name="basics.profiles" mode="array">
-            {(field) => {
-              const value: unknown = field.state.value;
-              if (!isListOrMissing(value)) {
-                return (
-                  <StoredValueCard
-                    value={value}
-                    onClear={() => field.handleChange(undefined)}
-                  />
-                );
-              }
-              const profiles = field.state.value ?? [];
-              return (
-                <EntryList
-                  count={profiles.length}
-                  messages={ENTRY_MESSAGES.profile}
-                  onAdd={() => field.pushValue({})}
-                  onRemove={(index) => field.removeValue(index)}
-                  onMove={(from, to) => field.moveValue(from, to)}
-                >
-                  {({ index, remove }) => (
-                    <EntryCard
-                      remove={
-                        <form.Subscribe
-                          selector={(state) =>
-                            state.values.basics?.profiles?.[index]
-                          }
-                        >
-                          {(profile) => (
-                            <RemoveEntryButton
-                              entry={profile}
-                              entryName={entryTitle(
-                                [profile?.network],
-                                ENTRY_MESSAGES.profile.untitled(),
-                              )}
-                              messages={ENTRY_MESSAGES.profile}
-                              onRemove={remove}
-                            />
-                          )}
-                        </form.Subscribe>
-                      }
-                      header={
-                        <form.Subscribe
-                          selector={(state) =>
-                            state.values.basics?.profiles?.[index]
-                          }
-                        >
-                          {(profile) => (
-                            <EntryHeader
-                              title={entryTitle(
-                                [profile?.network],
-                                ENTRY_MESSAGES.profile.untitled(),
-                              )}
-                              messages={ENTRY_MESSAGES.profile}
-                            />
-                          )}
-                        </form.Subscribe>
-                      }
-                    >
-                      {isRecordOrMissing(profiles[index]) ? (
-                        <ProfileFields
-                          key={index}
-                          form={form}
-                          fields={`basics.profiles[${index}]`}
-                        />
-                      ) : (
-                        <StoredValue value={profiles[index]} />
-                      )}
-                    </EntryCard>
-                  )}
-                </EntryList>
-              );
-            }}
-          </form.Field>
+          <EntrySection
+            form={form}
+            name="basics.profiles"
+            messages={ENTRY_MESSAGES.profile}
+            title={(profile) =>
+              entryTitle([profile?.network], ENTRY_MESSAGES.profile.untitled())
+            }
+            renderFields={(index) => (
+              <ProfileFields
+                key={index}
+                form={form}
+                fields={`basics.profiles[${index}]`}
+              />
+            )}
+          />
         </LabeledGroup>
       </FieldGroup>
     );
