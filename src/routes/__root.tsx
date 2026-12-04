@@ -1,4 +1,3 @@
-import "temporal-polyfill/global";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { FormDevtoolsPanel as TanStackFormDevtoolsPanel } from "@tanstack/react-form-devtools";
 import {
@@ -14,10 +13,12 @@ import { colorSchemeScript } from "#/features/color-scheme/color-scheme-script";
 import { useApplyColorScheme } from "#/features/color-scheme/use-color-scheme";
 import { FONT_REGULAR_URL } from "#/features/templates/fonts/constants";
 import { APP_NAME } from "#/shared/constants";
+import { ensureTemporal } from "#/shared/lib/temporal";
 
 import styles from "#/styles.css?url";
 
 export const Route = createRootRoute({
+  beforeLoad: ensureTemporal,
   head: () => ({
     meta: [
       {
