@@ -43,11 +43,6 @@ export const DEFAULT_SETTINGS: Settings = {
   addedSections: [],
 };
 
-function parseOr<T>(schema: z.ZodType<T>, value: unknown, fallback: T): T {
-  const result = schema.safeParse(value);
-  return result.success ? result.data : fallback;
-}
-
 function parseSection(value: unknown): SectionSetting | undefined {
   const result = sectionSettingSchema.safeParse(value);
   if (!result.success) {
@@ -98,26 +93,14 @@ export function parseAddedSections(value: unknown): Settings["addedSections"] {
   return OPTIONAL_SECTION_IDS.filter((id) => value.includes(id));
 }
 
+const lenientSettingsSchema = z.object({
+  templateId: settingsSchema.shape.templateId.catch(DEFAULT_TEMPLATE_ID),
+  accentColor: settingsSchema.shape.accentColor.catch(DEFAULT_ACCENT_COLOR),
+  pageSize: settingsSchema.shape.pageSize.catch(DEFAULT_PAGE_SIZE),
+  sections: z.unknown().optional().transform(parseSections),
+  addedSections: z.unknown().optional().transform(parseAddedSections),
+});
+
 export function parseSettings(value: unknown): Settings {
-  const input = isRecord(value) ? value : {};
-  const { shape } = settingsSchema;
-  return {
-    templateId: parseOr(
-      shape.templateId,
-      input.templateId,
-      DEFAULT_SETTINGS.templateId,
-    ),
-    accentColor: parseOr(
-      shape.accentColor,
-      input.accentColor,
-      DEFAULT_SETTINGS.accentColor,
-    ),
-    pageSize: parseOr(
-      shape.pageSize,
-      input.pageSize,
-      DEFAULT_SETTINGS.pageSize,
-    ),
-    sections: parseSections(input.sections),
-    addedSections: parseAddedSections(input.addedSections),
-  };
+  return lenientSettingsSchema.parse(isRecord(value) ? value : {});
 }
