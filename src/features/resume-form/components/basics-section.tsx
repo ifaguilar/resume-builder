@@ -6,7 +6,7 @@ import type { FieldRenderers } from "#/features/resume-form/components/field-row
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { entryTitle } from "#/features/resume-form/entry-title";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import {
   BASICS_LAYOUT,
   LOCATION_LAYOUT,
@@ -194,9 +194,7 @@ export const BasicsSection = withForm({
             form={form}
             name="basics.profiles"
             messages={ENTRY_MESSAGES.profile}
-            title={(profile) =>
-              entryTitle([profile?.network], ENTRY_MESSAGES.profile.untitled())
-            }
+            title={ENTRY_TITLES["basics.profiles"]}
             renderFields={(index) => (
               <ProfileFields
                 key={index}

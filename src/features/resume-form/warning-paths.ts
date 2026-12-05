@@ -24,7 +24,7 @@ function isCareerBreakAt(resume: unknown, index: unknown): boolean {
   );
 }
 
-export function stepOf(warning: ResumeWarning): SectionStepId {
+export function stepOf(warning: Pick<ResumeWarning, "path">): SectionStepId {
   const [section, key] = warning.path;
   if (section === BASICS_SECTION) {
     return key === SUMMARY_KEY ? "summary" : "personal";

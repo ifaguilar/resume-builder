@@ -5,6 +5,7 @@ type LabeledGroupProps = {
   title: string;
   description?: string;
   variant?: "group" | "field";
+  fieldName?: string;
   className?: string;
   children: ReactNode;
 };
@@ -13,13 +14,14 @@ export function LabeledGroup({
   title,
   description,
   variant = "group",
+  fieldName,
   className,
   children,
 }: LabeledGroupProps) {
   const isGroup = variant === "group";
 
   return (
-    <fieldset className={cn("min-w-0", className)}>
+    <fieldset data-field={fieldName} className={cn("min-w-0", className)}>
       <legend
         className={cn("flex w-full flex-col gap-1", isGroup ? "mb-4" : "mb-2")}
       >

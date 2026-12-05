@@ -680,8 +680,8 @@ describe("form_warning_count", () => {
 describe("stepStatuses", () => {
   it("marks nothing complete on an empty resume", () => {
     const statuses = statusesOf({}, []);
-    expect(Object.values(statuses)).toEqual(
-      Array.from({ length: 9 }, () => ({ warnings: 0, complete: false })),
+    expect(Object.values(statuses).map(({ complete }) => complete)).toEqual(
+      Array.from({ length: 9 }, () => false),
     );
   });
 
@@ -690,9 +690,19 @@ describe("stepStatuses", () => {
     expect(summaryOnly.summary.complete).toBe(true);
     expect(summaryOnly.personal.complete).toBe(false);
 
-    const nameOnly = statusesOf({ basics: { name: "Ana Torres" } }, []);
-    expect(nameOnly.personal.complete).toBe(true);
-    expect(nameOnly.summary.complete).toBe(false);
+    const contactOnly = statusesOf(
+      {
+        basics: {
+          name: "Ana Torres",
+          email: "ana@example.org",
+          phone: "+1 555 0100",
+          location: { city: "Portland" },
+        },
+      },
+      [],
+    );
+    expect(contactOnly.personal.complete).toBe(true);
+    expect(contactOnly.summary.complete).toBe(false);
   });
 
   it("counts warnings per step and leaves a step with one incomplete", () => {
@@ -704,9 +714,21 @@ describe("stepStatuses", () => {
         warningAt(["basics", "summary"]),
       ],
     );
-    expect(statuses.personal).toEqual({ warnings: 1, complete: false });
-    expect(statuses.summary).toEqual({ warnings: 2, complete: false });
-    expect(statuses.work).toEqual({ warnings: 0, complete: false });
+    expect(statuses.personal).toEqual({
+      warnings: 1,
+      suggestions: 3,
+      complete: false,
+    });
+    expect(statuses.summary).toEqual({
+      warnings: 2,
+      suggestions: 0,
+      complete: false,
+    });
+    expect(statuses.work).toEqual({
+      warnings: 0,
+      suggestions: 3,
+      complete: false,
+    });
   });
 
   it("counts warnings for data without a step under personal details", () => {
@@ -714,7 +736,11 @@ describe("stepStatuses", () => {
       warningAt(["volunteer", 0, "startDate"]),
       warningAt(["meta"]),
     ]);
-    expect(statuses.personal).toEqual({ warnings: 2, complete: false });
+    expect(statuses.personal).toEqual({
+      warnings: 2,
+      suggestions: 3,
+      complete: false,
+    });
   });
 
   it("marks a filled step without warnings complete", () => {
@@ -724,7 +750,12 @@ describe("stepStatuses", () => {
     expect(statuses.work.complete).toBe(true);
     expect(statuses.education.complete).toBe(true);
     expect(statuses.certificates.complete).toBe(true);
-    expect(statuses.add).toEqual({ warnings: 0, complete: false });
+    expect(statuses.personal.complete).toBe(true);
+    expect(statuses.add).toEqual({
+      warnings: 0,
+      suggestions: 0,
+      complete: false,
+    });
   });
 });
 

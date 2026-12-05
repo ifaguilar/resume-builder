@@ -11,7 +11,7 @@ import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { entryTitle } from "#/features/resume-form/entry-title";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import {
   CAREER_BREAK_LAYOUT,
@@ -34,15 +34,6 @@ import type { WorkEntry } from "#/features/resume/resume-schema";
 import { m } from "#/paraglide/messages.js";
 
 const EMPTY_WORK_ENTRY: WorkEntry = {};
-
-function workEntryTitle(entry: WorkEntry | undefined): string {
-  return isCareerBreak(entry)
-    ? m.form_career_break_title()
-    : entryTitle(
-        [entry?.position, entry?.name],
-        ENTRY_MESSAGES.work.untitled(),
-      );
-}
 
 const WORK_FIELDS_PROPS: { careerBreak: boolean; words: CvWords } = {
   careerBreak: false,
@@ -134,7 +125,7 @@ export const WorkSection = withForm({
           form={form}
           name="work"
           messages={ENTRY_MESSAGES.work}
-          title={workEntryTitle}
+          title={ENTRY_TITLES.work}
           subtitle={(entry) =>
             entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
           }

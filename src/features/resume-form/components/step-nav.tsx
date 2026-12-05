@@ -1,9 +1,11 @@
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import {
+  CompleteMark,
   StepMark,
+  SuggestionCount,
   WarningCount,
 } from "#/features/resume-form/components/step-mark";
 import type { StepStatuses } from "#/features/resume-form/step-status";
@@ -46,20 +48,25 @@ export function StepNav({
   steps,
   active,
   statuses,
+  finish,
   onSelect,
 }: {
   steps: readonly StepId[];
   active: StepId;
   statuses: StepStatuses;
+  finish: ReactNode;
   onSelect: (step: StepId) => void;
 }) {
   const index = steps.indexOf(active);
   const current = index + 1;
   const total = steps.length;
   const name = STEP_TEXT[active].title();
-  const warnings = steps.reduce(
-    (sum, step) => sum + statuses[step].warnings,
-    0,
+  const sumOf = (key: "warnings" | "suggestions") =>
+    steps.reduce((sum, step) => sum + statuses[step][key], 0);
+  const warnings = sumOf("warnings");
+  const suggestions = sumOf("suggestions");
+  const allComplete = steps.every(
+    (step) => step === ADD_SECTION_STEP || statuses[step].complete,
   );
 
   return (
@@ -99,7 +106,13 @@ export function StepNav({
             </span>
           </span>
           <span className="flex shrink-0 items-center gap-2">
-            {warnings > 0 ? <WarningCount count={warnings} /> : null}
+            {warnings > 0 ? (
+              <WarningCount count={warnings} />
+            ) : suggestions > 0 ? (
+              <SuggestionCount count={suggestions} />
+            ) : allComplete ? (
+              <CompleteMark label={m.form_steps_complete()} />
+            ) : null}
             <ChevronUpIcon aria-hidden />
           </span>
         </DropdownMenuTrigger>
@@ -128,18 +141,22 @@ export function StepNav({
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      <StepButton
-        target={steps[index + 1]}
-        word={m.form_step_next_short()}
-        label={(step) => m.form_step_next({ step })}
-        onSelect={onSelect}
-        className="shrink-0"
-      >
-        <span className="hidden @md/form:inline">
-          {m.form_step_next_short()}
-        </span>
-        <ChevronRightIcon aria-hidden data-icon="inline-end" />
-      </StepButton>
+      {steps[index + 1] === undefined ? (
+        finish
+      ) : (
+        <StepButton
+          target={steps[index + 1]}
+          word={m.form_step_next_short()}
+          label={(step) => m.form_step_next({ step })}
+          onSelect={onSelect}
+          className="shrink-0"
+        >
+          <span className="hidden @md/form:inline">
+            {m.form_step_next_short()}
+          </span>
+          <ChevronRightIcon aria-hidden data-icon="inline-end" />
+        </StepButton>
+      )}
     </nav>
   );
 }
