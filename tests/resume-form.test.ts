@@ -50,6 +50,7 @@ import {
   removeItem,
   syncKeys,
 } from "#/features/resume-form/list-keys";
+import { withAddedSection } from "#/features/resume-form/optional-sections";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
 import { stepStatuses } from "#/features/resume-form/step-status";
 import { shownSteps } from "#/features/resume-form/steps";
@@ -778,7 +779,7 @@ describe("shownSteps", () => {
     ]);
   });
 
-  it("follows the CV order and keeps Languages after Skills", () => {
+  it("follows the CV order and puts Languages where it was added", () => {
     const sections: Settings["sections"] = [
       { id: "summary", visible: true },
       { id: "education", visible: false },
@@ -792,9 +793,36 @@ describe("shownSteps", () => {
       "summary",
       "education",
       "skills",
-      "languages",
       "work",
       "certificates",
+      "languages",
+      "add",
+    ]);
+    expect(steps(["languages", "certificates"], sections)).toEqual([
+      "personal",
+      "summary",
+      "education",
+      "skills",
+      "work",
+      "languages",
+      "certificates",
+      "add",
+    ]);
+  });
+
+  it("puts Languages last when added after every other section", () => {
+    const settings = withAddedSection(
+      withAddedSection(DEFAULT_SETTINGS, "projects"),
+      "languages",
+    );
+    expect(steps(settings.addedSections, settings.sections)).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "work",
+      "education",
+      "projects",
+      "languages",
       "add",
     ]);
   });

@@ -25,11 +25,13 @@ export function StatusPage({
     <ClientOnly>
       <UiLanguage />
       <div className="flex min-h-dvh flex-col bg-background text-foreground">
-        <header className="flex h-14 shrink-0 items-center border-b px-3 sm:px-4">
-          <a href={EDITOR_PATH}>
-            <BrandLockup />
-          </a>
-        </header>
+        <div className="@container/header shrink-0 border-b">
+          <header className="flex h-14 items-center px-3 @lg/header:px-6">
+            <a href={EDITOR_PATH}>
+              <BrandLockup />
+            </a>
+          </header>
+        </div>
         <main className="flex flex-1 justify-center px-6 pt-16 pb-10 sm:items-center sm:pt-10 sm:pb-24">
           <div className="flex w-full max-w-xl flex-col items-center text-center">
             <div

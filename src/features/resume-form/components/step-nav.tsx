@@ -9,7 +9,7 @@ import {
   WarningCount,
 } from "#/features/resume-form/components/step-mark";
 import type { StepStatuses } from "#/features/resume-form/step-status";
-import { ADD_SECTION_STEP, STEP_TEXT } from "#/features/resume-form/steps";
+import { ADD_SECTION_STEP } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
@@ -31,14 +31,14 @@ function StepButton({
 }: {
   target: StepId | undefined;
   word: string;
-  label: (step: string) => string;
+  label: string;
   onSelect: (step: StepId) => void;
 } & Omit<ComponentProps<typeof Button>, "onSelect">) {
   if (target === undefined) {
     return <Button {...props} disabled aria-label={word} />;
   }
   return (
-    <IconTooltip label={label(STEP_TEXT[target].title())}>
+    <IconTooltip label={label}>
       <Button {...props} onClick={() => onSelect(target)} />
     </IconTooltip>
   );
@@ -46,12 +46,14 @@ function StepButton({
 
 export function StepNav({
   steps,
+  title,
   active,
   statuses,
   finish,
   onSelect,
 }: {
   steps: readonly StepId[];
+  title: (step: StepId) => string;
   active: StepId;
   statuses: StepStatuses;
   finish: ReactNode;
@@ -60,7 +62,7 @@ export function StepNav({
   const index = steps.indexOf(active);
   const current = index + 1;
   const total = steps.length;
-  const name = STEP_TEXT[active].title();
+  const name = title(active);
   const sumOf = (key: "warnings" | "suggestions") =>
     steps.reduce((sum, step) => sum + statuses[step][key], 0);
   const warnings = sumOf("warnings");
@@ -77,7 +79,9 @@ export function StepNav({
       <StepButton
         target={steps[index - 1]}
         word={m.form_step_back()}
-        label={(step) => m.form_step_back_to({ step })}
+        label={m.form_step_back_to({
+          step: title(steps[index - 1] ?? active),
+        })}
         onSelect={onSelect}
         variant="ghost"
         className="-ml-2.5 shrink-0"
@@ -130,9 +134,7 @@ export function StepNav({
               >
                 {stepIndex + 1}
               </span>
-              <span className="min-w-0 flex-1 truncate">
-                {STEP_TEXT[step].title()}
-              </span>
+              <span className="min-w-0 flex-1 truncate">{title(step)}</span>
               {step === ADD_SECTION_STEP ? (
                 <Badge variant="outline">{m.form_optional()}</Badge>
               ) : null}
@@ -147,7 +149,7 @@ export function StepNav({
         <StepButton
           target={steps[index + 1]}
           word={m.form_step_next_short()}
-          label={(step) => m.form_step_next({ step })}
+          label={m.form_step_next({ step: title(steps[index + 1] ?? active) })}
           onSelect={onSelect}
           className="shrink-0"
         >
