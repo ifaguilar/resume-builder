@@ -11,8 +11,8 @@ import { EntryList } from "#/features/resume-form/components/entry-list";
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { useEntryWarningCount } from "#/features/resume-form/components/use-entry-warning-count";
 import type { EntryMessages } from "#/features/resume-form/constants";
+import type { EntryKey } from "#/features/resume-form/entry-titles";
 import { isEntrySection } from "#/features/resume-form/field-layouts";
-import type { EntrySectionId } from "#/features/resume-form/field-layouts";
 import {
   StoredValue,
   StoredValueCard,
@@ -24,8 +24,6 @@ import {
   isListOrMissing,
   isRecordOrMissing,
 } from "#/features/resume/stored-value";
-
-type EntryKey = EntrySectionId | "basics.profiles";
 
 type EntryOf<K extends EntryKey> = NonNullable<DeepValue<Resume, K>>[number];
 
@@ -144,6 +142,7 @@ export function EntrySection<K extends EntryKey>({
         const entries = field.state.value ?? [];
         return (
           <EntryList
+            revealKey={key}
             count={entries.length}
             messages={messages}
             onAdd={() => field.pushValue({})}

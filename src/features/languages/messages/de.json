@@ -118,6 +118,17 @@
       }
     }
   ],
+  "form_suggestion_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} Vorschlag",
+        "countPlural=*": "{count} Vorschläge"
+      }
+    }
+  ],
+  "form_suggestions_label": "Vorschläge",
   "form_example": "z. B. {text}",
   "form_remove_entry_description": "„{name}“ und alle Inhalte werden gelöscht.",
   "form_remove_entry_confirm": "Entfernen",
@@ -139,6 +150,7 @@
   "form_step_count": "{current}/{total}",
   "form_step_position": "Schritt {current} von {total}: {step}",
   "form_step_complete": "Vollständig",
+  "form_steps_complete": "Alle Schritte vollständig",
   "form_step_next": "Weiter: {step}",
   "form_step_next_short": "Weiter",
   "form_optional": "Optional",
@@ -168,6 +180,13 @@
   "form_add_projects_description": "Eigene Projekte, Open Source oder Studienarbeiten, die Ihre Kenntnisse zeigen.",
   "form_add_languages_description": "Ihre Sprachen und wie gut Sie sie sprechen. Erscheinen unter Kenntnisse.",
   "form_add_certificates_description": "Zertifizierungen und Lizenzen, mit Aussteller und Datum.",
+  "form_suggest_email": "E-Mail-Adresse hinzufügen",
+  "form_suggest_phone": "Telefonnummer hinzufügen",
+  "form_suggest_location": "Stadt oder Land hinzufügen",
+  "form_suggest_skill": "Mindestens eine Kenntnis hinzufügen",
+  "form_suggest_position": "{entry}: Position hinzufügen",
+  "form_suggest_company": "{entry}: Unternehmen hinzufügen",
+  "form_suggest_start_date": "{entry}: Startdatum hinzufügen",
 
   "form_name_label": "Vollständiger Name",
   "form_name_placeholder": "z. B. Lena Schmidt",

@@ -3,7 +3,7 @@ import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { entryTitle } from "#/features/resume-form/entry-title";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { PROJECT_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
@@ -84,9 +84,7 @@ export const ProjectsSection = withForm({
           form={form}
           name="projects"
           messages={ENTRY_MESSAGES.project}
-          title={(entry) =>
-            entryTitle([entry?.name], ENTRY_MESSAGES.project.untitled())
-          }
+          title={ENTRY_TITLES.projects}
           subtitle={(entry) =>
             entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
           }

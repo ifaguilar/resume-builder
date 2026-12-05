@@ -3,7 +3,7 @@ import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { entryTitle } from "#/features/resume-form/entry-title";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { CERTIFICATE_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
@@ -70,12 +70,7 @@ export const CertificatesSection = withForm({
           form={form}
           name="certificates"
           messages={ENTRY_MESSAGES.certificate}
-          title={(entry) =>
-            entryTitle(
-              [entry?.name, entry?.issuer],
-              ENTRY_MESSAGES.certificate.untitled(),
-            )
-          }
+          title={ENTRY_TITLES.certificates}
           subtitle={(entry) =>
             entryYears(undefined, entry?.date, m.form_date_present())
           }

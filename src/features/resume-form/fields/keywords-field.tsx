@@ -66,6 +66,7 @@ export function KeywordsField(props: KeywordsFieldProps) {
   return (
     <StoredValueCard
       label={props.label}
+      fieldName={field.name}
       value={value}
       warnings={warnings}
       onConvert={
@@ -172,6 +173,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
   return (
     <LabeledGroup
       title={label}
+      fieldName={field.name}
       description={description}
       className="flex flex-col gap-1.5"
     >

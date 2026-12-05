@@ -16,6 +16,7 @@ const NO_WARNINGS: FieldWarning[] = [];
 
 type StoredValueCardProps = {
   label?: string;
+  fieldName?: string;
   value: unknown;
   warnings?: FieldWarning[];
   onConvert?: () => void;
@@ -24,6 +25,7 @@ type StoredValueCardProps = {
 
 export function StoredValueCard({
   label,
+  fieldName,
   value,
   warnings = NO_WARNINGS,
   onConvert,
@@ -51,6 +53,7 @@ export function StoredValueCard({
   ) : (
     <LabeledGroup
       variant="field"
+      fieldName={fieldName}
       title={label}
       className="flex flex-col gap-1.5"
     >
