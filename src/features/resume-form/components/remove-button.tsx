@@ -12,7 +12,7 @@ export function RemoveButton({
       variant="ghost"
       size="icon-sm"
       className={cn(
-        "text-muted-foreground hover:bg-destructive/10 hover:text-destructive focus-visible:text-destructive",
+        "text-destructive hover:bg-destructive/10 hover:text-destructive-hover focus-visible:border-destructive/40 focus-visible:text-destructive-hover focus-visible:ring-destructive/20 dark:hover:bg-destructive/20",
         className,
       )}
       {...props}
@@ -22,10 +22,6 @@ export function RemoveButton({
 
 export function RemoveTextButton(props: ComponentProps<typeof Button>) {
   return (
-    <Button
-      variant="ghost"
-      className="-ml-2.5 self-start hover:bg-destructive/10 hover:text-destructive focus-visible:text-destructive dark:hover:bg-destructive/20"
-      {...props}
-    />
+    <RemoveButton size="default" className="-ml-2.5 self-start" {...props} />
   );
 }
