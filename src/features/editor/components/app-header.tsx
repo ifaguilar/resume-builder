@@ -1,8 +1,13 @@
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { SaveStatusIndicator } from "#/features/editor/components/save-status";
-import { WIDE_BAR_QUERY } from "#/features/editor/constants";
+import {
+  DEFAULT_EDITOR_VIEW,
+  WIDE_BAR_QUERY,
+} from "#/features/editor/constants";
 import type { SaveStatus } from "#/features/editor/use-draft-autosave";
+import { DEFAULT_STEP } from "#/features/resume-form/steps";
 import { SettingsMenu } from "#/features/settings/components/settings-menu";
 import { BrandLockup } from "#/shared/components/brand-lockup";
 import { APP_NAME, LOGOMARK_URL } from "#/shared/constants";
@@ -22,16 +27,19 @@ export function AppHeader({
     <div className="@container/header shrink-0 border-b">
       <header className="flex h-14 items-center justify-between gap-2 px-3 sm:gap-4 @lg/header:px-6">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
-          {compact ? (
-            <>
-              <img src={LOGOMARK_URL} alt="" className="size-8 shrink-0" />
-              <h1 className="sr-only">{APP_NAME}</h1>
-            </>
-          ) : (
-            <h1 className="shrink-0">
-              <BrandLockup />
-            </h1>
-          )}
+          <h1 className="shrink-0">
+            <Link
+              to="/"
+              search={{ step: DEFAULT_STEP, view: DEFAULT_EDITOR_VIEW }}
+              className="flex rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              {compact ? (
+                <img src={LOGOMARK_URL} alt={APP_NAME} className="size-8" />
+              ) : (
+                <BrandLockup />
+              )}
+            </Link>
+          </h1>
           <SaveStatusIndicator store={saveStatus} compact={compact} />
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
