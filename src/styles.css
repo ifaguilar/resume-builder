@@ -59,7 +59,9 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
   --color-destructive-strong: var(--destructive-strong);
+  --color-destructive-strong-hover: var(--destructive-strong-hover);
   --color-destructive-strong-foreground: var(--destructive-strong-foreground);
   --color-warning: var(--warning);
   --color-accent-foreground: var(--accent-foreground);
@@ -101,7 +103,9 @@
   --accent: var(--color-purple-700);
   --accent-foreground: var(--color-purple-50);
   --destructive: var(--color-red-600);
+  --destructive-hover: var(--color-red-700);
   --destructive-strong: var(--color-red-600);
+  --destructive-strong-hover: var(--color-red-700);
   --destructive-strong-foreground: var(--color-white);
   --warning: var(--color-amber-700);
   --border: var(--color-neutral-200);
@@ -126,7 +130,9 @@
   --accent: var(--color-purple-400);
   --accent-foreground: var(--color-purple-950);
   --destructive: var(--color-red-400);
+  --destructive-hover: var(--color-red-400);
   --destructive-strong: var(--color-red-600);
+  --destructive-strong-hover: var(--color-red-700);
   --destructive-strong-foreground: var(--color-white);
   --warning: var(--color-amber-400);
   --border: --alpha(var(--color-white) / 10%);

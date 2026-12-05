@@ -88,14 +88,13 @@ describe("resumeSuggestions", () => {
 });
 
 describe("stepStatuses with suggestions", () => {
-  it("leaves a filled step without warnings incomplete while a suggestion is open", () => {
+  it("counts the open suggestions of a step without warnings", () => {
     const resume: Resume = {
       basics: { name: "Ana Torres", email: "ana@example.org" },
     };
     expect(stepStatuses(resume, indexWarnings([], resume)).personal).toEqual({
       warnings: 0,
       suggestions: 2,
-      complete: false,
     });
   });
 });

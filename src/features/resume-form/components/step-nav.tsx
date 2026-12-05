@@ -3,7 +3,6 @@ import { ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
 import {
-  CompleteMark,
   StepMark,
   SuggestionCount,
   WarningCount,
@@ -67,9 +66,6 @@ export function StepNav({
     steps.reduce((sum, step) => sum + statuses[step][key], 0);
   const warnings = sumOf("warnings");
   const suggestions = sumOf("suggestions");
-  const allComplete = steps.every(
-    (step) => step === ADD_SECTION_STEP || statuses[step].complete,
-  );
 
   return (
     <nav
@@ -114,8 +110,6 @@ export function StepNav({
               <WarningCount count={warnings} />
             ) : suggestions > 0 ? (
               <SuggestionCount count={suggestions} />
-            ) : allComplete ? (
-              <CompleteMark label={m.form_steps_complete()} />
             ) : null}
             <ChevronUpIcon aria-hidden />
           </span>

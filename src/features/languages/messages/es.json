@@ -150,8 +150,6 @@
   "form_steps_label": "Pasos",
   "form_step_count": "{current}/{total}",
   "form_step_position": "Paso {current} de {total}: {step}",
-  "form_step_complete": "Completo",
-  "form_steps_complete": "Todos los pasos completos",
   "form_step_next": "Siguiente: {step}",
   "form_step_next_short": "Siguiente",
   "form_optional": "Opcional",

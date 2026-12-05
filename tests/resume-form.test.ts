@@ -684,34 +684,7 @@ describe("form_warning_count", () => {
 });
 
 describe("stepStatuses", () => {
-  it("marks nothing complete on an empty resume", () => {
-    const statuses = statusesOf({}, []);
-    expect(Object.values(statuses).map(({ complete }) => complete)).toEqual(
-      Array.from({ length: 9 }, () => false),
-    );
-  });
-
-  it("splits the summary from the personal details", () => {
-    const summaryOnly = statusesOf({ basics: { summary: "Engineer." } }, []);
-    expect(summaryOnly.summary.complete).toBe(true);
-    expect(summaryOnly.personal.complete).toBe(false);
-
-    const contactOnly = statusesOf(
-      {
-        basics: {
-          name: "Ana Torres",
-          email: "ana@example.org",
-          phone: "+1 555 0100",
-          location: { city: "Portland" },
-        },
-      },
-      [],
-    );
-    expect(contactOnly.personal.complete).toBe(true);
-    expect(contactOnly.summary.complete).toBe(false);
-  });
-
-  it("counts warnings per step and leaves a step with one incomplete", () => {
+  it("counts warnings per step", () => {
     const statuses = statusesOf(
       { basics: { name: "Ana Torres", summary: "Engineer." }, work: [{}] },
       [
@@ -720,21 +693,9 @@ describe("stepStatuses", () => {
         warningAt(["basics", "summary"]),
       ],
     );
-    expect(statuses.personal).toEqual({
-      warnings: 1,
-      suggestions: 3,
-      complete: false,
-    });
-    expect(statuses.summary).toEqual({
-      warnings: 2,
-      suggestions: 0,
-      complete: false,
-    });
-    expect(statuses.work).toEqual({
-      warnings: 0,
-      suggestions: 3,
-      complete: false,
-    });
+    expect(statuses.personal).toEqual({ warnings: 1, suggestions: 3 });
+    expect(statuses.summary).toEqual({ warnings: 2, suggestions: 0 });
+    expect(statuses.work).toEqual({ warnings: 0, suggestions: 3 });
   });
 
   it("counts warnings for data without a step under personal details", () => {
@@ -742,25 +703,15 @@ describe("stepStatuses", () => {
       warningAt(["volunteer", 0, "startDate"]),
       warningAt(["meta"]),
     ]);
-    expect(statuses.personal).toEqual({
-      warnings: 2,
-      suggestions: 3,
-      complete: false,
-    });
+    expect(statuses.personal).toEqual({ warnings: 2, suggestions: 3 });
   });
 
-  it("marks a filled step without warnings complete", () => {
+  it("leaves the add-section step without marks", () => {
     const resume = fixtures["/tests/fixtures/senior.json"];
     expect(resume).toBeDefined();
-    const statuses = statusesOf(resume ?? {}, []);
-    expect(statuses.work.complete).toBe(true);
-    expect(statuses.education.complete).toBe(true);
-    expect(statuses.certificates.complete).toBe(true);
-    expect(statuses.personal.complete).toBe(true);
-    expect(statuses.add).toEqual({
+    expect(statusesOf(resume ?? {}, []).add).toEqual({
       warnings: 0,
       suggestions: 0,
-      complete: false,
     });
   });
 });

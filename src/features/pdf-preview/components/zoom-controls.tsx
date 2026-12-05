@@ -1,6 +1,7 @@
 import { MinusIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { PillButton } from "#/features/pdf-preview/components/pill-button";
 import {
   FIT_ZOOM,
   zoomIn,
@@ -10,7 +11,6 @@ import {
 import type { Zoom } from "#/features/pdf-preview/zoom";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
-import { Button } from "#/shared/components/ui/button";
 
 function StepButton({
   label,
@@ -25,8 +25,7 @@ function StepButton({
 }) {
   return (
     <IconTooltip label={label}>
-      <Button
-        variant="ghost"
+      <PillButton
         size="icon-sm"
         aria-disabled={target === undefined}
         className="aria-disabled:opacity-50"
@@ -37,7 +36,7 @@ function StepButton({
         }}
       >
         {children}
-      </Button>
+      </PillButton>
     </IconTooltip>
   );
 }
@@ -63,14 +62,13 @@ export function ZoomControls({
         <MinusIcon />
       </StepButton>
       <IconTooltip label={m.preview_zoom_reset({ percent })}>
-        <Button
-          variant="ghost"
+        <PillButton
           size="sm"
           className="px-2 tabular-nums"
           onClick={() => onZoomChange(FIT_ZOOM)}
         >
           {m.preview_zoom_percent({ percent })}
-        </Button>
+        </PillButton>
       </IconTooltip>
       <StepButton
         label={m.preview_zoom_in()}
