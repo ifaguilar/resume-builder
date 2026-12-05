@@ -40,9 +40,16 @@ export function ColorSchemeField() {
         {COLOR_SCHEMES.map((option) => {
           const { label, Icon } = SCHEME_OPTIONS[option];
           return (
-            <FieldLabel key={option} htmlFor={`${id}-${option}`}>
-              <Field className="items-center gap-2">
-                <Icon className="size-4 text-muted-foreground" aria-hidden />
+            <FieldLabel
+              key={option}
+              htmlFor={`${id}-${option}`}
+              className="aspect-square"
+            >
+              <Field className="h-full items-center justify-center gap-2">
+                <Icon
+                  className="size-6 shrink-0 text-muted-foreground group-has-data-checked/field-label:text-primary"
+                  aria-hidden
+                />
                 <FieldTitle className="justify-center">{label()}</FieldTitle>
                 <RadioGroupItem
                   value={option}

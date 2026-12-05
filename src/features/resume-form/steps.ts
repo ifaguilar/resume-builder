@@ -60,7 +60,6 @@ export function stepCvSection(step: StepId): CvSectionId | undefined {
 }
 
 const LANGUAGES_STEP = "languages" satisfies OptionalSectionId;
-const LANGUAGES_PARENT_SECTION = "skills" satisfies CvSectionId;
 
 export function isOptionalStep(step: StepId): step is OptionalSectionId {
   return OPTIONAL_SECTION_IDS.some((id) => id === step);
@@ -71,17 +70,22 @@ export function shownSteps(
 ): StepId[] {
   const { sections, addedSections } = settings;
   const steps: StepId[] = [DEFAULT_STEP];
+  const languagesAt = addedSections.indexOf(LANGUAGES_STEP);
+  const addedAfterLanguages = (id: CvSectionId) =>
+    addedSections.findIndex((added) => added === id) > languagesAt;
+  let languagesPending = languagesAt !== -1;
   for (const { id } of sections) {
     if (!isShownSection(id, addedSections)) {
       continue;
     }
-    steps.push(SECTION_STEPS[id]);
-    if (
-      id === LANGUAGES_PARENT_SECTION &&
-      addedSections.includes(LANGUAGES_STEP)
-    ) {
+    if (languagesPending && addedAfterLanguages(id)) {
       steps.push(LANGUAGES_STEP);
+      languagesPending = false;
     }
+    steps.push(SECTION_STEPS[id]);
+  }
+  if (languagesPending) {
+    steps.push(LANGUAGES_STEP);
   }
   if (OPTIONAL_SECTION_IDS.some((id) => !addedSections.includes(id))) {
     steps.push(ADD_SECTION_STEP);

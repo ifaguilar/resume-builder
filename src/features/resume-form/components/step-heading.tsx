@@ -78,6 +78,7 @@ function SectionTitle({
         value={text}
         placeholder={defaultTitle}
         aria-label={m.form_section_title_label()}
+        className="-ml-3 h-8 text-lg font-semibold md:text-lg"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === ENTER_KEY) {
@@ -114,23 +115,28 @@ export function StepHeading({
 }: HeadingProps & { rename?: SectionRename }) {
   return (
     <header className="flex flex-col gap-1">
-      {step === ADD_SECTION_STEP ? (
-        <div className="flex min-w-0 items-baseline gap-2">
+      <div className="flex min-h-8 min-w-0 items-center">
+        {step === ADD_SECTION_STEP ? (
+          <div className="flex min-w-0 items-baseline gap-2">
+            <StepTitle step={step} headingId={headingId}>
+              {STEP_TEXT[step].title()}
+              <span className="sr-only">{` (${m.form_optional()})`}</span>
+            </StepTitle>
+            <span
+              aria-hidden
+              className="shrink-0 text-sm text-muted-foreground"
+            >
+              {m.form_optional()}
+            </span>
+          </div>
+        ) : rename === undefined ? (
           <StepTitle step={step} headingId={headingId}>
             {STEP_TEXT[step].title()}
-            <span className="sr-only">{` (${m.form_optional()})`}</span>
           </StepTitle>
-          <span aria-hidden className="shrink-0 text-sm text-muted-foreground">
-            {m.form_optional()}
-          </span>
-        </div>
-      ) : rename === undefined ? (
-        <StepTitle step={step} headingId={headingId}>
-          {STEP_TEXT[step].title()}
-        </StepTitle>
-      ) : (
-        <SectionTitle step={step} headingId={headingId} {...rename} />
-      )}
+        ) : (
+          <SectionTitle step={step} headingId={headingId} {...rename} />
+        )}
+      </div>
       <p className="text-sm text-muted-foreground">{STEP_TEXT[step].intro()}</p>
     </header>
   );

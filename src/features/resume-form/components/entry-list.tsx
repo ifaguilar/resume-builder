@@ -1,8 +1,9 @@
 import { PlusIcon } from "lucide-react";
-import { use, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 
+import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { useListKeys } from "#/features/resume-form/use-list-keys";
 import { AnnounceContext } from "#/shared/components/announce-context";
@@ -12,6 +13,7 @@ import { Button } from "#/shared/components/ui/button";
 type OtherAdd = { label: string; onAdd: () => void };
 
 type EntryListProps = {
+  revealKey: string;
   count: number;
   messages: EntryMessages;
   onAdd: () => void;
@@ -26,6 +28,7 @@ type EntryListProps = {
 };
 
 export function EntryList({
+  revealKey,
   count,
   messages,
   onAdd,
@@ -38,6 +41,7 @@ export function EntryList({
   const addButtonRef = useRef<HTMLButtonElement>(null);
   const keys = useListKeys(count);
   const announce = use(AnnounceContext);
+  const revealers = use(EntryRevealContext);
   const [openKeys, setOpenKeys] = useState<ReadonlySet<number>>(
     () => new Set(),
   );
@@ -53,6 +57,25 @@ export function EntryList({
       return next;
     });
   }
+
+  const entryKeys = keys.keys;
+  useEffect(() => {
+    if (revealers === null) {
+      return undefined;
+    }
+    const reveal = (index: number) => {
+      const key = entryKeys[index];
+      if (key !== undefined) {
+        setOpenKeys((current) => new Set(current).add(key));
+      }
+    };
+    revealers.set(revealKey, reveal);
+    return () => {
+      if (revealers.get(revealKey) === reveal) {
+        revealers.delete(revealKey);
+      }
+    };
+  }, [revealers, revealKey, entryKeys]);
 
   function add(addEntry: () => void) {
     flushSync(() => {
@@ -108,6 +131,7 @@ export function EntryList({
       <div className="flex flex-wrap gap-2">
         <Button
           ref={addButtonRef}
+          data-add-entry
           variant="outline"
           size="sm"
           onClick={() => add(onAdd)}

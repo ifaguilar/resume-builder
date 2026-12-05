@@ -1,6 +1,7 @@
 import { useStore } from "@tanstack/react-form";
 import { Trash2Icon } from "lucide-react";
 
+import { RemoveTextButton } from "#/features/resume-form/components/remove-button";
 import { STEP_TEXT } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
@@ -16,7 +17,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "#/shared/components/ui/alert-dialog";
-import { Button } from "#/shared/components/ui/button";
 
 function entryCount(value: unknown): number {
   if (value === undefined) {
@@ -51,18 +51,12 @@ export function RemoveSectionButton({
   );
 
   if (count === 0) {
-    return (
-      <Button variant="ghost" className="-ml-2.5 self-start" onClick={remove}>
-        {button}
-      </Button>
-    );
+    return <RemoveTextButton onClick={remove}>{button}</RemoveTextButton>;
   }
 
   return (
     <AlertDialog>
-      <AlertDialogTrigger
-        render={<Button variant="ghost" className="-ml-2.5 self-start" />}
-      >
+      <AlertDialogTrigger render={<RemoveTextButton />}>
         {button}
       </AlertDialogTrigger>
       <AlertDialogContent>

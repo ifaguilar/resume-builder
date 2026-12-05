@@ -90,7 +90,11 @@ export function parseAddedSections(value: unknown): Settings["addedSections"] {
   if (!Array.isArray(value)) {
     return [];
   }
-  return OPTIONAL_SECTION_IDS.filter((id) => value.includes(id));
+  return [
+    ...new Set(
+      value.flatMap((item) => OPTIONAL_SECTION_IDS.filter((id) => id === item)),
+    ),
+  ];
 }
 
 const lenientSettingsSchema = z.object({

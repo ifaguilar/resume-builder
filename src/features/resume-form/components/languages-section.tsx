@@ -6,7 +6,7 @@ import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { entryTitle } from "#/features/resume-form/entry-title";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { LANGUAGE_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-field";
@@ -71,9 +71,7 @@ export const LanguagesSection = withForm({
           form={form}
           name="languages"
           messages={ENTRY_MESSAGES.language}
-          title={(entry) =>
-            entryTitle([entry?.language], ENTRY_MESSAGES.language.untitled())
-          }
+          title={ENTRY_TITLES.languages}
           renderFields={(index) => (
             <LanguageFields
               key={index}

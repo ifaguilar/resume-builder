@@ -6,7 +6,7 @@ import {
   ENTRY_MESSAGES,
   KEYWORD_LIST_SEPARATOR,
 } from "#/features/resume-form/constants";
-import { entryTitle } from "#/features/resume-form/entry-title";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { SKILL_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import { KeywordsField } from "#/features/resume-form/fields/keywords-field";
@@ -73,9 +73,7 @@ export const SkillsSection = withForm({
           form={form}
           name="skills"
           messages={ENTRY_MESSAGES.category}
-          title={(entry) =>
-            entryTitle([entry?.name], ENTRY_MESSAGES.category.untitled())
-          }
+          title={ENTRY_TITLES.skills}
           subtitle={keywordList}
           renderFields={(index) => (
             <SkillFields key={index} form={form} fields={`skills[${index}]`} />

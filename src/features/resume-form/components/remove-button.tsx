@@ -19,3 +19,13 @@ export function RemoveButton({
     />
   );
 }
+
+export function RemoveTextButton(props: ComponentProps<typeof Button>) {
+  return (
+    <Button
+      variant="ghost"
+      className="-ml-2.5 self-start hover:bg-destructive/10 hover:text-destructive focus-visible:text-destructive dark:hover:bg-destructive/20"
+      {...props}
+    />
+  );
+}

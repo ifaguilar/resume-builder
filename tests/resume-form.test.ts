@@ -50,6 +50,7 @@ import {
   removeItem,
   syncKeys,
 } from "#/features/resume-form/list-keys";
+import { withAddedSection } from "#/features/resume-form/optional-sections";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
 import { stepStatuses } from "#/features/resume-form/step-status";
 import { shownSteps } from "#/features/resume-form/steps";
@@ -680,8 +681,8 @@ describe("form_warning_count", () => {
 describe("stepStatuses", () => {
   it("marks nothing complete on an empty resume", () => {
     const statuses = statusesOf({}, []);
-    expect(Object.values(statuses)).toEqual(
-      Array.from({ length: 9 }, () => ({ warnings: 0, complete: false })),
+    expect(Object.values(statuses).map(({ complete }) => complete)).toEqual(
+      Array.from({ length: 9 }, () => false),
     );
   });
 
@@ -690,9 +691,19 @@ describe("stepStatuses", () => {
     expect(summaryOnly.summary.complete).toBe(true);
     expect(summaryOnly.personal.complete).toBe(false);
 
-    const nameOnly = statusesOf({ basics: { name: "Ana Torres" } }, []);
-    expect(nameOnly.personal.complete).toBe(true);
-    expect(nameOnly.summary.complete).toBe(false);
+    const contactOnly = statusesOf(
+      {
+        basics: {
+          name: "Ana Torres",
+          email: "ana@example.org",
+          phone: "+1 555 0100",
+          location: { city: "Portland" },
+        },
+      },
+      [],
+    );
+    expect(contactOnly.personal.complete).toBe(true);
+    expect(contactOnly.summary.complete).toBe(false);
   });
 
   it("counts warnings per step and leaves a step with one incomplete", () => {
@@ -704,9 +715,21 @@ describe("stepStatuses", () => {
         warningAt(["basics", "summary"]),
       ],
     );
-    expect(statuses.personal).toEqual({ warnings: 1, complete: false });
-    expect(statuses.summary).toEqual({ warnings: 2, complete: false });
-    expect(statuses.work).toEqual({ warnings: 0, complete: false });
+    expect(statuses.personal).toEqual({
+      warnings: 1,
+      suggestions: 3,
+      complete: false,
+    });
+    expect(statuses.summary).toEqual({
+      warnings: 2,
+      suggestions: 0,
+      complete: false,
+    });
+    expect(statuses.work).toEqual({
+      warnings: 0,
+      suggestions: 3,
+      complete: false,
+    });
   });
 
   it("counts warnings for data without a step under personal details", () => {
@@ -714,7 +737,11 @@ describe("stepStatuses", () => {
       warningAt(["volunteer", 0, "startDate"]),
       warningAt(["meta"]),
     ]);
-    expect(statuses.personal).toEqual({ warnings: 2, complete: false });
+    expect(statuses.personal).toEqual({
+      warnings: 2,
+      suggestions: 3,
+      complete: false,
+    });
   });
 
   it("marks a filled step without warnings complete", () => {
@@ -724,7 +751,12 @@ describe("stepStatuses", () => {
     expect(statuses.work.complete).toBe(true);
     expect(statuses.education.complete).toBe(true);
     expect(statuses.certificates.complete).toBe(true);
-    expect(statuses.add).toEqual({ warnings: 0, complete: false });
+    expect(statuses.personal.complete).toBe(true);
+    expect(statuses.add).toEqual({
+      warnings: 0,
+      suggestions: 0,
+      complete: false,
+    });
   });
 });
 
@@ -747,7 +779,7 @@ describe("shownSteps", () => {
     ]);
   });
 
-  it("follows the CV order and keeps Languages after Skills", () => {
+  it("follows the CV order and puts Languages where it was added", () => {
     const sections: Settings["sections"] = [
       { id: "summary", visible: true },
       { id: "education", visible: false },
@@ -761,9 +793,36 @@ describe("shownSteps", () => {
       "summary",
       "education",
       "skills",
-      "languages",
       "work",
       "certificates",
+      "languages",
+      "add",
+    ]);
+    expect(steps(["languages", "certificates"], sections)).toEqual([
+      "personal",
+      "summary",
+      "education",
+      "skills",
+      "work",
+      "languages",
+      "certificates",
+      "add",
+    ]);
+  });
+
+  it("puts Languages last when added after every other section", () => {
+    const settings = withAddedSection(
+      withAddedSection(DEFAULT_SETTINGS, "projects"),
+      "languages",
+    );
+    expect(steps(settings.addedSections, settings.sections)).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "work",
+      "education",
+      "projects",
+      "languages",
       "add",
     ]);
   });

@@ -118,6 +118,17 @@
       }
     }
   ],
+  "form_suggestion_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} suggestion",
+        "countPlural=*": "{count} suggestions"
+      }
+    }
+  ],
+  "form_suggestions_label": "Suggestions",
   "form_example": "p. ex. {text}",
   "form_remove_entry_description": "« {name} » et tout son contenu seront supprimés.",
   "form_remove_entry_confirm": "Supprimer",
@@ -139,6 +150,7 @@
   "form_step_count": "{current}/{total}",
   "form_step_position": "Étape {current} sur {total} : {step}",
   "form_step_complete": "Terminé",
+  "form_steps_complete": "Toutes les étapes sont terminées",
   "form_step_next": "Suivant : {step}",
   "form_step_next_short": "Suivant",
   "form_optional": "Facultatif",
@@ -168,6 +180,13 @@
   "form_add_projects_description": "Projets personnels, open source ou travaux de cours qui montrent vos compétences.",
   "form_add_languages_description": "Les langues que vous parlez et votre niveau. Affichées dans Compétences.",
   "form_add_certificates_description": "Certifications et licences, avec l’organisme et la date.",
+  "form_suggest_email": "Ajoutez votre e-mail",
+  "form_suggest_phone": "Ajoutez votre numéro de téléphone",
+  "form_suggest_location": "Ajoutez votre ville ou votre pays",
+  "form_suggest_skill": "Ajoutez au moins une compétence",
+  "form_suggest_position": "{entry} : ajoutez l’intitulé du poste",
+  "form_suggest_company": "{entry} : ajoutez l’entreprise",
+  "form_suggest_start_date": "{entry} : ajoutez la date de début",
 
   "form_name_label": "Nom complet",
   "form_name_placeholder": "p. ex. Camille Martin",

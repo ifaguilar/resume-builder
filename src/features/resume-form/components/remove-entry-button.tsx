@@ -1,6 +1,6 @@
 import { Trash2Icon } from "lucide-react";
-import type { ComponentProps } from "react";
 
+import { RemoveTextButton } from "#/features/resume-form/components/remove-button";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { hasContent } from "#/features/resume-form/has-content";
 import { m } from "#/paraglide/messages.js";
@@ -15,11 +15,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "#/shared/components/ui/alert-dialog";
-import { Button } from "#/shared/components/ui/button";
-
-function RemoveButton(props: ComponentProps<typeof Button>) {
-  return <Button variant="ghost" className="-ml-2.5 self-start" {...props} />;
-}
 
 type RemoveEntryButtonProps = {
   entry: unknown;
@@ -44,12 +39,12 @@ export function RemoveEntryButton({
   );
 
   if (!hasContent(entry)) {
-    return <RemoveButton onClick={onRemove}>{content}</RemoveButton>;
+    return <RemoveTextButton onClick={onRemove}>{content}</RemoveTextButton>;
   }
 
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<RemoveButton />}>
+      <AlertDialogTrigger render={<RemoveTextButton />}>
         {content}
       </AlertDialogTrigger>
       <AlertDialogContent>

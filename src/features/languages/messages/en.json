@@ -118,6 +118,17 @@
       }
     }
   ],
+  "form_suggestion_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} suggestion",
+        "countPlural=other": "{count} suggestions"
+      }
+    }
+  ],
+  "form_suggestions_label": "Suggestions",
   "form_example": "e.g. {text}",
   "form_remove_entry_description": "“{name}” and everything in it will be deleted.",
   "form_remove_entry_confirm": "Remove",
@@ -139,6 +150,7 @@
   "form_step_count": "{current}/{total}",
   "form_step_position": "Step {current} of {total}: {step}",
   "form_step_complete": "Complete",
+  "form_steps_complete": "All steps complete",
   "form_step_next": "Next: {step}",
   "form_step_next_short": "Next",
   "form_optional": "Optional",
@@ -168,6 +180,13 @@
   "form_add_projects_description": "Side projects, open source or coursework that show your skills.",
   "form_add_languages_description": "The languages you speak and how well. Shown in Skills.",
   "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
+  "form_suggest_email": "Add your email",
+  "form_suggest_phone": "Add your phone number",
+  "form_suggest_location": "Add your city or country",
+  "form_suggest_skill": "Add at least one skill",
+  "form_suggest_position": "{entry}: add the job title",
+  "form_suggest_company": "{entry}: add the company",
+  "form_suggest_start_date": "{entry}: add the start date",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",

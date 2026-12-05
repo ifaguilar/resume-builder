@@ -6,7 +6,7 @@ import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { entryTitle } from "#/features/resume-form/entry-title";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { EDUCATION_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
@@ -83,12 +83,7 @@ export const EducationSection = withForm({
           form={form}
           name="education"
           messages={ENTRY_MESSAGES.education}
-          title={(entry) =>
-            entryTitle(
-              [entry?.studyType, entry?.institution],
-              ENTRY_MESSAGES.education.untitled(),
-            )
-          }
+          title={ENTRY_TITLES.education}
           subtitle={(entry) =>
             entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
           }

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { useFieldContext } from "#/features/resume-form/form-context";
 import type { FieldWarning } from "#/features/resume-form/resume-warnings-validator";
 import {
   Field,
@@ -26,8 +27,10 @@ export function FieldShell({
   isInvalid,
   children,
 }: FieldShellProps) {
+  const field = useFieldContext<unknown>();
   return (
     <Field
+      data-field={field.name}
       data-invalid={isInvalid || undefined}
       className="gap-1.5 data-[invalid=true]:text-warning"
     >

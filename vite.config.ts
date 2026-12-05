@@ -9,9 +9,11 @@ import { defineConfig } from "vitest/config";
 import { rawPdfWorker } from "#/shared/lib/raw-pdf-worker";
 
 const VITEST_MODE = "test";
+const PDF_WORKER_MODULES = /\/src\/features\/templates\//;
 
 const config = defineConfig(({ mode }) => ({
   server: { port: 3000 },
+  worker: { format: "es" },
   plugins: [
     rawPdfWorker(),
     devtools(),
@@ -21,7 +23,7 @@ const config = defineConfig(({ mode }) => ({
       : nitro({ compressPublicAssets: { gzip: true, brotli: true } }),
     tailwindcss(),
     tanstackStart(),
-    viteReact(),
+    viteReact({ exclude: [/\/node_modules\//, PDF_WORKER_MODULES] }),
   ],
   test: { passWithNoTests: true },
 }));

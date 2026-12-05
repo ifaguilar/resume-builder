@@ -27,9 +27,10 @@ function withAddedSections(
   settings: Settings,
   ids: readonly OptionalSectionId[],
 ): Settings {
-  const added = OPTIONAL_SECTION_IDS.filter(
-    (id) => settings.addedSections.includes(id) || ids.includes(id),
-  );
+  const added = [
+    ...settings.addedSections,
+    ...ids.filter((id) => !settings.addedSections.includes(id)),
+  ];
   return added.length === settings.addedSections.length
     ? settings
     : { ...settings, addedSections: added };

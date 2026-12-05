@@ -52,6 +52,7 @@ export function HighlightsField(props: HighlightsFieldProps) {
   return (
     <StoredValueCard
       label={props.label}
+      fieldName={field.name}
       value={value}
       warnings={warnings}
       onConvert={
@@ -198,6 +199,7 @@ function BulletList({
   return (
     <LabeledGroup
       title={label}
+      fieldName={field.name}
       description={description}
       className="flex flex-col gap-2"
     >
