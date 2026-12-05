@@ -12,6 +12,7 @@ import { PhoneLayout } from "#/features/editor/components/phone-layout";
 import { DESKTOP_QUERY } from "#/features/editor/constants";
 import type { EditorView, Replacement } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
+import { PillButton } from "#/features/pdf-preview/components/pill-button";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
 import { FormPanel } from "#/features/resume-form/components/form-panel";
 import { withPresentSections } from "#/features/resume-form/optional-sections";
@@ -21,7 +22,6 @@ import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
 import { MotionProvider } from "#/shared/components/motion-provider";
-import { Button } from "#/shared/components/ui/button";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
@@ -99,15 +99,14 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
             settings={settings}
             drawerOpen={customize}
             actions={
-              <Button
+              <PillButton
                 ref={customizeButtonRef}
-                variant="ghost"
                 size="sm"
                 onClick={() => show("customize")}
               >
                 <PaletteIcon data-icon="inline-start" />
                 {m.editor_customize_button()}
-              </Button>
+              </PillButton>
             }
           />
         }
@@ -141,15 +140,14 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
             form={form}
             settings={settings}
             actions={
-              <Button
-                variant={customize ? "secondary" : "ghost"}
+              <PillButton
                 size="sm"
                 aria-pressed={customize}
                 onClick={() => show(customize ? "edit" : "customize")}
               >
                 <PaletteIcon data-icon="inline-start" />
                 {m.editor_customize_button()}
-              </Button>
+              </PillButton>
             }
           />
         </div>
