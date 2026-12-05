@@ -46,7 +46,10 @@ export function ColorSchemeField() {
               className="aspect-square"
             >
               <Field className="h-full items-center justify-center gap-2">
-                <Icon className="size-4 text-muted-foreground" aria-hidden />
+                <Icon
+                  className="size-6 shrink-0 text-muted-foreground"
+                  aria-hidden
+                />
                 <FieldTitle className="justify-center">{label()}</FieldTitle>
                 <RadioGroupItem
                   value={option}
