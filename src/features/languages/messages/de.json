@@ -150,8 +150,6 @@
   "form_steps_label": "Schritte",
   "form_step_count": "{current}/{total}",
   "form_step_position": "Schritt {current} von {total}: {step}",
-  "form_step_complete": "Vollständig",
-  "form_steps_complete": "Alle Schritte vollständig",
   "form_step_next": "Weiter: {step}",
   "form_step_next_short": "Weiter",
   "form_optional": "Optional",
