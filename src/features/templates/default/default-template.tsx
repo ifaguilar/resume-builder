@@ -22,8 +22,8 @@ import {
   BulletList,
 } from "#/features/templates/primitives/bullet-list";
 import { Entry } from "#/features/templates/primitives/entry";
-import { FormattedText } from "#/features/templates/primitives/formatted-text";
 import { Link } from "#/features/templates/primitives/link";
+import { RichBlocks } from "#/features/templates/primitives/rich-blocks";
 import {
   Section,
   SectionHeading,
@@ -164,9 +164,7 @@ function SectionBody({ section }: { section: ResumeSection }) {
       return (
         <>
           {heading}
-          <Text>
-            <FormattedText text={section.text} />
-          </Text>
+          <RichBlocks blocks={section.blocks} />
         </>
       );
     case "skills": {
@@ -202,6 +200,7 @@ function SectionBody({ section }: { section: ResumeSection }) {
                 title={entry.title}
                 date={entry.date}
                 subtitle={entry.subtitle}
+                details={entry.details}
                 aside={entry.aside ? <Aside aside={entry.aside} /> : null}
                 highlights={entry.highlights}
               />

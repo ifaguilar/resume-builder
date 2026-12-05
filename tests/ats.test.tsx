@@ -147,8 +147,9 @@ function snapshotPath(name: string, pageSize: PageSize): string {
 beforeAll(() => {
   Font.register({
     family: FONT_FAMILY,
-    fonts: FONT_FILES.map(({ fontWeight, src }) => ({
+    fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
       fontWeight,
+      fontStyle,
       src: fileURLToPath(new URL(`.${src}`, `${PUBLIC_DIR.href}/`)),
     })),
   });
@@ -224,6 +225,23 @@ describe("DefaultTemplate text layer", () => {
     );
     expect(await drawnGlyphTexts(pdf)).not.toContainEqual(
       expect.stringMatching(MULTI_CHARACTER),
+    );
+  });
+
+  it("prints summary and project lists with their markers, in order", async () => {
+    const text = pagesToText(
+      await renderPages(
+        {
+          basics: {
+            summary: "Engineer\n- Cut costs\n- Hired\n3. Third\n4. Fourth",
+          },
+          projects: [{ name: "Tool", description: "CLI\n1. Fast\n2. Small" }],
+        },
+        DEFAULT_SETTINGS,
+      ),
+    );
+    expect(text).toMatch(
+      /Engineer\s+•\s*Cut costs\s+•\s*Hired\s+3\.\s*Third\s+4\.\s*Fourth[\s\S]*CLI\s+1\.\s*Fast\s+2\.\s*Small/u,
     );
   });
 

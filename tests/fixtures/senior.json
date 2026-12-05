@@ -41,7 +41,7 @@
         "Scaled ingestion to **two million events per second** by redesigning partitioning and backpressure across 40 Kafka topics",
         "Led a platform team of eight engineers and set the technical roadmap for streaming, storage and query services",
         "Cut cloud spend by **31%** after profiling hot paths and moving cold data to tiered object storage",
-        "Introduced an incident review workflow that halved repeat outages within two quarters",
+        "Introduced an incident review workflow that *halved* repeat outages within two quarters",
         "Mentored five engineers to senior level through pairing, design reviews and a weekly reading group"
       ],
       "keywords": ["Go", "Kafka"],

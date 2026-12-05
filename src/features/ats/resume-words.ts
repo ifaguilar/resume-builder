@@ -1,5 +1,7 @@
 import { toWords } from "#/features/ats/extract-text";
+import type { RichBlock } from "#/features/resume/markdown-blocks";
 import type { Resume } from "#/features/resume/resume-schema";
+import { richTextString } from "#/features/resume/rich-text";
 import type { Settings } from "#/features/resume/settings-schema";
 import {
   CONTACT_SEPARATOR,
@@ -7,7 +9,14 @@ import {
 } from "#/features/templates/constants";
 import { resumeContent } from "#/features/templates/resume-content";
 import type { ResumeSection } from "#/features/templates/resume-content";
-import { richTextString } from "#/features/templates/rich-text";
+
+function blockTexts(blocks: readonly RichBlock[]): string[] {
+  return blocks.flatMap((block) =>
+    block.kind === "paragraph"
+      ? [richTextString(block.text)]
+      : block.items.map(richTextString),
+  );
+}
 
 function labeled(label: string, value: string): string {
   if (!label) {
@@ -19,7 +28,7 @@ function labeled(label: string, value: string): string {
 function sectionTexts(section: ResumeSection): string[] {
   switch (section.id) {
     case "summary":
-      return [richTextString(section.text)];
+      return blockTexts(section.blocks);
     case "skills":
       return section.items.map((item) => labeled(item.label, item.value));
     case "certificates":
@@ -34,6 +43,7 @@ function sectionTexts(section: ResumeSection): string[] {
         entry.title,
         entry.date,
         richTextString(entry.subtitle),
+        ...blockTexts(entry.details ?? []),
         entry.aside?.text ?? "",
         ...entry.highlights.map(richTextString),
       ]);

@@ -13,7 +13,7 @@ export function focusTarget(
     if (field) {
       return (
         field.querySelector<HTMLElement>(
-          "input:not([type=hidden]), textarea",
+          'input:not([type=hidden]), textarea, [contenteditable="true"]',
         ) ?? field.querySelector<HTMLElement>("button:not([disabled])")
       );
     }

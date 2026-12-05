@@ -13,6 +13,8 @@ const PDF_SIGNATURE = "%PDF";
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const SENIOR_FIXTURE_PATH = "/tests/fixtures/senior.json";
 const CUSTOM_ACCENT_COLOR = "#c0392b";
+const ITALIC_FONT = "Inter-Italic";
+const SEMIBOLD_ITALIC_FONT = "Inter-SemiBoldItalic";
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
   eager: true,
@@ -22,8 +24,9 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
 beforeAll(() => {
   Font.register({
     family: FONT_FAMILY,
-    fonts: FONT_FILES.map(({ fontWeight, src }) => ({
+    fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
       fontWeight,
+      fontStyle,
       src: fileURLToPath(new URL(`.${src}`, `${PUBLIC_DIR.href}/`)),
     })),
   });
@@ -75,4 +78,31 @@ describe("DefaultTemplate", () => {
       expect(error).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    ["*halved*", ITALIC_FONT],
+    ["***halved***", SEMIBOLD_ITALIC_FONT],
+  ])("embeds Inter's italic for %s", async (markdown, fontName) => {
+    const pdf = await renderToBuffer(
+      <DefaultTemplate
+        resume={{
+          work: [{ name: "Acme", highlights: [`It ${markdown} costs`] }],
+        }}
+        settings={DEFAULT_SETTINGS}
+      />,
+    );
+    expect(pdf.toString("latin1")).toContain(fontName);
+  });
+
+  it("embeds no italic font when nothing is italic", async () => {
+    const pdf = await renderToBuffer(
+      <DefaultTemplate
+        resume={{
+          work: [{ name: "Acme", highlights: ["It **halved** costs"] }],
+        }}
+        settings={DEFAULT_SETTINGS}
+      />,
+    );
+    expect(pdf.toString("latin1")).not.toContain(ITALIC_FONT);
+  });
 });
