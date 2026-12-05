@@ -47,7 +47,7 @@ export function ColorSchemeField() {
             >
               <Field className="h-full items-center justify-center gap-2">
                 <Icon
-                  className="size-6 shrink-0 text-muted-foreground"
+                  className="size-6 shrink-0 text-muted-foreground group-has-data-checked/field-label:text-primary"
                   aria-hidden
                 />
                 <FieldTitle className="justify-center">{label()}</FieldTitle>
