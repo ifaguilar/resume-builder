@@ -1,6 +1,8 @@
 import { Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 
+import type { RichBlock } from "#/features/resume/markdown-blocks";
+import type { RichText } from "#/features/resume/rich-text";
 import { PDF_DATE_FEATURES } from "#/features/templates/constants";
 import { withContentKeys } from "#/features/templates/content-keys";
 import type { Keyed } from "#/features/templates/content-keys";
@@ -9,7 +11,7 @@ import {
   BulletList,
 } from "#/features/templates/primitives/bullet-list";
 import { FormattedText } from "#/features/templates/primitives/formatted-text";
-import type { RichText } from "#/features/templates/rich-text";
+import { RichBlocks } from "#/features/templates/primitives/rich-blocks";
 import { useTw } from "#/features/templates/template-theme";
 
 const NO_HIGHLIGHTS: RichText[] = [];
@@ -52,6 +54,7 @@ export function Entry({
   title,
   date,
   subtitle,
+  details,
   aside,
   highlights,
   heading,
@@ -60,6 +63,7 @@ export function Entry({
   title: string;
   date: string;
   subtitle: RichText;
+  details?: RichBlock[];
   aside?: ReactNode;
   highlights?: RichText[];
 }) {
@@ -100,6 +104,9 @@ export function Entry({
               right={aside}
             />
           </View>
+          {details && details.length > 0 ? (
+            <RichBlocks blocks={details} muted />
+          ) : null}
           <Bullets items={first === undefined ? [] : [first]} />
         </View>
       </View>

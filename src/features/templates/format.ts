@@ -1,5 +1,6 @@
 import type { CvWords } from "#/features/languages/constants";
 import { countryName } from "#/features/languages/countries";
+import { MAILTO_PREFIX } from "#/features/resume/constants";
 import { parsePartialDate } from "#/features/resume/partial-date";
 import type { Location } from "#/features/resume/resume-schema";
 import { cleanText } from "#/features/resume/stored-value";
@@ -7,7 +8,6 @@ import { withHttps } from "#/features/resume/with-https";
 import {
   DATE_RANGE_SEPARATOR,
   LIST_SEPARATOR,
-  MAILTO_PREFIX,
   PLACE_SEPARATOR,
 } from "#/features/templates/constants";
 import { isRecord } from "#/shared/lib/is-record";

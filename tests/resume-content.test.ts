@@ -302,15 +302,28 @@ describe("resumeContent", () => {
 
   it("draws Markdown in the summary, descriptions and bullets only", () => {
     const resume: Resume = {
-      basics: { summary: "**Led** teams" },
+      basics: { summary: "**Led** teams\n- Cut *costs*\n3. Hired" },
       work: [{ name: "**Acme**", highlights: ["Cut costs **31%**", " "] }],
       projects: [
-        { description: "A [tool](https://tool.example)", highlights: ["*x*"] },
+        {
+          description: "A [tool](https://tool.example)\n- Fast\n- Small",
+          highlights: ["*x*"],
+        },
       ],
       education: [{ institution: "**Uni**" }],
     };
     expect(section(resume, "summary")).toMatchObject({
-      text: [{ text: "Led", bold: true }, { text: " teams" }],
+      blocks: [
+        {
+          kind: "paragraph",
+          text: [{ text: "Led", bold: true }, { text: " teams" }],
+        },
+        {
+          kind: "bullets",
+          items: [[{ text: "Cut " }, { text: "costs", italic: true }]],
+        },
+        { kind: "numbers", start: 3, items: [[{ text: "Hired" }]] },
+      ],
     });
     expect(section(resume, "experience")).toMatchObject({
       entries: [
@@ -326,6 +339,12 @@ describe("resumeContent", () => {
           subtitle: [
             { text: "A " },
             { text: "tool", href: "https://tool.example" },
+          ],
+          details: [
+            {
+              kind: "bullets",
+              items: [[{ text: "Fast" }], [{ text: "Small" }]],
+            },
           ],
           highlights: [[{ text: "x" }]],
         },

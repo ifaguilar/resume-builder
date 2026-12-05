@@ -19,9 +19,8 @@ import {
   WORK_LAYOUT,
 } from "#/features/resume-form/field-layouts";
 import {
-  filledBulletIndexes,
   pasteBullets,
-  splitBullet,
+  tidyBullets,
   toBulletLines,
 } from "#/features/resume-form/fields/bullet-list";
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
@@ -377,21 +376,16 @@ describe("countries", () => {
 });
 
 describe("bullets", () => {
-  it("finds the bullets that have text", () => {
-    expect(filledBulletIndexes(["a", "", "  ", "b"])).toEqual([0, 3]);
-    expect(filledBulletIndexes(["", " "])).toEqual([]);
+  it("drops empty bullets and trims the rest", () => {
+    expect(tidyBullets([" a ", "", "  ", "b"])).toEqual(["a", "b"]);
+    expect(tidyBullets(["", " "])).toEqual([]);
   });
 
-  it("splits a bullet at the caret", () => {
-    expect(splitBullet(["Led the redesign Built it", "Other"], 0, 17)).toEqual([
-      "Led the redesign",
+  it("leaves tidy bullets as they are", () => {
+    expect(tidyBullets(["Led **the** redesign", "Built it"])).toEqual([
+      "Led **the** redesign",
       "Built it",
-      "Other",
     ]);
-  });
-
-  it("adds an empty bullet when the caret is at the end", () => {
-    expect(splitBullet(["Done"], 0, 4)).toEqual(["Done", ""]);
   });
 });
 
@@ -468,8 +462,8 @@ describe("pasting bullets", () => {
     const result = pasteBullets(
       ["Led the redesign", "Last"],
       0,
-      { start: 16, end: 16 },
-      "\n• Shipped the app\n- Cut churn",
+      { before: "Led the redesign", after: "" },
+      toBulletLines("\n• Shipped the app\n- Cut churn"),
     );
     expect(result).toEqual({
       items: ["Led the redesign", "Shipped the app", "Cut churn", "Last"],
@@ -478,15 +472,31 @@ describe("pasting bullets", () => {
   });
 
   it("fills an empty bullet with the first pasted line", () => {
-    expect(pasteBullets([""], 0, { start: 0, end: 0 }, "• One\n• Two")).toEqual(
-      { items: ["One", "Two"], lastIndex: 1 },
-    );
+    expect(
+      pasteBullets([""], 0, { before: "", after: "" }, ["One", "Two"]),
+    ).toEqual({ items: ["One", "Two"], lastIndex: 1 });
   });
 
   it("keeps the text after the caret on the last pasted bullet", () => {
-    expect(pasteBullets(["ab"], 0, { start: 1, end: 1 }, "x\ny").items).toEqual(
-      ["ax", "yb"],
-    );
+    expect(
+      pasteBullets(["ab"], 0, { before: "a", after: "b" }, ["x", "y"]).items,
+    ).toEqual(["ax", "yb"]);
+  });
+
+  it("joins pasted formatting without merging the marks", () => {
+    expect(
+      pasteBullets(["**Led**"], 0, { before: "**Led**", after: "" }, [
+        "**fast**",
+      ]).items,
+    ).toEqual(["**Led**", "**fast**"]);
+    expect(
+      pasteBullets([""], 0, { before: "**Led**", after: "" }, [" *fast*"])
+        .items,
+    ).toEqual(["**Led**", " *fast*"]);
+    expect(
+      pasteBullets(["x"], 0, { before: "", after: "**team**" }, ["*Led* the "])
+        .items,
+    ).toEqual(["*Led* the **team**"]);
   });
 });
 
@@ -601,12 +611,7 @@ describe("values of the wrong type in lists", () => {
   });
 
   it("drops only blank text bullets", () => {
-    expect(filledBulletIndexes(items)).toEqual([0, 1, 2, 3]);
-  });
-
-  it("splits a number bullet as text", () => {
-    const numbers: string[] = JSON.parse("[2030]");
-    expect(splitBullet(numbers, 0, 2)).toEqual(["20", "30"]);
+    expect(tidyBullets(items)).toEqual(["Lead", 5, {}, null]);
   });
 
   it("adds keywords next to items of the wrong type, keeping them", () => {

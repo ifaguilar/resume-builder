@@ -21,8 +21,9 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
 beforeAll(() => {
   Font.register({
     family: FONT_FAMILY,
-    fonts: FONT_FILES.map(({ fontWeight, src }) => ({
+    fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
       fontWeight,
+      fontStyle,
       src: fileURLToPath(new URL(`.${src}`, `${PUBLIC_DIR.href}/`)),
     })),
   });

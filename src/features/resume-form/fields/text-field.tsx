@@ -8,33 +8,25 @@ import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { textValue } from "#/features/resume/stored-value";
 import { withHttps } from "#/features/resume/with-https";
 import { Input } from "#/shared/components/ui/input";
-import { Textarea } from "#/shared/components/ui/textarea";
 
 type TextFieldProps = {
   label: string;
   description?: string;
   placeholder?: string;
-} & (
-  | {
-      multiline?: false;
-      type?: "text" | "email" | "tel" | "url";
-      autoComplete?: string;
-    }
-  | { multiline: true; type?: never; autoComplete?: never }
-);
+  type?: "text" | "email" | "tel" | "url";
+  autoComplete?: string;
+};
 
 export function TextField({
   label,
   description,
   placeholder,
-  multiline = false,
   type = "text",
   autoComplete,
 }: TextFieldProps) {
   const field = useFieldContext<unknown>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
   const id = useId();
-  const Control = multiline ? Textarea : Input;
 
   return (
     <FieldShell
@@ -44,10 +36,10 @@ export function TextField({
       warnings={warnings}
       isInvalid={isInvalid}
     >
-      <Control
+      <Input
         id={id}
         name={field.name}
-        type={multiline ? undefined : type}
+        type={type}
         autoComplete={autoComplete}
         value={textValue(field.state.value)}
         placeholder={placeholder}

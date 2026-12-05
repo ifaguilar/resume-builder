@@ -21,12 +21,27 @@ export const WARNING_MESSAGES = {
   dateTooFar: () => m.resume_warning_date_too_far({ years: DATE_RANGE_YEARS }),
   location: () => m.resume_warning_location(),
   markdownBlock: () => m.resume_warning_markdown_block(),
+  markdownHeading: () => m.resume_warning_markdown_heading(),
   notAnObject: () => m.resume_warning_not_an_object(),
   unknownKey: (key: string) => m.resume_warning_unknown_key({ key }),
 } as const;
 
+export const STRONG_MARK = "**";
+export const EMPHASIS_MARK = "*";
+export const STRONG_EMPHASIS_MARK = "***";
+export const WORD_CHARACTER = /[\p{L}\p{M}\p{N}]/u;
+export const ALLOWED_LINK = /^(?:https?|mailto):/i;
+export const HARD_BREAK = "\n";
+export const MARKDOWN_SPECIAL = /[\\*[\]<`]/g;
+export const LINK_URL_SPECIAL = /[\s()<>]/g;
+
 export const MARKDOWN_BLOCK_LINE =
   /^ {0,3}(?:#{1,6}(?:\s|$)|[-*+]\s|\d{1,9}[.)]\s|\|)/m;
+export const MARKDOWN_HEADING_LINE = /^ {0,3}(?:#{1,6}(?:\s|$)|\|)/m;
+export const BULLET_LINE = /^( {0,3})([-*+])(\s+)(.*)$/;
+export const NUMBER_LINE = /^( {0,3})(\d{1,9})([.)])(\s+)(.*)$/;
+export const BULLET_MARKER = "- ";
+export const NUMBER_SUFFIX = ". ";
 
 export const EMPLOYMENT_TYPES = [
   "full-time",
@@ -45,6 +60,7 @@ export type CefrLevel = (typeof CEFR_LEVELS)[number];
 export const CAREER_BREAK_TYPE = "career-break";
 
 export const HTTPS_PREFIX = "https://";
+export const MAILTO_PREFIX = "mailto:";
 
 export const LOCATION_PART_KEYS = [
   "address",

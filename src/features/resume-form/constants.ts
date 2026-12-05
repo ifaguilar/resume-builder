@@ -19,6 +19,10 @@ export const KEYWORD_LIST_SEPARATOR = ", ";
 
 export const ENTRY_TITLE_SEPARATOR = " · ";
 
+export const SUMMARY_LENGTH_LIMIT = 400;
+export const BULLET_LENGTH_LIMIT = 200;
+export const PROJECT_DESCRIPTION_LENGTH_LIMIT = 100;
+
 export const MONTHS_PER_YEAR = 12;
 export const MONTH_GRID_COLUMNS = 3;
 export const MONTH_DIGITS = 2;
@@ -27,6 +31,7 @@ export const MAX_PICKER_YEAR = 2999;
 export const MONTH_NAMES_REFERENCE_YEAR = 2000;
 
 export const POPUP_SIDE_OFFSET_PX = 6;
+export const KEYBOARD_CLOSE = "keyboard";
 
 export const YEARS_PER_PAGE = 12;
 export const YEAR_GRID_COLUMNS = 3;

@@ -1,4 +1,9 @@
-export type TextRun = { text: string; bold?: true; href?: string };
+export type TextRun = {
+  text: string;
+  bold?: true;
+  italic?: true;
+  href?: string;
+};
 
 export type RichText = TextRun[];
 

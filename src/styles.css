@@ -36,6 +36,22 @@
   src: url("/fonts/Inter-Bold.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Inter-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Inter-SemiBoldItalic.ttf") format("truetype");
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Inter", sans-serif;
@@ -155,6 +171,34 @@
 }
 
 @layer components {
+  [data-slot="rich-text"] {
+    .ProseMirror {
+      @apply min-h-full grow px-3 py-2 outline-none;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+
+    strong {
+      @apply font-semibold;
+    }
+
+    a {
+      @apply underline;
+    }
+
+    ul {
+      @apply list-disc pl-5;
+    }
+
+    ol {
+      @apply list-decimal pl-6;
+    }
+
+    li::marker {
+      @apply text-muted-foreground tabular-nums;
+    }
+  }
+
   .textLayer {
     color-scheme: only light;
     position: absolute;

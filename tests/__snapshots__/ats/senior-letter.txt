@@ -24,7 +24,7 @@ services
 Senior Software Engineer Mar 2017 - Feb 2020
 Fabrikam Labs Sample City, California, United States
 • Designed the multi-region storage layer serving 12 billion reads per day with 99.99% availability
-• Built an efficient change-data-capture pipeline from PostgreSQL to the analytics warehouse
+• Built an efficient change-data-capture pipeline from `PostgreSQL` to the analytics warehouse
 • Replaced a fragile cron-based scheduler with a fault-tolerant workflow engine written in Go
 • Defined service level objectives and on-call practices adopted by six product teams
 Career break Aug 2016 - Feb 2017

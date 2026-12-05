@@ -2,13 +2,17 @@ import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
-import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
+import {
+  ENTRY_MESSAGES,
+  PROJECT_DESCRIPTION_LENGTH_LIMIT,
+} from "#/features/resume-form/constants";
 import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { PROJECT_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import { HighlightsField } from "#/features/resume-form/fields/highlights-field";
 import { KeywordsField } from "#/features/resume-form/fields/keywords-field";
+import { RichTextField } from "#/features/resume-form/fields/rich-text/rich-text-field";
 import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
@@ -28,11 +32,11 @@ const PROJECT_FIELDS = {
     />
   ),
   description: () => (
-    <TextField
-      multiline
+    <RichTextField
       label={m.form_project_description_label()}
       placeholder={m.form_project_description_placeholder()}
       description={m.form_project_description_tip()}
+      lengthLimit={PROJECT_DESCRIPTION_LENGTH_LIMIT}
     />
   ),
   url: () => (
@@ -45,7 +49,6 @@ const PROJECT_FIELDS = {
   highlights: () => (
     <HighlightsField
       label={m.form_achievements_label()}
-      addLabel={m.form_add_bullet()}
       placeholder={m.form_project_achievements_placeholder()}
       description={m.form_project_achievements_tip()}
     />
