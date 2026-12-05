@@ -19,24 +19,26 @@ export function AppHeader({
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b px-3 sm:gap-4 sm:px-4">
-      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
-        {compact ? (
-          <>
-            <img src={LOGOMARK_URL} alt="" className="size-8 shrink-0" />
-            <h1 className="sr-only">{APP_NAME}</h1>
-          </>
-        ) : (
-          <h1 className="shrink-0">
-            <BrandLockup />
-          </h1>
-        )}
-        <SaveStatusIndicator store={saveStatus} compact={compact} />
-      </div>
-      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-        {fileMenu}
-        <SettingsMenu compact={compact} />
-      </div>
-    </header>
+    <div className="@container/header shrink-0 border-b">
+      <header className="flex h-14 items-center justify-between gap-2 px-3 sm:gap-4 @lg/header:px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
+          {compact ? (
+            <>
+              <img src={LOGOMARK_URL} alt="" className="size-8 shrink-0" />
+              <h1 className="sr-only">{APP_NAME}</h1>
+            </>
+          ) : (
+            <h1 className="shrink-0">
+              <BrandLockup />
+            </h1>
+          )}
+          <SaveStatusIndicator store={saveStatus} compact={compact} />
+        </div>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {fileMenu}
+          <SettingsMenu compact={compact} />
+        </div>
+      </header>
+    </div>
   );
 }

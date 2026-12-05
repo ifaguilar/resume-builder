@@ -1,3 +1,4 @@
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { useStore } from "@tanstack/react-form";
 import { getRouteApi } from "@tanstack/react-router";
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
@@ -33,6 +34,7 @@ import {
   FORM_STEPS,
   isOptionalStep,
   shownSteps,
+  STEP_TEXT,
   stepCvSection,
 } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
@@ -69,7 +71,9 @@ const StepBody = memo(function StepBody({
       <StepSuggestions store={form.store} step={step} />
       <Step form={form} />
       {isOptionalStep(step) ? (
-        <RemoveSectionButton form={form} section={step} onRemove={onRemove} />
+        <div className="flex border-t pt-4">
+          <RemoveSectionButton form={form} section={step} onRemove={onRemove} />
+        </div>
       ) : null}
     </>
   );
@@ -151,6 +155,10 @@ export function FormPanel({
     };
   }
 
+  function titleOf(formStep: StepId): string {
+    return renameFor(formStep)?.title ?? STEP_TEXT[formStep].title();
+  }
+
   return (
     <div
       ref={panelRef}
@@ -158,7 +166,7 @@ export function FormPanel({
     >
       <EntryRevealContext value={revealers}>
         <ScrollArea className="min-h-0 flex-1">
-          <div className="px-3 py-4 @lg/form:px-6">
+          <ScrollAreaPrimitive.Content className="px-3 py-4 @lg/form:px-6">
             {FORM_STEPS.map((formStep) => {
               const headingId = `${idPrefix}-${formStep}`;
               return (
@@ -185,11 +193,12 @@ export function FormPanel({
                 </section>
               );
             })}
-          </div>
+          </ScrollAreaPrimitive.Content>
         </ScrollArea>
       </EntryRevealContext>
       <StepNav
         steps={steps}
+        title={titleOf}
         active={active}
         statuses={statuses}
         finish={<DownloadPdfButton form={form} settings={settings} />}

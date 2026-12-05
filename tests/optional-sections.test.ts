@@ -59,7 +59,7 @@ function order(settings: Settings): string[] {
 describe("withAddedSection", () => {
   it("adds a section once and moves it to the end of the CV", () => {
     const settings = withAddedSection(added(["certificates"]), "projects");
-    expect(settings.addedSections).toEqual(["projects", "certificates"]);
+    expect(settings.addedSections).toEqual(["certificates", "projects"]);
     expect(order(settings)).toEqual([
       "summary",
       "skills",

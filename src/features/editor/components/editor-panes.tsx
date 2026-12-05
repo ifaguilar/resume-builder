@@ -66,8 +66,8 @@ export function EditorPanes({
         transition={fadeTransition}
         inert={!customize}
       >
-        <div className="flex items-center gap-2 border-b p-2">
-          <Button variant="ghost" size="sm" onClick={onBack}>
+        <div className="flex items-center gap-2 border-b px-6 py-2">
+          <Button variant="ghost" size="sm" className="-ml-2" onClick={onBack}>
             <ArrowLeftIcon data-icon="inline-start" />
             {m.editor_customize_back()}
           </Button>

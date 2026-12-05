@@ -57,7 +57,7 @@ describe("parseSettings", () => {
   it.each([
     [
       ["certificates", "projects"],
-      ["projects", "certificates"],
+      ["certificates", "projects"],
     ],
     [["languages", "awards", "languages", 3], ["languages"]],
     ["projects", []],

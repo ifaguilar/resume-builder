@@ -77,7 +77,9 @@ export function EntryCard({
   const body = (
     <>
       {children}
-      {remove}
+      <div className="-mx-3 flex border-t px-3 pt-4 @lg/form:-mx-4 @lg/form:px-4">
+        {remove}
+      </div>
     </>
   );
 
