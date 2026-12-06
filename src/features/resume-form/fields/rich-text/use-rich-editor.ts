@@ -13,7 +13,9 @@ import { LinkMark } from "#/features/resume-form/fields/rich-text/link-mark";
 import { toggleEmphasis } from "#/features/resume-form/fields/rich-text/rich-text-commands";
 import {
   BOLD_MARK,
+  BULLET_LIST_NODE,
   ITALIC_MARK,
+  ORDERED_LIST_NODE,
 } from "#/features/resume-form/fields/rich-text/rich-text-doc";
 
 const KEYMAP_PRIORITY = 1000;
@@ -48,7 +50,7 @@ export function useRichEditor(options: RichEditorOptions) {
 
   const editor = useEditor({
     injectCSS: false,
-    enableInputRules: false,
+    enableInputRules: [BULLET_LIST_NODE, ORDERED_LIST_NODE],
     enablePasteRules: false,
     content: options.content,
     extensions: [

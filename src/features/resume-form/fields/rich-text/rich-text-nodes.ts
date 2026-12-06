@@ -1,3 +1,4 @@
+import { wrappingInputRule } from "@tiptap/core";
 import { Document } from "@tiptap/extension-document";
 import { HardBreak } from "@tiptap/extension-hard-break";
 import {
@@ -8,6 +9,7 @@ import {
 } from "@tiptap/extension-list";
 import { Paragraph } from "@tiptap/extension-paragraph";
 
+import { NUMBERED_LIST_SHORTCUT } from "#/features/resume-form/constants";
 import { OneLinePerBlock } from "#/features/resume-form/fields/rich-text/one-line-per-block";
 import { BULLET_LIST_NODE } from "#/features/resume-form/fields/rich-text/rich-text-doc";
 
@@ -24,12 +26,24 @@ const PlainBulletList = BulletList.extend({
   },
 });
 
-const PlainOrderedList = OrderedList.extend({
+const TextBulletList = BulletList.extend({
+  addKeyboardShortcuts() {
+    return {};
+  },
+});
+
+const TextOrderedList = OrderedList.extend({
   addKeyboardShortcuts() {
     return {};
   },
   addInputRules() {
-    return [];
+    return [
+      wrappingInputRule({
+        find: NUMBERED_LIST_SHORTCUT,
+        type: this.type,
+        getAttributes: { start: 1 },
+      }),
+    ];
   },
 });
 
@@ -55,8 +69,8 @@ export const TEXT_NODES = [
   Document,
   Paragraph,
   HardBreak,
-  PlainBulletList,
-  PlainOrderedList,
+  TextBulletList,
+  TextOrderedList,
   FlatListItem,
   FirstListKeymap,
   OneLinePerBlock,
