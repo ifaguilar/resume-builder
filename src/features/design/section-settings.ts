@@ -1,8 +1,8 @@
-import { OPTIONAL_SECTION_IDS } from "#/features/resume/constants";
 import type {
   CvSectionId,
   OptionalSectionId,
 } from "#/features/resume/constants";
+import { optionalSectionOf } from "#/features/resume/optional-section-ids";
 import type {
   SectionSetting,
   Settings,
@@ -63,8 +63,8 @@ export function isShownSection(
   id: CvSectionId,
   addedSections: readonly OptionalSectionId[],
 ): boolean {
-  const isOptional = OPTIONAL_SECTION_IDS.some((optional) => optional === id);
-  return !isOptional || addedSections.some((added) => added === id);
+  const optional = optionalSectionOf(id);
+  return optional === undefined || addedSections.includes(optional);
 }
 
 export function moveShownSection(

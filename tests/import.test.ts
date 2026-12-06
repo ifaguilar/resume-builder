@@ -123,6 +123,12 @@ describe("fromJson", () => {
     expect(result.ok && result.draft.settings).toEqual(settings);
   });
 
+  it("keeps Work and Education left out through an export", () => {
+    const settings = { ...DEFAULT_SETTINGS, addedSections: [] };
+    const result = fromJson(toJson({}, settings));
+    expect(result.ok && result.draft.settings.addedSections).toEqual([]);
+  });
+
   it.each([null, "A4", [], { settings: "A4" }])(
     "ignores an unreadable settings entry %j",
     (entry) => {

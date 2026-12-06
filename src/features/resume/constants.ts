@@ -81,11 +81,25 @@ export const CV_SECTION_IDS = [
 ] as const;
 export type CvSectionId = (typeof CV_SECTION_IDS)[number];
 export const OPTIONAL_SECTION_IDS = [
+  "work",
   "projects",
+  "education",
   "languages",
   "certificates",
 ] as const;
 export type OptionalSectionId = (typeof OPTIONAL_SECTION_IDS)[number];
+export const OPTIONAL_CV_SECTIONS = {
+  work: "experience",
+  projects: "projects",
+  education: "education",
+  languages: undefined,
+  certificates: "certificates",
+} as const satisfies Record<OptionalSectionId, CvSectionId | undefined>;
+export const BACKGROUND_SECTION_IDS = [
+  "work",
+  "education",
+] as const satisfies readonly OptionalSectionId[];
+export type BackgroundSectionId = (typeof BACKGROUND_SECTION_IDS)[number];
 export const FIXED_SECTION_ID = "summary" satisfies CvSectionId;
 
 export const TEMPLATE_IDS = ["default"] as const;
