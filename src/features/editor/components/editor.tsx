@@ -65,11 +65,17 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
 
   const header = (
     <AppHeader
-      saveStatus={autosave.status}
       newFile={
         <NewFileDialog form={form} settings={settings} onReplace={replace} />
       }
-      fileMenu={<FileMenu form={form} settings={settings} />}
+      fileMenu={
+        <FileMenu
+          form={form}
+          settings={settings}
+          saveStatus={autosave.status}
+          onSettingsChange={changeSettings}
+        />
+      }
     />
   );
   const formPanel = (
