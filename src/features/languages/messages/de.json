@@ -19,6 +19,7 @@
   "editor_tab_preview": "Vorschau",
   "editor_view_tabs": "Editoransicht",
   "editor_file_menu": "Datei",
+  "editor_file_untitled": "Unbenannt",
   "editor_new_blank": "Neuer leerer Lebenslauf",
   "editor_new_blank_title": "Leeren Lebenslauf beginnen?",
   "editor_new_blank_description": "Alle Felder werden geleert. Seitenformat, Akzentfarbe und Sprache des Lebenslaufs bleiben erhalten. Das lässt sich nicht rückgängig machen. Exportieren Sie vorher das JSON, wenn Sie es behalten möchten.",

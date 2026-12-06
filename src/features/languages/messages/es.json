@@ -19,6 +19,7 @@
   "editor_tab_preview": "Vista previa",
   "editor_view_tabs": "Vista del editor",
   "editor_file_menu": "Archivo",
+  "editor_file_untitled": "Sin título",
   "editor_new_blank": "Nuevo CV en blanco",
   "editor_new_blank_title": "¿Empezar un CV en blanco?",
   "editor_new_blank_description": "Se vaciarán todos los campos. El tamaño de página, el color de acento y el idioma del CV se mantienen. No se puede deshacer: exporta el JSON antes si quieres conservarlo.",

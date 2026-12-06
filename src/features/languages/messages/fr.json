@@ -19,6 +19,7 @@
   "editor_tab_preview": "Aperçu",
   "editor_view_tabs": "Vue de l’éditeur",
   "editor_file_menu": "Fichier",
+  "editor_file_untitled": "Sans titre",
   "editor_new_blank": "Nouveau CV vierge",
   "editor_new_blank_title": "Commencer un CV vierge ?",
   "editor_new_blank_description": "Tous les champs seront vidés. Le format de page, la couleur d’accent et la langue du CV sont conservés. C’est irréversible : exportez le JSON avant si vous voulez le garder.",

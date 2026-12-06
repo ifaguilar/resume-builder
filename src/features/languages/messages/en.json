@@ -19,6 +19,7 @@
   "editor_tab_preview": "Preview",
   "editor_view_tabs": "Editor view",
   "editor_file_menu": "File",
+  "editor_file_untitled": "Untitled",
   "editor_new_blank": "New blank CV",
   "editor_new_blank_title": "Start a blank CV?",
   "editor_new_blank_description": "Every field will be cleared. Your page size, accent color and CV language stay. This can't be undone, so export JSON first if you want to keep it.",
