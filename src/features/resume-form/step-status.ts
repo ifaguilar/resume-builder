@@ -32,6 +32,7 @@ export function stepStatuses(
     education: status("education"),
     certificates: status("certificates"),
     add: { warnings: 0, suggestions: 0 },
+    finish: { warnings: 0, suggestions: 0 },
   };
 }
 

@@ -9,10 +9,10 @@ import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
-import { DownloadPdfButton } from "#/features/resume-form/components/download-pdf-button";
 import { EducationSection } from "#/features/resume-form/components/education-section";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
 import type { EntryRevealers } from "#/features/resume-form/components/entry-reveal-context";
+import { FinishPage } from "#/features/resume-form/components/finish-page";
 import { LanguagesSection } from "#/features/resume-form/components/languages-section";
 import { ProjectsSection } from "#/features/resume-form/components/projects-section";
 import { RemoveSectionButton } from "#/features/resume-form/components/remove-section-button";
@@ -31,13 +31,14 @@ import {
 import {
   ADD_SECTION_STEP,
   DEFAULT_STEP,
+  FINISH_STEP,
   FORM_STEPS,
   isOptionalStep,
   shownSteps,
   STEP_TEXT,
   stepCvSection,
 } from "#/features/resume-form/steps";
-import type { StepId } from "#/features/resume-form/steps";
+import type { SectionStepId, StepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import type { Settings } from "#/features/resume/settings-schema";
@@ -52,7 +53,7 @@ const STEP_COMPONENTS = {
   projects: ProjectsSection,
   education: EducationSection,
   certificates: CertificatesSection,
-} satisfies Record<Exclude<StepId, typeof ADD_SECTION_STEP>, unknown>;
+} satisfies Record<SectionStepId, unknown>;
 
 const editorRoute = getRouteApi("/");
 
@@ -61,7 +62,7 @@ const StepBody = memo(function StepBody({
   form,
   onRemove,
 }: {
-  step: Exclude<StepId, typeof ADD_SECTION_STEP>;
+  step: SectionStepId;
   form: ResumeForm;
   onRemove: (section: OptionalSectionId) => void;
 }) {
@@ -91,7 +92,7 @@ export function FormPanel({
   const { step } = editorRoute.useSearch();
   const { sections, addedSections } = settings;
   const steps = shownSteps({ sections, addedSections });
-  const active = steps.includes(step) ? step : (steps.at(-1) ?? DEFAULT_STEP);
+  const active = steps.includes(step) ? step : DEFAULT_STEP;
   const navigate = editorRoute.useNavigate();
   const statuses = useStepStatuses(form.store);
   const meta = useStore(form.store, (state) => state.values.meta);
@@ -187,6 +188,8 @@ export function FormPanel({
                       addedSections={settings.addedSections}
                       onAdd={add}
                     />
+                  ) : formStep === FINISH_STEP ? (
+                    <FinishPage form={form} settings={settings} />
                   ) : (
                     <StepBody step={formStep} form={form} onRemove={remove} />
                   )}
@@ -201,7 +204,6 @@ export function FormPanel({
         title={titleOf}
         active={active}
         statuses={statuses}
-        finish={<DownloadPdfButton form={form} settings={settings} />}
         onSelect={select}
       />
     </div>

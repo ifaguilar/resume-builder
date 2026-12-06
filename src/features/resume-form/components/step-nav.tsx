@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 
 import {
   StepMark,
@@ -48,14 +48,12 @@ export function StepNav({
   title,
   active,
   statuses,
-  finish,
   onSelect,
 }: {
   steps: readonly StepId[];
   title: (step: StepId) => string;
   active: StepId;
   statuses: StepStatuses;
-  finish: ReactNode;
   onSelect: (step: StepId) => void;
 }) {
   const index = steps.indexOf(active);
@@ -137,22 +135,18 @@ export function StepNav({
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      {steps[index + 1] === undefined ? (
-        finish
-      ) : (
-        <StepButton
-          target={steps[index + 1]}
-          word={m.form_step_next_short()}
-          label={m.form_step_next({ step: title(steps[index + 1] ?? active) })}
-          onSelect={onSelect}
-          className="shrink-0"
-        >
-          <span className="hidden @md/form:inline">
-            {m.form_step_next_short()}
-          </span>
-          <ChevronRightIcon aria-hidden data-icon="inline-end" />
-        </StepButton>
-      )}
+      <StepButton
+        target={steps[index + 1]}
+        word={m.form_step_next_short()}
+        label={m.form_step_next({ step: title(steps[index + 1] ?? active) })}
+        onSelect={onSelect}
+        className="shrink-0"
+      >
+        <span className="hidden @md/form:inline">
+          {m.form_step_next_short()}
+        </span>
+        <ChevronRightIcon aria-hidden data-icon="inline-end" />
+      </StepButton>
     </nav>
   );
 }
