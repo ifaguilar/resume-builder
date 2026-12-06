@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
 
-import { wordRange } from "#/features/resume-form/fields/rich-text/word-range";
+import {
+  caretWord,
+  wordRange,
+} from "#/features/resume-form/fields/rich-text/word-range";
 
 function widened(text: string, start: number, end: number, locale?: string) {
   const range = wordRange(text, { start, end }, locale);
   return text.slice(range.start, range.end);
+}
+
+function caretIn(value: string, offset: number, locale?: string) {
+  const word = caretWord(value, offset, locale);
+  return word ? value.slice(word.start, word.end) : undefined;
 }
 
 describe("wordRange", () => {
@@ -45,5 +53,30 @@ describe("wordRange", () => {
     );
     expect(widened("Größe der Datenbank halbiert", 1, 2, "de")).toBe("Größe");
     expect(widened("Réduit les coûts de moitié", 13, 13, "fr")).toBe("coûts");
+  });
+});
+
+describe("caretWord", () => {
+  const text = "Cut costs by half";
+
+  it("finds the word a caret sits inside", () => {
+    expect(caretIn(text, 6)).toBe("costs");
+  });
+
+  it("finds no word for a caret at a word's start", () => {
+    expect(caretIn(text, 4)).toBeUndefined();
+  });
+
+  it("finds no word for a caret at a word's end", () => {
+    expect(caretIn(text, 9)).toBeUndefined();
+    expect(caretIn(text, text.length)).toBeUndefined();
+  });
+
+  it("finds no word for a caret between spaces", () => {
+    expect(caretIn("Cut  costs", 4)).toBeUndefined();
+  });
+
+  it("finds an accented word around the caret", () => {
+    expect(caretIn("Réduit les coûts de moitié", 13, "fr")).toBe("coûts");
   });
 });

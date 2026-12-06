@@ -28,6 +28,15 @@ function wordAt(
   return { start: segment.index, end: segment.index + segment.segment.length };
 }
 
+export function caretWord(
+  text: string,
+  offset: number,
+  locale?: string,
+): TextRange | undefined {
+  const word = wordAt(text, offset, locale);
+  return word && word.start < offset ? word : undefined;
+}
+
 export function wordRange(
   text: string,
   { start, end }: TextRange,
