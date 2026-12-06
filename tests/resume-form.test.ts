@@ -724,7 +724,7 @@ function steps(
 }
 
 describe("shownSteps", () => {
-  it("shows the core steps in CV order, then the Add page", () => {
+  it("shows the core steps in CV order, then the Add page and Finish", () => {
     expect(steps([])).toEqual([
       "personal",
       "summary",
@@ -732,6 +732,7 @@ describe("shownSteps", () => {
       "work",
       "education",
       "add",
+      "finish",
     ]);
   });
 
@@ -753,6 +754,7 @@ describe("shownSteps", () => {
       "certificates",
       "languages",
       "add",
+      "finish",
     ]);
     expect(steps(["languages", "certificates"], sections)).toEqual([
       "personal",
@@ -763,6 +765,7 @@ describe("shownSteps", () => {
       "languages",
       "certificates",
       "add",
+      "finish",
     ]);
   });
 
@@ -780,6 +783,7 @@ describe("shownSteps", () => {
       "projects",
       "languages",
       "add",
+      "finish",
     ]);
   });
 
@@ -787,6 +791,13 @@ describe("shownSteps", () => {
     expect(steps(["projects", "languages", "certificates"])).not.toContain(
       "add",
     );
+  });
+
+  it("ends with Finish after the last section once nothing is left to add", () => {
+    expect(steps(["projects", "languages", "certificates"]).slice(-2)).toEqual([
+      "certificates",
+      "finish",
+    ]);
   });
 });
 
