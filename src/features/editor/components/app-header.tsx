@@ -16,9 +16,11 @@ import type { ValueStore } from "#/shared/lib/value-store";
 
 export function AppHeader({
   saveStatus,
+  newFile,
   fileMenu,
 }: {
   saveStatus: ValueStore<SaveStatus>;
+  newFile: ReactNode;
   fileMenu: ReactNode;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
@@ -43,6 +45,7 @@ export function AppHeader({
           <SaveStatusIndicator store={saveStatus} compact={compact} />
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {newFile}
           {fileMenu}
           <SettingsMenu compact={compact} />
         </div>
