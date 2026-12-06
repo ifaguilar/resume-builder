@@ -9,14 +9,19 @@ import {
   CONTACT_SEPARATOR,
   DOCUMENT_TITLE_SEPARATOR,
   LABEL_SUFFIX,
+  PAGE_WIDTH_PT,
   PDF_DATE_FEATURES,
 } from "#/features/templates/constants";
+import { contactRows } from "#/features/templates/contact-rows";
 import { withContentKeys } from "#/features/templates/content-keys";
+import type { Keyed } from "#/features/templates/content-keys";
 import {
   BODY_LEADING,
   HEADING_LEADING,
 } from "#/features/templates/design-tokens";
+import type { TemplateTw } from "#/features/templates/design-tokens";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
+import { measureText } from "#/features/templates/fonts/measure-text";
 import {
   Bullet,
   BulletList,
@@ -43,6 +48,41 @@ const PAGE_PADDING = {
   LETTER: "px-14 py-10",
 } satisfies Record<PageSize, string>;
 const SECTION_GAP = "mt-3";
+
+function points(value: unknown): number | undefined {
+  return typeof value === "number" ? value : undefined;
+}
+
+function lineWidthOf(tw: TemplateTw, pageSize: PageSize): number | undefined {
+  const padding = tw(PAGE_PADDING[pageSize]);
+  const left = points(padding.paddingLeft ?? padding.padding);
+  const right = points(padding.paddingRight ?? padding.padding);
+  if (left === undefined || right === undefined) {
+    return undefined;
+  }
+  return PAGE_WIDTH_PT[pageSize] - left - right;
+}
+
+function packContacts(
+  tw: TemplateTw,
+  contacts: Keyed<LinkedText>[],
+  lineWidth: number | undefined,
+): Keyed<LinkedText>[][] {
+  const fontSize = points(tw("text-xs").fontSize);
+  const gap = points(tw("gap-x-2").columnGap);
+  if (fontSize === undefined || gap === undefined || lineWidth === undefined) {
+    return [contacts];
+  }
+  const separatorWidth = measureText(CONTACT_SEPARATOR, fontSize);
+  const widths = contacts.map(({ item }) => measureText(item.text, fontSize));
+  if (
+    separatorWidth === undefined ||
+    !widths.every((width): width is number => width !== undefined)
+  ) {
+    return [contacts];
+  }
+  return contactRows(contacts, widths, { separatorWidth, gap, lineWidth });
+}
 
 function LabeledItem({ label, value }: LabeledItemContent) {
   const tw = useTw();
@@ -75,8 +115,15 @@ function Aside({ aside }: { aside: LinkedText }) {
   );
 }
 
-function Header({ header }: { header: ResumeHeader }) {
+function Header({
+  header,
+  lineWidth,
+}: {
+  header: ResumeHeader;
+  lineWidth: number | undefined;
+}) {
   const tw = useTw();
+  const rows = packContacts(tw, withContentKeys(header.contacts), lineWidth);
   return (
     <View>
       {header.name ? (
@@ -88,13 +135,17 @@ function Header({ header }: { header: ResumeHeader }) {
         <Text style={tw(`text-sm ${HEADING_LEADING}`)}>{header.label}</Text>
       ) : null}
       {header.contacts.length > 0 ? (
-        <View style={tw("mt-2.5 flex-row flex-wrap gap-x-2 text-muted")}>
-          {withContentKeys(header.contacts).map(({ key, item }, index) => (
-            <View key={key} style={tw("flex-row gap-x-2")}>
-              <Contact contact={item} />
-              {index < header.contacts.length - 1 ? (
-                <Text>{CONTACT_SEPARATOR}</Text>
-              ) : null}
+        <View style={tw("mt-2.5 text-muted")}>
+          {withContentKeys(rows).map(({ key: rowKey, item: row }) => (
+            <View key={rowKey} style={tw("flex-row flex-wrap gap-x-2")}>
+              {row.map(({ key, item }, index) => (
+                <View key={key} style={tw("flex-row gap-x-2")}>
+                  <Contact contact={item} />
+                  {index < row.length - 1 ? (
+                    <Text>{CONTACT_SEPARATOR}</Text>
+                  ) : null}
+                </View>
+              ))}
             </View>
           ))}
         </View>
@@ -242,7 +293,10 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
           { fontFeatureSettings: PDF_FONT_FEATURES },
         ]}
       >
-        <Header header={content.header} />
+        <Header
+          header={content.header}
+          lineWidth={lineWidthOf(tw, settings.pageSize)}
+        />
         {content.sections.map((section) => (
           <Section key={section.id} topMargin={SECTION_GAP}>
             <SectionBody section={section} />

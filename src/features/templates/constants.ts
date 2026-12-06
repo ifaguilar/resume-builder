@@ -1,3 +1,4 @@
+import type { PageSize } from "#/features/resume/settings-schema";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 
 export const PDF_WORKER_FAILED = "The PDF worker failed";
@@ -5,6 +6,12 @@ export const PDF_WORKER_FAILED = "The PDF worker failed";
 const BODY_SIZE_PT = 10;
 const TEXT_XS_REM = 0.75;
 export const PT_PER_REM = BODY_SIZE_PT / TEXT_XS_REM;
+
+export const PAGE_WIDTH_PT = {
+  LETTER: 612,
+  A4: 595.28,
+} satisfies Record<PageSize, number>;
+export const CONTACT_ROW_SLACK_PT = 0.5;
 
 export const BULLET = "•";
 export const NUMBER_MARKER_SUFFIX = ".";

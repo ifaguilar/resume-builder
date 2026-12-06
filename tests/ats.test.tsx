@@ -19,8 +19,10 @@ import { PAGE_SIZES } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
+import { CONTACT_SEPARATOR } from "#/features/templates/constants";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
+import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIXTURE_NAME = /([^/]+)\.json$/;
@@ -144,7 +146,7 @@ function snapshotPath(name: string, pageSize: PageSize): string {
   return `./__snapshots__/ats/${name}-${pageSize.toLowerCase()}.txt`;
 }
 
-beforeAll(() => {
+beforeAll(async () => {
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
@@ -154,6 +156,7 @@ beforeAll(() => {
     })),
   });
   Font.registerHyphenationCallback((word) => [word]);
+  await loadMeasureFont();
 });
 
 describe("DefaultTemplate text layer", () => {
@@ -173,6 +176,20 @@ describe("DefaultTemplate text layer", () => {
       });
       expect(findings).toEqual([]);
       await expect(text).toMatchFileSnapshot(snapshotPath(name, pageSize));
+    },
+  );
+
+  it.each(cases)(
+    "%s on %s ends no line with a contact separator",
+    async (_name, pageSize, resume) => {
+      const pages = await renderPages(resume, {
+        ...DEFAULT_SETTINGS,
+        pageSize,
+      });
+      const lines = pages.flatMap(({ lines: pageLines }) => pageLines);
+      expect(lines.filter((line) => line.endsWith(CONTACT_SEPARATOR))).toEqual(
+        [],
+      );
     },
   );
 

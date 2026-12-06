@@ -8,6 +8,7 @@ import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
+import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
 
 const PDF_SIGNATURE = "%PDF";
 const PUBLIC_DIR = new URL("../public", import.meta.url);
@@ -21,7 +22,7 @@ const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
   import: "default",
 });
 
-beforeAll(() => {
+beforeAll(async () => {
   Font.register({
     family: FONT_FAMILY,
     fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
@@ -31,6 +32,7 @@ beforeAll(() => {
     })),
   });
   Font.registerHyphenationCallback((word) => [word]);
+  await loadMeasureFont();
 });
 
 afterEach(() => {
