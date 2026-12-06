@@ -1,5 +1,11 @@
 export const FONT_FAMILY = "Inter";
 
+export const MEASURE_FONT = {
+  fontFamily: FONT_FAMILY,
+  fontWeight: 400,
+  fontStyle: "normal",
+} as const;
+
 export const FONT_REGULAR_URL = "/fonts/Inter-Regular.ttf";
 type FontFile = {
   fontWeight: number;
@@ -21,3 +27,9 @@ export const FONT_FILES: FontFile[] = [
 ];
 
 export const PDF_FONT_FEATURES = { liga: 0, clig: 0, calt: 0 };
+export const MEASURE_FONT_FEATURES = {
+  liga: false,
+  clig: false,
+  calt: false,
+  kern: true,
+};
