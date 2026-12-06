@@ -1,7 +1,6 @@
 import { useEditorState } from "@tiptap/react";
 import { useEffect, useRef } from "react";
 
-import { textEnter } from "#/features/resume-form/fields/rich-text/rich-text-commands";
 import {
   docMarkdown,
   markdownDoc,
@@ -23,8 +22,7 @@ type RichTextEditorProps = {
 };
 
 const TEXT_KEYS: KeyHandlers = {
-  Enter: textEnter,
-  "Shift-Enter": textEnter,
+  "Shift-Enter": (editor) => editor.commands.keyboardShortcut("Enter"),
 };
 
 export function RichTextEditor({

@@ -13,6 +13,7 @@ const schema = getSchema([...TEXT_NODES, Text, Bold, Italic]);
 const LINE = "Recent graduate who builds accessible web interfaces";
 const SECOND_LINE = "Shipped a PWA";
 const PARAGRAPH_START = 1;
+const PARAGRAPH_GAP = 2;
 
 function paragraph(...lines: string[]): ProseMirrorNode {
   const content = lines.flatMap((line, index) =>
@@ -75,5 +76,18 @@ describe("emphasisTarget", () => {
     expect(target && textOf(twoLines, target.range.from, target.range.to)).toBe(
       "PWA",
     );
+  });
+
+  it("finds the word on a line in its own paragraph", () => {
+    const twoParagraphs = schema.node("doc", null, [
+      schema.node("paragraph", null, schema.text(LINE)),
+      schema.node("paragraph", null, schema.text(SECOND_LINE)),
+    ]);
+    const secondLineStart = PARAGRAPH_START + LINE.length + PARAGRAPH_GAP;
+    const caret = secondLineStart + "Shipped a P".length;
+    const target = emphasisTarget(stateAt(twoParagraphs, caret), "en");
+    expect(
+      target && textOf(twoParagraphs, target.range.from, target.range.to),
+    ).toBe("PWA");
   });
 });
