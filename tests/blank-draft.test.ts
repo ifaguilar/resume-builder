@@ -21,6 +21,7 @@ const customized: Settings = {
       : section,
   ),
   addedSections: ["projects", "certificates"],
+  fileName: "Ana_2026",
 };
 
 describe("blankDraft", () => {
@@ -42,5 +43,11 @@ describe("blankDraft", () => {
       accentColor: "#7c3aed",
       pageSize: "A4",
     });
+  });
+
+  it("goes back to the automatic file name", () => {
+    expect(blankDraft(resume, customized).settings).not.toHaveProperty(
+      "fileName",
+    );
   });
 });

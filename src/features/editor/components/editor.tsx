@@ -8,6 +8,7 @@ import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
 import { EditorPanes } from "#/features/editor/components/editor-panes";
 import { FileMenu } from "#/features/editor/components/file-menu";
+import { NewFileDialog } from "#/features/editor/components/new-file-dialog";
 import { PhoneLayout } from "#/features/editor/components/phone-layout";
 import { DESKTOP_QUERY } from "#/features/editor/constants";
 import type { EditorView, Replacement } from "#/features/editor/constants";
@@ -64,9 +65,16 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
 
   const header = (
     <AppHeader
-      saveStatus={autosave.status}
+      newFile={
+        <NewFileDialog form={form} settings={settings} onReplace={replace} />
+      }
       fileMenu={
-        <FileMenu form={form} settings={settings} onReplace={replace} />
+        <FileMenu
+          form={form}
+          settings={settings}
+          saveStatus={autosave.status}
+          onSettingsChange={changeSettings}
+        />
       }
     />
   );

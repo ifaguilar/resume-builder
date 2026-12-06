@@ -98,3 +98,9 @@ export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
 export const FIELD_PATH_SEPARATOR = ".";
 export const LIST_INDEX_PATTERN = "[]";
 export const LIST_INDEX = /\[\d+\]/g;
+
+export const FILE_NAME_UNSAFE = /[\\/:*?"<>|\p{Cc}]/gu;
+export const FILE_NAME_GAPS = /[\s_]+/gu;
+export const FILE_NAME_EDGES = /^[._]+|[._]+$/gu;
+export const FILE_NAME_SEPARATOR = "_";
+export const FILE_NAME_MAX_LENGTH = 100;

@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import { SETTINGS_META_KEY } from "#/features/export/constants";
-import { pdfFileName } from "#/features/export/file-name";
+import { fileTitle } from "#/features/export/file-name";
 import { toJson } from "#/features/export/json-export";
 import { fromJson } from "#/features/import/json-import";
 import { CV_WORDS } from "#/features/languages/constants";
-import { PAGE_SIZES } from "#/features/resume/constants";
+import { FILE_NAME_MAX_LENGTH, PAGE_SIZES } from "#/features/resume/constants";
+import { cleanFileName } from "#/features/resume/file-name";
 import type { Resume } from "#/features/resume/resume-schema";
-import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
+import {
+  DEFAULT_SETTINGS,
+  parseSettings,
+} from "#/features/resume/settings-schema";
 
 const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
   eager: true,
@@ -51,26 +55,99 @@ describe("toJson", () => {
   });
 });
 
-describe("pdfFileName", () => {
+describe("cleanFileName", () => {
   it.each([
-    ["Morgan Achterberg", "Morgan-Achterberg-Resume.pdf"],
-    ["  Ana   María  López ", "Ana-María-López-Resume.pdf"],
-    ['Jo "JJ" O/Neil: Dev?', "Jo-JJ-ONeil-Dev-Resume.pdf"],
-    ["", "Resume.pdf"],
-    ['  <>:"/\\|?*  ', "Resume.pdf"],
-    [undefined, "Resume.pdf"],
-    [{ first: "Ada" }, "Resume.pdf"],
-  ])("%j → %s", (name, expected) => {
-    expect(pdfFileName(name, CV_WORDS.en.documentWord.LETTER)).toBe(expected);
+    ["Morgan Achterberg", "Morgan_Achterberg"],
+    ["  Ana   María  López ", "Ana_María_López"],
+    ['Jo "JJ" O/Neil: Dev?', "Jo_JJ_ONeil_Dev"],
+    ["back\\slash pipe|star*", "backslash_pipestar"],
+    ["tab\tand\nnewline", "tab_and_newline"],
+    ["mixed _ gaps__here", "mixed_gaps_here"],
+    ["..hidden.", "hidden"],
+    ["_edges_", "edges"],
+    ['  <>:"/\\|?*  ', ""],
+    [undefined, ""],
+    [{ first: "Ada" }, ""],
+  ])("%j → %j", (name, expected) => {
+    expect(cleanFileName(name)).toBe(expected);
   });
 
-  it("uses the word it is given", () => {
-    expect(pdfFileName("Lucía Peñalosa", CV_WORDS.es.documentWord.A4)).toBe(
-      "Lucía-Peñalosa-CV.pdf",
+  it("keeps the case and accents as typed", () => {
+    expect(cleanFileName("jÖRG weiß")).toBe("jÖRG_weiß");
+  });
+
+  it("caps the length without leaving an underscore at the end", () => {
+    const cleaned = cleanFileName(`${"a".repeat(99)} b`);
+    expect(cleaned).toBe("a".repeat(99));
+    expect(Array.from(cleanFileName("é".repeat(150)))).toHaveLength(
+      FILE_NAME_MAX_LENGTH,
     );
-    expect(pdfFileName("", CV_WORDS.es.documentWord.A4)).toBe("CV.pdf");
-    expect(pdfFileName("Jörg Weiß", CV_WORDS.de.documentWord.A4)).toBe(
-      "Jörg-Weiß-Lebenslauf.pdf",
+  });
+});
+
+describe("fileTitle", () => {
+  const letter = { ...DEFAULT_SETTINGS, pageSize: "LETTER" as const };
+  const a4 = { ...DEFAULT_SETTINGS, pageSize: "A4" as const };
+
+  it.each([[undefined], [""], ["Ana"], ["  Ana  "], ['"?" Ana']])(
+    "is untitled for the name %j",
+    (name) => {
+      expect(fileTitle({ basics: { name } }, letter, "Untitled")).toBe(
+        "Untitled",
+      );
+    },
+  );
+
+  it("cleans the untitled word", () => {
+    expect(fileTitle({}, letter, "Sin título")).toBe("Sin_título");
+  });
+
+  it("joins every word of the name with the document word", () => {
+    const resume = { basics: { name: "Ana Sofía Torres Villanueva" } };
+    expect(fileTitle(resume, letter, "Untitled")).toBe(
+      "Ana_Sofía_Torres_Villanueva_Resume",
     );
+    expect(fileTitle(resume, a4, "Untitled")).toBe(
+      "Ana_Sofía_Torres_Villanueva_CV",
+    );
+  });
+
+  it("uses the CV language's document word", () => {
+    expect(
+      fileTitle(
+        { basics: { name: "Jörg Weiß" }, meta: { language: "de" } },
+        a4,
+        "Untitled",
+      ),
+    ).toBe(`Jörg_Weiß_${CV_WORDS.de.documentWord.A4}`);
+  });
+
+  it("uses the name the user gave the file", () => {
+    expect(
+      fileTitle(
+        { basics: { name: "Ana Torres" } },
+        { ...letter, fileName: "Ana_2026" },
+        "Untitled",
+      ),
+    ).toBe("Ana_2026");
+  });
+});
+
+describe("file name settings", () => {
+  it.each([
+    [undefined, undefined],
+    ["", undefined],
+    ["  ", undefined],
+    ['<>:"', undefined],
+    [12, undefined],
+    [" My resume 2026 ", "My_resume_2026"],
+  ])("parses %j as %j", (fileName, expected) => {
+    expect(parseSettings({ fileName }).fileName).toBe(expected);
+  });
+
+  it("keeps the file name through export and import", () => {
+    const settings = { ...DEFAULT_SETTINGS, fileName: "Ana_2026" };
+    const result = fromJson(toJson({ basics: { name: "Ana" } }, settings));
+    expect(result.ok && result.draft.settings.fileName).toBe("Ana_2026");
   });
 });

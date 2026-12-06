@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 
 import { StatusPage } from "#/features/app-errors/components/status-page";
 import { draftFile } from "#/features/app-errors/download-draft";
-import { JSON_FILE_NAME } from "#/features/export/constants";
+import { JSON_EXTENSION } from "#/features/export/constants";
 import { downloadFile } from "#/features/export/download";
+import { downloadName } from "#/features/export/file-name";
 import type { Draft } from "#/features/storage/draft-format";
 import { storage } from "#/features/storage/storage";
 import { m } from "#/paraglide/messages.js";
@@ -43,7 +44,12 @@ export function ErrorPage(_props: ErrorComponentProps) {
         <Button
           size="xl"
           variant="outline"
-          onClick={() => downloadFile(draftFile(draft), JSON_FILE_NAME)}
+          onClick={() =>
+            downloadFile(
+              draftFile(draft),
+              downloadName(draft.resume, draft.settings, JSON_EXTENSION),
+            )
+          }
         >
           <DownloadIcon data-icon="inline-start" />
           {m.app_errors_download()}
