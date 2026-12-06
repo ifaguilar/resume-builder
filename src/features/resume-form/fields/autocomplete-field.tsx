@@ -54,6 +54,7 @@ export function AutocompleteField({
         value={toInput(field.state.value)}
         onValueChange={(value) => field.handleChange(toOptionalText(value))}
         openOnInputClick
+        autoHighlight
       >
         <Autocomplete.InputGroup
           render={
