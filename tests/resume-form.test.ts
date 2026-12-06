@@ -49,7 +49,10 @@ import {
   removeItem,
   syncKeys,
 } from "#/features/resume-form/list-keys";
-import { withAddedSection } from "#/features/resume-form/optional-sections";
+import {
+  withAddedSection,
+  withoutSection,
+} from "#/features/resume-form/optional-sections";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
 import { stepStatuses } from "#/features/resume-form/step-status";
 import { shownSteps } from "#/features/resume-form/steps";
@@ -63,6 +66,7 @@ import {
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
 import {
   CAREER_BREAK_TYPE,
+  OPTIONAL_SECTION_IDS,
   WARNING_MESSAGES,
 } from "#/features/resume/constants";
 import {
@@ -724,11 +728,54 @@ function steps(
 }
 
 describe("shownSteps", () => {
-  it("shows the core steps in CV order, then the Add page and Finish", () => {
+  it("shows Work and Education by default, then the Add page and Finish", () => {
+    expect(steps(DEFAULT_SETTINGS.addedSections)).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "work",
+      "education",
+      "add",
+      "finish",
+    ]);
+  });
+
+  it("shows only the fixed steps when nothing is added", () => {
     expect(steps([])).toEqual([
       "personal",
       "summary",
       "skills",
+      "add",
+      "finish",
+    ]);
+  });
+
+  it("puts Work back in its place when it's added again", () => {
+    const settings = withAddedSection(
+      withoutSection(DEFAULT_SETTINGS, "work"),
+      "work",
+    );
+    expect(steps(settings.addedSections, settings.sections)).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "work",
+      "education",
+      "add",
+      "finish",
+    ]);
+  });
+
+  it("puts Languages before a section added after it", () => {
+    const settings = withAddedSection(
+      withAddedSection(withoutSection(DEFAULT_SETTINGS, "work"), "languages"),
+      "work",
+    );
+    expect(steps(settings.addedSections, settings.sections)).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "languages",
       "work",
       "education",
       "add",
@@ -745,7 +792,9 @@ describe("shownSteps", () => {
       { id: "projects", visible: true },
       { id: "certificates", visible: true },
     ];
-    expect(steps(["certificates", "languages"], sections)).toEqual([
+    expect(
+      steps(["work", "education", "certificates", "languages"], sections),
+    ).toEqual([
       "personal",
       "summary",
       "education",
@@ -756,7 +805,9 @@ describe("shownSteps", () => {
       "add",
       "finish",
     ]);
-    expect(steps(["languages", "certificates"], sections)).toEqual([
+    expect(
+      steps(["work", "education", "languages", "certificates"], sections),
+    ).toEqual([
       "personal",
       "summary",
       "education",
@@ -788,13 +839,11 @@ describe("shownSteps", () => {
   });
 
   it("drops the Add page once every optional section is added", () => {
-    expect(steps(["projects", "languages", "certificates"])).not.toContain(
-      "add",
-    );
+    expect(steps([...OPTIONAL_SECTION_IDS])).not.toContain("add");
   });
 
   it("ends with Finish after the last section once nothing is left to add", () => {
-    expect(steps(["projects", "languages", "certificates"]).slice(-2)).toEqual([
+    expect(steps([...OPTIONAL_SECTION_IDS]).slice(-2)).toEqual([
       "certificates",
       "finish",
     ]);

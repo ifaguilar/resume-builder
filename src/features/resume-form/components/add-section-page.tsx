@@ -1,6 +1,8 @@
 import {
+  BriefcaseIcon,
   FileBadgeIcon,
   FolderGit2Icon,
+  GraduationCapIcon,
   LanguagesIcon,
   PlusIcon,
 } from "lucide-react";
@@ -21,6 +23,14 @@ import {
 } from "#/shared/components/ui/item";
 
 const SECTION_CARDS = {
+  work: {
+    icon: BriefcaseIcon,
+    description: m.form_add_work_description,
+  },
+  education: {
+    icon: GraduationCapIcon,
+    description: m.form_add_education_description,
+  },
   projects: {
     icon: FolderGit2Icon,
     description: m.form_add_projects_description,

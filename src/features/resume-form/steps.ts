@@ -7,6 +7,7 @@ import type {
   CvSectionId,
   OptionalSectionId,
 } from "#/features/resume/constants";
+import { cvSectionOf } from "#/features/resume/optional-section-ids";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 
@@ -78,7 +79,7 @@ export function shownSteps(
   const steps: StepId[] = [DEFAULT_STEP];
   const languagesAt = addedSections.indexOf(LANGUAGES_STEP);
   const addedAfterLanguages = (id: CvSectionId) =>
-    addedSections.findIndex((added) => added === id) > languagesAt;
+    addedSections.findIndex((added) => cvSectionOf(added) === id) > languagesAt;
   let languagesPending = languagesAt !== -1;
   for (const { id } of sections) {
     if (!isShownSection(id, addedSections)) {

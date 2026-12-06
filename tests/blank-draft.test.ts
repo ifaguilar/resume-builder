@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { blankDraft } from "#/features/editor/blank-draft";
+import { BACKGROUND_SECTION_IDS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
@@ -29,25 +30,40 @@ describe("blankDraft", () => {
     const draft = blankDraft(
       { ...resume, meta: { language: "es" } },
       customized,
+      BACKGROUND_SECTION_IDS,
     );
     expect(draft.resume).toEqual({ meta: { language: "es" } });
   });
 
   it("starts with no meta when no CV language was set", () => {
-    expect(blankDraft(resume, customized).resume).toEqual({});
+    expect(
+      blankDraft(resume, customized, BACKGROUND_SECTION_IDS).resume,
+    ).toEqual({});
   });
 
   it("keeps the page size and accent color, and resets the sections", () => {
-    expect(blankDraft(resume, customized).settings).toEqual({
+    expect(
+      blankDraft(resume, customized, BACKGROUND_SECTION_IDS).settings,
+    ).toEqual({
       ...DEFAULT_SETTINGS,
       accentColor: "#7c3aed",
       pageSize: "A4",
     });
   });
 
+  it.each([
+    [["work", "education"] as const, ["work", "education"]],
+    [["education"] as const, ["education"]],
+    [[] as const, []],
+  ])("adds the sections %j that were ticked", (answers, expected) => {
+    expect(
+      blankDraft(resume, customized, answers).settings.addedSections,
+    ).toEqual(expected);
+  });
+
   it("goes back to the automatic file name", () => {
-    expect(blankDraft(resume, customized).settings).not.toHaveProperty(
-      "fileName",
-    );
+    expect(
+      blankDraft(resume, customized, BACKGROUND_SECTION_IDS).settings,
+    ).not.toHaveProperty("fileName");
   });
 });

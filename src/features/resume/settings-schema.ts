@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+  BACKGROUND_SECTION_IDS,
   CV_SECTION_IDS,
   FIXED_SECTION_ID,
   DEFAULT_ACCENT_COLOR,
@@ -42,7 +43,7 @@ export const DEFAULT_SETTINGS: Settings = {
   accentColor: DEFAULT_ACCENT_COLOR,
   pageSize: DEFAULT_PAGE_SIZE,
   sections: defaultSections(),
-  addedSections: [],
+  addedSections: [...BACKGROUND_SECTION_IDS],
 };
 
 function parseSection(value: unknown): SectionSetting | undefined {
@@ -90,7 +91,7 @@ export function parseSections(value: unknown): SectionSetting[] {
 
 export function parseAddedSections(value: unknown): Settings["addedSections"] {
   if (!Array.isArray(value)) {
-    return [];
+    return [...DEFAULT_SETTINGS.addedSections];
   }
   return [
     ...new Set(

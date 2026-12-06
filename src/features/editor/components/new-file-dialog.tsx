@@ -1,6 +1,7 @@
 import { getRouteApi } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
+  ArrowRightIcon,
   Download,
   FilePlusIcon,
   FileTextIcon,
@@ -22,6 +23,8 @@ import type { PickedFile } from "#/features/import/use-import-json";
 import { hasResumeContent } from "#/features/resume-form/has-content";
 import { DEFAULT_STEP } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
+import { BACKGROUND_SECTION_IDS } from "#/features/resume/constants";
+import type { BackgroundSectionId } from "#/features/resume/constants";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
@@ -38,6 +41,15 @@ import {
   AlertDialogTrigger,
 } from "#/shared/components/ui/alert-dialog";
 import { Button } from "#/shared/components/ui/button";
+import { Checkbox } from "#/shared/components/ui/checkbox";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldTitle,
+} from "#/shared/components/ui/field";
 import {
   Item,
   ItemContent,
@@ -51,11 +63,59 @@ const editorRoute = getRouteApi("/");
 
 type Step =
   | { kind: "choose" }
+  | { kind: "questions" }
   | { kind: "confirmBlank" }
   | { kind: "confirmImport"; draft: Draft; fileName: string }
   | { kind: "error"; message: string };
 
 const CHOOSE: Step = { kind: "choose" };
+const QUESTIONS: Step = { kind: "questions" };
+
+const SECTION_QUESTIONS = {
+  work: {
+    label: m.editor_new_sections_work,
+    hint: m.editor_new_sections_work_hint,
+  },
+  education: {
+    label: m.editor_new_sections_education,
+    hint: m.editor_new_sections_education_hint,
+  },
+} as const satisfies Record<
+  BackgroundSectionId,
+  { label: () => string; hint: () => string }
+>;
+
+function SectionQuestion({
+  id,
+  checked,
+  onCheckedChange,
+}: {
+  id: BackgroundSectionId;
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+}) {
+  const inputId = useId();
+  const labelId = useId();
+  const hintId = useId();
+  const { label, hint } = SECTION_QUESTIONS[id];
+  return (
+    <FieldLabel htmlFor={inputId}>
+      <Field orientation="horizontal">
+        <Checkbox
+          id={inputId}
+          checked={checked}
+          aria-labelledby={labelId}
+          aria-describedby={hintId}
+          onCheckedChange={onCheckedChange}
+        />
+        <FieldContent>
+          <FieldTitle id={labelId}>{label()}</FieldTitle>
+          <FieldDescription id={hintId}>{hint()}</FieldDescription>
+        </FieldContent>
+      </Field>
+    </FieldLabel>
+  );
+}
 
 function Choice({
   icon: Icon,
@@ -109,6 +169,9 @@ export function NewFileDialog({
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>(CHOOSE);
+  const [sections, setSections] = useState<BackgroundSectionId[]>([
+    ...BACKGROUND_SECTION_IDS,
+  ]);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const navigate = editorRoute.useNavigate();
   const { exportJson } = useExportJson(form, settings);
@@ -137,7 +200,7 @@ export function NewFileDialog({
       }),
       replace: true,
     });
-    onReplace(blankDraft(form.state.values, settings), "new");
+    onReplace(blankDraft(form.state.values, settings, sections), "new");
   }
 
   function importDraft(draft: Draft) {
@@ -156,19 +219,37 @@ export function NewFileDialog({
   }
 
   function chooseBlank() {
-    if (hasResumeContent(form.state.values)) {
+    setSections([...BACKGROUND_SECTION_IDS]);
+    setStep(QUESTIONS);
+  }
+
+  function toggleSection(id: BackgroundSectionId, checked: boolean) {
+    setSections((current) =>
+      BACKGROUND_SECTION_IDS.filter((section) =>
+        section === id ? checked : current.includes(section),
+      ),
+    );
+  }
+
+  const needsConfirm = hasResumeContent(form.state.values);
+
+  function answerQuestions() {
+    if (needsConfirm) {
       setStep({ kind: "confirmBlank" });
     } else {
       startBlank();
     }
   }
 
-  const backButton = (
-    <Button variant="outline" onClick={() => setStep(CHOOSE)}>
-      <ArrowLeftIcon data-icon="inline-start" />
-      {m.editor_new_back()}
-    </Button>
-  );
+  function backTo(target: Step) {
+    return (
+      <Button variant="outline" onClick={() => setStep(target)}>
+        <ArrowLeftIcon data-icon="inline-start" />
+        {m.editor_new_back()}
+      </Button>
+    );
+  }
+  const backButton = backTo(CHOOSE);
   const exportFirstButton = (
     <Button variant="outline" className="sm:mr-auto" onClick={exportJson}>
       <Download data-icon="inline-start" />
@@ -206,6 +287,43 @@ export function NewFileDialog({
             </AlertDialogFooter>
           </>
         );
+      case "questions":
+        return (
+          <>
+            <AlertDialogHeader>
+              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
+                {m.editor_new_sections_title()}
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                {m.editor_new_sections_description()}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <FieldGroup className="gap-2">
+              {BACKGROUND_SECTION_IDS.map((id) => (
+                <SectionQuestion
+                  key={id}
+                  id={id}
+                  checked={sections.includes(id)}
+                  onCheckedChange={(checked) => toggleSection(id, checked)}
+                />
+              ))}
+            </FieldGroup>
+            <AlertDialogFooter>
+              {backButton}
+              {needsConfirm ? (
+                <Button onClick={answerQuestions}>
+                  {m.editor_new_next()}
+                  <ArrowRightIcon data-icon="inline-end" />
+                </Button>
+              ) : (
+                <Button onClick={answerQuestions}>
+                  <FilePlusIcon data-icon="inline-start" />
+                  {m.editor_new_blank_confirm()}
+                </Button>
+              )}
+            </AlertDialogFooter>
+          </>
+        );
       case "confirmBlank":
         return (
           <>
@@ -219,7 +337,7 @@ export function NewFileDialog({
             </AlertDialogHeader>
             <AlertDialogFooter>
               {exportFirstButton}
-              {backButton}
+              {backTo(QUESTIONS)}
               <DestructiveAction onClick={startBlank}>
                 <FilePlusIcon data-icon="inline-start" />
                 {m.editor_new_blank_confirm()}
