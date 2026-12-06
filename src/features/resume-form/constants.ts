@@ -32,6 +32,7 @@ export const MONTH_NAMES_REFERENCE_YEAR = 2000;
 
 export const POPUP_SIDE_OFFSET_PX = 6;
 export const KEYBOARD_CLOSE = "keyboard";
+export const NUMBERED_LIST_SHORTCUT = /^1\.\s$/;
 
 export const YEARS_PER_PAGE = 12;
 export const YEAR_GRID_COLUMNS = 3;
