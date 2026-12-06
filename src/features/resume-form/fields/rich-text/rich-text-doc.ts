@@ -41,17 +41,13 @@ function runMarks(run: TextRun): JSONContent["marks"] {
   return marks;
 }
 
-function richParagraph(text: RichText, breaks: "keep" | "space"): JSONContent {
+function richParagraph(text: RichText): JSONContent {
   const content: JSONContent[] = [];
   for (const run of text) {
     const marks = runMarks(run);
     run.text.split(HARD_BREAK).forEach((part, index) => {
       if (index > 0) {
-        content.push(
-          breaks === "keep"
-            ? { type: HARD_BREAK_NODE }
-            : { type: "text", text: ITEM_BREAK, marks },
-        );
+        content.push({ type: "text", text: ITEM_BREAK, marks });
       }
       if (part) {
         content.push({ type: "text", text: part, marks });
@@ -61,30 +57,47 @@ function richParagraph(text: RichText, breaks: "keep" | "space"): JSONContent {
   return { type: PARAGRAPH_NODE, content };
 }
 
+function richLines(text: RichText): JSONContent[] {
+  const lines: RichText[] = [[]];
+  for (const run of text) {
+    run.text.split(HARD_BREAK).forEach((part, index) => {
+      if (index > 0) {
+        lines.push([]);
+      }
+      if (part) {
+        lines.at(-1)?.push({ ...run, text: part });
+      }
+    });
+  }
+  return lines.map((line) => richParagraph(line));
+}
+
 function listItems(items: readonly RichText[]): JSONContent[] {
   return items.map((item) => ({
     type: LIST_ITEM_NODE,
-    content: [richParagraph(item, "space")],
+    content: [richParagraph(item)],
   }));
 }
 
 export function markdownDoc(markdown: string): JSONContent {
-  const content = parseBlocks(markdown).map((block): JSONContent => {
+  const content = parseBlocks(markdown).flatMap((block): JSONContent[] => {
     if (block.kind === "paragraph") {
-      return richParagraph(block.text, "keep");
+      return richLines(block.text);
     }
     if (block.kind === "bullets") {
-      return { type: BULLET_LIST_NODE, content: listItems(block.items) };
+      return [{ type: BULLET_LIST_NODE, content: listItems(block.items) }];
     }
-    return {
-      type: ORDERED_LIST_NODE,
-      attrs: { start: block.start },
-      content: listItems(block.items),
-    };
+    return [
+      {
+        type: ORDERED_LIST_NODE,
+        attrs: { start: block.start },
+        content: listItems(block.items),
+      },
+    ];
   });
   return {
     type: DOC_NODE,
-    content: content.length > 0 ? content : [richParagraph([], "keep")],
+    content: content.length > 0 ? content : [richParagraph([])],
   };
 }
 
