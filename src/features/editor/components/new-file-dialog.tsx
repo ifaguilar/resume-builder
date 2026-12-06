@@ -234,7 +234,7 @@ export function NewFileDialog({
               <AlertDialogTitle ref={titleRef} tabIndex={-1}>
                 {m.import_replace_title()}
               </AlertDialogTitle>
-              <AlertDialogDescription className="break-all">
+              <AlertDialogDescription className="wrap-break-word">
                 {m.import_replace_description({ file: step.fileName })}
               </AlertDialogDescription>
             </AlertDialogHeader>
