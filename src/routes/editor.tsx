@@ -13,7 +13,6 @@ const editorSearchSchema = z.object({
 });
 
 export const Route = createFileRoute("/editor")({
-  ssr: false,
   validateSearch: editorSearchSchema,
   search: {
     middlewares: [
