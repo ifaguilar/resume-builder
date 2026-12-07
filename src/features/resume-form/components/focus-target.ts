@@ -1,9 +1,9 @@
-import { fieldTargets } from "#/features/resume-form/suggestion-items";
-import type { SuggestionItem } from "#/features/resume-form/suggestion-items";
+import type { CompletenessItem } from "#/features/resume-form/completeness";
+import { fieldTargets } from "#/features/resume-form/field-targets";
 
 export function focusTarget(
   section: Element,
-  item: Pick<SuggestionItem, "path" | "target">,
+  item: Pick<CompletenessItem, "path" | "target">,
 ): HTMLElement | null {
   if (item.target === "add") {
     return section.querySelector<HTMLElement>("[data-add-entry]");

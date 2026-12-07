@@ -64,6 +64,7 @@
   --color-destructive-strong-hover: var(--destructive-strong-hover);
   --color-destructive-strong-foreground: var(--destructive-strong-foreground);
   --color-warning: var(--warning);
+  --color-success: var(--success);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -108,6 +109,7 @@
   --destructive-strong-hover: var(--color-red-700);
   --destructive-strong-foreground: var(--color-white);
   --warning: var(--color-amber-700);
+  --success: var(--color-green-800);
   --border: var(--color-neutral-200);
   --input: var(--color-neutral-200);
   --ring: var(--primary);
@@ -135,6 +137,7 @@
   --destructive-strong-hover: var(--color-red-700);
   --destructive-strong-foreground: var(--color-white);
   --warning: var(--color-amber-400);
+  --success: var(--color-green-400);
   --border: --alpha(var(--color-white) / 10%);
   --input: --alpha(var(--color-white) / 15%);
   --ring: var(--primary);

@@ -6,6 +6,7 @@ import { use } from "react";
 import type { ReactNode } from "react";
 
 import { WarningCount } from "#/features/resume-form/components/step-mark";
+import { NO_BREAK_SPACE } from "#/features/resume-form/constants";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { ReorderMenu } from "#/shared/components/reorder-menu";
 import { SortableItemContext } from "#/shared/components/sortable-item-context";
@@ -40,11 +41,12 @@ export function CollapsibleEntryHeader({
         <Collapsible.Trigger className="flex min-w-0 flex-1 items-center gap-2 rounded-xl py-4 pl-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset @lg/form:pl-4">
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate font-semibold">{title}</span>
-            {subtitle === "" ? null : (
-              <span className="truncate text-sm text-muted-foreground">
-                {subtitle}
-              </span>
-            )}
+            <span
+              aria-hidden={subtitle === "" || undefined}
+              className="truncate text-sm text-muted-foreground"
+            >
+              {subtitle === "" ? NO_BREAK_SPACE : subtitle}
+            </span>
           </span>
           {warnings > 0 ? <WarningCount count={warnings} /> : null}
           <ChevronDownIcon

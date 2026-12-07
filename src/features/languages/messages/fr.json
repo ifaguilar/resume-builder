@@ -137,16 +137,6 @@
       }
     }
   ],
-  "form_suggestion_count": [
-    {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
-      "match": {
-        "countPlural=one": "{count} suggestion",
-        "countPlural=*": "{count} suggestions"
-      }
-    }
-  ],
   "form_suggestions_label": "Suggestions",
   "form_example": "p. ex. {text}",
   "form_remove_entry_description": "« {name} » et tout son contenu seront supprimés.",
@@ -210,6 +200,17 @@
   "form_suggest_position": "{entry} : ajoutez l’intitulé du poste",
   "form_suggest_company": "{entry} : ajoutez l’entreprise",
   "form_suggest_start_date": "{entry} : ajoutez la date de début",
+  "form_completeness_label": "Complétude du CV",
+  "form_completeness_gain": "ajoute {gain}",
+  "form_completeness_done": "fait",
+  "form_suggest_name": "Ajoutez votre nom complet",
+  "form_suggest_headline": "Ajoutez un titre",
+  "form_suggest_summary": "Rédigez votre profil",
+  "form_suggest_job": "Ajoutez un emploi",
+  "form_suggest_education": "Ajoutez votre formation",
+  "form_suggest_institution": "{entry} : ajoutez l’établissement",
+  "form_suggest_degree": "{entry} : ajoutez le diplôme ou la discipline",
+  "form_suggest_graduation": "{entry} : ajoutez la date d’obtention",
 
   "form_name_label": "Nom complet",
   "form_name_placeholder": "p. ex. Camille Martin",

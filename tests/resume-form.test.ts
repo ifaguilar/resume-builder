@@ -90,7 +90,10 @@ function warningAt(path: (string | number)[]) {
 }
 
 function statusesOf(resume: Resume, warnings: ReturnType<typeof warningAt>[]) {
-  return stepStatuses(resume, indexWarnings(warnings, resume));
+  return stepStatuses(resume, indexWarnings(warnings, resume), [
+    "work",
+    "education",
+  ]);
 }
 
 describe("toFieldName", () => {
@@ -697,9 +700,9 @@ describe("stepStatuses", () => {
         warningAt(["basics", "summary"]),
       ],
     );
-    expect(statuses.personal).toEqual({ warnings: 1, suggestions: 3 });
-    expect(statuses.summary).toEqual({ warnings: 2, suggestions: 0 });
-    expect(statuses.work).toEqual({ warnings: 0, suggestions: 3 });
+    expect(statuses.personal).toEqual({ warnings: 1, gain: 20 });
+    expect(statuses.summary).toEqual({ warnings: 2, gain: 0 });
+    expect(statuses.work).toEqual({ warnings: 0, gain: 25 });
   });
 
   it("counts warnings for data without a step under personal details", () => {
@@ -707,7 +710,7 @@ describe("stepStatuses", () => {
       warningAt(["volunteer", 0, "startDate"]),
       warningAt(["meta"]),
     ]);
-    expect(statuses.personal).toEqual({ warnings: 2, suggestions: 3 });
+    expect(statuses.personal).toEqual({ warnings: 2, gain: 20 });
   });
 
   it("leaves the add-section step without marks", () => {
@@ -715,7 +718,7 @@ describe("stepStatuses", () => {
     expect(resume).toBeDefined();
     expect(statusesOf(resume ?? {}, []).add).toEqual({
       warnings: 0,
-      suggestions: 0,
+      gain: 0,
     });
   });
 });

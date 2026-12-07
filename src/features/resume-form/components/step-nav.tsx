@@ -4,7 +4,6 @@ import type { ComponentProps } from "react";
 
 import {
   StepMark,
-  SuggestionCount,
   WarningCount,
 } from "#/features/resume-form/components/step-mark";
 import type { StepStatuses } from "#/features/resume-form/step-status";
@@ -60,10 +59,10 @@ export function StepNav({
   const current = index + 1;
   const total = steps.length;
   const name = title(active);
-  const sumOf = (key: "warnings" | "suggestions") =>
-    steps.reduce((sum, step) => sum + statuses[step][key], 0);
-  const warnings = sumOf("warnings");
-  const suggestions = sumOf("suggestions");
+  const warnings = steps.reduce(
+    (sum, step) => sum + statuses[step].warnings,
+    0,
+  );
 
   return (
     <nav
@@ -104,11 +103,7 @@ export function StepNav({
             </span>
           </span>
           <span className="flex shrink-0 items-center gap-2">
-            {warnings > 0 ? (
-              <WarningCount count={warnings} />
-            ) : suggestions > 0 ? (
-              <SuggestionCount count={suggestions} />
-            ) : null}
+            {warnings > 0 ? <WarningCount count={warnings} /> : null}
             <ChevronUpIcon aria-hidden />
           </span>
         </DropdownMenuTrigger>
