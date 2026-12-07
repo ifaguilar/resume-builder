@@ -17,10 +17,13 @@ const CUSTOM_ACCENT_COLOR = "#c0392b";
 const ITALIC_FONT = "Inter-Italic";
 const SEMIBOLD_ITALIC_FONT = "Inter-SemiBoldItalic";
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 beforeAll(async () => {
   Font.register({

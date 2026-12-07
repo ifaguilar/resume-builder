@@ -1,0 +1,127 @@
+{
+  "basics": {
+    "name": "Elif Marchetti",
+    "label": "Product Designer",
+    "email": "elif.marchetti@example.com",
+    "phone": "+1 555 0163",
+    "url": "https://elifmarchetti.example.com",
+    "summary": "Product designer with seven years of experience shaping **health and fintech products** from research to release. Turns complicated workflows into clear, accessible interfaces and works closely with engineers to ship and measure them.",
+    "location": {
+      "city": "Denver",
+      "region": "Colorado",
+      "countryCode": "US"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "elifmarchetti",
+        "url": "https://linkedin.example.com/in/elifmarchetti"
+      },
+      {
+        "network": "Dribbble",
+        "username": "elifm",
+        "url": "https://dribbble.example.com/elifm"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Lumenfield Health",
+      "position": "Senior Product Designer",
+      "location": "Denver, CO",
+      "url": "https://lumenfield.example.com",
+      "startDate": "2022-04",
+      "highlights": [
+        "Redesigned the patient intake flow, raising completed sign-ups by **27%** in the first quarter",
+        "Built and documented a design system of 60 components now used by four product teams",
+        "Ran 40 interviews and usability tests a year and turned the findings into a shared research library",
+        "Brought the web app to WCAG 2.2 AA with engineering, closing 120 accessibility issues"
+      ]
+    },
+    {
+      "name": "Copperline Finance",
+      "position": "Product Designer",
+      "location": "Remote",
+      "url": "https://copperline.example.com",
+      "startDate": "2019-06",
+      "endDate": "2022-03",
+      "highlights": [
+        "Designed the budgeting app's onboarding, cutting drop-off from 48% to 31%",
+        "Prototyped and tested a bill-splitting feature that became the app's second most used tool",
+        "Set up the team's first product metrics dashboard with the data analysts"
+      ]
+    },
+    {
+      "name": "Atlas & Pine Studio",
+      "position": "UX Designer",
+      "location": "Boulder, CO",
+      "startDate": "2017-08",
+      "endDate": "2019-05",
+      "highlights": [
+        "Delivered wireframes and prototypes for 12 client websites in retail and education",
+        "Introduced moderated usability testing to the studio's design process"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Westmere University",
+      "area": "Interaction Design",
+      "studyType": "Bachelor of Fine Arts",
+      "startDate": "2013-09",
+      "endDate": "2017-05"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Open Wayfinding Kit",
+      "description": "Accessible map and route patterns for transit apps, shared as a free design library.",
+      "startDate": "2021-02",
+      "highlights": [
+        "Adopted by three city transit agencies as the starting point for their trip planners"
+      ],
+      "keywords": ["Figma", "Accessibility"],
+      "url": "https://wayfinding.example.com"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Design",
+      "keywords": [
+        "Interaction design",
+        "Prototyping",
+        "Design systems",
+        "Accessibility"
+      ]
+    },
+    {
+      "name": "Research",
+      "keywords": ["Usability testing", "User interviews", "Journey mapping"]
+    },
+    {
+      "name": "Tools",
+      "keywords": ["Figma", "FigJam", "Maze", "HTML and CSS"]
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "fluency": "Native speaker"
+    },
+    {
+      "language": "Italian",
+      "fluency": "Professional",
+      "scale": {
+        "framework": "CEFR",
+        "level": "B2"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Inclusive Design Practitioner",
+      "issuer": "Open Access Guild",
+      "date": "2023-05"
+    }
+  ]
+}

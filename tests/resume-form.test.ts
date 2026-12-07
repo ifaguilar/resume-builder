@@ -80,10 +80,13 @@ import type { Settings } from "#/features/resume/settings-schema";
 import { withHttps } from "#/features/resume/with-https";
 import { m } from "#/paraglide/messages.js";
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 function warningAt(path: (string | number)[]) {
   return { path, message: "" };

@@ -7,10 +7,13 @@ import { CAREER_BREAK_TYPE } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 const BOTH: Settings["addedSections"] = ["work", "education"];
 const SETS: [string, Settings["addedSections"]][] = [
@@ -65,14 +68,18 @@ describe("completeness", () => {
     );
   });
 
-  it.each(["junior", "senior", "spanish", "french", "german"])(
-    "rates the %s fixture 100%%",
-    (name) => {
-      const resume = fixtures[`/tests/fixtures/${name}.json`];
-      expect(resume).toBeDefined();
-      expect(completeness(resume, BOTH).percent).toBe(100);
-    },
-  );
+  it.each([
+    "/tests/fixtures/junior.json",
+    "/tests/fixtures/senior.json",
+    "/tests/fixtures/spanish.json",
+    "/tests/fixtures/french.json",
+    "/tests/fixtures/german.json",
+    "/src/features/sample/sample-resume.json",
+  ])("rates %s 100%%", (path) => {
+    const resume = fixtures[path];
+    expect(resume).toBeDefined();
+    expect(completeness(resume, BOTH).percent).toBe(100);
+  });
 
   it("asks for a job worth its three fields while there is none", () => {
     const job = itemOf({ work: [] }, "job");
