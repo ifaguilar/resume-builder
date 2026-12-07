@@ -1,11 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import {
-  DEFAULT_EDITOR_VIEW,
-  WIDE_BAR_QUERY,
-} from "#/features/editor/constants";
-import { DEFAULT_STEP } from "#/features/resume-form/steps";
+import { WIDE_BAR_QUERY } from "#/features/editor/constants";
 import { SettingsMenu } from "#/features/settings/components/settings-menu";
 import { BrandLockup } from "#/shared/components/brand-lockup";
 import { APP_NAME, LOGOMARK_URL } from "#/shared/constants";
@@ -26,7 +22,6 @@ export function AppHeader({
         <h1 className="shrink-0">
           <Link
             to="/"
-            search={{ step: DEFAULT_STEP, view: DEFAULT_EDITOR_VIEW }}
             className="flex rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             {compact ? (

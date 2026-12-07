@@ -26,7 +26,7 @@ import { MotionProvider } from "#/shared/components/motion-provider";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
-const editorRoute = getRouteApi("/");
+const editorRoute = getRouteApi("/editor");
 
 type EditorProps = {
   draft: Draft | undefined;

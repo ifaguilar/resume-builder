@@ -1,1 +1,2 @@
-export const EDITOR_PATH = "/";
+export const HOME_PATH = "/";
+export const EDITOR_PATH = "/editor";
