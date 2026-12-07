@@ -176,7 +176,7 @@ export function FormPanel({
       <CompletenessMeter store={form.store} addedSections={addedSections} />
       <EntryRevealContext value={revealers}>
         <ScrollArea className="min-h-0 flex-1">
-          <ScrollAreaPrimitive.Content className="px-3 py-4 @lg/form:px-6">
+          <ScrollAreaPrimitive.Content className="min-w-0! px-3 py-4 @lg/form:px-6">
             {FORM_STEPS.map((formStep) => {
               const headingId = `${idPrefix}-${formStep}`;
               return (
