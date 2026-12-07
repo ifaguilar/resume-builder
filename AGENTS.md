@@ -11,7 +11,7 @@ A free, open-source, local-first resume builder. The user edits a [JSON Resume](
 
 ## Tech stack
 
-TanStack Start (React 19, TypeScript 7, TanStack Router and Form), Zod 4, `@react-pdf/renderer`, Tiptap (rich-text fields, stored as Markdown), Paraglide JS (UI translations), shadcn/ui on Base UI, Tailwind CSS 4, Motion, Temporal for dates, Vitest, oxlint, oxfmt, pnpm.
+A client-only SPA on TanStack Router and Vite (React 19, TypeScript 7, TanStack Form), Zod 4, `@react-pdf/renderer`, Tiptap (rich-text fields, stored as Markdown), Paraglide JS (UI translations), shadcn/ui on Base UI, Tailwind CSS 4, Motion, Temporal for dates, Vitest, oxlint, oxfmt, pnpm.
 
 ## Commands
 

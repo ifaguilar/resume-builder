@@ -1,4 +1,3 @@
-import { ClientOnly } from "@tanstack/react-router";
 import { cn } from "cn";
 import type { LucideIcon } from "lucide-react";
 import { useEffect } from "react";
@@ -22,7 +21,7 @@ export function StatusPage({
   children: ReactNode;
 }) {
   return (
-    <ClientOnly>
+    <>
       <UiLanguage />
       <div className="flex min-h-dvh flex-col bg-background text-foreground">
         <div className="@container/header shrink-0 border-b">
@@ -55,7 +54,7 @@ export function StatusPage({
           </div>
         </main>
       </div>
-    </ClientOnly>
+    </>
   );
 }
 
