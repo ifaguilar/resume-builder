@@ -28,6 +28,7 @@ const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIXTURE_NAME = /([^/]+)\.json$/;
 const MULTI_PAGE_FIXTURE = "senior";
 const MULTI_PAGE_FIXTURE_PATH = `/tests/fixtures/${MULTI_PAGE_FIXTURE}.json`;
+const SAMPLE_PATH = "/src/features/sample/sample-resume.json";
 
 const CUSTOM_SECTIONS: Settings["sections"] = [
   { id: "summary", visible: true },
@@ -44,10 +45,13 @@ const FIRST_PAGE = 1;
 const ARROW_SUMMARY = "Moved billing -> payments";
 const MULTI_CHARACTER = /^.{2,}$/u;
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 function renderPdf(resume: Resume, settings: Settings) {
   return renderToBuffer(
@@ -283,6 +287,19 @@ describe("DefaultTemplate text layer", () => {
         pageSize,
       });
       expect(pages.length).toBeGreaterThan(1);
+    },
+  );
+
+  it.each(PAGE_SIZES)(
+    "the sample resume fits on one page on %s",
+    async (pageSize) => {
+      const resume = fixtures[SAMPLE_PATH];
+      expect(resume).toBeDefined();
+      const pages = await renderPages(resume ?? {}, {
+        ...DEFAULT_SETTINGS,
+        pageSize,
+      });
+      expect(pages).toHaveLength(1);
     },
   );
 });

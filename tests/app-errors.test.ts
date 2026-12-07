@@ -7,10 +7,13 @@ import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 describe("draftFile", () => {
   it.each(Object.entries(fixtures))(

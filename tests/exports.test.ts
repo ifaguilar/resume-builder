@@ -13,10 +13,13 @@ import {
   parseSettings,
 } from "#/features/resume/settings-schema";
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 const cases = Object.entries(fixtures).flatMap(([name, resume]) =>
   PAGE_SIZES.map((pageSize) => ({ name, resume, pageSize })),

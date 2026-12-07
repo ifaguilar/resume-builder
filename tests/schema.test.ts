@@ -19,10 +19,13 @@ import {
 } from "#/features/resume/settings-schema";
 import { validateResume } from "#/features/resume/validate-resume";
 
-const fixtures = import.meta.glob<unknown>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<unknown>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 const CONFORMANCE_ROOT = "/node_modules/@jsonresume/schema/conformance/";
 const conformanceDocuments = import.meta.glob<unknown>(
@@ -110,8 +113,8 @@ function warningsOf(input: unknown) {
 }
 
 describe("fixtures", () => {
-  it("finds all five fixtures", () => {
-    expect(Object.keys(fixtures)).toHaveLength(5);
+  it("finds all six fixtures", () => {
+    expect(Object.keys(fixtures)).toHaveLength(6);
   });
 
   it.each(Object.entries(fixtures))("%s has no warnings", (_name, fixture) => {

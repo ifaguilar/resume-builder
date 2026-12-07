@@ -94,10 +94,13 @@ describe("text document", () => {
   });
 });
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 const fixtureTexts: string[] = [];
 for (const resume of Object.values(fixtures)) {
