@@ -57,7 +57,7 @@ const STEP_COMPONENTS = {
   certificates: CertificatesSection,
 } satisfies Record<SectionStepId, unknown>;
 
-const editorRoute = getRouteApi("/");
+const editorRoute = getRouteApi("/editor");
 
 const StepBody = memo(function StepBody({
   step,

@@ -59,7 +59,7 @@ import {
 } from "#/shared/components/ui/item";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
-const editorRoute = getRouteApi("/");
+const editorRoute = getRouteApi("/editor");
 
 type Step =
   | { kind: "choose" }
