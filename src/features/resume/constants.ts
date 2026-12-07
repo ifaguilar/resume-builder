@@ -21,12 +21,27 @@ export const WARNING_MESSAGES = {
   dateTooFar: () => m.resume_warning_date_too_far({ years: DATE_RANGE_YEARS }),
   location: () => m.resume_warning_location(),
   markdownBlock: () => m.resume_warning_markdown_block(),
+  markdownHeading: () => m.resume_warning_markdown_heading(),
   notAnObject: () => m.resume_warning_not_an_object(),
   unknownKey: (key: string) => m.resume_warning_unknown_key({ key }),
 } as const;
 
+export const STRONG_MARK = "**";
+export const EMPHASIS_MARK = "*";
+export const STRONG_EMPHASIS_MARK = "***";
+export const WORD_CHARACTER = /[\p{L}\p{M}\p{N}]/u;
+export const ALLOWED_LINK = /^(?:https?|mailto):/i;
+export const HARD_BREAK = "\n";
+export const MARKDOWN_SPECIAL = /[\\*[\]<`]/g;
+export const LINK_URL_SPECIAL = /[\s()<>]/g;
+
 export const MARKDOWN_BLOCK_LINE =
   /^ {0,3}(?:#{1,6}(?:\s|$)|[-*+]\s|\d{1,9}[.)]\s|\|)/m;
+export const MARKDOWN_HEADING_LINE = /^ {0,3}(?:#{1,6}(?:\s|$)|\|)/m;
+export const BULLET_LINE = /^( {0,3})([-*+])(\s+)(.*)$/;
+export const NUMBER_LINE = /^( {0,3})(\d{1,9})([.)])(\s+)(.*)$/;
+export const BULLET_MARKER = "- ";
+export const NUMBER_SUFFIX = ". ";
 
 export const EMPLOYMENT_TYPES = [
   "full-time",
@@ -45,6 +60,7 @@ export type CefrLevel = (typeof CEFR_LEVELS)[number];
 export const CAREER_BREAK_TYPE = "career-break";
 
 export const HTTPS_PREFIX = "https://";
+export const MAILTO_PREFIX = "mailto:";
 
 export const LOCATION_PART_KEYS = [
   "address",
@@ -65,11 +81,25 @@ export const CV_SECTION_IDS = [
 ] as const;
 export type CvSectionId = (typeof CV_SECTION_IDS)[number];
 export const OPTIONAL_SECTION_IDS = [
+  "work",
   "projects",
+  "education",
   "languages",
   "certificates",
 ] as const;
 export type OptionalSectionId = (typeof OPTIONAL_SECTION_IDS)[number];
+export const OPTIONAL_CV_SECTIONS = {
+  work: "experience",
+  projects: "projects",
+  education: "education",
+  languages: undefined,
+  certificates: "certificates",
+} as const satisfies Record<OptionalSectionId, CvSectionId | undefined>;
+export const BACKGROUND_SECTION_IDS = [
+  "work",
+  "education",
+] as const satisfies readonly OptionalSectionId[];
+export type BackgroundSectionId = (typeof BACKGROUND_SECTION_IDS)[number];
 export const FIXED_SECTION_ID = "summary" satisfies CvSectionId;
 
 export const TEMPLATE_IDS = ["default"] as const;
@@ -82,3 +112,9 @@ export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
 export const FIELD_PATH_SEPARATOR = ".";
 export const LIST_INDEX_PATTERN = "[]";
 export const LIST_INDEX = /\[\d+\]/g;
+
+export const FILE_NAME_UNSAFE = /[\\/:*?"<>|\p{Cc}]/gu;
+export const FILE_NAME_GAPS = /[\s_]+/gu;
+export const FILE_NAME_EDGES = /^[._]+|[._]+$/gu;
+export const FILE_NAME_SEPARATOR = "_";
+export const FILE_NAME_MAX_LENGTH = 100;

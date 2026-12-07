@@ -31,7 +31,7 @@ export function DesignPanel({
 
   return (
     <ScrollArea className="@container/form h-full bg-background">
-      <ScrollAreaPrimitive.Content className="flex flex-col gap-4 py-2 @lg/form:py-4">
+      <ScrollAreaPrimitive.Content className="flex min-w-0! flex-col gap-4 py-2 @lg/form:py-4">
         <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
           <h3 className="text-base font-semibold">
             {m.design_language_title()}

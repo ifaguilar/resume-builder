@@ -1,17 +1,34 @@
-import {
-  FILE_NAME_UNSAFE,
-  FILE_NAME_WHITESPACE,
-  FILE_NAME_WORD_SEPARATOR,
-  PDF_EXTENSION,
-} from "#/features/export/constants";
-import { cleanText } from "#/features/resume/stored-value";
+import { MIN_FILE_NAME_WORDS } from "#/features/export/constants";
+import { cvLanguage, documentWord } from "#/features/languages/cv-language";
+import { FILE_NAME_SEPARATOR } from "#/features/resume/constants";
+import { cleanFileName } from "#/features/resume/file-name";
+import type { Resume } from "#/features/resume/resume-schema";
+import type { Settings } from "#/features/resume/settings-schema";
+import { m } from "#/paraglide/messages.js";
 
-export function pdfFileName(name: unknown, documentWord: string): string {
-  const words = cleanText(name)
-    .replace(FILE_NAME_UNSAFE, "")
-    .split(FILE_NAME_WHITESPACE)
-    .filter((word) => word !== "");
-  return (
-    [...words, documentWord].join(FILE_NAME_WORD_SEPARATOR) + PDF_EXTENSION
+export function fileTitle(
+  resume: Resume,
+  settings: Settings,
+  untitled: string,
+): string {
+  if (settings.fileName) {
+    return settings.fileName;
+  }
+  const name = cleanFileName(resume.basics?.name);
+  if (name.split(FILE_NAME_SEPARATOR).length < MIN_FILE_NAME_WORDS) {
+    return cleanFileName(untitled);
+  }
+  return cleanFileName(
+    [name, documentWord(cvLanguage(resume), settings.pageSize)].join(
+      FILE_NAME_SEPARATOR,
+    ),
   );
+}
+
+export function downloadName(
+  resume: Resume,
+  settings: Settings,
+  extension: string,
+): string {
+  return fileTitle(resume, settings, m.editor_file_untitled()) + extension;
 }

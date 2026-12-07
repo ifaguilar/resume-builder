@@ -19,9 +19,8 @@ import {
   WORK_LAYOUT,
 } from "#/features/resume-form/field-layouts";
 import {
-  filledBulletIndexes,
   pasteBullets,
-  splitBullet,
+  tidyBullets,
   toBulletLines,
 } from "#/features/resume-form/fields/bullet-list";
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
@@ -50,7 +49,10 @@ import {
   removeItem,
   syncKeys,
 } from "#/features/resume-form/list-keys";
-import { withAddedSection } from "#/features/resume-form/optional-sections";
+import {
+  withAddedSection,
+  withoutSection,
+} from "#/features/resume-form/optional-sections";
 import { resumeWarningsValidator } from "#/features/resume-form/resume-warnings-validator";
 import { stepStatuses } from "#/features/resume-form/step-status";
 import { shownSteps } from "#/features/resume-form/steps";
@@ -64,6 +66,7 @@ import {
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
 import {
   CAREER_BREAK_TYPE,
+  OPTIONAL_SECTION_IDS,
   WARNING_MESSAGES,
 } from "#/features/resume/constants";
 import {
@@ -77,17 +80,23 @@ import type { Settings } from "#/features/resume/settings-schema";
 import { withHttps } from "#/features/resume/with-https";
 import { m } from "#/paraglide/messages.js";
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 function warningAt(path: (string | number)[]) {
   return { path, message: "" };
 }
 
 function statusesOf(resume: Resume, warnings: ReturnType<typeof warningAt>[]) {
-  return stepStatuses(resume, indexWarnings(warnings, resume));
+  return stepStatuses(resume, indexWarnings(warnings, resume), [
+    "work",
+    "education",
+  ]);
 }
 
 describe("toFieldName", () => {
@@ -377,21 +386,16 @@ describe("countries", () => {
 });
 
 describe("bullets", () => {
-  it("finds the bullets that have text", () => {
-    expect(filledBulletIndexes(["a", "", "  ", "b"])).toEqual([0, 3]);
-    expect(filledBulletIndexes(["", " "])).toEqual([]);
+  it("drops empty bullets and trims the rest", () => {
+    expect(tidyBullets([" a ", "", "  ", "b"])).toEqual(["a", "b"]);
+    expect(tidyBullets(["", " "])).toEqual([]);
   });
 
-  it("splits a bullet at the caret", () => {
-    expect(splitBullet(["Led the redesign Built it", "Other"], 0, 17)).toEqual([
-      "Led the redesign",
+  it("leaves tidy bullets as they are", () => {
+    expect(tidyBullets(["Led **the** redesign", "Built it"])).toEqual([
+      "Led **the** redesign",
       "Built it",
-      "Other",
     ]);
-  });
-
-  it("adds an empty bullet when the caret is at the end", () => {
-    expect(splitBullet(["Done"], 0, 4)).toEqual(["Done", ""]);
   });
 });
 
@@ -468,8 +472,8 @@ describe("pasting bullets", () => {
     const result = pasteBullets(
       ["Led the redesign", "Last"],
       0,
-      { start: 16, end: 16 },
-      "\n• Shipped the app\n- Cut churn",
+      { before: "Led the redesign", after: "" },
+      toBulletLines("\n• Shipped the app\n- Cut churn"),
     );
     expect(result).toEqual({
       items: ["Led the redesign", "Shipped the app", "Cut churn", "Last"],
@@ -478,15 +482,31 @@ describe("pasting bullets", () => {
   });
 
   it("fills an empty bullet with the first pasted line", () => {
-    expect(pasteBullets([""], 0, { start: 0, end: 0 }, "• One\n• Two")).toEqual(
-      { items: ["One", "Two"], lastIndex: 1 },
-    );
+    expect(
+      pasteBullets([""], 0, { before: "", after: "" }, ["One", "Two"]),
+    ).toEqual({ items: ["One", "Two"], lastIndex: 1 });
   });
 
   it("keeps the text after the caret on the last pasted bullet", () => {
-    expect(pasteBullets(["ab"], 0, { start: 1, end: 1 }, "x\ny").items).toEqual(
-      ["ax", "yb"],
-    );
+    expect(
+      pasteBullets(["ab"], 0, { before: "a", after: "b" }, ["x", "y"]).items,
+    ).toEqual(["ax", "yb"]);
+  });
+
+  it("joins pasted formatting without merging the marks", () => {
+    expect(
+      pasteBullets(["**Led**"], 0, { before: "**Led**", after: "" }, [
+        "**fast**",
+      ]).items,
+    ).toEqual(["**Led**", "**fast**"]);
+    expect(
+      pasteBullets([""], 0, { before: "**Led**", after: "" }, [" *fast*"])
+        .items,
+    ).toEqual(["**Led**", " *fast*"]);
+    expect(
+      pasteBullets(["x"], 0, { before: "", after: "**team**" }, ["*Led* the "])
+        .items,
+    ).toEqual(["*Led* the **team**"]);
   });
 });
 
@@ -601,12 +621,7 @@ describe("values of the wrong type in lists", () => {
   });
 
   it("drops only blank text bullets", () => {
-    expect(filledBulletIndexes(items)).toEqual([0, 1, 2, 3]);
-  });
-
-  it("splits a number bullet as text", () => {
-    const numbers: string[] = JSON.parse("[2030]");
-    expect(splitBullet(numbers, 0, 2)).toEqual(["20", "30"]);
+    expect(tidyBullets(items)).toEqual(["Lead", 5, {}, null]);
   });
 
   it("adds keywords next to items of the wrong type, keeping them", () => {
@@ -679,34 +694,7 @@ describe("form_warning_count", () => {
 });
 
 describe("stepStatuses", () => {
-  it("marks nothing complete on an empty resume", () => {
-    const statuses = statusesOf({}, []);
-    expect(Object.values(statuses).map(({ complete }) => complete)).toEqual(
-      Array.from({ length: 9 }, () => false),
-    );
-  });
-
-  it("splits the summary from the personal details", () => {
-    const summaryOnly = statusesOf({ basics: { summary: "Engineer." } }, []);
-    expect(summaryOnly.summary.complete).toBe(true);
-    expect(summaryOnly.personal.complete).toBe(false);
-
-    const contactOnly = statusesOf(
-      {
-        basics: {
-          name: "Ana Torres",
-          email: "ana@example.org",
-          phone: "+1 555 0100",
-          location: { city: "Portland" },
-        },
-      },
-      [],
-    );
-    expect(contactOnly.personal.complete).toBe(true);
-    expect(contactOnly.summary.complete).toBe(false);
-  });
-
-  it("counts warnings per step and leaves a step with one incomplete", () => {
+  it("counts warnings per step", () => {
     const statuses = statusesOf(
       { basics: { name: "Ana Torres", summary: "Engineer." }, work: [{}] },
       [
@@ -715,21 +703,9 @@ describe("stepStatuses", () => {
         warningAt(["basics", "summary"]),
       ],
     );
-    expect(statuses.personal).toEqual({
-      warnings: 1,
-      suggestions: 3,
-      complete: false,
-    });
-    expect(statuses.summary).toEqual({
-      warnings: 2,
-      suggestions: 0,
-      complete: false,
-    });
-    expect(statuses.work).toEqual({
-      warnings: 0,
-      suggestions: 3,
-      complete: false,
-    });
+    expect(statuses.personal).toEqual({ warnings: 1, gain: 20 });
+    expect(statuses.summary).toEqual({ warnings: 2, gain: 0 });
+    expect(statuses.work).toEqual({ warnings: 0, gain: 25 });
   });
 
   it("counts warnings for data without a step under personal details", () => {
@@ -737,25 +713,15 @@ describe("stepStatuses", () => {
       warningAt(["volunteer", 0, "startDate"]),
       warningAt(["meta"]),
     ]);
-    expect(statuses.personal).toEqual({
-      warnings: 2,
-      suggestions: 3,
-      complete: false,
-    });
+    expect(statuses.personal).toEqual({ warnings: 2, gain: 20 });
   });
 
-  it("marks a filled step without warnings complete", () => {
+  it("leaves the add-section step without marks", () => {
     const resume = fixtures["/tests/fixtures/senior.json"];
     expect(resume).toBeDefined();
-    const statuses = statusesOf(resume ?? {}, []);
-    expect(statuses.work.complete).toBe(true);
-    expect(statuses.education.complete).toBe(true);
-    expect(statuses.certificates.complete).toBe(true);
-    expect(statuses.personal.complete).toBe(true);
-    expect(statuses.add).toEqual({
+    expect(statusesOf(resume ?? {}, []).add).toEqual({
       warnings: 0,
-      suggestions: 0,
-      complete: false,
+      gain: 0,
     });
   });
 });
@@ -768,14 +734,58 @@ function steps(
 }
 
 describe("shownSteps", () => {
-  it("shows the core steps in CV order, then the Add page", () => {
-    expect(steps([])).toEqual([
+  it("shows Work and Education by default, then the Add page and Finish", () => {
+    expect(steps(DEFAULT_SETTINGS.addedSections)).toEqual([
       "personal",
       "summary",
       "skills",
       "work",
       "education",
       "add",
+      "finish",
+    ]);
+  });
+
+  it("shows only the fixed steps when nothing is added", () => {
+    expect(steps([])).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "add",
+      "finish",
+    ]);
+  });
+
+  it("puts Work back in its place when it's added again", () => {
+    const settings = withAddedSection(
+      withoutSection(DEFAULT_SETTINGS, "work"),
+      "work",
+    );
+    expect(steps(settings.addedSections, settings.sections)).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "work",
+      "education",
+      "add",
+      "finish",
+    ]);
+  });
+
+  it("puts Languages before a section added after it", () => {
+    const settings = withAddedSection(
+      withAddedSection(withoutSection(DEFAULT_SETTINGS, "work"), "languages"),
+      "work",
+    );
+    expect(steps(settings.addedSections, settings.sections)).toEqual([
+      "personal",
+      "summary",
+      "skills",
+      "languages",
+      "work",
+      "education",
+      "add",
+      "finish",
     ]);
   });
 
@@ -788,7 +798,9 @@ describe("shownSteps", () => {
       { id: "projects", visible: true },
       { id: "certificates", visible: true },
     ];
-    expect(steps(["certificates", "languages"], sections)).toEqual([
+    expect(
+      steps(["work", "education", "certificates", "languages"], sections),
+    ).toEqual([
       "personal",
       "summary",
       "education",
@@ -797,8 +809,11 @@ describe("shownSteps", () => {
       "certificates",
       "languages",
       "add",
+      "finish",
     ]);
-    expect(steps(["languages", "certificates"], sections)).toEqual([
+    expect(
+      steps(["work", "education", "languages", "certificates"], sections),
+    ).toEqual([
       "personal",
       "summary",
       "education",
@@ -807,6 +822,7 @@ describe("shownSteps", () => {
       "languages",
       "certificates",
       "add",
+      "finish",
     ]);
   });
 
@@ -824,13 +840,19 @@ describe("shownSteps", () => {
       "projects",
       "languages",
       "add",
+      "finish",
     ]);
   });
 
   it("drops the Add page once every optional section is added", () => {
-    expect(steps(["projects", "languages", "certificates"])).not.toContain(
-      "add",
-    );
+    expect(steps([...OPTIONAL_SECTION_IDS])).not.toContain("add");
+  });
+
+  it("ends with Finish after the last section once nothing is left to add", () => {
+    expect(steps([...OPTIONAL_SECTION_IDS]).slice(-2)).toEqual([
+      "certificates",
+      "finish",
+    ]);
   });
 });
 

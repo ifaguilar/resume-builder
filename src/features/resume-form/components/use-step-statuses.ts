@@ -7,8 +7,12 @@ import {
 import type { StepStatuses } from "#/features/resume-form/step-status";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { isWarningIndex } from "#/features/resume-form/warning-index";
+import type { Settings } from "#/features/resume/settings-schema";
 
-export function useStepStatuses(store: ResumeForm["store"]): StepStatuses {
+export function useStepStatuses(
+  store: ResumeForm["store"],
+  addedSections: Settings["addedSections"],
+): StepStatuses {
   return useStore(
     store,
     (state) => {
@@ -16,6 +20,7 @@ export function useStepStatuses(store: ResumeForm["store"]): StepStatuses {
       return stepStatuses(
         state.values,
         isWarningIndex(formError) ? formError : undefined,
+        addedSections,
       );
     },
     sameStepStatuses,

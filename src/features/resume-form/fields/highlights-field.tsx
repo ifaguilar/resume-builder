@@ -1,47 +1,28 @@
-import { cn } from "cn";
-import { PlusIcon, Trash2Icon } from "lucide-react";
-import * as motion from "motion/react-m";
-import { use, useRef } from "react";
-import type { ClipboardEvent, KeyboardEvent, Ref } from "react";
-import { flushSync } from "react-dom";
+import { useId, useState } from "react";
 
-import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
-import { RemoveButton } from "#/features/resume-form/components/remove-button";
-import { BACKSPACE_KEY, ENTER_KEY } from "#/features/resume-form/constants";
+import { BULLET_LENGTH_LIMIT } from "#/features/resume-form/constants";
 import {
-  filledBulletIndexes,
-  pasteBullets,
-  splitBullet,
+  tidyBullets,
   toBulletLines,
 } from "#/features/resume-form/fields/bullet-list";
-import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
+import { FieldShell } from "#/features/resume-form/fields/field-shell";
+import { BulletListEditor } from "#/features/resume-form/fields/rich-text/bullet-list-editor";
+import { joinIds } from "#/features/resume-form/fields/rich-text/join-ids";
+import { printedLength } from "#/features/resume-form/fields/rich-text/length-counter";
+import { RichTextFooter } from "#/features/resume-form/fields/rich-text/rich-text-footer";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
-import { moveItem, removeItem } from "#/features/resume-form/list-keys";
-import { useListKeys } from "#/features/resume-form/use-list-keys";
 import { isListOrMissing, textValue } from "#/features/resume/stored-value";
-import { m } from "#/paraglide/messages.js";
-import { AnnounceContext } from "#/shared/components/announce-context";
-import { IconTooltip } from "#/shared/components/icon-tooltip";
-import { ReorderMenu } from "#/shared/components/reorder-menu";
-import { SortableItemContext } from "#/shared/components/sortable-item-context";
-import { SortableItem, SortableList } from "#/shared/components/sortable-list";
-import { Button } from "#/shared/components/ui/button";
-import { Textarea } from "#/shared/components/ui/textarea";
-import { listItemPresence } from "#/shared/lib/motion-transitions";
 
 type HighlightsFieldProps = {
   label: string;
-  addLabel: string;
   description?: string;
   placeholder?: string;
 };
 
-type Caret = "start" | "end";
-
 export function HighlightsField(props: HighlightsFieldProps) {
-  const field = useFieldContext<string[] | undefined>();
+  const field = useFieldContext<unknown[] | undefined>();
   const { warnings } = useVisibleWarnings(field);
   const value: unknown = field.state.value;
   if (isListOrMissing(value)) {
@@ -65,259 +46,65 @@ export function HighlightsField(props: HighlightsFieldProps) {
   );
 }
 
-function BulletList({
-  label,
-  addLabel,
-  description,
-  placeholder,
-}: HighlightsFieldProps) {
-  const field = useFieldContext<string[] | undefined>();
-  const { warnings, focusProps } = useVisibleWarnings(field);
-  const items = field.state.value ?? [];
-  const keys = useListKeys(items.length);
-  const announce = use(AnnounceContext);
-  const textareas = useRef<(HTMLTextAreaElement | null)[]>([]);
-  const listRef = useRef<HTMLDivElement>(null);
-
-  function changeAndFocus(change: () => void, index: number, caret: Caret) {
-    flushSync(change);
-    const textarea = textareas.current[index];
-    if (!textarea) {
-      return;
-    }
-    textarea.focus();
-    const position = caret === "start" ? 0 : textarea.value.length;
-    textarea.setSelectionRange(position, position);
-  }
-
-  function update(index: number, text: string) {
-    field.handleChange(
-      items.map((item, itemIndex) => (itemIndex === index ? text : item)),
-    );
-  }
-
-  function add() {
-    changeAndFocus(
-      () => {
-        field.handleChange([...items, ""]);
-        keys.insert(items.length);
-      },
-      items.length,
-      "start",
-    );
-  }
-
-  function remove(index: number) {
-    field.handleChange(removeItem(items, index));
-    keys.remove(index);
-  }
-
-  function move(from: number, to: number) {
-    field.handleChange(moveItem(items, from, to));
-    keys.move(from, to);
-    announce(m.form_bullet_moved({ position: to + 1, count: items.length }));
-  }
-
-  function trim(index: number) {
-    const text = textValue(items[index]);
-    if (text.trim() !== text) {
-      update(index, text.trim());
-    }
-  }
-
-  function dropEmptyOnLeave() {
-    requestAnimationFrame(() => {
-      if (listRef.current?.contains(document.activeElement)) {
-        return;
-      }
-      const current = field.state.value ?? [];
-      const filled = filledBulletIndexes(current);
-      if (filled.length === current.length) {
-        return;
-      }
-      const next = current.filter((_, index) => filled.includes(index));
-      field.handleChange(next.length > 0 ? next : undefined);
-      keys.keep(filled);
-    });
-  }
-
-  function handleKeyDown(
-    index: number,
-    event: KeyboardEvent<HTMLTextAreaElement>,
-  ) {
-    const { selectionStart, selectionEnd, value } = event.currentTarget;
-    if (event.key === ENTER_KEY) {
-      event.preventDefault();
-      if (value.trim() === "") {
-        return;
-      }
-      changeAndFocus(
-        () => {
-          field.handleChange(splitBullet(items, index, selectionStart));
-          keys.insert(index + 1);
-        },
-        index + 1,
-        "start",
-      );
-    } else if (
-      event.key === BACKSPACE_KEY &&
-      value === "" &&
-      selectionStart === selectionEnd &&
-      index > 0
-    ) {
-      event.preventDefault();
-      changeAndFocus(() => remove(index), index - 1, "end");
-    }
-  }
-
-  function handlePaste(
-    index: number,
-    event: ClipboardEvent<HTMLTextAreaElement>,
-  ) {
-    const pasted = event.clipboardData.getData("text/plain");
-    if (toBulletLines(pasted).length <= 1) {
-      return;
-    }
-    event.preventDefault();
-    const { selectionStart, selectionEnd } = event.currentTarget;
-    const result = pasteBullets(
-      items,
-      index,
-      { start: selectionStart, end: selectionEnd },
-      pasted,
-    );
-    changeAndFocus(
-      () => {
-        field.handleChange(result.items);
-        keys.insert(index + 1, result.items.length - items.length);
-      },
-      result.lastIndex,
-      "end",
-    );
-  }
-
-  return (
-    <LabeledGroup
-      title={label}
-      fieldName={field.name}
-      description={description}
-      className="flex flex-col gap-2"
-    >
-      <div ref={listRef} className="flex flex-col" onBlur={dropEmptyOnLeave}>
-        <SortableList onMove={move}>
-          {keys.keys.map((key, index) => (
-            <SortableItem
-              key={key}
-              id={key}
-              index={index}
-              count={items.length}
-              onMove={move}
-            >
-              <BulletRow
-                textareaRef={(element) => {
-                  textareas.current[index] = element;
-                  return () => {
-                    if (textareas.current[index] === element) {
-                      textareas.current[index] = null;
-                    }
-                  };
-                }}
-                label={m.form_bullet_label({
-                  list: label,
-                  position: index + 1,
-                })}
-                position={index + 1}
-                value={textValue(items[index])}
-                placeholder={index === 0 ? placeholder : undefined}
-                onChange={(text) => update(index, text)}
-                onKeyDown={(event) => handleKeyDown(index, event)}
-                onPaste={(event) => handlePaste(index, event)}
-                onRemove={() => remove(index)}
-                onFocus={focusProps.onFocus}
-                onBlur={() => {
-                  trim(index);
-                  focusProps.onBlur();
-                }}
-              />
-            </SortableItem>
-          ))}
-        </SortableList>
-        <Button
-          variant="outline"
-          size="sm"
-          className="self-start"
-          onClick={add}
-        >
-          <PlusIcon data-icon="inline-start" />
-          {addLabel}
-        </Button>
-      </div>
-      <FieldWarnings warnings={warnings} />
-    </LabeledGroup>
+function longest(items: readonly string[]): string {
+  return items.reduce(
+    (best, item) => (printedLength(item) > printedLength(best) ? item : best),
+    "",
   );
 }
 
-type BulletRowProps = {
-  textareaRef: Ref<HTMLTextAreaElement>;
-  label: string;
-  position: number;
-  value: string;
-  placeholder?: string;
-  onChange: (text: string) => void;
-  onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
-  onPaste: (event: ClipboardEvent<HTMLTextAreaElement>) => void;
-  onRemove: () => void;
-  onFocus: () => void;
-  onBlur: () => void;
-};
+function sameItems(first: readonly unknown[], second: readonly unknown[]) {
+  return (
+    first.length === second.length &&
+    first.every((item, index) => item === second[index])
+  );
+}
 
-function BulletRow({
-  textareaRef,
-  label,
-  position,
-  value,
-  placeholder,
-  onChange,
-  onKeyDown,
-  onPaste,
-  onRemove,
-  onFocus,
-  onBlur,
-}: BulletRowProps) {
-  const item = use(SortableItemContext);
+function BulletList({ label, description, placeholder }: HighlightsFieldProps) {
+  const field = useFieldContext<unknown[] | undefined>();
+  const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
+  const [activeItem, setActiveItem] = useState<number | null>(null);
+  const id = useId();
+  const descriptionId = `${id}-description`;
+  const counterId = `${id}-count`;
+  const items = (field.state.value ?? []).map(textValue);
+
+  function commit() {
+    const current = field.state.value;
+    if (!Array.isArray(current)) {
+      return;
+    }
+    const next = tidyBullets(current);
+    if (!sameItems(next, current)) {
+      field.handleChange(next.length > 0 ? next : undefined);
+    }
+  }
 
   return (
-    <motion.div
-      ref={item?.ref}
-      {...listItemPresence}
-      inert={item?.isPresent === false}
-      className={cn(
-        "mb-2 flex items-start gap-2 rounded-lg data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:shadow-none data-dnd-placeholder:ring-0 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
-        item?.isDragging &&
-          "relative z-10 bg-background shadow-lg ring-1 ring-primary/30",
-      )}
-    >
-      <Textarea
-        ref={textareaRef}
-        aria-label={label}
-        value={value}
+    <FieldShell label={label} warnings={warnings} isInvalid={isInvalid}>
+      <BulletListEditor
+        items={items}
+        label={label}
         placeholder={placeholder}
-        className={cn(
-          "min-h-9 min-w-0 border-foreground/15 bg-background shadow-xs dark:bg-input/30",
-          item?.isDragging && "border-transparent shadow-none",
-        )}
-        onChange={(event) => onChange(event.target.value)}
-        onKeyDown={onKeyDown}
-        onPaste={onPaste}
-        onFocus={onFocus}
-        onBlur={onBlur}
+        invalid={isInvalid}
+        describedBy={joinIds(description && descriptionId, counterId)}
+        onChange={(next) => field.handleChange(next)}
+        onActiveItemChange={setActiveItem}
+        onFocus={focusProps.onFocus}
+        onBlur={() => {
+          commit();
+          focusProps.onBlur();
+        }}
       />
-      <ReorderMenu label={m.form_reorder_bullet({ position })} />
-      <IconTooltip label={m.form_remove_bullet({ position })}>
-        <RemoveButton onClick={onRemove}>
-          <Trash2Icon />
-        </RemoveButton>
-      </IconTooltip>
-    </motion.div>
+      <RichTextFooter
+        description={description}
+        descriptionId={descriptionId}
+        counterId={counterId}
+        countedText={
+          activeItem === null ? longest(items) : (items[activeItem] ?? "")
+        }
+        limit={BULLET_LENGTH_LIMIT}
+      />
+    </FieldShell>
   );
 }

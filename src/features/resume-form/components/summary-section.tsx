@@ -3,9 +3,10 @@ import { useStore } from "@tanstack/react-form";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
+import { SUMMARY_LENGTH_LIMIT } from "#/features/resume-form/constants";
 import { SUMMARY_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { TextField } from "#/features/resume-form/fields/text-field";
+import { RichTextField } from "#/features/resume-form/fields/rich-text/rich-text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -17,11 +18,11 @@ import { m } from "#/paraglide/messages.js";
 
 const SUMMARY_FIELDS = {
   summary: () => (
-    <TextField
-      multiline
+    <RichTextField
       label={m.form_summary_label()}
       placeholder={m.form_summary_placeholder()}
       description={m.form_summary_tip()}
+      lengthLimit={SUMMARY_LENGTH_LIMIT}
     />
   ),
 } satisfies FieldRenderers<LayoutName<typeof SUMMARY_LAYOUT>>;

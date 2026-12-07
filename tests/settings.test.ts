@@ -60,10 +60,15 @@ describe("parseSettings", () => {
       ["certificates", "projects"],
     ],
     [["languages", "awards", "languages", 3], ["languages"]],
-    ["projects", []],
-    [null, []],
+    [[], []],
+    ["projects", ["work", "education"]],
+    [null, ["work", "education"]],
   ])("reads the added sections %j as %j", (addedSections, expected) => {
     expect(parseSettings({ addedSections }).addedSections).toEqual(expected);
+  });
+
+  it("adds Work and Education when the added sections are missing", () => {
+    expect(parseSettings({}).addedSections).toEqual(["work", "education"]);
   });
 });
 

@@ -3,24 +3,16 @@ import {
   updateSection,
 } from "#/features/design/section-settings";
 import {
-  CV_SECTION_IDS,
+  BACKGROUND_SECTION_IDS,
   OPTIONAL_SECTION_IDS,
 } from "#/features/resume/constants";
-import type {
-  CvSectionId,
-  OptionalSectionId,
-} from "#/features/resume/constants";
+import type { OptionalSectionId } from "#/features/resume/constants";
+import { cvSectionOf } from "#/features/resume/optional-section-ids";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 
 export function isSectionPresent(value: unknown): boolean {
   return value !== undefined && !(Array.isArray(value) && value.length === 0);
-}
-
-function isCvSection(
-  id: OptionalSectionId,
-): id is OptionalSectionId & CvSectionId {
-  return CV_SECTION_IDS.some((section) => section === id);
 }
 
 function withAddedSections(
@@ -41,8 +33,13 @@ export function withAddedSection(
   id: OptionalSectionId,
 ): Settings {
   const next = withAddedSections(settings, [id]);
-  const section = next.sections.find((item) => item.id === id);
-  if (next === settings || section === undefined) {
+  const cvSection = cvSectionOf(id);
+  const section = next.sections.find((item) => item.id === cvSection);
+  if (
+    next === settings ||
+    section === undefined ||
+    BACKGROUND_SECTION_IDS.some((background) => background === id)
+  ) {
     return next;
   }
   return {
@@ -66,11 +63,13 @@ export function withoutSection(
   id: OptionalSectionId,
 ): Settings {
   const addedSections = settings.addedSections.filter((added) => added !== id);
-  const sections = isCvSection(id)
-    ? updateSection(settings.sections, id, () =>
-        sectionSetting(id, true, undefined),
-      )
-    : settings.sections;
+  const cvSection = cvSectionOf(id);
+  const sections =
+    cvSection === undefined
+      ? settings.sections
+      : updateSection(settings.sections, cvSection, () =>
+          sectionSetting(cvSection, true, undefined),
+        );
   if (
     addedSections.length === settings.addedSections.length &&
     sections === settings.sections

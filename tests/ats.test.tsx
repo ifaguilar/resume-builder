@@ -19,13 +19,16 @@ import { PAGE_SIZES } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
+import { CONTACT_SEPARATOR } from "#/features/templates/constants";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
+import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIXTURE_NAME = /([^/]+)\.json$/;
 const MULTI_PAGE_FIXTURE = "senior";
 const MULTI_PAGE_FIXTURE_PATH = `/tests/fixtures/${MULTI_PAGE_FIXTURE}.json`;
+const SAMPLE_PATH = "/src/features/sample/sample-resume.json";
 
 const CUSTOM_SECTIONS: Settings["sections"] = [
   { id: "summary", visible: true },
@@ -42,10 +45,13 @@ const FIRST_PAGE = 1;
 const ARROW_SUMMARY = "Moved billing -> payments";
 const MULTI_CHARACTER = /^.{2,}$/u;
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 function renderPdf(resume: Resume, settings: Settings) {
   return renderToBuffer(
@@ -144,15 +150,17 @@ function snapshotPath(name: string, pageSize: PageSize): string {
   return `./__snapshots__/ats/${name}-${pageSize.toLowerCase()}.txt`;
 }
 
-beforeAll(() => {
+beforeAll(async () => {
   Font.register({
     family: FONT_FAMILY,
-    fonts: FONT_FILES.map(({ fontWeight, src }) => ({
+    fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
       fontWeight,
+      fontStyle,
       src: fileURLToPath(new URL(`.${src}`, `${PUBLIC_DIR.href}/`)),
     })),
   });
   Font.registerHyphenationCallback((word) => [word]);
+  await loadMeasureFont();
 });
 
 describe("DefaultTemplate text layer", () => {
@@ -172,6 +180,20 @@ describe("DefaultTemplate text layer", () => {
       });
       expect(findings).toEqual([]);
       await expect(text).toMatchFileSnapshot(snapshotPath(name, pageSize));
+    },
+  );
+
+  it.each(cases)(
+    "%s on %s ends no line with a contact separator",
+    async (_name, pageSize, resume) => {
+      const pages = await renderPages(resume, {
+        ...DEFAULT_SETTINGS,
+        pageSize,
+      });
+      const lines = pages.flatMap(({ lines: pageLines }) => pageLines);
+      expect(lines.filter((line) => line.endsWith(CONTACT_SEPARATOR))).toEqual(
+        [],
+      );
     },
   );
 
@@ -227,6 +249,23 @@ describe("DefaultTemplate text layer", () => {
     );
   });
 
+  it("prints summary and project lists with their markers, in order", async () => {
+    const text = pagesToText(
+      await renderPages(
+        {
+          basics: {
+            summary: "Engineer\n- Cut costs\n- Hired\n3. Third\n4. Fourth",
+          },
+          projects: [{ name: "Tool", description: "CLI\n1. Fast\n2. Small" }],
+        },
+        DEFAULT_SETTINGS,
+      ),
+    );
+    expect(text).toMatch(
+      /Engineer\s+•\s*Cut costs\s+•\s*Hired\s+3\.\s*Third\s+4\.\s*Fourth[\s\S]*CLI\s+1\.\s*Fast\s+2\.\s*Small/u,
+    );
+  });
+
   it("extracts the same text from one buffer twice", async () => {
     const pdf = new Uint8Array(
       await renderPdf(
@@ -248,6 +287,19 @@ describe("DefaultTemplate text layer", () => {
         pageSize,
       });
       expect(pages.length).toBeGreaterThan(1);
+    },
+  );
+
+  it.each(PAGE_SIZES)(
+    "the sample resume fits on one page on %s",
+    async (pageSize) => {
+      const resume = fixtures[SAMPLE_PATH];
+      expect(resume).toBeDefined();
+      const pages = await renderPages(resume ?? {}, {
+        ...DEFAULT_SETTINGS,
+        pageSize,
+      });
+      expect(pages).toHaveLength(1);
     },
   );
 });

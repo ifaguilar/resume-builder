@@ -1,9 +1,9 @@
-import { fieldTargets } from "#/features/resume-form/suggestion-items";
-import type { SuggestionItem } from "#/features/resume-form/suggestion-items";
+import type { CompletenessItem } from "#/features/resume-form/completeness";
+import { fieldTargets } from "#/features/resume-form/field-targets";
 
 export function focusTarget(
   section: Element,
-  item: Pick<SuggestionItem, "path" | "target">,
+  item: Pick<CompletenessItem, "path" | "target">,
 ): HTMLElement | null {
   if (item.target === "add") {
     return section.querySelector<HTMLElement>("[data-add-entry]");
@@ -13,7 +13,7 @@ export function focusTarget(
     if (field) {
       return (
         field.querySelector<HTMLElement>(
-          "input:not([type=hidden]), textarea",
+          'input:not([type=hidden]), textarea, [contenteditable="true"]',
         ) ?? field.querySelector<HTMLElement>("button:not([disabled])")
       );
     }

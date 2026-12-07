@@ -7,6 +7,7 @@ import type {
   CvSectionId,
   OptionalSectionId,
 } from "#/features/resume/constants";
+import { cvSectionOf } from "#/features/resume/optional-section-ids";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 
@@ -20,13 +21,18 @@ export const FORM_STEPS = [
   "education",
   "certificates",
   "add",
+  "finish",
 ] as const;
 
 export type StepId = (typeof FORM_STEPS)[number];
 
 export const DEFAULT_STEP: StepId = "personal";
 export const ADD_SECTION_STEP = "add" satisfies StepId;
-export type SectionStepId = Exclude<StepId, typeof ADD_SECTION_STEP>;
+export const FINISH_STEP = "finish" satisfies StepId;
+export type SectionStepId = Exclude<
+  StepId,
+  typeof ADD_SECTION_STEP | typeof FINISH_STEP
+>;
 
 export const STEP_TEXT = {
   personal: { title: m.form_personal_title, intro: m.form_personal_intro },
@@ -41,6 +47,7 @@ export const STEP_TEXT = {
     intro: m.form_certificates_intro,
   },
   add: { title: m.form_add_title, intro: m.form_add_intro },
+  finish: { title: m.form_finish_title, intro: m.form_finish_intro },
 } as const satisfies Record<
   StepId,
   { title: () => string; intro: () => string }
@@ -72,7 +79,7 @@ export function shownSteps(
   const steps: StepId[] = [DEFAULT_STEP];
   const languagesAt = addedSections.indexOf(LANGUAGES_STEP);
   const addedAfterLanguages = (id: CvSectionId) =>
-    addedSections.findIndex((added) => added === id) > languagesAt;
+    addedSections.findIndex((added) => cvSectionOf(added) === id) > languagesAt;
   let languagesPending = languagesAt !== -1;
   for (const { id } of sections) {
     if (!isShownSection(id, addedSections)) {
@@ -90,5 +97,6 @@ export function shownSteps(
   if (OPTIONAL_SECTION_IDS.some((id) => !addedSections.includes(id))) {
     steps.push(ADD_SECTION_STEP);
   }
+  steps.push(FINISH_STEP);
   return steps;
 }

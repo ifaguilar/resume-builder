@@ -1,24 +1,31 @@
-import { isBlankText, textValue } from "#/features/resume/stored-value";
+import {
+  parseInline,
+  serializeInline,
+} from "#/features/resume/inline-markdown";
+import { isBlankText } from "#/features/resume/stored-value";
 
 const LIST_MARKER = /^\s*(?:[•·▪◦‣∙*-]|\d+[.)])\s+/;
 const LINE_BREAK = /\r?\n/;
 
-export function splitBullet(
-  items: readonly string[],
-  index: number,
-  caret: number,
-): string[] {
-  const text = textValue(items[index]);
-  return [
-    ...items.slice(0, index),
-    text.slice(0, caret).trimEnd(),
-    text.slice(caret).trimStart(),
-    ...items.slice(index + 1),
-  ];
+export type CaretSplit = { before: string; after: string };
+
+export function joinMarkdown(first: string, second: string): string {
+  if (first === "") {
+    return second;
+  }
+  if (second === "") {
+    return first;
+  }
+  return serializeInline([...parseInline(first), ...parseInline(second)]);
 }
 
-export function filledBulletIndexes(items: readonly string[]): number[] {
-  return items.flatMap((item, index) => (isBlankText(item) ? [] : [index]));
+export function tidyBullets(items: readonly unknown[]): unknown[] {
+  return items.flatMap((item) => {
+    if (isBlankText(item)) {
+      return [];
+    }
+    return [typeof item === "string" ? item.trim() : item];
+  });
 }
 
 export function toBulletLines(pasted: string): string[] {
@@ -31,13 +38,9 @@ export function toBulletLines(pasted: string): string[] {
 export function pasteBullets(
   items: readonly string[],
   index: number,
-  selection: { start: number; end: number },
-  pasted: string,
+  { before, after }: CaretSplit,
+  lines: readonly string[],
 ): { items: string[]; lastIndex: number } {
-  const lines = toBulletLines(pasted);
-  const text = textValue(items[index]);
-  const before = text.slice(0, selection.start);
-  const after = text.slice(selection.end);
   if (before.trim() !== "" && after.trim() === "") {
     return {
       items: [
@@ -50,9 +53,9 @@ export function pasteBullets(
     };
   }
   const [first = "", ...rest] = lines;
-  const merged = [before + first, ...rest];
+  const merged = [joinMarkdown(before, first), ...rest];
   const lastIndex = index + merged.length - 1;
-  merged[merged.length - 1] += after;
+  merged[merged.length - 1] = joinMarkdown(merged.at(-1) ?? "", after);
   return {
     items: [...items.slice(0, index), ...merged, ...items.slice(index + 1)],
     lastIndex,

@@ -5,26 +5,36 @@ import { markdownWarnings } from "#/features/resume/markdown-warnings";
 import { validateResume } from "#/features/resume/validate-resume";
 
 const MESSAGE = WARNING_MESSAGES.markdownBlock();
+const HEADING_MESSAGE = WARNING_MESSAGES.markdownHeading();
 
 function pathsFor(input: unknown) {
   return markdownWarnings(input).map((warning) => warning.path);
 }
 
 describe("markdownWarnings", () => {
+  it.each(["# Heading", "### Heading", "#", "| a | b |", "   ## indented"])(
+    "flags %j everywhere",
+    (line) => {
+      expect(pathsFor({ basics: { summary: line } })).toEqual([
+        ["basics", "summary"],
+      ]);
+      expect(pathsFor({ work: [{ highlights: [line] }] })).toEqual([
+        ["work", 0, "highlights"],
+      ]);
+    },
+  );
+
   it.each([
-    "# Heading",
-    "### Heading",
-    "#",
     "- item",
     "* item",
     "+ item",
     "1. item",
     "12) item",
-    "| a | b |",
     "   - indented item",
-  ])("flags %j", (line) => {
-    expect(pathsFor({ basics: { summary: line } })).toEqual([
-      ["basics", "summary"],
+  ])("flags %j in a bullet but not in the summary", (line) => {
+    expect(pathsFor({ basics: { summary: line } })).toEqual([]);
+    expect(pathsFor({ work: [{ highlights: [line] }] })).toEqual([
+      ["work", 0, "highlights"],
     ]);
   });
 
@@ -43,7 +53,7 @@ describe("markdownWarnings", () => {
 
   it("flags a match on any line", () => {
     expect(
-      pathsFor({ basics: { summary: "Builds things.\n- Led a team" } }),
+      pathsFor({ basics: { summary: "Builds things.\n# Led a team" } }),
     ).toEqual([["basics", "summary"]]);
   });
 
@@ -56,14 +66,15 @@ describe("markdownWarnings", () => {
         ],
         projects: [
           { description: "Fine" },
+          { description: "- list item", highlights: ["Fine"] },
           { description: "| table |", highlights: ["1. step"] },
         ],
       }),
     ).toEqual([
       ["work", 1, "summary"],
       ["work", 0, "highlights"],
-      ["projects", 1, "description"],
-      ["projects", 1, "highlights"],
+      ["projects", 2, "description"],
+      ["projects", 2, "highlights"],
     ]);
   });
 
@@ -81,7 +92,10 @@ describe("markdownWarnings", () => {
 
   it("is part of the resume warnings", () => {
     expect(
-      validateResume({ basics: { summary: "- item" } }).warnings,
-    ).toContainEqual({ path: ["basics", "summary"], message: MESSAGE });
+      validateResume({ basics: { summary: "# Profile" } }).warnings,
+    ).toContainEqual({ path: ["basics", "summary"], message: HEADING_MESSAGE });
+    expect(
+      validateResume({ work: [{ highlights: ["- item"] }] }).warnings,
+    ).toContainEqual({ path: ["work", 0, "highlights"], message: MESSAGE });
   });
 });

@@ -112,10 +112,11 @@ export function StepHeading({
   step,
   headingId,
   rename,
-}: HeadingProps & { rename?: SectionRename }) {
+  gain,
+}: HeadingProps & { rename?: SectionRename; gain?: ReactNode }) {
   return (
     <header className="flex flex-col gap-1">
-      <div className="flex min-h-8 min-w-0 items-center">
+      <div className="flex min-h-8 min-w-0 items-center gap-2">
         {step === ADD_SECTION_STEP ? (
           <div className="flex min-w-0 items-baseline gap-2">
             <StepTitle step={step} headingId={headingId}>
@@ -136,6 +137,7 @@ export function StepHeading({
         ) : (
           <SectionTitle step={step} headingId={headingId} {...rename} />
         )}
+        {gain}
       </div>
       <p className="text-sm text-muted-foreground">{STEP_TEXT[step].intro()}</p>
     </header>

@@ -1,43 +1,23 @@
-import { getRouteApi } from "@tanstack/react-router";
-import {
-  Download,
-  FileIcon,
-  FileDown,
-  FilePlusIcon,
-  Upload,
-} from "lucide-react";
-import { useState } from "react";
+import { useStore } from "@tanstack/react-form";
+import { ChevronDownIcon, Download, FileDown, PencilIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { SetStateAction } from "react";
 
-import { blankDraft } from "#/features/editor/blank-draft";
 import {
-  DEFAULT_EDITOR_VIEW,
-  WIDE_BAR_QUERY,
-} from "#/features/editor/constants";
-import type { Replacement } from "#/features/editor/constants";
+  SaveFailedAnnouncer,
+  SaveStatusMark,
+} from "#/features/editor/components/save-status";
+import { WIDE_BAR_QUERY } from "#/features/editor/constants";
+import type { SaveStatus } from "#/features/editor/use-draft-autosave";
+import { fileTitle } from "#/features/export/file-name";
 import { useExportJson } from "#/features/export/use-export-json";
 import { useExportPdf } from "#/features/export/use-export-pdf";
-import { ImportJsonDialogs } from "#/features/import/components/import-json-dialogs";
-import { useImportJson } from "#/features/import/use-import-json";
-import { hasResumeContent } from "#/features/resume-form/has-content";
-import { DEFAULT_STEP } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
+import { cleanFileName } from "#/features/resume/file-name";
 import type { Settings } from "#/features/resume/settings-schema";
-import type { Draft } from "#/features/storage/draft-format";
 import { m } from "#/paraglide/messages.js";
-import { DestructiveAction } from "#/shared/components/destructive-action";
-import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { NoticeDialog } from "#/shared/components/notice-dialog";
 import { StatusIcon } from "#/shared/components/status-icon";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "#/shared/components/ui/alert-dialog";
 import { Button } from "#/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -46,118 +26,155 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "#/shared/components/ui/dropdown-menu";
+import { Input } from "#/shared/components/ui/input";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "#/shared/components/ui/tooltip";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
+import { useValueStore } from "#/shared/lib/value-store";
+import type { ValueStore } from "#/shared/lib/value-store";
 
-const editorRoute = getRouteApi("/");
+function RenameField({
+  name,
+  automatic,
+  onDone,
+}: {
+  name: string;
+  automatic: string;
+  onDone: (next: string | null) => void;
+}) {
+  const [text, setText] = useState(name);
+  const doneRef = useRef(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  function finish(next: string | null) {
+    if (!doneRef.current) {
+      doneRef.current = true;
+      onDone(next);
+    }
+  }
+
+  return (
+    <Input
+      ref={inputRef}
+      aria-label={m.editor_file_name_label()}
+      placeholder={automatic}
+      value={text}
+      className="w-64 max-w-full text-center"
+      onFocus={(event) => event.currentTarget.select()}
+      onChange={(event) => setText(event.target.value)}
+      onBlur={() => finish(text)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          finish(text);
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          finish(null);
+        }
+      }}
+    />
+  );
+}
 
 export function FileMenu({
   form,
   settings,
-  onReplace,
+  saveStatus,
+  onSettingsChange,
 }: {
   form: ResumeForm;
   settings: Settings;
-  onReplace: (draft: Draft, replacement: Replacement) => void;
+  saveStatus: ValueStore<SaveStatus>;
+  onSettingsChange: (action: SetStateAction<Settings>) => void;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
+  const status = useValueStore(saveStatus);
   const pdf = useExportPdf(form, settings);
-  const navigate = editorRoute.useNavigate();
-  const jsonImport = useImportJson({
-    form,
-    onImport: (draft) => onReplace(draft, "import"),
-  });
   const { exportJson } = useExportJson(form, settings);
-  const [confirmingBlank, setConfirmingBlank] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const untitled = m.editor_file_untitled();
+  const title = useStore(form.store, (state) =>
+    fileTitle(state.values, settings, untitled),
+  );
+  const automatic = useStore(form.store, (state) =>
+    fileTitle(state.values, { ...settings, fileName: undefined }, untitled),
+  );
 
-  function startBlank() {
-    setConfirmingBlank(false);
-    void navigate({
-      search: (prev) => ({
-        ...prev,
-        step: DEFAULT_STEP,
-        view: DEFAULT_EDITOR_VIEW,
-      }),
-      replace: true,
-    });
-    onReplace(blankDraft(form.state.values, settings), "new");
+  function rename(next: string | null) {
+    setRenaming(false);
+    if (next !== null) {
+      const cleaned = cleanFileName(next);
+      const fileName =
+        cleaned === "" || (!settings.fileName && cleaned === automatic)
+          ? undefined
+          : cleaned;
+      if (fileName !== settings.fileName) {
+        onSettingsChange((current) => ({ ...current, fileName }));
+      }
+    }
+    requestAnimationFrame(() => triggerRef.current?.focus());
   }
 
   return (
     <>
-      <DropdownMenu>
-        {compact ? (
-          <IconTooltip label={m.editor_file_menu()}>
-            <DropdownMenuTrigger
-              render={<Button variant="ghost" size="icon-lg" />}
-              aria-busy={pdf.status === "busy"}
-            >
-              <StatusIcon status={pdf.status} icon={<FileIcon />} />
-            </DropdownMenuTrigger>
-          </IconTooltip>
-        ) : (
-          <DropdownMenuTrigger
-            render={<Button variant="outline" size="sm" />}
-            aria-busy={pdf.status === "busy"}
-          >
-            <StatusIcon status={pdf.status} icon={<FileIcon />} />
-            {m.editor_file_menu()}
-          </DropdownMenuTrigger>
-        )}
-        <DropdownMenuContent align="end" className="w-56">
-          <DropdownMenuItem
-            onClick={() => {
-              if (hasResumeContent(form.state.values)) {
-                setConfirmingBlank(true);
-              } else {
-                startBlank();
+      {renaming ? (
+        <RenameField name={title} automatic={automatic} onDone={rename} />
+      ) : (
+        <DropdownMenu>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <DropdownMenuTrigger
+                  ref={triggerRef}
+                  render={
+                    <Button variant="ghost" size={compact ? "sm" : "default"} />
+                  }
+                  aria-label={m.editor_file_menu_label({ name: title })}
+                  aria-busy={pdf.status === "busy"}
+                  className="max-w-full min-w-0"
+                />
               }
-            }}
-          >
-            <FilePlusIcon />
-            {m.editor_new_blank()}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={jsonImport.pick}>
-            <Upload />
-            {m.import_json_button()}
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={exportJson}>
-            <Download />
-            {m.export_json_button()}
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => void pdf.exportPdf()}>
-            <FileDown />
-            {m.export_pdf_button()}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <ImportJsonDialogs jsonImport={jsonImport} onExportFirst={exportJson} />
-      <NoticeDialog notice={pdf.notice} onClose={pdf.clearNotice} />
-      <AlertDialog open={confirmingBlank} onOpenChange={setConfirmingBlank}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{m.editor_new_blank_title()}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {m.editor_new_blank_description()}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogAction
-              variant="outline"
-              className="sm:mr-auto"
-              onClick={exportJson}
             >
-              <Download data-icon="inline-start" />
-              {m.shared_export_json_first()}
-            </AlertDialogAction>
-            <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-            <DestructiveAction onClick={startBlank}>
-              <FilePlusIcon data-icon="inline-start" />
-              {m.editor_new_blank_confirm()}
-            </DestructiveAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+              {pdf.status === "idle" ? null : (
+                <StatusIcon status={pdf.status} icon={null} />
+              )}
+              <span className="truncate font-medium">{title}</span>
+              <SaveStatusMark status={status} compact={compact} />
+              <ChevronDownIcon
+                aria-hidden
+                className="shrink-0 text-muted-foreground"
+              />
+            </TooltipTrigger>
+            <TooltipContent>{title}</TooltipContent>
+          </Tooltip>
+          <DropdownMenuContent align="center" className="w-56">
+            <DropdownMenuItem onClick={() => setRenaming(true)}>
+              <PencilIcon />
+              {m.editor_file_rename()}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => void pdf.exportPdf()}>
+              <FileDown />
+              {m.export_pdf_button()}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={exportJson}>
+              <Download />
+              {m.export_json_button()}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+      <SaveFailedAnnouncer status={status} />
+      <NoticeDialog notice={pdf.notice} onClose={pdf.clearNotice} />
     </>
   );
 }

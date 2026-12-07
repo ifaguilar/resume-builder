@@ -1,10 +1,9 @@
-import { ClientOnly } from "@tanstack/react-router";
 import { cn } from "cn";
 import type { LucideIcon } from "lucide-react";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 
-import { EDITOR_PATH } from "#/features/app-errors/constants";
+import { HOME_PATH } from "#/features/app-errors/constants";
 import { getLocale } from "#/paraglide/runtime.js";
 import { BrandLockup } from "#/shared/components/brand-lockup";
 
@@ -22,12 +21,12 @@ export function StatusPage({
   children: ReactNode;
 }) {
   return (
-    <ClientOnly>
+    <>
       <UiLanguage />
       <div className="flex min-h-dvh flex-col bg-background text-foreground">
         <div className="@container/header shrink-0 border-b">
           <header className="flex h-14 items-center px-3 @lg/header:px-6">
-            <a href={EDITOR_PATH}>
+            <a href={HOME_PATH}>
               <BrandLockup />
             </a>
           </header>
@@ -55,7 +54,7 @@ export function StatusPage({
           </div>
         </main>
       </div>
-    </ClientOnly>
+    </>
   );
 }
 

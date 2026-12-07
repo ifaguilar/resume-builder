@@ -10,10 +10,13 @@ import {
 import { parseDraft, serializeDraft } from "#/features/storage/draft-format";
 import { localDraftStorage } from "#/features/storage/local-storage";
 
-const fixtures = import.meta.glob<Resume>("/tests/fixtures/*.json", {
-  eager: true,
-  import: "default",
-});
+const fixtures = import.meta.glob<Resume>(
+  ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
+  {
+    eager: true,
+    import: "default",
+  },
+);
 
 function stubStorage({
   items = {},

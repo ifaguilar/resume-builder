@@ -36,6 +36,22 @@
   src: url("/fonts/Inter-Bold.ttf") format("truetype");
 }
 
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Inter-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Inter-SemiBoldItalic.ttf") format("truetype");
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Inter", sans-serif;
@@ -43,9 +59,12 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
   --color-destructive-strong: var(--destructive-strong);
+  --color-destructive-strong-hover: var(--destructive-strong-hover);
   --color-destructive-strong-foreground: var(--destructive-strong-foreground);
   --color-warning: var(--warning);
+  --color-success: var(--success);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -85,9 +104,12 @@
   --accent: var(--color-purple-700);
   --accent-foreground: var(--color-purple-50);
   --destructive: var(--color-red-600);
+  --destructive-hover: var(--color-red-700);
   --destructive-strong: var(--color-red-600);
+  --destructive-strong-hover: var(--color-red-700);
   --destructive-strong-foreground: var(--color-white);
   --warning: var(--color-amber-700);
+  --success: var(--color-green-800);
   --border: var(--color-neutral-200);
   --input: var(--color-neutral-200);
   --ring: var(--primary);
@@ -110,9 +132,12 @@
   --accent: var(--color-purple-400);
   --accent-foreground: var(--color-purple-950);
   --destructive: var(--color-red-400);
+  --destructive-hover: var(--color-red-400);
   --destructive-strong: var(--color-red-600);
+  --destructive-strong-hover: var(--color-red-700);
   --destructive-strong-foreground: var(--color-white);
   --warning: var(--color-amber-400);
+  --success: var(--color-green-400);
   --border: --alpha(var(--color-white) / 10%);
   --input: --alpha(var(--color-white) / 15%);
   --ring: var(--primary);
@@ -155,6 +180,34 @@
 }
 
 @layer components {
+  [data-slot="rich-text"] {
+    .ProseMirror {
+      @apply min-h-full grow px-3 py-2 outline-none;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+
+    strong {
+      @apply font-semibold;
+    }
+
+    a {
+      @apply underline;
+    }
+
+    ul {
+      @apply list-disc pl-5;
+    }
+
+    ol {
+      @apply list-decimal pl-6;
+    }
+
+    li::marker {
+      @apply text-muted-foreground tabular-nums;
+    }
+  }
+
   .textLayer {
     color-scheme: only light;
     position: absolute;

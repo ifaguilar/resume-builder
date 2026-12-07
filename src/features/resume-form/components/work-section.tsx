@@ -82,7 +82,6 @@ const WORK_FIELDS = {
   highlights: ({ careerBreak }) => (
     <HighlightsField
       label={m.form_achievements_label()}
-      addLabel={m.form_add_bullet()}
       placeholder={m.form_work_achievements_placeholder()}
       description={
         careerBreak

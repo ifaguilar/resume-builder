@@ -4,8 +4,6 @@ node_modules
 # Build output
 dist
 dist-ssr
-.output
-.nitro
 .tanstack
 .wrangler
 coverage

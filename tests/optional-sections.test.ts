@@ -29,13 +29,13 @@ describe("isSectionPresent", () => {
 describe("withPresentSections", () => {
   it("adds the optional sections that hold data, in the fixed order", () => {
     expect(
-      withPresentSections(DEFAULT_SETTINGS, {
+      withPresentSections(added([]), {
         certificates: [{ name: "CKA" }],
         projects: [],
         languages: [{}],
         work: [{ name: "Acme" }],
       }).addedSections,
-    ).toEqual(["languages", "certificates"]);
+    ).toEqual(["work", "languages", "certificates"]);
   });
 
   it("keeps the CV order", () => {
@@ -71,6 +71,19 @@ describe("withAddedSection", () => {
     expect(withAddedSection(settings, "projects")).toBe(settings);
   });
 
+  it("puts Work and Education back where they were", () => {
+    const removed = withoutSection(
+      withoutSection(DEFAULT_SETTINGS, "work"),
+      "education",
+    );
+    const settings = withAddedSection(
+      withAddedSection(removed, "education"),
+      "work",
+    );
+    expect(settings.addedSections).toEqual(["education", "work"]);
+    expect(settings.sections).toBe(DEFAULT_SETTINGS.sections);
+  });
+
   it("leaves the CV order alone for Languages", () => {
     const settings = withAddedSection(DEFAULT_SETTINGS, "languages");
     expect(settings.sections).toBe(DEFAULT_SETTINGS.sections);
@@ -89,6 +102,21 @@ describe("withoutSection", () => {
     };
     expect(withoutSection(settings, "certificates")).toEqual({
       ...added(["projects"]),
+      sections: DEFAULT_SETTINGS.sections,
+    });
+  });
+
+  it("resets the Work experience title when removing Work", () => {
+    const settings: Settings = {
+      ...DEFAULT_SETTINGS,
+      sections: DEFAULT_SETTINGS.sections.map((section) =>
+        section.id === "experience"
+          ? { id: "experience", visible: false, title: "Jobs" }
+          : section,
+      ),
+    };
+    expect(withoutSection(settings, "work")).toEqual({
+      ...added(["education"]),
       sections: DEFAULT_SETTINGS.sections,
     });
   });

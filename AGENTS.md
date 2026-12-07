@@ -6,12 +6,12 @@ A free, open-source, local-first resume builder. The user edits a [JSON Resume](
 
 - **Local-first:** no backend, account, telemetry or network calls. Resume data never leaves the device.
 - **ATS-safe PDFs:** a clean text layer in reading order.
-- **One source of truth:** a single JSON Resume object; the form, preview and exports derive from it. Presentation lives in a separate `settings` object.
+- **One source of truth:** a single JSON Resume object; the form, preview and exports derive from it. Presentation and the file name live in a separate `settings` object.
 - **Warn, never block:** validation shows warnings; unknown data and values a control can't produce are kept and shown, never dropped.
 
 ## Tech stack
 
-TanStack Start (React 19, TypeScript 7, TanStack Router and Form), Zod 4, `@react-pdf/renderer`, Paraglide JS (UI translations), shadcn/ui on Base UI, Tailwind CSS 4, Motion, Temporal for dates, Vitest, oxlint, oxfmt, pnpm.
+A client-only SPA on TanStack Router and Vite (React 19, TypeScript 7, TanStack Form), Zod 4, `@react-pdf/renderer`, Tiptap (rich-text fields, stored as Markdown), Paraglide JS (UI translations), shadcn/ui on Base UI, Tailwind CSS 4, Motion, Temporal for dates, Vitest, oxlint, oxfmt, pnpm.
 
 ## Commands
 

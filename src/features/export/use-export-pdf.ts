@@ -1,9 +1,8 @@
 import { use, useState } from "react";
 
-import { PDF_MIME_TYPE } from "#/features/export/constants";
+import { PDF_EXTENSION, PDF_MIME_TYPE } from "#/features/export/constants";
 import { downloadFile } from "#/features/export/download";
-import { pdfFileName } from "#/features/export/file-name";
-import { cvLanguage, documentWord } from "#/features/languages/cv-language";
+import { downloadName } from "#/features/export/file-name";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { renderPdf } from "#/features/templates/render-pdf";
@@ -36,13 +35,7 @@ export function useExportPdf(form: ResumeForm, settings: Settings): PdfExport {
       const blob = new Blob([await renderPdf(resume, settings)], {
         type: PDF_MIME_TYPE,
       });
-      downloadFile(
-        blob,
-        pdfFileName(
-          resume.basics?.name,
-          documentWord(cvLanguage(resume), settings.pageSize),
-        ),
-      );
+      downloadFile(blob, downloadName(resume, settings, PDF_EXTENSION));
       done.show();
       announce(m.export_pdf_done());
     } catch {

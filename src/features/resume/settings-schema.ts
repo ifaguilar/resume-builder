@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+  BACKGROUND_SECTION_IDS,
   CV_SECTION_IDS,
   FIXED_SECTION_ID,
   DEFAULT_ACCENT_COLOR,
@@ -11,6 +12,7 @@ import {
   PAGE_SIZES,
   TEMPLATE_IDS,
 } from "#/features/resume/constants";
+import { cleanFileName } from "#/features/resume/file-name";
 import { isRecord } from "#/shared/lib/is-record";
 
 export const sectionSettingSchema = z.strictObject({
@@ -25,6 +27,7 @@ export const settingsSchema = z.strictObject({
   pageSize: z.enum(PAGE_SIZES),
   sections: z.array(sectionSettingSchema),
   addedSections: z.array(z.enum(OPTIONAL_SECTION_IDS)),
+  fileName: z.string().optional(),
 });
 
 export type SectionSetting = z.infer<typeof sectionSettingSchema>;
@@ -40,7 +43,7 @@ export const DEFAULT_SETTINGS: Settings = {
   accentColor: DEFAULT_ACCENT_COLOR,
   pageSize: DEFAULT_PAGE_SIZE,
   sections: defaultSections(),
-  addedSections: [],
+  addedSections: [...BACKGROUND_SECTION_IDS],
 };
 
 function parseSection(value: unknown): SectionSetting | undefined {
@@ -88,7 +91,7 @@ export function parseSections(value: unknown): SectionSetting[] {
 
 export function parseAddedSections(value: unknown): Settings["addedSections"] {
   if (!Array.isArray(value)) {
-    return [];
+    return [...DEFAULT_SETTINGS.addedSections];
   }
   return [
     ...new Set(
@@ -97,12 +100,19 @@ export function parseAddedSections(value: unknown): Settings["addedSections"] {
   ];
 }
 
+export function parseFileName(value: unknown): string | undefined {
+  return typeof value === "string"
+    ? cleanFileName(value) || undefined
+    : undefined;
+}
+
 const lenientSettingsSchema = z.object({
   templateId: settingsSchema.shape.templateId.catch(DEFAULT_TEMPLATE_ID),
   accentColor: settingsSchema.shape.accentColor.catch(DEFAULT_ACCENT_COLOR),
   pageSize: settingsSchema.shape.pageSize.catch(DEFAULT_PAGE_SIZE),
   sections: z.unknown().optional().transform(parseSections),
   addedSections: z.unknown().optional().transform(parseAddedSections),
+  fileName: z.unknown().optional().transform(parseFileName),
 });
 
 export function parseSettings(value: unknown): Settings {

@@ -1,3 +1,4 @@
+import type { PageSize } from "#/features/resume/settings-schema";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 
 export const PDF_WORKER_FAILED = "The PDF worker failed";
@@ -6,7 +7,14 @@ const BODY_SIZE_PT = 10;
 const TEXT_XS_REM = 0.75;
 export const PT_PER_REM = BODY_SIZE_PT / TEXT_XS_REM;
 
+export const PAGE_WIDTH_PT = {
+  LETTER: 612,
+  A4: 595.28,
+} satisfies Record<PageSize, number>;
+export const CONTACT_ROW_SLACK_PT = 0.5;
+
 export const BULLET = "•";
+export const NUMBER_MARKER_SUFFIX = ".";
 export const CONTACT_SEPARATOR = "·";
 export const ASIDE_SEPARATOR = ` ${CONTACT_SEPARATOR} `;
 export const DATE_RANGE_SEPARATOR = " - ";
@@ -15,13 +23,6 @@ export const PLACE_SEPARATOR = ", ";
 export const LABEL_SUFFIX = ": ";
 export const DOCUMENT_TITLE_SEPARATOR = " ";
 export const TEL_PREFIX = "tel:";
-export const MAILTO_PREFIX = "mailto:";
-
-export const STRONG_MARK = "**";
-export const EMPHASIS_MARK = "*";
-export const WORD_CHARACTER = /[\p{L}\p{M}\p{N}]/u;
-export const ALLOWED_LINK = /^(?:https?|mailto):/i;
-export const HARD_BREAK = "\n";
 
 export const PDF_DATE_FEATURES = { ...PDF_FONT_FEATURES, tnum: 1 };
 

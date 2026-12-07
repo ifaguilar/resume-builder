@@ -95,8 +95,9 @@ function layoutProblems(pages: Line[][], headings: Set<string>): string[] {
 beforeAll(() => {
   Font.register({
     family: FONT_FAMILY,
-    fonts: FONT_FILES.map(({ fontWeight, src }) => ({
+    fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
       fontWeight,
+      fontStyle,
       src: fileURLToPath(new URL(`.${src}`, `${PUBLIC_DIR.href}/`)),
     })),
   });
