@@ -137,16 +137,6 @@
       }
     }
   ],
-  "form_suggestion_count": [
-    {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
-      "match": {
-        "countPlural=one": "{count} Vorschlag",
-        "countPlural=*": "{count} Vorschläge"
-      }
-    }
-  ],
   "form_suggestions_label": "Vorschläge",
   "form_example": "z. B. {text}",
   "form_remove_entry_description": "„{name}“ und alle Inhalte werden gelöscht.",
@@ -210,6 +200,17 @@
   "form_suggest_position": "{entry}: Position hinzufügen",
   "form_suggest_company": "{entry}: Unternehmen hinzufügen",
   "form_suggest_start_date": "{entry}: Startdatum hinzufügen",
+  "form_completeness_label": "Vollständigkeit",
+  "form_completeness_gain": "bringt {gain}",
+  "form_completeness_done": "erledigt",
+  "form_suggest_name": "Vollständigen Namen hinzufügen",
+  "form_suggest_headline": "Berufsbezeichnung hinzufügen",
+  "form_suggest_summary": "Profil schreiben",
+  "form_suggest_job": "Berufserfahrung hinzufügen",
+  "form_suggest_education": "Ausbildung hinzufügen",
+  "form_suggest_institution": "{entry}: Hochschule oder Schule hinzufügen",
+  "form_suggest_degree": "{entry}: Abschluss oder Fachrichtung hinzufügen",
+  "form_suggest_graduation": "{entry}: Abschlussdatum hinzufügen",
 
   "form_name_label": "Vollständiger Name",
   "form_name_placeholder": "z. B. Lena Schmidt",

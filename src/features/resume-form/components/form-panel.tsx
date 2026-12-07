@@ -9,18 +9,20 @@ import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
+import { CompletenessMeter } from "#/features/resume-form/components/completeness-meter";
 import { EducationSection } from "#/features/resume-form/components/education-section";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
 import type { EntryRevealers } from "#/features/resume-form/components/entry-reveal-context";
 import { FinishPage } from "#/features/resume-form/components/finish-page";
+import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { LanguagesSection } from "#/features/resume-form/components/languages-section";
 import { ProjectsSection } from "#/features/resume-form/components/projects-section";
 import { RemoveSectionButton } from "#/features/resume-form/components/remove-section-button";
 import { SkillsSection } from "#/features/resume-form/components/skills-section";
+import { StepChecklist } from "#/features/resume-form/components/step-checklist";
 import { StepHeading } from "#/features/resume-form/components/step-heading";
 import type { SectionRename } from "#/features/resume-form/components/step-heading";
 import { StepNav } from "#/features/resume-form/components/step-nav";
-import { StepSuggestions } from "#/features/resume-form/components/step-suggestions";
 import { SummarySection } from "#/features/resume-form/components/summary-section";
 import { useStepStatuses } from "#/features/resume-form/components/use-step-statuses";
 import { WorkSection } from "#/features/resume-form/components/work-section";
@@ -60,16 +62,22 @@ const editorRoute = getRouteApi("/");
 const StepBody = memo(function StepBody({
   step,
   form,
+  addedSections,
   onRemove,
 }: {
   step: SectionStepId;
   form: ResumeForm;
+  addedSections: Settings["addedSections"];
   onRemove: (section: OptionalSectionId) => void;
 }) {
   const Step = STEP_COMPONENTS[step];
   return (
     <>
-      <StepSuggestions store={form.store} step={step} />
+      <StepChecklist
+        store={form.store}
+        step={step}
+        addedSections={addedSections}
+      />
       <Step form={form} />
       {isOptionalStep(step) ? (
         <div className="flex border-t pt-4">
@@ -94,7 +102,7 @@ export function FormPanel({
   const steps = shownSteps({ sections, addedSections });
   const active = steps.includes(step) ? step : DEFAULT_STEP;
   const navigate = editorRoute.useNavigate();
-  const statuses = useStepStatuses(form.store);
+  const statuses = useStepStatuses(form.store, addedSections);
   const meta = useStore(form.store, (state) => state.values.meta);
   const defaultTitles = cvWords(cvLanguage({ meta })).sectionTitles;
   const panelRef = useRef<HTMLDivElement>(null);
@@ -165,6 +173,7 @@ export function FormPanel({
       ref={panelRef}
       className="@container/form flex h-full flex-col bg-background"
     >
+      <CompletenessMeter store={form.store} addedSections={addedSections} />
       <EntryRevealContext value={revealers}>
         <ScrollArea className="min-h-0 flex-1">
           <ScrollAreaPrimitive.Content className="px-3 py-4 @lg/form:px-6">
@@ -182,6 +191,11 @@ export function FormPanel({
                     step={formStep}
                     headingId={headingId}
                     rename={renameFor(formStep)}
+                    gain={
+                      statuses[formStep].gain > 0 ? (
+                        <GainChip points={statuses[formStep].gain} />
+                      ) : null
+                    }
                   />
                   {formStep === ADD_SECTION_STEP ? (
                     <AddSectionPage
@@ -191,7 +205,12 @@ export function FormPanel({
                   ) : formStep === FINISH_STEP ? (
                     <FinishPage form={form} settings={settings} />
                   ) : (
-                    <StepBody step={formStep} form={form} onRemove={remove} />
+                    <StepBody
+                      step={formStep}
+                      form={form}
+                      addedSections={addedSections}
+                      onRemove={remove}
+                    />
                   )}
                 </section>
               );

@@ -137,16 +137,6 @@
       }
     }
   ],
-  "form_suggestion_count": [
-    {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
-      "match": {
-        "countPlural=one": "{count} suggestion",
-        "countPlural=other": "{count} suggestions"
-      }
-    }
-  ],
   "form_suggestions_label": "Suggestions",
   "form_example": "e.g. {text}",
   "form_remove_entry_description": "“{name}” and everything in it will be deleted.",
@@ -210,6 +200,17 @@
   "form_suggest_position": "{entry}: add the job title",
   "form_suggest_company": "{entry}: add the company",
   "form_suggest_start_date": "{entry}: add the start date",
+  "form_completeness_label": "CV completeness",
+  "form_completeness_gain": "adds {gain}",
+  "form_completeness_done": "done",
+  "form_suggest_name": "Add your full name",
+  "form_suggest_headline": "Add a headline",
+  "form_suggest_summary": "Write a summary",
+  "form_suggest_job": "Add a job",
+  "form_suggest_education": "Add your education",
+  "form_suggest_institution": "{entry}: add the institution",
+  "form_suggest_degree": "{entry}: add the degree or field of study",
+  "form_suggest_graduation": "{entry}: add the graduation date",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",
