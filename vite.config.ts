@@ -7,7 +7,12 @@ import { defineConfig } from "vitest/config";
 
 import { colorSchemeScript } from "#/features/color-scheme/color-scheme-script";
 import { FONT_REGULAR_URL } from "#/features/templates/fonts/constants";
-import { APP_NAME } from "#/shared/constants";
+import {
+  APP_DESCRIPTION,
+  APP_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+} from "#/shared/constants";
 import { htmlHead } from "#/shared/lib/html-head";
 import { rawPdfWorker } from "#/shared/lib/raw-pdf-worker";
 
@@ -22,6 +27,9 @@ const config = defineConfig({
     paraglideVitePlugin({ project: "./project.inlang" }),
     htmlHead({
       title: APP_NAME,
+      description: APP_DESCRIPTION,
+      siteUrl: SITE_URL,
+      socialImage: SOCIAL_IMAGE,
       script: colorSchemeScript,
       preloadFont: FONT_REGULAR_URL,
     }),

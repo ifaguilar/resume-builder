@@ -4,6 +4,9 @@ import { htmlHeadTags } from "#/shared/lib/html-head";
 
 const OPTIONS = {
   title: "Resume Builder",
+  description: "A CV builder.",
+  siteUrl: "https://cv.example.com",
+  socialImage: { path: "/og-image.png", width: 1200, height: 630 },
   script: "(() => {})()",
   preloadFont: "/fonts/Inter-Regular.ttf",
 };
@@ -20,10 +23,26 @@ describe("htmlHeadTags", () => {
   });
 
   it("leaves the font preload out of the dev server", () => {
-    expect(htmlHeadTags(OPTIONS, false).map(({ tag }) => tag)).toEqual([
-      "script",
-      "title",
-    ]);
+    expect(htmlHeadTags(OPTIONS, false).some(({ tag }) => tag === "link")).toBe(
+      false,
+    );
+  });
+
+  it("describes the page for search results and link previews", () => {
+    const content = (key: string) =>
+      htmlHeadTags(OPTIONS, false).find(
+        ({ attrs }) => attrs?.name === key || attrs?.property === key,
+      )?.attrs?.content;
+    expect(content("description")).toBe(OPTIONS.description);
+    expect(content("og:title")).toBe(OPTIONS.title);
+    expect(content("og:url")).toBe("https://cv.example.com/");
+    expect(content("og:image")).toBe("https://cv.example.com/og-image.png");
+    expect(content("og:image:width")).toBe("1200");
+    expect(content("og:image:height")).toBe("630");
+    expect(content("twitter:card")).toBe("summary_large_image");
+    expect(content("twitter:image")).toBe(
+      "https://cv.example.com/og-image.png",
+    );
   });
 
   it("preloads the font in a build", () => {

@@ -17,7 +17,8 @@
     "lint": "paraglide-js compile --silent && oxlint",
     "lint:fix": "paraglide-js compile --silent && oxlint --fix",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "sample:image": "node scripts/sample-image.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -54,6 +55,7 @@
     "@inlang/paraglide-js": "^3.2.2",
     "@inlang/plugin-message-format": "^4.6.2",
     "@jsonresume/schema": "^1.11.0",
+    "@napi-rs/canvas": "^1.2.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/devtools-vite": "^0.8.7",
     "@tanstack/react-devtools": "^0.10.15",
