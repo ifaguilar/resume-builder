@@ -16,3 +16,11 @@ export const VIEW_ENTER_SCALE = 0.96;
 
 export const APP_NAME = "Resume Builder";
 export const LOGOMARK_URL = "/logomark.svg";
+export const APP_DESCRIPTION =
+  "Build a CV that hiring software reads perfectly. Free and open source, with no account: your CV stays in your browser.";
+export const SITE_URL = "https://resume-builder.mydomain.com";
+export const SOCIAL_IMAGE = {
+  path: "/og-image.png",
+  width: 1200,
+  height: 630,
+};
