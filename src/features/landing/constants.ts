@@ -4,6 +4,7 @@ export const AUTHOR_URL = "https://isaacaguilar.dev";
 export const AUTHOR_NAME = "Isaac Aguilar";
 export const JSON_RESUME_URL = "https://jsonresume.org";
 export const JSON_RESUME_NAME = "JSON Resume";
+export const FOOTER_ROW_QUERY = "(min-width: 40rem)";
 
 export const SAMPLE_NAME = "Elif Marchetti";
 export const SAMPLE_HEADLINE = "Product Designer";
