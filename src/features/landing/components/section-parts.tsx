@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import { useReducedMotion } from "motion/react";
 import * as motion from "motion/react-m";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -17,10 +18,11 @@ export function Reveal({
   className?: string;
   children: ReactNode;
 }) {
+  const reduced = useReducedMotion() ?? false;
   return (
     <motion.div
-      initial={{ y: REVEAL_OFFSET_PX }}
-      whileInView={{ y: 0 }}
+      initial={reduced ? false : { opacity: 0, y: REVEAL_OFFSET_PX }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: REVEAL_AMOUNT }}
       transition={{ duration: REVEAL_DURATION_S, ease: REVEAL_EASE }}
       className={className}
