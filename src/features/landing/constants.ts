@@ -39,6 +39,7 @@ export const CV_IMAGE_WIDTHS = [
   MEDIUM_CV_WIDTH,
   FULL_CV_WIDTH,
 ] as const;
+export const HERO_CV_NAME = "cv-en";
 export const HERO_IMAGE_SIZES =
   "(min-width: 1536px) 584px, (min-width: 1152px) 520px, (min-width: 1024px) calc(50vw - 56px), min(calc(100vw - 48px), 448px)";
 export const PREVIEW_IMAGE_SIZES = "224px";

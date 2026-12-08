@@ -16,6 +16,7 @@ import {
 import {
   COUNT_DURATION_S,
   HERO_COMPLETENESS,
+  HERO_CV_NAME,
   HERO_GAIN,
   HERO_IMAGE_SIZES,
 } from "#/features/landing/constants";
@@ -29,7 +30,7 @@ import { formatPercent } from "#/features/resume-form/completeness-format";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { m } from "#/paraglide/messages.js";
 
-const HERO_CV = cvImage("cv-en");
+const HERO_CV = cvImage(HERO_CV_NAME);
 const CV_WIDTH = 1224;
 const CV_HEIGHT = 1584;
 const POP_SCALE = 0.5;
