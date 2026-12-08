@@ -12,14 +12,16 @@ import {
 } from "#/shared/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
 
-export function UiLanguageField() {
+export function UiLanguageField({
+  legend = m.languages_ui_language_legend(),
+}: {
+  legend?: string;
+}) {
   const id = useId();
 
   return (
     <FieldSet>
-      <FieldLegend variant="label">
-        {m.languages_ui_language_legend()}
-      </FieldLegend>
+      <FieldLegend variant="label">{legend}</FieldLegend>
       <RadioGroup
         value={getLocale()}
         onValueChange={(next) => {

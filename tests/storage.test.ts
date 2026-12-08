@@ -8,6 +8,7 @@ import {
   DRAFT_STORAGE_KEY,
 } from "#/features/storage/constants";
 import { parseDraft, serializeDraft } from "#/features/storage/draft-format";
+import { hasStoredDraft } from "#/features/storage/has-draft";
 import { localDraftStorage } from "#/features/storage/local-storage";
 
 const fixtures = import.meta.glob<Resume>(
@@ -198,4 +199,18 @@ describe("localDraftStorage", () => {
       ).resolves.toBe("failed");
     },
   );
+});
+
+describe("hasStoredDraft", () => {
+  it("is true only when a draft is stored", () => {
+    stubStorage();
+    expect(hasStoredDraft()).toBe(false);
+    stubStorage({ items: { [DRAFT_STORAGE_KEY]: "{}" } });
+    expect(hasStoredDraft()).toBe(true);
+  });
+
+  it("is false when storage can't be read", () => {
+    stubStorage({ items: { [DRAFT_STORAGE_KEY]: "{}" }, readThrows: true });
+    expect(hasStoredDraft()).toBe(false);
+  });
 });
