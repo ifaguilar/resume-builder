@@ -12,6 +12,7 @@ import { build, preview, runnerImport } from "vite";
 
 type SampleVariant = { name: string };
 type SampleModule = {
+  CV_IMAGE_WIDTHS: readonly number[];
   SAMPLE_VARIANTS: readonly SampleVariant[];
   registerSampleFonts: (publicDir: URL) => Promise<void>;
   renderSampleVariant: (variant: SampleVariant) => Promise<Uint8Array>;
@@ -45,7 +46,6 @@ const SAMPLE_RESUME = new URL("src/features/sample/sample-resume.json", ROOT);
 const SOCIAL_IMAGE = new URL("public/og-image.png", ROOT);
 
 const FIRST_PAGE = 1;
-const PDF_SCALE = 2;
 const WEBP_QUALITY = 90;
 const SCREENSHOT_QUALITY = 85;
 const POLL_MS = 200;
@@ -130,12 +130,13 @@ function isRenderContext(value: unknown): value is CanvasRenderingContext2D {
   return typeof value === "object" && value !== null && "drawImage" in value;
 }
 
-async function rasterize(pdf: Uint8Array): Promise<Uint8Array> {
+async function rasterize(pdf: Uint8Array, width: number): Promise<Uint8Array> {
   const task = getDocument({ data: new Uint8Array(pdf) });
   try {
     const document = await task.promise;
     const page = await document.getPage(FIRST_PAGE);
-    const viewport = page.getViewport({ scale: PDF_SCALE });
+    const pageWidth = page.getViewport({ scale: 1 }).width;
+    const viewport = page.getViewport({ scale: width / pageWidth });
     const canvas = createCanvas(viewport.width, viewport.height);
     const canvasContext: unknown = canvas.getContext("2d");
     if (!isRenderContext(canvasContext)) {
@@ -160,8 +161,11 @@ async function renderCvImages(): Promise<void> {
   await inSequence(module.SAMPLE_VARIANTS, async (variant) => {
     const pdf = await module.renderSampleVariant(variant);
     fingerprints[variant.name] = module.pdfFingerprint(pdf);
-    await writeFile(imageFile(variant.name, "webp"), await rasterize(pdf));
-    console.log(`wrote ${variant.name}.webp`);
+    await inSequence(module.CV_IMAGE_WIDTHS, async (width) => {
+      const name = `${variant.name}-${width}`;
+      await writeFile(imageFile(name, "webp"), await rasterize(pdf, width));
+      console.log(`wrote ${name}.webp`);
+    });
   });
   await writeFile(
     new URL("fingerprints.json", IMAGES_DIR),

@@ -17,8 +17,9 @@ import {
   COUNT_DURATION_S,
   HERO_COMPLETENESS,
   HERO_GAIN,
+  HERO_IMAGE_SIZES,
 } from "#/features/landing/constants";
-import cvEn from "#/features/landing/images/cv-en.webp";
+import { cvImage } from "#/features/landing/cv-images";
 import { sampleFileName } from "#/features/landing/sample-file-name";
 import {
   useCountedText,
@@ -28,6 +29,7 @@ import { formatPercent } from "#/features/resume-form/completeness-format";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { m } from "#/paraglide/messages.js";
 
+const HERO_CV = cvImage("cv-en");
 const CV_WIDTH = 1224;
 const CV_HEIGHT = 1584;
 const POP_SCALE = 0.5;
@@ -151,7 +153,8 @@ export function Hero() {
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative mx-auto max-h-96 w-full max-w-md overflow-hidden mask-b-from-60% sm:max-h-128 lg:max-h-none lg:overflow-visible lg:mask-none">
             <img
-              src={cvEn}
+              {...HERO_CV}
+              sizes={HERO_IMAGE_SIZES}
               alt={m.landing_hero_alt()}
               width={CV_WIDTH}
               height={CV_HEIGHT}

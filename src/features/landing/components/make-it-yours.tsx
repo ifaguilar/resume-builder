@@ -14,13 +14,9 @@ import {
   ACCENT_STEP_MS,
   CROSSFADE_DURATION_S,
   LANGUAGE_CYCLE_MS,
+  STAGE_IMAGE_SIZES,
 } from "#/features/landing/constants";
-import cvDe from "#/features/landing/images/cv-de.webp";
-import cvEn from "#/features/landing/images/cv-en.webp";
-import cvEsTealA4 from "#/features/landing/images/cv-es-teal-a4.webp";
-import cvEsTeal from "#/features/landing/images/cv-es-teal.webp";
-import cvEs from "#/features/landing/images/cv-es.webp";
-import cvFr from "#/features/landing/images/cv-fr.webp";
+import { cvImage } from "#/features/landing/cv-images";
 import { useTicker } from "#/features/landing/use-landing-motion";
 import { CV_LANGUAGES } from "#/features/languages/constants";
 import type { CvLanguage } from "#/features/languages/constants";
@@ -38,12 +34,12 @@ import { Input } from "#/shared/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
 
 const CV_IMAGES = {
-  en: cvEn,
-  es: cvEs,
-  fr: cvFr,
-  de: cvDe,
-  teal: cvEsTeal,
-  a4: cvEsTealA4,
+  en: cvImage("cv-en"),
+  es: cvImage("cv-es"),
+  fr: cvImage("cv-fr"),
+  de: cvImage("cv-de"),
+  teal: cvImage("cv-es-teal"),
+  a4: cvImage("cv-es-teal-a4"),
 } as const;
 type CvImage = keyof typeof CV_IMAGES;
 const CV_IMAGE_NAMES = Object.keys(CV_IMAGES).filter(
@@ -56,8 +52,8 @@ type StepId = (typeof STEP_IDS)[number];
 const SETTLED_LANGUAGE: CvLanguage = "es";
 const LETTER_IMAGE_WIDTH = 1224;
 const LETTER_IMAGE_HEIGHT = 1584;
-const A4_IMAGE_WIDTH = 1190;
-const A4_IMAGE_HEIGHT = 1683;
+const A4_IMAGE_WIDTH = 1224;
+const A4_IMAGE_HEIGHT = 1731;
 const LETTER_RATIO = LETTER_IMAGE_WIDTH / LETTER_IMAGE_HEIGHT;
 const A4_RATIO = A4_IMAGE_WIDTH / A4_IMAGE_HEIGHT;
 const A4_WIDTH = "97%";
@@ -95,7 +91,8 @@ function CvStack({
       {CV_IMAGE_NAMES.map((name) => (
         <motion.img
           key={name}
-          src={CV_IMAGES[name]}
+          {...CV_IMAGES[name]}
+          sizes={STAGE_IMAGE_SIZES}
           alt=""
           loading="lazy"
           decoding="async"
