@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { completeness, stepGain } from "#/features/resume-form/completeness";
+import {
+  completeness,
+  fieldGains,
+  sameFieldGains,
+  stepGain,
+} from "#/features/resume-form/completeness";
 import { COMPLETENESS_WEIGHTS } from "#/features/resume-form/constants";
 import { entryRef, fieldTargets } from "#/features/resume-form/field-targets";
 import { CAREER_BREAK_TYPE } from "#/features/resume/constants";
@@ -40,6 +45,10 @@ function openKinds(resume: unknown, added = BOTH): string[] {
 
 function itemOf(resume: unknown, kind: string, added = BOTH) {
   return completeness(resume, added).items.find((item) => item.kind === kind);
+}
+
+function gainsOf(resume: unknown) {
+  return fieldGains(completeness(resume, BOTH).items);
 }
 
 describe("COMPLETENESS_WEIGHTS", () => {
@@ -189,6 +198,49 @@ describe("completeness", () => {
     expect(stepGain(items, "personal")).toBe(20);
     expect(stepGain(items, "work")).toBe(25);
     expect(stepGain(items, "projects")).toBe(0);
+  });
+});
+
+describe("field gains", () => {
+  it("keeps the points of open fields only", () => {
+    const gains = gainsOf({ basics: { name: "Ana Torres" } });
+    expect(gains.has("basics.name")).toBe(false);
+    expect(gains.get("basics.label")).toBe(5);
+  });
+
+  it("leaves out lines that add an entry", () => {
+    const names = [...gainsOf({}).keys()];
+    expect(names).not.toContain("skills");
+    expect(names).not.toContain("work");
+    expect(names).not.toContain("education");
+  });
+
+  it("puts the location on its group", () => {
+    const gains = gainsOf({});
+    expect(gains.get("basics.location")).toBe(5);
+    expect(gains.has("basics.location.city")).toBe(false);
+    expect(
+      gainsOf({ basics: { location: { countryCode: "PE" } } }).has(
+        "basics.location",
+      ),
+    ).toBe(false);
+  });
+
+  it("names the fields of the job that counts", () => {
+    const gains = gainsOf({
+      work: [{ name: "Acme" }, { position: "Engineer", name: "Initech" }],
+    });
+    expect(gains.get("work[1].startDate")).toBe(5);
+    expect(gains.has("work[1].position")).toBe(false);
+    expect(gains.has("work[0].startDate")).toBe(false);
+  });
+
+  it("compares by name and points", () => {
+    const empty = gainsOf({});
+    expect(sameFieldGains(empty, gainsOf({}))).toBe(true);
+    expect(sameFieldGains(empty, gainsOf({ basics: { name: "Ana" } }))).toBe(
+      false,
+    );
   });
 });
 

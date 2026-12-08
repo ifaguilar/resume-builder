@@ -1,10 +1,14 @@
-import { COMPLETENESS_WEIGHTS } from "#/features/resume-form/constants";
+import {
+  COMPLETENESS_WEIGHTS,
+  LOCATION_GROUP_FIELD,
+} from "#/features/resume-form/constants";
 import type {
   BackgroundSet,
   CompletenessWeights,
   WeightedKind,
 } from "#/features/resume-form/constants";
 import type { SectionStepId } from "#/features/resume-form/steps";
+import { toFieldName } from "#/features/resume-form/to-field-name";
 import { isCareerBreak } from "#/features/resume/career-break";
 import type { Settings } from "#/features/resume/settings-schema";
 import { cleanText, listValue } from "#/features/resume/stored-value";
@@ -220,5 +224,27 @@ export function sameItems(
         item.path.join() === other.path.join()
       );
     })
+  );
+}
+
+export type FieldGains = ReadonlyMap<string, number>;
+
+export function fieldGains(items: readonly CompletenessItem[]): FieldGains {
+  return new Map(
+    items
+      .filter((item) => item.target === "field" && !item.done)
+      .map((item) => [
+        item.kind === "location"
+          ? LOCATION_GROUP_FIELD
+          : toFieldName(item.path),
+        item.points,
+      ]),
+  );
+}
+
+export function sameFieldGains(a: FieldGains, b: FieldGains): boolean {
+  return (
+    a.size === b.size &&
+    [...a].every(([name, points]) => b.get(name) === points)
   );
 }

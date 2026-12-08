@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { FieldGainMark } from "#/features/resume-form/components/field-gain-mark";
 import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import type { FieldWarning } from "#/features/resume-form/resume-warnings-validator";
@@ -34,11 +35,14 @@ export function FieldShell({
       data-invalid={isInvalid || undefined}
       className="gap-1.5 data-[invalid=true]:text-warning"
     >
-      {htmlFor === undefined ? (
-        <FieldTitle>{label}</FieldTitle>
-      ) : (
-        <FieldLabel htmlFor={htmlFor}>{label}</FieldLabel>
-      )}
+      <div className="flex items-center justify-between gap-2">
+        {htmlFor === undefined ? (
+          <FieldTitle>{label}</FieldTitle>
+        ) : (
+          <FieldLabel htmlFor={htmlFor}>{label}</FieldLabel>
+        )}
+        <FieldGainMark name={field.name} />
+      </div>
       {children}
       {description ? <FieldDescription>{description}</FieldDescription> : null}
       <FieldWarnings warnings={warnings} />

@@ -1,10 +1,11 @@
 import {
-  CheckIcon,
   DownloadIcon,
   FileTextIcon,
   LockIcon,
   SparklesIcon,
 } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import type { TargetAndTransition, Transition } from "motion/react";
 import * as motion from "motion/react-m";
 import { useRef } from "react";
 
@@ -15,8 +16,16 @@ import {
 } from "#/features/landing/components/start-actions";
 import {
   COUNT_DURATION_S,
+  HERO_CARD_DELAY_S,
+  HERO_CARD_OFFSET_PX,
+  HERO_CARD_POP_SCALE,
+  HERO_CARD_STAGGER_S,
   HERO_COMPLETENESS,
+  HERO_ENTER_S,
   HERO_GAIN,
+  HERO_POP_S,
+  HERO_RISE_PX,
+  REVEAL_EASE,
 } from "#/features/landing/constants";
 import cvEn from "#/features/landing/images/cv-en.webp";
 import { sampleFileName } from "#/features/landing/sample-file-name";
@@ -25,6 +34,7 @@ import {
   usePlayOnce,
 } from "#/features/landing/use-landing-motion";
 import { formatPercent } from "#/features/resume-form/completeness-format";
+import { ChecklistMark } from "#/features/resume-form/components/checklist-mark";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { m } from "#/paraglide/messages.js";
 
@@ -32,7 +42,38 @@ const CV_WIDTH = 1224;
 const CV_HEIGHT = 1584;
 const POP_SCALE = 0.5;
 
-function CompletenessCard() {
+type Entrance = {
+  initial: false | TargetAndTransition;
+  animate: TargetAndTransition;
+  transition: Transition;
+};
+
+type HeroEntrances = Record<"image" | "completeness" | "download", Entrance>;
+
+function useHeroEntrances(): HeroEntrances {
+  const reduced = useReducedMotion() ?? false;
+  const from = (start: TargetAndTransition) => (reduced ? false : start);
+  const pop = (delay: number): Entrance => ({
+    initial: from({
+      opacity: 0,
+      scale: HERO_CARD_POP_SCALE,
+      y: HERO_CARD_OFFSET_PX,
+    }),
+    animate: { opacity: 1, scale: 1, y: 0 },
+    transition: { type: "spring", visualDuration: HERO_POP_S, delay },
+  });
+  return {
+    image: {
+      initial: from({ y: HERO_RISE_PX }),
+      animate: { y: 0 },
+      transition: { duration: HERO_ENTER_S, ease: REVEAL_EASE },
+    },
+    completeness: pop(HERO_CARD_DELAY_S),
+    download: pop(HERO_CARD_DELAY_S + HERO_CARD_STAGGER_S),
+  };
+}
+
+function CompletenessCard({ entrance }: { entrance: Entrance }) {
   const ref = useRef<HTMLDivElement>(null);
   const { started, reduced } = usePlayOnce(ref);
   const percent = useCountedText(
@@ -43,8 +84,9 @@ function CompletenessCard() {
     formatPercent,
   );
   return (
-    <div
+    <motion.div
       ref={ref}
+      {...entrance}
       inert
       aria-hidden
       className="absolute top-10 -left-6 hidden w-64 rounded-xl border bg-card p-3 shadow-xl sm:block lg:top-16 lg:-left-12"
@@ -67,15 +109,15 @@ function CompletenessCard() {
       </div>
       <ul className="mt-3 grid gap-1.5 text-sm">
         <li className="flex items-center gap-2 text-muted-foreground line-through">
-          <CheckIcon className="size-4 shrink-0 text-success" />
+          <ChecklistMark done />
           {m.form_suggest_job()}
         </li>
         <li className="flex items-center gap-2 text-muted-foreground line-through">
-          <CheckIcon className="size-4 shrink-0 text-success" />
+          <ChecklistMark done />
           {m.form_suggest_summary()}
         </li>
         <li className="flex items-center gap-2">
-          <span className="size-4 shrink-0 rounded-full border-2 border-muted-foreground/40" />
+          <ChecklistMark done={false} />
           {m.form_suggest_skill()}
           <motion.span
             initial={reduced ? false : { scale: POP_SCALE, opacity: 0 }}
@@ -87,13 +129,14 @@ function CompletenessCard() {
           </motion.span>
         </li>
       </ul>
-    </div>
+    </motion.div>
   );
 }
 
-function DownloadCard() {
+function DownloadCard({ entrance }: { entrance: Entrance }) {
   return (
-    <div
+    <motion.div
+      {...entrance}
       inert
       aria-hidden
       className="absolute -right-4 bottom-10 hidden w-72 items-center gap-3 rounded-xl border bg-card p-3 shadow-xl sm:flex lg:-right-8 lg:bottom-20"
@@ -112,11 +155,12 @@ function DownloadCard() {
       <span className="ml-auto flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
         <DownloadIcon className="size-4" />
       </span>
-    </div>
+    </motion.div>
   );
 }
 
 export function Hero() {
+  const entrance = useHeroEntrances();
   return (
     <section className="relative isolate overflow-hidden">
       <div
@@ -150,7 +194,8 @@ export function Hero() {
         </div>
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative mx-auto max-h-96 w-full max-w-md overflow-hidden mask-b-from-60% sm:max-h-128 lg:max-h-none lg:overflow-visible lg:mask-none">
-            <img
+            <motion.img
+              {...entrance.image}
               src={cvEn}
               alt={m.landing_hero_alt()}
               width={CV_WIDTH}
@@ -159,8 +204,8 @@ export function Hero() {
               className="w-full rounded-t-lg bg-white shadow-2xl ring-1 shadow-neutral-950/30 ring-neutral-950/10 lg:rounded-lg dark:shadow-black/60 dark:ring-white/10"
             />
           </div>
-          <CompletenessCard />
-          <DownloadCard />
+          <CompletenessCard entrance={entrance.completeness} />
+          <DownloadCard entrance={entrance.download} />
         </div>
       </div>
     </section>
