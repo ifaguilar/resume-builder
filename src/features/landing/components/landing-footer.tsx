@@ -49,7 +49,7 @@ export function LandingFooter() {
             <PopoverContent
               side="top"
               align={row ? "end" : "center"}
-              className="w-72 sm:w-84"
+              className="w-56"
             >
               <PopoverTitle className="sr-only">
                 {m.landing_language_legend()}
