@@ -202,10 +202,10 @@ describe("completeness", () => {
 });
 
 describe("field gains", () => {
-  it("marks filled fields done and keeps their points", () => {
+  it("keeps the points of open fields only", () => {
     const gains = gainsOf({ basics: { name: "Ana Torres" } });
-    expect(gains.get("basics.name")).toEqual({ points: 10, done: true });
-    expect(gains.get("basics.label")).toEqual({ points: 5, done: false });
+    expect(gains.has("basics.name")).toBe(false);
+    expect(gains.get("basics.label")).toBe(5);
   });
 
   it("leaves out lines that add an entry", () => {
@@ -216,21 +216,26 @@ describe("field gains", () => {
   });
 
   it("puts the location on its group", () => {
-    const gains = gainsOf({ basics: { location: { countryCode: "PE" } } });
-    expect(gains.get("basics.location")).toEqual({ points: 5, done: true });
+    const gains = gainsOf({});
+    expect(gains.get("basics.location")).toBe(5);
     expect(gains.has("basics.location.city")).toBe(false);
+    expect(
+      gainsOf({ basics: { location: { countryCode: "PE" } } }).has(
+        "basics.location",
+      ),
+    ).toBe(false);
   });
 
   it("names the fields of the job that counts", () => {
     const gains = gainsOf({
       work: [{ name: "Acme" }, { position: "Engineer", name: "Initech" }],
     });
-    expect(gains.get("work[1].position")?.done).toBe(true);
-    expect(gains.get("work[1].startDate")?.done).toBe(false);
-    expect(gains.has("work[0].position")).toBe(false);
+    expect(gains.get("work[1].startDate")).toBe(5);
+    expect(gains.has("work[1].position")).toBe(false);
+    expect(gains.has("work[0].startDate")).toBe(false);
   });
 
-  it("compares by name, points and state", () => {
+  it("compares by name and points", () => {
     const empty = gainsOf({});
     expect(sameFieldGains(empty, gainsOf({}))).toBe(true);
     expect(sameFieldGains(empty, gainsOf({ basics: { name: "Ana" } }))).toBe(

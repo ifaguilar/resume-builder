@@ -227,19 +227,17 @@ export function sameItems(
   );
 }
 
-export type FieldGain = { points: number; done: boolean };
-
-export type FieldGains = ReadonlyMap<string, FieldGain>;
+export type FieldGains = ReadonlyMap<string, number>;
 
 export function fieldGains(items: readonly CompletenessItem[]): FieldGains {
   return new Map(
     items
-      .filter((item) => item.target === "field")
+      .filter((item) => item.target === "field" && !item.done)
       .map((item) => [
         item.kind === "location"
           ? LOCATION_GROUP_FIELD
           : toFieldName(item.path),
-        { points: item.points, done: item.done },
+        item.points,
       ]),
   );
 }
@@ -247,13 +245,6 @@ export function fieldGains(items: readonly CompletenessItem[]): FieldGains {
 export function sameFieldGains(a: FieldGains, b: FieldGains): boolean {
   return (
     a.size === b.size &&
-    [...a].every(([name, gain]) => {
-      const other = b.get(name);
-      return (
-        other !== undefined &&
-        other.points === gain.points &&
-        other.done === gain.done
-      );
-    })
+    [...a].every(([name, points]) => b.get(name) === points)
   );
 }
