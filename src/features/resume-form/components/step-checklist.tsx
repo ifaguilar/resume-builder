@@ -1,6 +1,5 @@
 import { useStore } from "@tanstack/react-form";
 import { cn } from "cn";
-import { CheckIcon } from "lucide-react";
 import { use } from "react";
 import type { MouseEvent } from "react";
 import { flushSync } from "react-dom";
@@ -10,6 +9,7 @@ import type {
   CompletenessItem,
   CompletenessKind,
 } from "#/features/resume-form/completeness";
+import { ChecklistMark } from "#/features/resume-form/components/checklist-mark";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
 import { focusTarget } from "#/features/resume-form/components/focus-target";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
@@ -105,16 +105,7 @@ export function StepChecklist({
       >
         {lines.map((line) => (
           <li key={line.kind} className="flex items-center gap-2">
-            <span className="flex w-12 shrink-0">
-              {line.done ? (
-                <CheckIcon
-                  aria-hidden
-                  className="ml-1 size-4 text-muted-foreground"
-                />
-              ) : (
-                <GainChip points={line.points} />
-              )}
-            </span>
+            <ChecklistMark done={line.done} />
             <button
               type="button"
               className={cn(
@@ -128,6 +119,9 @@ export function StepChecklist({
                 <span className="sr-only">{` (${m.form_completeness_done()})`}</span>
               ) : null}
             </button>
+            {line.done ? null : (
+              <GainChip points={line.points} className="ml-auto" />
+            )}
           </li>
         ))}
       </ul>

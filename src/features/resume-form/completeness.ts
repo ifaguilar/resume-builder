@@ -1,10 +1,14 @@
-import { COMPLETENESS_WEIGHTS } from "#/features/resume-form/constants";
+import {
+  COMPLETENESS_WEIGHTS,
+  LOCATION_GROUP_FIELD,
+} from "#/features/resume-form/constants";
 import type {
   BackgroundSet,
   CompletenessWeights,
   WeightedKind,
 } from "#/features/resume-form/constants";
 import type { SectionStepId } from "#/features/resume-form/steps";
+import { toFieldName } from "#/features/resume-form/to-field-name";
 import { isCareerBreak } from "#/features/resume/career-break";
 import type { Settings } from "#/features/resume/settings-schema";
 import { cleanText, listValue } from "#/features/resume/stored-value";
@@ -218,6 +222,37 @@ export function sameItems(
         item.done === other.done &&
         item.points === other.points &&
         item.path.join() === other.path.join()
+      );
+    })
+  );
+}
+
+export type FieldGain = { points: number; done: boolean };
+
+export type FieldGains = ReadonlyMap<string, FieldGain>;
+
+export function fieldGains(items: readonly CompletenessItem[]): FieldGains {
+  return new Map(
+    items
+      .filter((item) => item.target === "field")
+      .map((item) => [
+        item.kind === "location"
+          ? LOCATION_GROUP_FIELD
+          : toFieldName(item.path),
+        { points: item.points, done: item.done },
+      ]),
+  );
+}
+
+export function sameFieldGains(a: FieldGains, b: FieldGains): boolean {
+  return (
+    a.size === b.size &&
+    [...a].every(([name, gain]) => {
+      const other = b.get(name);
+      return (
+        other !== undefined &&
+        other.points === gain.points &&
+        other.done === gain.done
       );
     })
   );
