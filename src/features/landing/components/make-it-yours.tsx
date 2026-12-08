@@ -152,16 +152,20 @@ function Step({
     <div
       ref={stepRef}
       data-active={active === id || undefined}
-      className="flex flex-col justify-center transition-opacity duration-300 motion-reduce:transition-none lg:h-svh lg:opacity-30 lg:data-active:opacity-100"
+      className="group flex flex-col justify-center lg:h-svh"
     >
       <p className="text-sm font-medium text-muted-foreground tabular-nums">
         {number}
       </p>
-      <h3 className="mt-2 text-2xl font-semibold tracking-tight">{title}</h3>
+      <h3 className="mt-2 text-2xl font-semibold tracking-tight transition-colors duration-300 motion-reduce:transition-none lg:text-muted-foreground lg:group-data-active:text-foreground">
+        {title}
+      </h3>
       <p className="mt-3 max-w-md text-lg text-pretty text-muted-foreground">
         {text}
       </p>
-      {children}
+      <div className="transition-opacity duration-300 motion-reduce:transition-none lg:opacity-30 lg:group-data-active:opacity-100">
+        {children}
+      </div>
     </div>
   );
 }
