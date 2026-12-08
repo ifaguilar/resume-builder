@@ -1,11 +1,15 @@
 import { useStore } from "@tanstack/react-form";
 
 import { EntrySection } from "#/features/resume-form/components/entry-section";
+import { FieldGainMark } from "#/features/resume-form/components/field-gain-mark";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
-import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
+import {
+  ENTRY_MESSAGES,
+  LOCATION_GROUP_FIELD,
+} from "#/features/resume-form/constants";
 import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import {
   BASICS_LAYOUT,
@@ -185,7 +189,10 @@ export const BasicsSection = withForm({
         <SectionWarnings store={form.store} step="personal" />
         <BasicsFields form={form} fields="basics" />
 
-        <LabeledGroup title={m.form_location_title()}>
+        <LabeledGroup
+          title={m.form_location_title()}
+          mark={<FieldGainMark name={LOCATION_GROUP_FIELD} />}
+        >
           <LocationFields form={form} fields="basics.location" />
         </LabeledGroup>
 

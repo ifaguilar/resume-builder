@@ -1,5 +1,4 @@
 import {
-  CheckIcon,
   DownloadIcon,
   FileTextIcon,
   LockIcon,
@@ -35,6 +34,7 @@ import {
   usePlayOnce,
 } from "#/features/landing/use-landing-motion";
 import { formatPercent } from "#/features/resume-form/completeness-format";
+import { ChecklistMark } from "#/features/resume-form/components/checklist-mark";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { m } from "#/paraglide/messages.js";
 
@@ -109,15 +109,15 @@ function CompletenessCard({ entrance }: { entrance: Entrance }) {
       </div>
       <ul className="mt-3 grid gap-1.5 text-sm">
         <li className="flex items-center gap-2 text-muted-foreground line-through">
-          <CheckIcon className="size-4 shrink-0 text-success" />
+          <ChecklistMark done />
           {m.form_suggest_job()}
         </li>
         <li className="flex items-center gap-2 text-muted-foreground line-through">
-          <CheckIcon className="size-4 shrink-0 text-success" />
+          <ChecklistMark done />
           {m.form_suggest_summary()}
         </li>
         <li className="flex items-center gap-2">
-          <span className="size-4 shrink-0 rounded-full border-2 border-muted-foreground/40" />
+          <ChecklistMark done={false} />
           {m.form_suggest_skill()}
           <motion.span
             initial={reduced ? false : { scale: POP_SCALE, opacity: 0 }}
