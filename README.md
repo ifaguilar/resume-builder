@@ -61,16 +61,8 @@ pnpm build
 
 [AGENTS.md](AGENTS.md) describes the stack, the folder structure and the code conventions.
 
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)
-
-## Agent skills
-
-Skills aren't committed to this repo. These are the recommended skills and their install commands:
-
-**shadcn**
-
-```bash
-npx skills add shadcn/ui
-```
