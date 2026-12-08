@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { Font, renderToBuffer } from "@react-pdf/renderer";
 
+export { CV_IMAGE_WIDTHS } from "#/features/landing/constants";
 import type { CvLanguage } from "#/features/languages/constants";
 import { DEFAULT_ACCENT_COLOR } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";

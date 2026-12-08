@@ -23,12 +23,13 @@ import {
 import {
   COUNT_DURATION_S,
   HEADLINE_GAIN,
+  PREVIEW_IMAGE_SIZES,
   PREVIEW_ZOOM,
   PREVIEW_ZOOM_START,
   SAMPLE_HEADLINE,
   TYPING_STEP_MS,
 } from "#/features/landing/constants";
-import cvEn from "#/features/landing/images/cv-en.webp";
+import { cvImage } from "#/features/landing/cv-images";
 import { sampleFileName } from "#/features/landing/sample-file-name";
 import {
   useCountedText,
@@ -46,6 +47,7 @@ import {
   ItemTitle,
 } from "#/shared/components/ui/item";
 
+const PREVIEW_CV = cvImage("cv-en");
 const POP_SCALE = 0.5;
 
 function formatZoom(percent: number): string {
@@ -96,7 +98,8 @@ function PreviewThumbnail() {
     <Illustration className="relative h-48 overflow-hidden">
       <div ref={ref} className="absolute inset-0">
         <motion.img
-          src={cvEn}
+          {...PREVIEW_CV}
+          sizes={PREVIEW_IMAGE_SIZES}
           alt=""
           loading="lazy"
           decoding="async"

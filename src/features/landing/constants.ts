@@ -38,3 +38,17 @@ export const LANGUAGE_CYCLE_MS = 2400;
 export const ACCENT_STEP_MS = 900;
 export const CROSSFADE_DURATION_S = 0.4;
 export const VIEW_AMOUNT = 0.5;
+
+const SMALL_CV_WIDTH = 640;
+const MEDIUM_CV_WIDTH = 960;
+const FULL_CV_WIDTH = 1224;
+export const CV_IMAGE_WIDTHS = [
+  SMALL_CV_WIDTH,
+  MEDIUM_CV_WIDTH,
+  FULL_CV_WIDTH,
+] as const;
+export const HERO_CV_NAME = "cv-en";
+export const HERO_IMAGE_SIZES = "min(calc(100vw - 48px), 448px)";
+export const PREVIEW_IMAGE_SIZES = "224px";
+export const STAGE_IMAGE_SIZES =
+  "(min-width: 1280px) 448px, (min-width: 1024px) 384px, calc(100vw - 48px)";

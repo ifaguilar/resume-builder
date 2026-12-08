@@ -21,13 +21,15 @@ import {
   HERO_CARD_POP_SCALE,
   HERO_CARD_STAGGER_S,
   HERO_COMPLETENESS,
+  HERO_CV_NAME,
   HERO_ENTER_S,
   HERO_GAIN,
+  HERO_IMAGE_SIZES,
   HERO_POP_S,
   HERO_RISE_PX,
   REVEAL_EASE,
 } from "#/features/landing/constants";
-import cvEn from "#/features/landing/images/cv-en.webp";
+import { cvImage } from "#/features/landing/cv-images";
 import { sampleFileName } from "#/features/landing/sample-file-name";
 import {
   useCountedText,
@@ -38,6 +40,7 @@ import { ChecklistMark } from "#/features/resume-form/components/checklist-mark"
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { m } from "#/paraglide/messages.js";
 
+const HERO_CV = cvImage(HERO_CV_NAME);
 const CV_WIDTH = 1224;
 const CV_HEIGHT = 1584;
 const POP_SCALE = 0.5;
@@ -196,7 +199,8 @@ export function Hero() {
           <div className="relative mx-auto max-h-96 w-full max-w-md overflow-hidden mask-b-from-60% sm:max-h-128 lg:max-h-none lg:overflow-visible lg:mask-none">
             <motion.img
               {...entrance.image}
-              src={cvEn}
+              {...HERO_CV}
+              sizes={HERO_IMAGE_SIZES}
               alt={m.landing_hero_alt()}
               width={CV_WIDTH}
               height={CV_HEIGHT}
