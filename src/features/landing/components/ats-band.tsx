@@ -1,4 +1,3 @@
-import atsText from "/tests/__snapshots__/ats/sample-resume-letter.txt?raw";
 import { cn } from "cn";
 import { CheckIcon, CircleCheckIcon, ScanTextIcon } from "lucide-react";
 
@@ -11,7 +10,14 @@ import {
 import { ATS_LINE_COUNT } from "#/features/landing/constants";
 import { m } from "#/paraglide/messages.js";
 
-const LINES = atsText.split(/\r?\n/).slice(0, ATS_LINE_COUNT);
+const ATS_SNAPSHOTS = import.meta.glob<string>(
+  "/tests/__snapshots__/ats/sample-resume-letter.txt",
+  { query: "?raw", import: "default", eager: true },
+);
+const LINES = Object.values(ATS_SNAPSHOTS)
+  .join("")
+  .split(/\r?\n/)
+  .slice(0, ATS_LINE_COUNT);
 
 function isHeading(line: string, index: number): boolean {
   return index === 0 || (line === line.toUpperCase() && /\p{L}/u.test(line));
