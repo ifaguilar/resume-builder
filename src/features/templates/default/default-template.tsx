@@ -132,7 +132,9 @@ function Header({
         </Text>
       ) : null}
       {header.label ? (
-        <Text style={tw(`text-sm ${HEADING_LEADING}`)}>{header.label}</Text>
+        <Text style={tw(`mt-0.5 text-lg ${HEADING_LEADING} font-medium`)}>
+          {header.label}
+        </Text>
       ) : null}
       {header.contacts.length > 0 ? (
         <View style={tw("mt-2.5 text-muted")}>

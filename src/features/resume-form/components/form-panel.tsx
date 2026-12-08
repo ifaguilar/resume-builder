@@ -6,6 +6,11 @@ import type { Dispatch, SetStateAction } from "react";
 
 import { withSectionTitle } from "#/features/design/section-settings";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
+import {
+  completeness,
+  fieldGains,
+  sameFieldGains,
+} from "#/features/resume-form/completeness";
 import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
@@ -13,6 +18,7 @@ import { CompletenessMeter } from "#/features/resume-form/components/completenes
 import { EducationSection } from "#/features/resume-form/components/education-section";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
 import type { EntryRevealers } from "#/features/resume-form/components/entry-reveal-context";
+import { FieldGainsContext } from "#/features/resume-form/components/field-gains-context";
 import { FinishPage } from "#/features/resume-form/components/finish-page";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { LanguagesSection } from "#/features/resume-form/components/languages-section";
@@ -109,6 +115,11 @@ export function FormPanel({
   const shownStep = useRef(active);
   const idPrefix = useId();
   const [revealers] = useState<EntryRevealers>(() => new Map());
+  const gains = useStore(
+    form.store,
+    (state) => fieldGains(completeness(state.values, addedSections).items),
+    sameFieldGains,
+  );
 
   useEffect(() => {
     if (shownStep.current === active) {
@@ -175,48 +186,50 @@ export function FormPanel({
     >
       <CompletenessMeter store={form.store} addedSections={addedSections} />
       <EntryRevealContext value={revealers}>
-        <ScrollArea className="min-h-0 flex-1">
-          <ScrollAreaPrimitive.Content className="min-w-0! px-3 py-4 @lg/form:px-6">
-            {FORM_STEPS.map((formStep) => {
-              const headingId = `${idPrefix}-${formStep}`;
-              return (
-                <section
-                  key={formStep}
-                  data-step-section={formStep}
-                  hidden={formStep !== active}
-                  aria-labelledby={headingId}
-                  className="flex flex-col gap-6 pb-6"
-                >
-                  <StepHeading
-                    step={formStep}
-                    headingId={headingId}
-                    rename={renameFor(formStep)}
-                    gain={
-                      statuses[formStep].gain > 0 ? (
-                        <GainChip points={statuses[formStep].gain} />
-                      ) : null
-                    }
-                  />
-                  {formStep === ADD_SECTION_STEP ? (
-                    <AddSectionPage
-                      addedSections={settings.addedSections}
-                      onAdd={add}
-                    />
-                  ) : formStep === FINISH_STEP ? (
-                    <FinishPage form={form} settings={settings} />
-                  ) : (
-                    <StepBody
+        <FieldGainsContext value={gains}>
+          <ScrollArea className="min-h-0 flex-1">
+            <ScrollAreaPrimitive.Content className="min-w-0! px-3 py-4 @lg/form:px-6">
+              {FORM_STEPS.map((formStep) => {
+                const headingId = `${idPrefix}-${formStep}`;
+                return (
+                  <section
+                    key={formStep}
+                    data-step-section={formStep}
+                    hidden={formStep !== active}
+                    aria-labelledby={headingId}
+                    className="flex flex-col gap-6 pb-6"
+                  >
+                    <StepHeading
                       step={formStep}
-                      form={form}
-                      addedSections={addedSections}
-                      onRemove={remove}
+                      headingId={headingId}
+                      rename={renameFor(formStep)}
+                      gain={
+                        statuses[formStep].gain > 0 ? (
+                          <GainChip points={statuses[formStep].gain} />
+                        ) : null
+                      }
                     />
-                  )}
-                </section>
-              );
-            })}
-          </ScrollAreaPrimitive.Content>
-        </ScrollArea>
+                    {formStep === ADD_SECTION_STEP ? (
+                      <AddSectionPage
+                        addedSections={settings.addedSections}
+                        onAdd={add}
+                      />
+                    ) : formStep === FINISH_STEP ? (
+                      <FinishPage form={form} settings={settings} />
+                    ) : (
+                      <StepBody
+                        step={formStep}
+                        form={form}
+                        addedSections={addedSections}
+                        onRemove={remove}
+                      />
+                    )}
+                  </section>
+                );
+              })}
+            </ScrollAreaPrimitive.Content>
+          </ScrollArea>
+        </FieldGainsContext>
       </EntryRevealContext>
       <StepNav
         steps={steps}

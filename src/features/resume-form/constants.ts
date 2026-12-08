@@ -38,6 +38,7 @@ export type WeightedKind =
 export type CompletenessWeights = Readonly<Record<WeightedKind, number>>;
 
 export const PERCENT_SCALE = 100;
+export const LOCATION_GROUP_FIELD = "basics.location";
 
 export type BackgroundSet = "both" | "work" | "education" | "neither";
 

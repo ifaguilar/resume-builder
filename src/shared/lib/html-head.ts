@@ -1,4 +1,6 @@
-import type { HtmlTagDescriptor, Plugin } from "vite";
+import type { HtmlTagDescriptor, Plugin, Rolldown } from "vite";
+
+type ImageSource = { file: string; width: number };
 
 type HtmlHeadOptions = {
   title: string;
@@ -7,7 +9,14 @@ type HtmlHeadOptions = {
   preloadFont: string;
   siteUrl: string;
   socialImage: { path: string; width: number; height: number };
+  preloadImage: {
+    path: string;
+    sources: readonly ImageSource[];
+    sizes: string;
+  };
 };
+
+export type PreloadedImage = { href: string; srcSet: string };
 
 function meta(
   key: "name" | "property",
@@ -25,8 +34,10 @@ export function htmlHeadTags(
     preloadFont,
     siteUrl,
     socialImage,
+    preloadImage,
   }: HtmlHeadOptions,
   isBuild: boolean,
+  image?: PreloadedImage,
 ): HtmlTagDescriptor[] {
   const pageUrl = `${siteUrl}/`;
   const imageUrl = `${siteUrl}${socialImage.path}`;
@@ -60,18 +71,62 @@ export function htmlHeadTags(
       injectTo: "head",
     });
   }
+  if (image) {
+    const link = {
+      rel: "preload",
+      as: "image",
+      href: image.href,
+      imageSrcset: image.srcSet,
+      imageSizes: preloadImage.sizes,
+      fetchPriority: "high",
+    };
+    tags.push({
+      tag: "script",
+      children: `if (location.pathname === ${JSON.stringify(preloadImage.path)}) document.head.append(Object.assign(document.createElement("link"), ${JSON.stringify(link)}));`,
+      injectTo: "head",
+    });
+  }
   return tags;
+}
+
+export function preloadedImage(
+  sources: readonly ImageSource[],
+  bundle: Rolldown.OutputBundle,
+  base: string,
+): PreloadedImage {
+  const assets = Object.values(bundle).filter(
+    (output) => output.type === "asset",
+  );
+  const urls = sources.map(({ file, width }) => {
+    const asset = assets.find(({ originalFileNames }) =>
+      originalFileNames.includes(file),
+    );
+    if (!asset) {
+      throw new Error(`No built asset for ${file}`);
+    }
+    return { url: `${base}${asset.fileName}`, width };
+  });
+  const largest = urls.reduce((a, b) => (b.width > a.width ? b : a));
+  return {
+    href: largest.url,
+    srcSet: urls.map(({ url, width }) => `${url} ${width}w`).join(", "),
+  };
 }
 
 export function htmlHead(options: HtmlHeadOptions): Plugin {
   let isBuild = false;
+  let base = "/";
   return {
     name: "html-head",
     configResolved(config) {
       isBuild = config.command === "build";
+      base = config.base;
     },
-    transformIndexHtml() {
-      return htmlHeadTags(options, isBuild);
+    transformIndexHtml(_html, { bundle }) {
+      const image = bundle
+        ? preloadedImage(options.preloadImage.sources, bundle, base)
+        : undefined;
+      return htmlHeadTags(options, isBuild, image);
     },
   };
 }

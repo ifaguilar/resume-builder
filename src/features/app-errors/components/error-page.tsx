@@ -8,7 +8,6 @@ import { JSON_EXTENSION } from "#/features/export/constants";
 import { downloadFile } from "#/features/export/download";
 import { downloadName } from "#/features/export/file-name";
 import type { Draft } from "#/features/storage/draft-format";
-import { storage } from "#/features/storage/storage";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 
@@ -17,11 +16,13 @@ export function ErrorPage(_props: ErrorComponentProps) {
 
   useEffect(() => {
     let active = true;
-    void storage.loadDraft().then((stored) => {
-      if (active) {
-        setDraft(stored);
-      }
-    });
+    void import("#/features/storage/storage")
+      .then(({ storage }) => storage.loadDraft())
+      .then((stored) => {
+        if (active) {
+          setDraft(stored);
+        }
+      });
     return () => {
       active = false;
     };

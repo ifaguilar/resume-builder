@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import {
+  CV_IMAGE_WIDTHS,
   EDITOR_IMAGES,
   SAMPLE_VARIANTS,
   pdfFingerprint,
@@ -42,7 +43,9 @@ describe("landing page images (run pnpm sample:image if these fail)", () => {
 
   it("are all written", () => {
     const names = [
-      ...SAMPLE_VARIANTS.map(({ name }) => name),
+      ...SAMPLE_VARIANTS.flatMap(({ name }) =>
+        CV_IMAGE_WIDTHS.map((width) => `${name}-${width}`),
+      ),
       ...EDITOR_IMAGES,
     ];
     expect(

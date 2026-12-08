@@ -1,4 +1,4 @@
-import { config } from "zod";
+import { config } from "zod/v4/core";
 
 import { getLocale } from "#/paraglide/runtime.js";
 import type { Locale } from "#/paraglide/runtime.js";

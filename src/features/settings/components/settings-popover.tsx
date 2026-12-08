@@ -20,7 +20,7 @@ export function SettingsPopover() {
           <SettingsIcon />
         </PopoverTrigger>
       </IconTooltip>
-      <PopoverContent align="end" className="w-84 gap-6">
+      <PopoverContent align="end" className="w-60 gap-6">
         <PopoverTitle className="sr-only">{m.settings_button()}</PopoverTitle>
         <UiLanguageField />
         <ColorSchemeField />

@@ -6,6 +6,11 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 import { colorSchemeScript } from "#/features/color-scheme/color-scheme-script";
+import {
+  CV_IMAGE_WIDTHS,
+  HERO_CV_NAME,
+  HERO_IMAGE_SIZES,
+} from "#/features/landing/constants";
 import { FONT_REGULAR_URL } from "#/features/templates/fonts/constants";
 import {
   APP_DESCRIPTION,
@@ -17,6 +22,10 @@ import { htmlHead } from "#/shared/lib/html-head";
 import { rawPdfWorker } from "#/shared/lib/raw-pdf-worker";
 
 const PDF_WORKER_MODULES = /\/src\/features\/templates\//;
+const HERO_IMAGE_SOURCES = CV_IMAGE_WIDTHS.map((width) => ({
+  file: `src/features/landing/images/${HERO_CV_NAME}-${width}.webp`,
+  width,
+}));
 
 const config = defineConfig({
   server: { port: 3000 },
@@ -32,6 +41,11 @@ const config = defineConfig({
       socialImage: SOCIAL_IMAGE,
       script: colorSchemeScript,
       preloadFont: FONT_REGULAR_URL,
+      preloadImage: {
+        path: "/",
+        sources: HERO_IMAGE_SOURCES,
+        sizes: HERO_IMAGE_SIZES,
+      },
     }),
     tailwindcss(),
     tanstackRouter({ target: "react", autoCodeSplitting: true }),

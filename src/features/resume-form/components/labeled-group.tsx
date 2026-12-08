@@ -6,6 +6,7 @@ type LabeledGroupProps = {
   description?: string;
   variant?: "group" | "field";
   fieldName?: string;
+  mark?: ReactNode;
   className?: string;
   children: ReactNode;
 };
@@ -15,6 +16,7 @@ export function LabeledGroup({
   description,
   variant = "group",
   fieldName,
+  mark,
   className,
   children,
 }: LabeledGroupProps) {
@@ -25,12 +27,15 @@ export function LabeledGroup({
       <legend
         className={cn("flex w-full flex-col gap-1", isGroup ? "mb-4" : "mb-2")}
       >
-        <span
-          className={cn(
-            isGroup ? "text-base font-semibold" : "text-sm font-medium",
-          )}
-        >
-          {title}
+        <span className="flex items-center justify-between gap-2">
+          <span
+            className={cn(
+              isGroup ? "text-base font-semibold" : "text-sm font-medium",
+            )}
+          >
+            {title}
+          </span>
+          {mark}
         </span>
         {description ? (
           <span className="text-sm text-muted-foreground">{description}</span>
