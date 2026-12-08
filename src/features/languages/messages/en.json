@@ -78,7 +78,7 @@
   "languages_cv_language_unsupported": "This resume's language is \"{value}\"; the CV uses English.",
   "languages_ui_language_legend": "App language",
 
-  "color_scheme_legend": "Appearance",
+  "color_scheme_legend": "Theme",
   "color_scheme_light": "Light",
   "color_scheme_dark": "Dark",
   "color_scheme_system": "System",

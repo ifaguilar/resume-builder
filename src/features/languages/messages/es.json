@@ -78,7 +78,7 @@
   "languages_cv_language_unsupported": "El idioma de este currículum es «{value}»; el CV usa inglés.",
   "languages_ui_language_legend": "Idioma de la aplicación",
 
-  "color_scheme_legend": "Apariencia",
+  "color_scheme_legend": "Tema",
   "color_scheme_light": "Claro",
   "color_scheme_dark": "Oscuro",
   "color_scheme_system": "Sistema",

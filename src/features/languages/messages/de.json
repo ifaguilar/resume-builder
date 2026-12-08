@@ -78,7 +78,7 @@
   "languages_cv_language_unsupported": "Die Sprache dieses Lebenslaufs ist „{value}“; der Lebenslauf verwendet Englisch.",
   "languages_ui_language_legend": "Sprache der App",
 
-  "color_scheme_legend": "Darstellung",
+  "color_scheme_legend": "Design",
   "color_scheme_light": "Hell",
   "color_scheme_dark": "Dunkel",
   "color_scheme_system": "System",
