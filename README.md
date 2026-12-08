@@ -8,6 +8,10 @@
   Build a CV that hiring software reads perfectly. Free and open source, with no account: your CV stays in your browser.
 </p>
 
+<p align="center">
+  <a href="https://resume-builder.isaacaguilar.dev"><strong>Try it</strong></a>
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="src/features/landing/images/editor-dark.webp">
   <img src="src/features/landing/images/editor-light.webp" alt="The editor: the form on the left, the live PDF preview of a sample CV on the right">
