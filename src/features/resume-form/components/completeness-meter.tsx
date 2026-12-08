@@ -21,10 +21,11 @@ export function CompletenessMeter({
   const label = m.form_completeness_label();
   const text = formatPercent(percent);
   return (
-    <div className="flex items-center gap-3 border-b px-3 py-2 text-sm @lg/form:px-6">
-      <span aria-hidden className="shrink-0 text-muted-foreground">
-        {label}
-      </span>
+    <div className="border-b px-3 py-2 text-sm @lg/form:px-6">
+      <div aria-hidden className="flex items-center justify-between gap-3">
+        <span className="text-muted-foreground">{label}</span>
+        <span className="font-semibold tabular-nums">{text}</span>
+      </div>
       <meter
         aria-label={label}
         aria-valuetext={text}
@@ -35,19 +36,13 @@ export function CompletenessMeter({
       />
       <div
         aria-hidden
-        className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
+        className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"
       >
         <div
           className="h-full rounded-full bg-success transition-all duration-300 motion-reduce:transition-none"
           style={{ width: `${percent}%` }}
         />
       </div>
-      <span
-        aria-hidden
-        className="w-12 shrink-0 text-right font-semibold tabular-nums"
-      >
-        {text}
-      </span>
     </div>
   );
 }

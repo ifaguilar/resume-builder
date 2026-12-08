@@ -10,14 +10,7 @@ import {
   useColorScheme,
 } from "#/features/color-scheme/use-color-scheme";
 import { m } from "#/paraglide/messages.js";
-import {
-  Field,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from "#/shared/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
+import { OptionList, OptionRow } from "#/shared/components/option-list";
 
 const SCHEME_OPTIONS = {
   light: { label: m.color_scheme_light, Icon: SunIcon },
@@ -30,37 +23,24 @@ export function ColorSchemeField() {
   const id = useId();
 
   return (
-    <FieldSet>
-      <FieldLegend variant="label">{m.color_scheme_legend()}</FieldLegend>
-      <RadioGroup
-        value={scheme}
-        onValueChange={(next) => setColorScheme(parseColorScheme(next))}
-        className="grid-cols-3"
-      >
-        {COLOR_SCHEMES.map((option) => {
-          const { label, Icon } = SCHEME_OPTIONS[option];
-          return (
-            <FieldLabel
-              key={option}
-              htmlFor={`${id}-${option}`}
-              className="aspect-square"
-            >
-              <Field className="h-full items-center justify-center gap-2">
-                <Icon
-                  className="size-6 shrink-0 text-muted-foreground group-has-data-checked/field-label:text-primary"
-                  aria-hidden
-                />
-                <FieldTitle className="justify-center">{label()}</FieldTitle>
-                <RadioGroupItem
-                  value={option}
-                  id={`${id}-${option}`}
-                  className="sr-only absolute"
-                />
-              </Field>
-            </FieldLabel>
-          );
-        })}
-      </RadioGroup>
-    </FieldSet>
+    <OptionList
+      legend={m.color_scheme_legend()}
+      value={scheme}
+      onValueChange={(next) => setColorScheme(parseColorScheme(next))}
+    >
+      {COLOR_SCHEMES.map((option) => {
+        const { label, Icon } = SCHEME_OPTIONS[option];
+        return (
+          <OptionRow
+            key={option}
+            id={`${id}-${option}`}
+            value={option}
+            icon={Icon}
+          >
+            {label()}
+          </OptionRow>
+        );
+      })}
+    </OptionList>
   );
 }
