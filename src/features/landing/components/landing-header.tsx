@@ -54,7 +54,7 @@ export function LandingHeader() {
                 <MoonIcon className="hidden dark:block" />
               </PopoverTrigger>
             </IconTooltip>
-            <PopoverContent align="end" className="w-84">
+            <PopoverContent align="end" className="w-56">
               <PopoverTitle className="sr-only">
                 {m.color_scheme_legend()}
               </PopoverTitle>

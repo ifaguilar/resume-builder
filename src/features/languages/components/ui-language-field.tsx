@@ -3,14 +3,7 @@ import { useId } from "react";
 import { languageName } from "#/features/languages/language-name";
 import { m } from "#/paraglide/messages.js";
 import { getLocale, locales, setLocale } from "#/paraglide/runtime.js";
-import {
-  Field,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from "#/shared/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
+import { OptionList, OptionRow } from "#/shared/components/option-list";
 
 export function UiLanguageField({
   legend = m.languages_ui_language_legend(),
@@ -20,29 +13,26 @@ export function UiLanguageField({
   const id = useId();
 
   return (
-    <FieldSet>
-      <FieldLegend variant="label">{legend}</FieldLegend>
-      <RadioGroup
-        value={getLocale()}
-        onValueChange={(next) => {
-          const locale = locales.find((item) => item === next);
-          if (locale) {
-            void setLocale(locale);
-          }
-        }}
-        className="grid-cols-2"
-      >
-        {locales.map((locale) => (
-          <FieldLabel key={locale} htmlFor={`${id}-${locale}`}>
-            <Field orientation="horizontal">
-              <FieldTitle lang={locale} className="flex-1">
-                {languageName(locale)}
-              </FieldTitle>
-              <RadioGroupItem value={locale} id={`${id}-${locale}`} />
-            </Field>
-          </FieldLabel>
-        ))}
-      </RadioGroup>
-    </FieldSet>
+    <OptionList
+      legend={legend}
+      value={getLocale()}
+      onValueChange={(next) => {
+        const locale = locales.find((item) => item === next);
+        if (locale) {
+          void setLocale(locale);
+        }
+      }}
+    >
+      {locales.map((locale) => (
+        <OptionRow
+          key={locale}
+          id={`${id}-${locale}`}
+          value={locale}
+          lang={locale}
+        >
+          {languageName(locale)}
+        </OptionRow>
+      ))}
+    </OptionList>
   );
 }
