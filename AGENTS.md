@@ -23,6 +23,7 @@ pnpm lint           # includes type checking
 pnpm lint:fix
 pnpm format
 pnpm format:check
+pnpm sample:image   # regenerate the landing page images (needs Chrome)
 ```
 
 ## Structure

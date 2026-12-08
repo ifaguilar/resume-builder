@@ -54,7 +54,7 @@ export function ColorSchemeField() {
                 <RadioGroupItem
                   value={option}
                   id={`${id}-${option}`}
-                  className="sr-only"
+                  className="sr-only absolute"
                 />
               </Field>
             </FieldLabel>

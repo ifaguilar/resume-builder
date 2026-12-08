@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { FilePenLineIcon, FileQuestionIcon } from "lucide-react";
 
 import { StatusPage } from "#/features/app-errors/components/status-page";
@@ -12,7 +13,7 @@ export function NotFoundPage() {
       title={m.app_errors_not_found_title()}
       text={m.app_errors_not_found_text()}
     >
-      <a href={EDITOR_PATH} className={buttonVariants({ size: "xl" })}>
+      <a href={EDITOR_PATH} className={cn(buttonVariants({ size: "xl" }))}>
         <FilePenLineIcon data-icon="inline-start" />
         {m.app_errors_open_editor()}
       </a>
