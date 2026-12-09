@@ -19,7 +19,6 @@ import {
   SOCIAL_IMAGE,
 } from "#/shared/constants";
 import { htmlHead } from "#/shared/lib/html-head";
-import { netlifyHeaders } from "#/shared/lib/netlify-headers";
 import { rawPdfWorker } from "#/shared/lib/raw-pdf-worker";
 
 const PDF_WORKER_MODULES = /\/src\/features\/templates\//;
@@ -48,7 +47,6 @@ const config = defineConfig({
         sizes: HERO_IMAGE_SIZES,
       },
     }),
-    netlifyHeaders(),
     tailwindcss(),
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     viteReact({ exclude: [/\/node_modules\//, PDF_WORKER_MODULES] }),

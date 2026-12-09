@@ -1,4 +1,3 @@
-import { CSPProvider } from "@base-ui/react/csp-provider";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { FormDevtoolsPanel as TanStackFormDevtoolsPanel } from "@tanstack/react-form-devtools";
 import { Outlet, createRootRoute } from "@tanstack/react-router";
@@ -6,20 +5,16 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { useApplyColorScheme } from "#/features/color-scheme/use-color-scheme";
 import { ensureTemporal } from "#/shared/lib/temporal";
-import { disableZodEval } from "#/shared/lib/zod-jitless";
 
 export const Route = createRootRoute({
-  beforeLoad: async () => {
-    disableZodEval();
-    await ensureTemporal();
-  },
+  beforeLoad: ensureTemporal,
   component: RootLayout,
 });
 
 function RootLayout() {
   useApplyColorScheme();
   return (
-    <CSPProvider disableStyleElements>
+    <>
       <Outlet />
       <TanStackDevtools
         config={{
@@ -37,6 +32,6 @@ function RootLayout() {
           },
         ]}
       />
-    </CSPProvider>
+    </>
   );
 }
