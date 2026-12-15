@@ -34,7 +34,7 @@ export function LengthCounter({ id, value, limit }: LengthCounterProps) {
     <p
       id={id}
       className={cn(
-        "shrink-0 text-sm text-muted-foreground tabular-nums",
+        "relative shrink-0 text-sm text-muted-foreground tabular-nums",
         over && "text-warning",
       )}
     >
