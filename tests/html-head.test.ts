@@ -29,6 +29,7 @@ function asset(fileName: string, originalFileName: string) {
     names: [],
     originalFileName,
     originalFileNames: [originalFileName],
+    immutable: true,
     source: "",
   };
 }
