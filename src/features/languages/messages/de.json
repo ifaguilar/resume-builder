@@ -463,7 +463,7 @@
   "landing_faq_free_question": "Ist es wirklich kostenlos?",
   "landing_faq_free_answer": "Ja. Resume Builder ist kostenlos und Open Source unter der MIT-Lizenz. Es gibt kein Bezahlmodell, keine Testphase und kein Wasserzeichen.",
   "landing_faq_storage_question": "Wo wird mein Lebenslauf gespeichert?",
-  "landing_faq_storage_answer": "Nur in diesem Browser, auf Ihrem Gerät. Nichts wird an einen Server gesendet. Wenn Sie die Browserdaten löschen, ist der Entwurf weg. Exportieren Sie also die JSON-Datei als Kopie.",
+  "landing_faq_storage_answer": "Nur in diesem Browser, auf Ihrem Gerät. Nichts wird an einen Server gesendet. Wenn Sie die Browserdaten löschen, ist der Entwurf weg, und Safari kann ihn nach einer Woche ohne Besuch löschen. Exportieren Sie also die JSON-Datei als Kopie.",
   "landing_faq_ats_question": "Können Bewerbermanagementsysteme mein PDF lesen?",
   "landing_faq_ats_answer": "Das PDF enthält echten, markierbaren Text in einer Lesereihenfolge, mit Standardüberschriften und ohne zerteilte Wörter. Jede Vorlage wird getestet, indem ihr Text so extrahiert wird, wie Parser es tun.",
   "landing_faq_devices_question": "Kann ich meinen Lebenslauf auf einen anderen Computer übertragen?",
