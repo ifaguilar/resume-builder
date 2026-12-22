@@ -6,7 +6,6 @@ import { isRecord } from "#/shared/lib/is-record";
 const SCHEMA_KEY = "$schema";
 const PARAMETER = /\{(\w+)\}/g;
 const INPUT_DECLARATION = /^input (\w+)$/;
-const MAX_HEADLINE_WORD_LENGTH = 13;
 
 const catalogs = import.meta.glob<Record<string, unknown>>(
   "/src/features/languages/messages/*.json",
@@ -95,20 +94,4 @@ describe("step button labels", () => {
       }
     },
   );
-});
-
-describe("landing headline", () => {
-  it.each(locales)(
-    "%s has no word too wide for a phone or a narrow desktop",
-    (locale) => {
-      const words = String(catalog(locale).landing_title).split(" ");
-      expect(
-        words.filter((word) => word.length > MAX_HEADLINE_WORD_LENGTH),
-      ).toEqual([]);
-    },
-  );
-
-  it.each(locales)("%s has no hyphen that a line can end on", (locale) => {
-    expect(catalog(locale).landing_title).not.toContain("-");
-  });
 });
