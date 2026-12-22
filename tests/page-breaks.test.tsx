@@ -4,10 +4,11 @@ import { Font, renderToBuffer } from "@react-pdf/renderer";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { PAGE_SIZES } from "#/features/resume/constants";
+import { FONT_SIZES, PAGE_SIZES } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
+import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { resumeContent } from "#/features/templates/resume-content";
@@ -18,7 +19,7 @@ const Y = 5;
 const FILLER_WORD = "outcomes";
 const WORDS_PER_STEP = 15;
 const STEPS = 30;
-const MIN_LINE_GAP_PT = 12;
+const MIN_LINE_GAP = 1.2;
 const SAME_LINE_PT = 0.5;
 const SLOW_SWEEP_MS = 120_000;
 
@@ -40,7 +41,15 @@ const cases = [
   },
   { name: "senior", fixture: "senior", sections: DEFAULT_SETTINGS.sections },
 ].flatMap(({ name, fixture, sections }) =>
-  PAGE_SIZES.map((pageSize) => ({ name, fixture, sections, pageSize })),
+  PAGE_SIZES.flatMap((pageSize) =>
+    FONT_SIZES.map((fontSize) => ({
+      name,
+      fixture,
+      sections,
+      pageSize,
+      fontSize,
+    })),
+  ),
 );
 
 type Line = { y: number; text: string };
@@ -65,7 +74,11 @@ async function pageLines(pdf: Uint8Array): Promise<Line[][]> {
   }
 }
 
-function layoutProblems(pages: Line[][], headings: Set<string>): string[] {
+function layoutProblems(
+  pages: Line[][],
+  headings: Set<string>,
+  minLineGap: number,
+): string[] {
   return pages.flatMap((items, index) => {
     const page = index + FIRST_PAGE;
     if (items.length === 0) {
@@ -74,7 +87,7 @@ function layoutProblems(pages: Line[][], headings: Set<string>): string[] {
     const ys = items.map((item) => item.y).toSorted((a, b) => b - a);
     const problems = ys.flatMap((y, at) => {
       const gap = (ys[at - 1] ?? y) - y;
-      return gap > SAME_LINE_PT && gap < MIN_LINE_GAP_PT
+      return gap > SAME_LINE_PT && gap < minLineGap
         ? [`page ${page}: lines ${gap.toFixed(1)} pt apart`]
         : [];
     });
@@ -110,11 +123,12 @@ afterEach(() => {
 
 describe("page breaks", () => {
   it.each(cases)(
-    "$name on $pageSize: no empty page, overlap or heading at a page end",
+    "$name on $pageSize at the $fontSize font size: no empty page, overlap or heading at a page end",
     { timeout: SLOW_SWEEP_MS },
-    async ({ fixture, sections, pageSize }) => {
+    async ({ fixture, sections, pageSize, fontSize }) => {
       const base = fixtures[`/tests/fixtures/${fixture}.json`] ?? {};
-      const settings = { ...DEFAULT_SETTINGS, pageSize, sections };
+      const settings = { ...DEFAULT_SETTINGS, pageSize, fontSize, sections };
+      const minLineGap = BODY_SIZE_PT[fontSize] * MIN_LINE_GAP;
       const warn = vi.spyOn(console, "warn");
       const steps = Array.from({ length: STEPS }, async (_, step) => {
         const filler = Array(step * WORDS_PER_STEP).fill(FILLER_WORD);
@@ -133,7 +147,7 @@ describe("page breaks", () => {
         const pdf = await renderToBuffer(
           <DefaultTemplate resume={resume} settings={settings} />,
         );
-        return layoutProblems(await pageLines(pdf), headings).map(
+        return layoutProblems(await pageLines(pdf), headings, minLineGap).map(
           (problem) => `step ${step}: ${problem}`,
         );
       });

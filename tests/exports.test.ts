@@ -5,7 +5,11 @@ import { fileTitle } from "#/features/export/file-name";
 import { toJson } from "#/features/export/json-export";
 import { fromJson } from "#/features/import/json-import";
 import { CV_WORDS } from "#/features/languages/constants";
-import { FILE_NAME_MAX_LENGTH, PAGE_SIZES } from "#/features/resume/constants";
+import {
+  FILE_NAME_MAX_LENGTH,
+  FONT_SIZES,
+  PAGE_SIZES,
+} from "#/features/resume/constants";
 import { cleanFileName } from "#/features/resume/file-name";
 import type { Resume } from "#/features/resume/resume-schema";
 import {
@@ -22,14 +26,16 @@ const fixtures = import.meta.glob<Resume>(
 );
 
 const cases = Object.entries(fixtures).flatMap(([name, resume]) =>
-  PAGE_SIZES.map((pageSize) => ({ name, resume, pageSize })),
+  PAGE_SIZES.flatMap((pageSize) =>
+    FONT_SIZES.map((fontSize) => ({ name, resume, pageSize, fontSize })),
+  ),
 );
 
 describe("toJson", () => {
   it.each(cases)(
-    "$name ($pageSize) round-trips through fromJson",
-    ({ resume, pageSize }) => {
-      const settings = { ...DEFAULT_SETTINGS, pageSize };
+    "$name ($pageSize, $fontSize) round-trips through fromJson",
+    ({ resume, pageSize, fontSize }) => {
+      const settings = { ...DEFAULT_SETTINGS, pageSize, fontSize };
       expect(fromJson(toJson(resume, settings))).toEqual({
         ok: true,
         draft: { resume, settings },

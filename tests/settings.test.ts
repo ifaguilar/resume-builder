@@ -9,6 +9,7 @@ import {
   updateSection,
   withSectionTitle,
 } from "#/features/design/section-settings";
+import { FONT_SIZES } from "#/features/resume/constants";
 import {
   DEFAULT_SETTINGS,
   parseSections,
@@ -39,6 +40,21 @@ describe("parseSettings", () => {
     (accentColor) => {
       expect(parseSettings({ pageSize: "A4", accentColor })).toEqual({
         ...DEFAULT_SETTINGS,
+        pageSize: "A4",
+      });
+    },
+  );
+
+  it.each(FONT_SIZES)("keeps the font size %s", (fontSize) => {
+    expect(parseSettings({ fontSize }).fontSize).toBe(fontSize);
+  });
+
+  it.each([[undefined], ["huge"], [11], [null]])(
+    "falls back to the normal font size for %j",
+    (fontSize) => {
+      expect(parseSettings({ pageSize: "A4", fontSize })).toEqual({
+        ...DEFAULT_SETTINGS,
+        fontSize: "normal",
         pageSize: "A4",
       });
     },

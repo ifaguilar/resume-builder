@@ -9,17 +9,21 @@ import {
   findMissingWords,
   findSplitWords,
 } from "#/features/ats/ats-checks";
+import { LINE_BREAK } from "#/features/ats/constants";
 import {
   extractText,
   pagesToText,
   pagesToWords,
 } from "#/features/ats/extract-text";
 import { expectedWords } from "#/features/ats/resume-words";
-import { PAGE_SIZES } from "#/features/resume/constants";
+import { FONT_SIZES, PAGE_SIZES } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
-import { CONTACT_SEPARATOR } from "#/features/templates/constants";
+import {
+  BODY_SIZE_PT,
+  CONTACT_SEPARATOR,
+} from "#/features/templates/constants";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
@@ -43,6 +47,8 @@ const CUSTOM_ACCENT_COLOR = "#c0392b";
 const MARKDOWN_LINK = "https://go.dev/";
 const FIRST_PAGE = 1;
 const ARROW_SUMMARY = "Moved billing -> payments";
+const BODY_TEXT = "Platform";
+const X = 4;
 const MULTI_CHARACTER = /^.{2,}$/u;
 
 const fixtures = import.meta.glob<Resume>(
@@ -80,6 +86,28 @@ async function fillColors(pdf: Uint8Array): Promise<Set<unknown>> {
   } finally {
     await task.destroy();
   }
+}
+
+async function findText(pdf: Uint8Array, text: string) {
+  const task = getDocument({ data: new Uint8Array(pdf) });
+  try {
+    const document = await task.promise;
+    const page = await document.getPage(FIRST_PAGE);
+    const { items } = await page.getTextContent();
+    return items.flatMap((item) =>
+      "str" in item && item.str === text ? [item] : [],
+    )[0];
+  } finally {
+    await task.destroy();
+  }
+}
+
+async function textHeight(pdf: Uint8Array, text: string) {
+  return (await findText(pdf, text))?.height;
+}
+
+async function textLeft(pdf: Uint8Array, text: string) {
+  return Number((await findText(pdf, text))?.transform[X]);
 }
 
 function glyphTexts(glyphs: unknown): string[] {
@@ -171,6 +199,10 @@ describe("DefaultTemplate text layer", () => {
     ),
   );
 
+  const sizedCases = cases.flatMap(([name, pageSize, resume]) =>
+    FONT_SIZES.map((fontSize) => [name, pageSize, fontSize, resume] as const),
+  );
+
   it.each(cases)(
     "%s on %s reads every word whole and in order",
     async (name, pageSize, resume) => {
@@ -183,17 +215,58 @@ describe("DefaultTemplate text layer", () => {
     },
   );
 
-  it.each(cases)(
-    "%s on %s ends no line with a contact separator",
-    async (_name, pageSize, resume) => {
-      const pages = await renderPages(resume, {
+  it.each(sizedCases)(
+    "%s on %s at the %s font size reads every word and ends no line with a contact separator",
+    async (_name, pageSize, fontSize, resume) => {
+      const { findings, text } = await readTextLayer(resume, {
         ...DEFAULT_SETTINGS,
         pageSize,
+        fontSize,
       });
-      const lines = pages.flatMap(({ lines: pageLines }) => pageLines);
-      expect(lines.filter((line) => line.endsWith(CONTACT_SEPARATOR))).toEqual(
-        [],
+      expect(findings).toEqual([]);
+      expect(
+        text
+          .split(LINE_BREAK)
+          .filter((line) => line.endsWith(CONTACT_SEPARATOR)),
+      ).toEqual([]);
+    },
+  );
+
+  it.each(PAGE_SIZES)(
+    "each font size draws the body at its own size on %s",
+    async (pageSize) => {
+      const heights = await Promise.all(
+        FONT_SIZES.map(async (fontSize) =>
+          textHeight(
+            await renderPdf(
+              { basics: { summary: BODY_TEXT } },
+              { ...DEFAULT_SETTINGS, pageSize, fontSize },
+            ),
+            BODY_TEXT,
+          ),
+        ),
       );
+      expect(heights).toEqual(
+        FONT_SIZES.map((fontSize) => BODY_SIZE_PT[fontSize]),
+      );
+    },
+  );
+
+  it.each(PAGE_SIZES)(
+    "keeps the left margin at every font size on %s",
+    async (pageSize) => {
+      const lefts = await Promise.all(
+        FONT_SIZES.map(async (fontSize) =>
+          textLeft(
+            await renderPdf(
+              { basics: { summary: BODY_TEXT } },
+              { ...DEFAULT_SETTINGS, pageSize, fontSize },
+            ),
+            BODY_TEXT,
+          ),
+        ),
+      );
+      expect(new Set(lefts).size).toBe(1);
     },
   );
 
