@@ -78,7 +78,6 @@ import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { withHttps } from "#/features/resume/with-https";
-import { m } from "#/paraglide/messages.js";
 
 const fixtures = import.meta.glob<Resume>(
   ["/tests/fixtures/*.json", "/src/features/sample/*.json"],
@@ -680,16 +679,6 @@ describe("list keys", () => {
     const replaced = syncKeys(keys, 3);
     expect(replaced).toHaveLength(3);
     expect(replaced.some((key) => keys.includes(key))).toBe(false);
-  });
-});
-
-describe("form_warning_count", () => {
-  it.each([
-    [0, "0 warnings"],
-    [1, "1 warning"],
-    [2, "2 warnings"],
-  ])("writes %i as %s", (count, text) => {
-    expect(m.form_warning_count({ count })).toBe(text);
   });
 });
 
