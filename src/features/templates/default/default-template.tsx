@@ -15,11 +15,7 @@ import {
 import { contactRows } from "#/features/templates/contact-rows";
 import { withContentKeys } from "#/features/templates/content-keys";
 import type { Keyed } from "#/features/templates/content-keys";
-import {
-  BODY_LEADING,
-  HEADING_LEADING,
-  pageTw,
-} from "#/features/templates/design-tokens";
+import { HEADING_LEADING, pageTw } from "#/features/templates/design-tokens";
 import type { TemplateTw } from "#/features/templates/design-tokens";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 import { measureText } from "#/features/templates/fonts/measure-text";
@@ -42,13 +38,17 @@ import type {
   ResumeHeader,
   ResumeSection,
 } from "#/features/templates/resume-content";
-import { TemplateTheme, useTw } from "#/features/templates/template-theme";
+import {
+  TemplateTheme,
+  useSpacing,
+  useTw,
+} from "#/features/templates/template-theme";
+import { cn } from "#/shared/lib/utils";
 
 const PAGE_PADDING = {
   A4: "p-14",
   LETTER: "px-14 py-10",
 } satisfies Record<PageSize, string>;
-const SECTION_GAP = "mt-3";
 
 function points(value: unknown): number | undefined {
   return typeof value === "number" ? value : undefined;
@@ -124,6 +124,7 @@ function Header({
   lineWidth: number | undefined;
 }) {
   const tw = useTw();
+  const spacing = useSpacing();
   const rows = packContacts(tw, withContentKeys(header.contacts), lineWidth);
   return (
     <View>
@@ -138,7 +139,15 @@ function Header({
         </Text>
       ) : null}
       {header.contacts.length > 0 ? (
-        <View style={tw("mt-2.5 text-muted")}>
+        <View
+          style={tw(
+            cn(
+              "mt-2.5 text-muted",
+              spacing === "compact" && "mt-1.5",
+              spacing === "roomy" && "mt-3.5",
+            ),
+          )}
+        >
           {withContentKeys(rows).map(({ key: rowKey, item: row }) => (
             <View key={rowKey} style={tw("flex-row flex-wrap gap-x-2")}>
               {row.map(({ key, item }, index) => (
@@ -195,13 +204,24 @@ function CertificateLines({
   heading: ReactNode;
 }) {
   const tw = useTw();
+  const spacing = useSpacing();
   return (
     <>
       {withContentKeys(lines).map(({ key, item }, index) => (
         <View
           key={key}
           wrap={false}
-          style={index === 0 ? undefined : tw("mt-1")}
+          style={
+            index === 0
+              ? undefined
+              : tw(
+                  cn(
+                    "mt-1",
+                    spacing === "compact" && "mt-0.5",
+                    spacing === "roomy" && "mt-1.5",
+                  ),
+                )
+          }
         >
           {index === 0 ? heading : null}
           <CertificateRow line={item} />
@@ -232,7 +252,7 @@ function SectionBody({ section }: { section: ResumeSection }) {
             </BulletList>
           </View>
           {rest.length > 0 ? (
-            <BulletList topMargin="mt-1">
+            <BulletList spaced>
               {rest.map(({ key, item }) => (
                 <LabeledItem key={key} {...item} />
               ))}
@@ -277,6 +297,7 @@ export function DefaultTemplate(props: TemplateProps) {
 
 function DefaultDocument({ resume, settings }: TemplateProps) {
   const tw = useTw();
+  const spacing = useSpacing();
   const content = resumeContent(resume, settings);
   const { name } = content.header;
   const word = documentWord(content.language, settings.pageSize);
@@ -291,7 +312,13 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
         size={settings.pageSize}
         style={[
           pageTw(PAGE_PADDING[settings.pageSize]),
-          tw(`font-sans text-xs ${BODY_LEADING} text-foreground`),
+          tw(
+            cn(
+              "font-sans text-xs leading-snug text-foreground",
+              spacing === "compact" && "leading-tight",
+              spacing === "roomy" && "leading-normal",
+            ),
+          ),
           { fontFeatureSettings: PDF_FONT_FEATURES },
         ]}
       >
@@ -300,7 +327,7 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
           lineWidth={lineWidthOf(settings.pageSize)}
         />
         {content.sections.map((section) => (
-          <Section key={section.id} topMargin={SECTION_GAP}>
+          <Section key={section.id}>
             <SectionBody section={section} />
           </Section>
         ))}

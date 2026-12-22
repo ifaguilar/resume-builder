@@ -1,5 +1,9 @@
 import type { CvSectionId } from "#/features/resume/constants";
-import type { FontSize, PageSize } from "#/features/resume/settings-schema";
+import type {
+  FontSize,
+  PageSize,
+  Spacing,
+} from "#/features/resume/settings-schema";
 import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { m } from "#/paraglide/messages.js";
 
@@ -24,6 +28,12 @@ export const FONT_SIZE_OPTIONS = [
   title: () => string;
   points: number;
 }[];
+
+export const SPACING_OPTIONS = [
+  { value: "compact", title: m.design_spacing_compact },
+  { value: "normal", title: m.design_spacing_normal },
+  { value: "roomy", title: m.design_spacing_roomy },
+] as const satisfies readonly { value: Spacing; title: () => string }[];
 
 export const PAGE_SIZE_OPTIONS = [
   {

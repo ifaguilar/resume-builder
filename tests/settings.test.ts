@@ -9,7 +9,7 @@ import {
   updateSection,
   withSectionTitle,
 } from "#/features/design/section-settings";
-import { FONT_SIZES } from "#/features/resume/constants";
+import { FONT_SIZES, SPACINGS } from "#/features/resume/constants";
 import {
   DEFAULT_SETTINGS,
   parseSections,
@@ -55,6 +55,21 @@ describe("parseSettings", () => {
       expect(parseSettings({ pageSize: "A4", fontSize })).toEqual({
         ...DEFAULT_SETTINGS,
         fontSize: "normal",
+        pageSize: "A4",
+      });
+    },
+  );
+
+  it.each(SPACINGS)("keeps the spacing %s", (spacing) => {
+    expect(parseSettings({ spacing }).spacing).toBe(spacing);
+  });
+
+  it.each([[undefined], ["tight"], [4], [null]])(
+    "falls back to the normal spacing for %j",
+    (spacing) => {
+      expect(parseSettings({ pageSize: "A4", spacing })).toEqual({
+        ...DEFAULT_SETTINGS,
+        spacing: "normal",
         pageSize: "A4",
       });
     },

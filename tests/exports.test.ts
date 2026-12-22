@@ -9,6 +9,7 @@ import {
   FILE_NAME_MAX_LENGTH,
   FONT_SIZES,
   PAGE_SIZES,
+  SPACINGS,
 } from "#/features/resume/constants";
 import { cleanFileName } from "#/features/resume/file-name";
 import type { Resume } from "#/features/resume/resume-schema";
@@ -27,15 +28,23 @@ const fixtures = import.meta.glob<Resume>(
 
 const cases = Object.entries(fixtures).flatMap(([name, resume]) =>
   PAGE_SIZES.flatMap((pageSize) =>
-    FONT_SIZES.map((fontSize) => ({ name, resume, pageSize, fontSize })),
+    FONT_SIZES.flatMap((fontSize) =>
+      SPACINGS.map((spacing) => ({
+        name,
+        resume,
+        pageSize,
+        fontSize,
+        spacing,
+      })),
+    ),
   ),
 );
 
 describe("toJson", () => {
   it.each(cases)(
-    "$name ($pageSize, $fontSize) round-trips through fromJson",
-    ({ resume, pageSize, fontSize }) => {
-      const settings = { ...DEFAULT_SETTINGS, pageSize, fontSize };
+    "$name ($pageSize, $fontSize, $spacing) round-trips through fromJson",
+    ({ resume, pageSize, fontSize, spacing }) => {
+      const settings = { ...DEFAULT_SETTINGS, pageSize, fontSize, spacing };
       expect(fromJson(toJson(resume, settings))).toEqual({
         ok: true,
         draft: { resume, settings },

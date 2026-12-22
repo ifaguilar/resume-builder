@@ -110,6 +110,8 @@ export const PAGE_SIZES = ["LETTER", "A4"] as const;
 export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
 export const FONT_SIZES = ["small", "normal", "large"] as const;
 export const DEFAULT_FONT_SIZE = "normal" satisfies (typeof FONT_SIZES)[number];
+export const SPACINGS = ["compact", "normal", "roomy"] as const;
+export const DEFAULT_SPACING = "normal" satisfies (typeof SPACINGS)[number];
 
 export const FIELD_PATH_SEPARATOR = ".";
 export const LIST_INDEX_PATTERN = "[]";

@@ -16,7 +16,7 @@ import {
   pagesToWords,
 } from "#/features/ats/extract-text";
 import { expectedWords } from "#/features/ats/resume-words";
-import { FONT_SIZES, PAGE_SIZES } from "#/features/resume/constants";
+import { FONT_SIZES, PAGE_SIZES, SPACINGS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
@@ -48,7 +48,9 @@ const MARKDOWN_LINK = "https://go.dev/";
 const FIRST_PAGE = 1;
 const ARROW_SUMMARY = "Moved billing -> payments";
 const BODY_TEXT = "Platform";
+const LAST_BULLET = "Hired";
 const X = 4;
+const Y = 5;
 const MULTI_CHARACTER = /^.{2,}$/u;
 
 const fixtures = import.meta.glob<Resume>(
@@ -104,6 +106,10 @@ async function findText(pdf: Uint8Array, text: string) {
 
 async function textHeight(pdf: Uint8Array, text: string) {
   return (await findText(pdf, text))?.height;
+}
+
+async function textBottom(pdf: Uint8Array, text: string) {
+  return Number((await findText(pdf, text))?.transform[Y]);
 }
 
 async function textLeft(pdf: Uint8Array, text: string) {
@@ -200,7 +206,11 @@ describe("DefaultTemplate text layer", () => {
   );
 
   const sizedCases = cases.flatMap(([name, pageSize, resume]) =>
-    FONT_SIZES.map((fontSize) => [name, pageSize, fontSize, resume] as const),
+    FONT_SIZES.flatMap((fontSize) =>
+      SPACINGS.map(
+        (spacing) => [name, pageSize, fontSize, spacing, resume] as const,
+      ),
+    ),
   );
 
   it.each(cases)(
@@ -216,12 +226,13 @@ describe("DefaultTemplate text layer", () => {
   );
 
   it.each(sizedCases)(
-    "%s on %s at the %s font size reads every word and ends no line with a contact separator",
-    async (_name, pageSize, fontSize, resume) => {
+    "%s on %s at the %s font size with %s spacing reads every word and ends no line with a contact separator",
+    async (_name, pageSize, fontSize, spacing, resume) => {
       const { findings, text } = await readTextLayer(resume, {
         ...DEFAULT_SETTINGS,
         pageSize,
         fontSize,
+        spacing,
       });
       expect(findings).toEqual([]);
       expect(
@@ -267,6 +278,46 @@ describe("DefaultTemplate text layer", () => {
         ),
       );
       expect(new Set(lefts).size).toBe(1);
+    },
+  );
+
+  it.each(PAGE_SIZES)(
+    "spacing never moves a line wrap on %s",
+    async (pageSize) => {
+      const texts = await Promise.all(
+        SPACINGS.map(async (spacing) =>
+          (
+            await renderPages(fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {}, {
+              ...DEFAULT_SETTINGS,
+              pageSize,
+              spacing,
+            })
+          ).flatMap((page) => page.lines),
+        ),
+      );
+      expect(texts[0]?.length).toBeGreaterThan(1);
+      expect(texts[0]).toEqual(texts[1]);
+      expect(texts[2]).toEqual(texts[1]);
+    },
+  );
+
+  it.each(PAGE_SIZES)(
+    "each roomier spacing pushes the last line further down on %s",
+    async (pageSize) => {
+      const bottoms = await Promise.all(
+        SPACINGS.map(async (spacing) =>
+          textBottom(
+            await renderPdf(
+              { work: [{ name: "Acme", highlights: ["Led", LAST_BULLET] }] },
+              { ...DEFAULT_SETTINGS, pageSize, spacing },
+            ),
+            LAST_BULLET,
+          ),
+        ),
+      );
+      const [compact = 0, normal = 0, roomy = 0] = bottoms;
+      expect(compact).toBeGreaterThan(normal);
+      expect(normal).toBeGreaterThan(roomy);
     },
   );
 

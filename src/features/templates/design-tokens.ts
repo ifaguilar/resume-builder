@@ -41,5 +41,4 @@ export const DEFAULT_TEMPLATE_TW = createTemplateTw(
 );
 export const pageTw = createTw({}, { ptPerRem: PAGE_PT_PER_REM });
 
-export const BODY_LEADING = "leading-snug";
 export const HEADING_LEADING = "leading-tight";

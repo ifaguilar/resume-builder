@@ -12,7 +12,8 @@ import {
 } from "#/features/templates/primitives/bullet-list";
 import { FormattedText } from "#/features/templates/primitives/formatted-text";
 import { RichBlocks } from "#/features/templates/primitives/rich-blocks";
-import { useTw } from "#/features/templates/template-theme";
+import { useSpacing, useTw } from "#/features/templates/template-theme";
+import { cn } from "#/shared/lib/utils";
 
 const NO_HIGHLIGHTS: RichText[] = [];
 
@@ -31,16 +32,16 @@ function Row({ left, right }: { left: ReactNode; right: ReactNode }) {
 
 function Bullets({
   items,
-  topMargin,
+  spaced,
 }: {
   items: Keyed<RichText>[];
-  topMargin?: string;
+  spaced?: boolean;
 }) {
   if (items.length === 0) {
     return null;
   }
   return (
-    <BulletList topMargin={topMargin}>
+    <BulletList spaced={spaced}>
       {items.map(({ key, item }) => (
         <Bullet key={key}>
           <FormattedText text={item} />
@@ -68,13 +69,35 @@ export function Entry({
   highlights?: RichText[];
 }) {
   const tw = useTw();
+  const spacing = useSpacing();
   const [first, ...rest] = withContentKeys(highlights ?? NO_HIGHLIGHTS);
 
   return (
     <>
-      <View wrap={false} style={heading ? undefined : tw("mt-2.5")}>
+      <View
+        wrap={false}
+        style={
+          heading
+            ? undefined
+            : tw(
+                cn(
+                  "mt-2.5",
+                  spacing === "compact" && "mt-1.5",
+                  spacing === "roomy" && "mt-3.5",
+                ),
+              )
+        }
+      >
         {heading}
-        <View style={tw("gap-1")}>
+        <View
+          style={tw(
+            cn(
+              "gap-1",
+              spacing === "compact" && "gap-0.5",
+              spacing === "roomy" && "gap-1.5",
+            ),
+          )}
+        >
           <View>
             <Row
               left={
@@ -110,7 +133,7 @@ export function Entry({
           <Bullets items={first === undefined ? [] : [first]} />
         </View>
       </View>
-      <Bullets items={rest} topMargin="mt-1" />
+      <Bullets items={rest} spaced />
     </>
   );
 }
