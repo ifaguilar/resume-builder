@@ -3,6 +3,7 @@ import { useStore } from "@tanstack/react-form";
 import type { Dispatch, SetStateAction } from "react";
 
 import { AccentColorField } from "#/features/design/components/accent-color-field";
+import { FontSizeField } from "#/features/design/components/font-size-field";
 import { PageSizeField } from "#/features/design/components/page-size-field";
 import { SectionsField } from "#/features/design/components/sections-field";
 import { CvLanguageField } from "#/features/languages/components/cv-language-field";
@@ -71,6 +72,15 @@ export function DesignPanel({
                   ? current
                   : { ...current, accentColor },
               )
+            }
+          />
+        </section>
+        <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
+          <h3 className="text-base font-semibold">{m.design_text_title()}</h3>
+          <FontSizeField
+            value={settings.fontSize}
+            onChange={(fontSize) =>
+              onSettingsChange((current) => ({ ...current, fontSize }))
             }
           />
         </section>

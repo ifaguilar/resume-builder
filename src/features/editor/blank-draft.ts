@@ -16,6 +16,7 @@ export function blankDraft(
       ...DEFAULT_SETTINGS,
       addedSections: [...addedSections],
       templateId: settings.templateId,
+      fontSize: settings.fontSize,
       pageSize: settings.pageSize,
       accentColor: settings.accentColor,
     },

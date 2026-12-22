@@ -18,8 +18,8 @@ export function TemplateTheme({
   children: ReactNode;
 }) {
   const tw = useMemo(
-    () => createTemplateTw(settings.accentColor),
-    [settings.accentColor],
+    () => createTemplateTw(settings.accentColor, settings.fontSize),
+    [settings.accentColor, settings.fontSize],
   );
   return <TemplateTwContext value={tw}>{children}</TemplateTwContext>;
 }

@@ -108,6 +108,8 @@ export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 export const DEFAULT_ACCENT_COLOR = "#7e22ce";
 export const PAGE_SIZES = ["LETTER", "A4"] as const;
 export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
+export const FONT_SIZES = ["small", "normal", "large"] as const;
+export const DEFAULT_FONT_SIZE = "normal" satisfies (typeof FONT_SIZES)[number];
 
 export const FIELD_PATH_SEPARATOR = ".";
 export const LIST_INDEX_PATTERN = "[]";

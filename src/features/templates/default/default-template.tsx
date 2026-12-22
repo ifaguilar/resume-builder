@@ -18,6 +18,7 @@ import type { Keyed } from "#/features/templates/content-keys";
 import {
   BODY_LEADING,
   HEADING_LEADING,
+  pageTw,
 } from "#/features/templates/design-tokens";
 import type { TemplateTw } from "#/features/templates/design-tokens";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
@@ -53,8 +54,8 @@ function points(value: unknown): number | undefined {
   return typeof value === "number" ? value : undefined;
 }
 
-function lineWidthOf(tw: TemplateTw, pageSize: PageSize): number | undefined {
-  const padding = tw(PAGE_PADDING[pageSize]);
+function lineWidthOf(pageSize: PageSize): number | undefined {
+  const padding = pageTw(PAGE_PADDING[pageSize]);
   const left = points(padding.paddingLeft ?? padding.padding);
   const right = points(padding.paddingRight ?? padding.padding);
   if (left === undefined || right === undefined) {
@@ -289,15 +290,14 @@ function DefaultDocument({ resume, settings }: TemplateProps) {
       <Page
         size={settings.pageSize}
         style={[
-          tw(
-            `${PAGE_PADDING[settings.pageSize]} font-sans text-xs ${BODY_LEADING} text-foreground`,
-          ),
+          pageTw(PAGE_PADDING[settings.pageSize]),
+          tw(`font-sans text-xs ${BODY_LEADING} text-foreground`),
           { fontFeatureSettings: PDF_FONT_FEATURES },
         ]}
       >
         <Header
           header={content.header}
-          lineWidth={lineWidthOf(tw, settings.pageSize)}
+          lineWidth={lineWidthOf(settings.pageSize)}
         />
         {content.sections.map((section) => (
           <Section key={section.id} topMargin={SECTION_GAP}>
