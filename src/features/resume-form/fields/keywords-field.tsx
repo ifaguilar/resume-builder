@@ -274,7 +274,6 @@ function KeywordRow({
     <motion.div
       ref={item?.ref}
       {...listItemPresence}
-      inert={item?.isPresent === false}
       className={cn(
         "mb-1.5 flex items-center gap-2 rounded-lg data-dnd-placeholder:visible! data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
         item?.isDragging &&
