@@ -463,7 +463,7 @@
   "landing_faq_free_question": "Est-ce vraiment gratuit ?",
   "landing_faq_free_answer": "Oui. Resume Builder est gratuit et open source sous licence MIT. Pas d’offre payante, pas d’essai, pas de filigrane.",
   "landing_faq_storage_question": "Où mon CV est-il enregistré ?",
-  "landing_faq_storage_answer": "Uniquement dans ce navigateur, sur votre appareil. Rien n’est envoyé à un serveur. Effacer les données du navigateur supprime le brouillon : exportez le fichier JSON pour en garder une copie.",
+  "landing_faq_storage_answer": "Uniquement dans ce navigateur, sur votre appareil. Rien n’est envoyé à un serveur. Effacer les données du navigateur supprime le brouillon, et Safari peut le supprimer après une semaine sans visite : exportez le fichier JSON pour en garder une copie.",
   "landing_faq_ats_question": "Les logiciels de suivi des candidatures liront-ils mon PDF ?",
   "landing_faq_ats_answer": "Le PDF contient du vrai texte sélectionnable, dans un seul ordre de lecture, avec des titres de section standard et aucun mot coupé. Chaque modèle est testé en extrayant son texte comme le font les analyseurs.",
   "landing_faq_devices_question": "Puis-je transférer mon CV sur un autre ordinateur ?",
