@@ -6,6 +6,7 @@ import { AccentColorField } from "#/features/design/components/accent-color-fiel
 import { FontSizeField } from "#/features/design/components/font-size-field";
 import { PageSizeField } from "#/features/design/components/page-size-field";
 import { SectionsField } from "#/features/design/components/sections-field";
+import { SpacingField } from "#/features/design/components/spacing-field";
 import { CvLanguageField } from "#/features/languages/components/cv-language-field";
 import {
   cvLanguage,
@@ -81,6 +82,12 @@ export function DesignPanel({
             value={settings.fontSize}
             onChange={(fontSize) =>
               onSettingsChange((current) => ({ ...current, fontSize }))
+            }
+          />
+          <SpacingField
+            value={settings.spacing}
+            onChange={(spacing) =>
+              onSettingsChange((current) => ({ ...current, spacing }))
             }
           />
         </section>

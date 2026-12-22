@@ -7,7 +7,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { FONT_SIZES, PAGE_SIZES } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
-import type { Settings } from "#/features/resume/settings-schema";
+import type { Settings, Spacing } from "#/features/resume/settings-schema";
 import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
@@ -105,55 +105,63 @@ function layoutProblems(
   });
 }
 
-beforeAll(() => {
-  Font.register({
-    family: FONT_FAMILY,
-    fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
-      fontWeight,
-      fontStyle,
-      src: fileURLToPath(new URL(`.${src}`, `${PUBLIC_DIR.href}/`)),
-    })),
+export function pageBreakSweep(spacing: Spacing) {
+  beforeAll(() => {
+    Font.register({
+      family: FONT_FAMILY,
+      fonts: FONT_FILES.map(({ fontWeight, fontStyle, src }) => ({
+        fontWeight,
+        fontStyle,
+        src: fileURLToPath(new URL(`.${src}`, `${PUBLIC_DIR.href}/`)),
+      })),
+    });
+    Font.registerHyphenationCallback((word) => [word]);
   });
-  Font.registerHyphenationCallback((word) => [word]);
-});
 
-afterEach(() => {
-  vi.restoreAllMocks();
-});
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
-describe("page breaks", () => {
-  it.each(cases)(
-    "$name on $pageSize at the $fontSize font size: no empty page, overlap or heading at a page end",
-    { timeout: SLOW_SWEEP_MS },
-    async ({ fixture, sections, pageSize, fontSize }) => {
-      const base = fixtures[`/tests/fixtures/${fixture}.json`] ?? {};
-      const settings = { ...DEFAULT_SETTINGS, pageSize, fontSize, sections };
-      const minLineGap = BODY_SIZE_PT[fontSize] * MIN_LINE_GAP;
-      const warn = vi.spyOn(console, "warn");
-      const steps = Array.from({ length: STEPS }, async (_, step) => {
-        const filler = Array(step * WORDS_PER_STEP).fill(FILLER_WORD);
-        const resume = {
-          ...base,
-          basics: {
-            ...base.basics,
-            summary: [base.basics?.summary ?? "", ...filler].join(" "),
-          },
+  describe(`page breaks with ${spacing} spacing`, () => {
+    it.each(cases)(
+      "$name on $pageSize at the $fontSize font size: no empty page, overlap or heading at a page end",
+      { timeout: SLOW_SWEEP_MS },
+      async ({ fixture, sections, pageSize, fontSize }) => {
+        const base = fixtures[`/tests/fixtures/${fixture}.json`] ?? {};
+        const settings = {
+          ...DEFAULT_SETTINGS,
+          pageSize,
+          fontSize,
+          spacing,
+          sections,
         };
-        const headings = new Set(
-          resumeContent(resume, settings).sections.map((section) =>
-            section.title.toLocaleUpperCase(),
-          ),
-        );
-        const pdf = await renderToBuffer(
-          <DefaultTemplate resume={resume} settings={settings} />,
-        );
-        return layoutProblems(await pageLines(pdf), headings, minLineGap).map(
-          (problem) => `step ${step}: ${problem}`,
-        );
-      });
-      const problems = (await Promise.all(steps)).flat();
-      expect(problems).toEqual([]);
-      expect(warn).not.toHaveBeenCalled();
-    },
-  );
-});
+        const minLineGap = BODY_SIZE_PT[fontSize] * MIN_LINE_GAP;
+        const warn = vi.spyOn(console, "warn");
+        const steps = Array.from({ length: STEPS }, async (_, step) => {
+          const filler = Array(step * WORDS_PER_STEP).fill(FILLER_WORD);
+          const resume = {
+            ...base,
+            basics: {
+              ...base.basics,
+              summary: [base.basics?.summary ?? "", ...filler].join(" "),
+            },
+          };
+          const headings = new Set(
+            resumeContent(resume, settings).sections.map((section) =>
+              section.title.toLocaleUpperCase(),
+            ),
+          );
+          const pdf = await renderToBuffer(
+            <DefaultTemplate resume={resume} settings={settings} />,
+          );
+          return layoutProblems(await pageLines(pdf), headings, minLineGap).map(
+            (problem) => `step ${step}: ${problem}`,
+          );
+        });
+        const problems = (await Promise.all(steps)).flat();
+        expect(problems).toEqual([]);
+        expect(warn).not.toHaveBeenCalled();
+      },
+    );
+  });
+}

@@ -8,7 +8,7 @@ import {
   BulletList,
 } from "#/features/templates/primitives/bullet-list";
 import { FormattedText } from "#/features/templates/primitives/formatted-text";
-import { useTw } from "#/features/templates/template-theme";
+import { useSpacing, useTw } from "#/features/templates/template-theme";
 import { cn } from "#/shared/lib/utils";
 
 function Block({ block, muted }: { block: RichBlock; muted: boolean }) {
@@ -46,8 +46,18 @@ export function RichBlocks({
   muted?: boolean;
 }) {
   const tw = useTw();
+  const spacing = useSpacing();
   return (
-    <View style={tw(cn("gap-1", muted && "text-muted"))}>
+    <View
+      style={tw(
+        cn(
+          "gap-1",
+          spacing === "compact" && "gap-0.5",
+          spacing === "roomy" && "gap-1.5",
+          muted && "text-muted",
+        ),
+      )}
+    >
       {withContentKeys(blocks).map(({ key, item }) => (
         <Block key={key} block={item} muted={muted} />
       ))}
