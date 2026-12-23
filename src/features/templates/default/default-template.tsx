@@ -3,22 +3,16 @@ import type { ReactNode } from "react";
 
 import {
   ASIDE_SEPARATOR,
-  CONTACT_SEPARATOR,
   LABEL_SUFFIX,
   PDF_DATE_FEATURES,
 } from "#/features/templates/constants";
-import { contactRows } from "#/features/templates/contact-rows";
 import { withContentKeys } from "#/features/templates/content-keys";
-import type { Keyed } from "#/features/templates/content-keys";
-import { HEADING_LEADING } from "#/features/templates/design-tokens";
-import type { TemplateTw } from "#/features/templates/design-tokens";
-import { measureText } from "#/features/templates/fonts/measure-text";
-import { points } from "#/features/templates/points";
 import {
   Bullet,
   BulletList,
 } from "#/features/templates/primitives/bullet-list";
 import { Entry } from "#/features/templates/primitives/entry";
+import { Header } from "#/features/templates/primitives/header";
 import { Link } from "#/features/templates/primitives/link";
 import { RichBlocks } from "#/features/templates/primitives/rich-blocks";
 import {
@@ -31,37 +25,11 @@ import type {
   CertificateLine,
   LabeledItem as LabeledItemContent,
   LinkedText,
-  ResumeHeader,
   ResumeSection,
 } from "#/features/templates/resume-content";
-import {
-  useLineWidth,
-  useSpacing,
-  useTw,
-} from "#/features/templates/template-theme";
+import { useSpacing, useTw } from "#/features/templates/template-theme";
 import type { TemplateProps } from "#/features/templates/template-theme";
 import { cn } from "#/shared/lib/utils";
-
-function packContacts(
-  tw: TemplateTw,
-  contacts: Keyed<LinkedText>[],
-  lineWidth: number | undefined,
-): Keyed<LinkedText>[][] {
-  const fontSize = points(tw("text-xs").fontSize);
-  const gap = points(tw("gap-x-2").columnGap);
-  if (fontSize === undefined || gap === undefined || lineWidth === undefined) {
-    return [contacts];
-  }
-  const separatorWidth = measureText(CONTACT_SEPARATOR, fontSize);
-  const widths = contacts.map(({ item }) => measureText(item.text, fontSize));
-  if (
-    separatorWidth === undefined ||
-    !widths.every((width): width is number => width !== undefined)
-  ) {
-    return [contacts];
-  }
-  return contactRows(contacts, widths, { separatorWidth, gap, lineWidth });
-}
 
 function LabeledItem({ label, value }: LabeledItemContent) {
   const tw = useTw();
@@ -77,65 +45,12 @@ function LabeledItem({ label, value }: LabeledItemContent) {
   );
 }
 
-function Contact({ contact }: { contact: LinkedText }) {
-  return contact.href ? (
-    <Link href={contact.href}>{contact.text}</Link>
-  ) : (
-    <Text>{contact.text}</Text>
-  );
-}
-
 function Aside({ aside }: { aside: LinkedText }) {
   const tw = useTw();
   return aside.href ? (
     <Link href={aside.href}>{aside.text}</Link>
   ) : (
     <Text style={tw("text-muted")}>{aside.text}</Text>
-  );
-}
-
-function Header({ header }: { header: ResumeHeader }) {
-  const tw = useTw();
-  const spacing = useSpacing();
-  const lineWidth = useLineWidth();
-  const rows = packContacts(tw, withContentKeys(header.contacts), lineWidth);
-  return (
-    <View>
-      {header.name ? (
-        <Text style={tw(`text-2xl ${HEADING_LEADING} font-bold`)}>
-          {header.name}
-        </Text>
-      ) : null}
-      {header.label ? (
-        <Text style={tw(`mt-0.5 text-lg ${HEADING_LEADING} font-medium`)}>
-          {header.label}
-        </Text>
-      ) : null}
-      {header.contacts.length > 0 ? (
-        <View
-          style={tw(
-            cn(
-              "mt-2.5 text-muted",
-              spacing === "compact" && "mt-1.5",
-              spacing === "roomy" && "mt-3.5",
-            ),
-          )}
-        >
-          {withContentKeys(rows).map(({ key: rowKey, item: row }) => (
-            <View key={rowKey} style={tw("flex-row flex-wrap gap-x-2")}>
-              {row.map(({ key, item }, index) => (
-                <View key={key} style={tw("flex-row gap-x-2")}>
-                  <Contact contact={item} />
-                  {index < row.length - 1 ? (
-                    <Text>{CONTACT_SEPARATOR}</Text>
-                  ) : null}
-                </View>
-              ))}
-            </View>
-          ))}
-        </View>
-      ) : null}
-    </View>
   );
 }
 
