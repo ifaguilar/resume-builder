@@ -1,16 +1,12 @@
 import { Text, View } from "@react-pdf/renderer";
-import type { ReactNode } from "react";
 
-import {
-  ASIDE_SEPARATOR,
-  LABEL_SUFFIX,
-  PDF_DATE_FEATURES,
-} from "#/features/templates/constants";
+import { LABEL_SUFFIX } from "#/features/templates/constants";
 import { withContentKeys } from "#/features/templates/content-keys";
 import {
   Bullet,
   BulletList,
 } from "#/features/templates/primitives/bullet-list";
+import { CertificateLines } from "#/features/templates/primitives/certificate-lines";
 import { Entry } from "#/features/templates/primitives/entry";
 import { Header } from "#/features/templates/primitives/header";
 import { Link } from "#/features/templates/primitives/link";
@@ -22,14 +18,12 @@ import {
 import { TemplatePage } from "#/features/templates/primitives/template-page";
 import { resumeContent } from "#/features/templates/resume-content";
 import type {
-  CertificateLine,
   LabeledItem as LabeledItemContent,
   LinkedText,
   ResumeSection,
 } from "#/features/templates/resume-content";
-import { useSpacing, useTw } from "#/features/templates/template-theme";
+import { useTw } from "#/features/templates/template-theme";
 import type { TemplateProps } from "#/features/templates/template-theme";
-import { cn } from "#/shared/lib/utils";
 
 function LabeledItem({ label, value }: LabeledItemContent) {
   const tw = useTw();
@@ -51,71 +45,6 @@ function Aside({ aside }: { aside: LinkedText }) {
     <Link href={aside.href}>{aside.text}</Link>
   ) : (
     <Text style={tw("text-muted")}>{aside.text}</Text>
-  );
-}
-
-function CertificateRow({ line }: { line: CertificateLine }) {
-  const tw = useTw();
-  const { name } = line;
-  return (
-    <View style={tw("flex-row gap-4")}>
-      <Text style={tw("flex-1")}>
-        {name.href ? (
-          <Link href={name.href} className="font-semibold text-foreground">
-            {name.text}
-          </Link>
-        ) : (
-          <Text style={tw("font-semibold")}>{name.text}</Text>
-        )}
-        {line.issuer ? (
-          <Text style={tw("text-muted")}>
-            {(name.text ? ASIDE_SEPARATOR : "") + line.issuer}
-          </Text>
-        ) : null}
-      </Text>
-      {line.date ? (
-        <Text
-          style={[tw("text-muted"), { fontFeatureSettings: PDF_DATE_FEATURES }]}
-        >
-          {line.date}
-        </Text>
-      ) : null}
-    </View>
-  );
-}
-
-function CertificateLines({
-  lines,
-  heading,
-}: {
-  lines: CertificateLine[];
-  heading: ReactNode;
-}) {
-  const tw = useTw();
-  const spacing = useSpacing();
-  return (
-    <>
-      {withContentKeys(lines).map(({ key, item }, index) => (
-        <View
-          key={key}
-          wrap={false}
-          style={
-            index === 0
-              ? undefined
-              : tw(
-                  cn(
-                    "mt-1",
-                    spacing === "compact" && "mt-0.5",
-                    spacing === "roomy" && "mt-1.5",
-                  ),
-                )
-          }
-        >
-          {index === 0 ? heading : null}
-          <CertificateRow line={item} />
-        </View>
-      ))}
-    </>
   );
 }
 
