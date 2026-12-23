@@ -16,7 +16,12 @@ import {
   pagesToWords,
 } from "#/features/ats/extract-text";
 import { expectedWords } from "#/features/ats/resume-words";
-import { FONT_SIZES, PAGE_SIZES, SPACINGS } from "#/features/resume/constants";
+import {
+  FONT_SIZES,
+  PAGE_SIZES,
+  SPACINGS,
+  TEMPLATE_IDS,
+} from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
@@ -24,9 +29,9 @@ import {
   BODY_SIZE_PT,
   CONTACT_SEPARATOR,
 } from "#/features/templates/constants";
-import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
+import { ResumeDocument } from "#/features/templates/resume-document";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIXTURE_NAME = /([^/]+)\.json$/;
@@ -62,9 +67,7 @@ const fixtures = import.meta.glob<Resume>(
 );
 
 function renderPdf(resume: Resume, settings: Settings) {
-  return renderToBuffer(
-    <DefaultTemplate resume={resume} settings={settings} />,
-  );
+  return renderToBuffer(<ResumeDocument resume={resume} settings={settings} />);
 }
 
 async function renderPages(resume: Resume, settings: Settings) {
@@ -180,8 +183,12 @@ async function readTextLayer(resume: Resume, settings: Settings) {
   };
 }
 
-function snapshotPath(name: string, pageSize: PageSize): string {
-  return `./__snapshots__/ats/${name}-${pageSize.toLowerCase()}.txt`;
+function snapshotPath(
+  templateId: Settings["templateId"],
+  name: string,
+  pageSize: PageSize,
+): string {
+  return `./__snapshots__/ats/${templateId}/${name}-${pageSize.toLowerCase()}.txt`;
 }
 
 beforeAll(async () => {
@@ -197,7 +204,8 @@ beforeAll(async () => {
   await loadMeasureFont();
 });
 
-describe("DefaultTemplate text layer", () => {
+describe.each(TEMPLATE_IDS)("%s template text layer", (templateId) => {
+  const defaults: Settings = { ...DEFAULT_SETTINGS, templateId };
   const cases = Object.entries(fixtures).flatMap(([path, resume]) =>
     PAGE_SIZES.map(
       (pageSize) =>
@@ -217,11 +225,13 @@ describe("DefaultTemplate text layer", () => {
     "%s on %s reads every word whole and in order",
     async (name, pageSize, resume) => {
       const { findings, text } = await readTextLayer(resume, {
-        ...DEFAULT_SETTINGS,
+        ...defaults,
         pageSize,
       });
       expect(findings).toEqual([]);
-      await expect(text).toMatchFileSnapshot(snapshotPath(name, pageSize));
+      await expect(text).toMatchFileSnapshot(
+        snapshotPath(templateId, name, pageSize),
+      );
     },
   );
 
@@ -229,7 +239,7 @@ describe("DefaultTemplate text layer", () => {
     "%s on %s at the %s font size with %s spacing reads every word and ends no line with a contact separator",
     async (_name, pageSize, fontSize, spacing, resume) => {
       const { findings, text } = await readTextLayer(resume, {
-        ...DEFAULT_SETTINGS,
+        ...defaults,
         pageSize,
         fontSize,
         spacing,
@@ -251,7 +261,7 @@ describe("DefaultTemplate text layer", () => {
           textHeight(
             await renderPdf(
               { basics: { summary: BODY_TEXT } },
-              { ...DEFAULT_SETTINGS, pageSize, fontSize },
+              { ...defaults, pageSize, fontSize },
             ),
             BODY_TEXT,
           ),
@@ -271,7 +281,7 @@ describe("DefaultTemplate text layer", () => {
           textLeft(
             await renderPdf(
               { basics: { summary: BODY_TEXT } },
-              { ...DEFAULT_SETTINGS, pageSize, fontSize },
+              { ...defaults, pageSize, fontSize },
             ),
             BODY_TEXT,
           ),
@@ -288,7 +298,7 @@ describe("DefaultTemplate text layer", () => {
         SPACINGS.map(async (spacing) =>
           (
             await renderPages(fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {}, {
-              ...DEFAULT_SETTINGS,
+              ...defaults,
               pageSize,
               spacing,
             })
@@ -309,7 +319,7 @@ describe("DefaultTemplate text layer", () => {
           textBottom(
             await renderPdf(
               { work: [{ name: "Acme", highlights: ["Led", LAST_BULLET] }] },
-              { ...DEFAULT_SETTINGS, pageSize, spacing },
+              { ...defaults, pageSize, spacing },
             ),
             LAST_BULLET,
           ),
@@ -326,11 +336,15 @@ describe("DefaultTemplate text layer", () => {
     async (pageSize) => {
       const { findings, text } = await readTextLayer(
         fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {},
-        { ...DEFAULT_SETTINGS, pageSize, sections: CUSTOM_SECTIONS },
+        { ...defaults, pageSize, sections: CUSTOM_SECTIONS },
       );
       expect(findings).toEqual([]);
       await expect(text).toMatchFileSnapshot(
-        snapshotPath(`${MULTI_PAGE_FIXTURE}-custom-sections`, pageSize),
+        snapshotPath(
+          templateId,
+          `${MULTI_PAGE_FIXTURE}-custom-sections`,
+          pageSize,
+        ),
       );
     },
   );
@@ -339,7 +353,7 @@ describe("DefaultTemplate text layer", () => {
     `${MULTI_PAGE_FIXTURE} with a custom accent color on %s draws it and keeps the text`,
     async (pageSize) => {
       const resume = fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {};
-      const settings = { ...DEFAULT_SETTINGS, pageSize };
+      const settings = { ...defaults, pageSize };
       const custom = { ...settings, accentColor: CUSTOM_ACCENT_COLOR };
       const pdf = await renderPdf(resume, custom);
       expect(await fillColors(pdf)).toContain(CUSTOM_ACCENT_COLOR);
@@ -356,7 +370,7 @@ describe("DefaultTemplate text layer", () => {
     `${MULTI_PAGE_FIXTURE} keeps its Markdown link clickable on %s`,
     async (pageSize) => {
       const pdf = await renderPdf(fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {}, {
-        ...DEFAULT_SETTINGS,
+        ...defaults,
         pageSize,
       });
       expect(await linkTargets(pdf)).toContain(MARKDOWN_LINK);
@@ -366,7 +380,7 @@ describe("DefaultTemplate text layer", () => {
   it("draws one glyph per character, so an arrow stays two characters", async () => {
     const pdf = await renderPdf(
       { basics: { summary: ARROW_SUMMARY } },
-      DEFAULT_SETTINGS,
+      defaults,
     );
     expect(await drawnGlyphTexts(pdf)).not.toContainEqual(
       expect.stringMatching(MULTI_CHARACTER),
@@ -382,7 +396,7 @@ describe("DefaultTemplate text layer", () => {
           },
           projects: [{ name: "Tool", description: "CLI\n1. Fast\n2. Small" }],
         },
-        DEFAULT_SETTINGS,
+        defaults,
       ),
     );
     expect(text).toMatch(
@@ -392,10 +406,7 @@ describe("DefaultTemplate text layer", () => {
 
   it("extracts the same text from one buffer twice", async () => {
     const pdf = new Uint8Array(
-      await renderPdf(
-        fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {},
-        DEFAULT_SETTINGS,
-      ),
+      await renderPdf(fixtures[MULTI_PAGE_FIXTURE_PATH] ?? {}, defaults),
     );
     const first = await extractText(pdf);
     expect(await extractText(pdf)).toEqual(first);
@@ -407,7 +418,7 @@ describe("DefaultTemplate text layer", () => {
       const resume = fixtures[MULTI_PAGE_FIXTURE_PATH];
       expect(resume).toBeDefined();
       const pages = await renderPages(resume ?? {}, {
-        ...DEFAULT_SETTINGS,
+        ...defaults,
         pageSize,
       });
       expect(pages.length).toBeGreaterThan(1);
@@ -420,7 +431,7 @@ describe("DefaultTemplate text layer", () => {
       const resume = fixtures[SAMPLE_PATH];
       expect(resume).toBeDefined();
       const pages = await renderPages(resume ?? {}, {
-        ...DEFAULT_SETTINGS,
+        ...defaults,
         pageSize,
       });
       expect(pages).toHaveLength(1);

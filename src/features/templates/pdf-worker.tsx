@@ -1,9 +1,9 @@
 import { pdf } from "@react-pdf/renderer";
 
-import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
 import { registerFonts } from "#/features/templates/fonts/register-fonts";
 import type { PdfRequest, PdfResponse } from "#/features/templates/render-pdf";
+import { ResumeDocument } from "#/features/templates/resume-document";
 import { ensureTemporal } from "#/shared/lib/temporal";
 
 registerFonts();
@@ -20,7 +20,7 @@ async function render({ id, resume, settings }: PdfRequest) {
     await ensureTemporal();
     await loadMeasureFont();
     const blob = await pdf(
-      <DefaultTemplate resume={resume} settings={settings} />,
+      <ResumeDocument resume={resume} settings={settings} />,
     ).toBlob();
     const buffer = await blob.arrayBuffer();
     reply({ id, buffer }, [buffer]);
