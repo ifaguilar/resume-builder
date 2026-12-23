@@ -18,6 +18,7 @@ export const Route = createFileRoute("/editor")({
     ],
   },
   shouldReload: false,
+  gcTime: 0,
   beforeLoad: applyUiLanguage,
   codeSplitGroupings: [["loader", "component"]],
   loader: () => storage.loadDraft(),
