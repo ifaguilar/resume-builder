@@ -1,4 +1,4 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -58,8 +58,6 @@ import {
   ItemTitle,
 } from "#/shared/components/ui/item";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
-
-const editorRoute = getRouteApi("/editor");
 
 type Step =
   | { kind: "choose" }
@@ -173,7 +171,7 @@ export function NewFileDialog({
     ...BACKGROUND_SECTION_IDS,
   ]);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const navigate = editorRoute.useNavigate();
+  const navigate = useNavigate();
   const { exportJson } = useExportJson(form, settings);
   const picker = useJsonFilePicker(handlePick);
 
@@ -193,6 +191,7 @@ export function NewFileDialog({
   function startBlank() {
     setOpen(false);
     void navigate({
+      to: ".",
       search: (prev) => ({
         ...prev,
         step: DEFAULT_STEP,
