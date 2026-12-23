@@ -1,10 +1,11 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   Download,
   FilePlusIcon,
   FileTextIcon,
+  RotateCcwIcon,
   Upload,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -59,12 +60,11 @@ import {
 } from "#/shared/components/ui/item";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
-const editorRoute = getRouteApi("/editor");
-
 type Step =
   | { kind: "choose" }
   | { kind: "questions" }
   | { kind: "confirmBlank" }
+  | { kind: "confirmSample"; sample: Draft }
   | { kind: "confirmImport"; draft: Draft; fileName: string }
   | { kind: "error"; message: string };
 
@@ -160,10 +160,12 @@ function Choice({
 export function NewFileDialog({
   form,
   settings,
+  sample,
   onReplace,
 }: {
   form: ResumeForm;
   settings: Settings;
+  sample: Draft | undefined;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
@@ -173,7 +175,7 @@ export function NewFileDialog({
     ...BACKGROUND_SECTION_IDS,
   ]);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const navigate = editorRoute.useNavigate();
+  const navigate = useNavigate();
   const { exportJson } = useExportJson(form, settings);
   const picker = useJsonFilePicker(handlePick);
 
@@ -190,9 +192,10 @@ export function NewFileDialog({
     }
   }
 
-  function startBlank() {
+  function startOver(draft: Draft, replacement: Replacement) {
     setOpen(false);
     void navigate({
+      to: ".",
       search: (prev) => ({
         ...prev,
         step: DEFAULT_STEP,
@@ -200,7 +203,19 @@ export function NewFileDialog({
       }),
       replace: true,
     });
-    onReplace(blankDraft(form.state.values, settings, sections), "new");
+    onReplace(draft, replacement);
+  }
+
+  function startBlank() {
+    startOver(blankDraft(form.state.values, settings, sections), "new");
+  }
+
+  function chooseSample(draft: Draft) {
+    if (needsConfirm) {
+      setStep({ kind: "confirmSample", sample: draft });
+    } else {
+      startOver(draft, "sample");
+    }
   }
 
   function importDraft(draft: Draft) {
@@ -281,6 +296,14 @@ export function NewFileDialog({
                 description={m.editor_new_import_hint()}
                 onClick={picker.pick}
               />
+              {sample ? (
+                <Choice
+                  icon={RotateCcwIcon}
+                  title={m.editor_new_sample()}
+                  description={m.editor_new_sample_hint()}
+                  onClick={() => chooseSample(sample)}
+                />
+              ) : null}
             </div>
             <AlertDialogFooter>
               <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
@@ -341,6 +364,29 @@ export function NewFileDialog({
               <DestructiveAction onClick={startBlank}>
                 <FilePlusIcon data-icon="inline-start" />
                 {m.editor_new_blank_confirm()}
+              </DestructiveAction>
+            </AlertDialogFooter>
+          </>
+        );
+      case "confirmSample":
+        return (
+          <>
+            <AlertDialogHeader>
+              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
+                {m.editor_new_sample_title()}
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                {m.editor_new_sample_description()}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              {exportFirstButton}
+              {backButton}
+              <DestructiveAction
+                onClick={() => startOver(step.sample, "sample")}
+              >
+                <RotateCcwIcon data-icon="inline-start" />
+                {m.editor_new_sample_confirm()}
               </DestructiveAction>
             </AlertDialogFooter>
           </>
