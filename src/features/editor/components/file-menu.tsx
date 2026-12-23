@@ -88,15 +88,18 @@ export function FileMenu({
   form,
   settings,
   saveStatus,
+  onlyFailedSaves,
   onSettingsChange,
 }: {
   form: ResumeForm;
   settings: Settings;
   saveStatus: ValueStore<SaveStatus>;
+  onlyFailedSaves: boolean;
   onSettingsChange: (action: SetStateAction<Settings>) => void;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
   const status = useValueStore(saveStatus);
+  const shownStatus = onlyFailedSaves && status !== "failed" ? "idle" : status;
   const pdf = useExportPdf(form, settings);
   const { exportJson } = useExportJson(form, settings);
   const [renaming, setRenaming] = useState(false);
@@ -148,7 +151,7 @@ export function FileMenu({
                 <StatusIcon status={pdf.status} icon={null} />
               )}
               <span className="truncate font-medium">{title}</span>
-              <SaveStatusMark status={status} compact={compact} />
+              <SaveStatusMark status={shownStatus} compact={compact} />
               <ChevronDownIcon
                 aria-hidden
                 className="shrink-0 text-muted-foreground"

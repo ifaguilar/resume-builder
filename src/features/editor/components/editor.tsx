@@ -6,6 +6,7 @@ import type { SetStateAction } from "react";
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
+import type { EditorDemo } from "#/features/editor/components/editor-page";
 import { EditorPanes } from "#/features/editor/components/editor-panes";
 import { FileMenu } from "#/features/editor/components/file-menu";
 import { NewFileDialog } from "#/features/editor/components/new-file-dialog";
@@ -32,10 +33,11 @@ const editorRoute = getRouteApi("/_editor");
 type EditorProps = {
   draft: Draft | undefined;
   storage: DraftStorage;
+  demo: EditorDemo | undefined;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 };
 
-function EditorLayout({ draft, storage, onReplace }: EditorProps) {
+function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
   const form = useResumeForm(draft?.resume);
   const [settings, setSettings] = useState(() =>
     withPresentSections(draft?.settings ?? DEFAULT_SETTINGS, draft?.resume),
@@ -67,19 +69,28 @@ function EditorLayout({ draft, storage, onReplace }: EditorProps) {
   }
 
   const header = (
-    <AppHeader
-      newFile={
-        <NewFileDialog form={form} settings={settings} onReplace={replace} />
-      }
-      fileMenu={
-        <FileMenu
-          form={form}
-          settings={settings}
-          saveStatus={autosave.status}
-          onSettingsChange={changeSettings}
-        />
-      }
-    />
+    <>
+      {demo?.banner}
+      <AppHeader
+        newFile={
+          <NewFileDialog
+            form={form}
+            settings={settings}
+            sample={demo?.sample}
+            onReplace={replace}
+          />
+        }
+        fileMenu={
+          <FileMenu
+            form={form}
+            settings={settings}
+            saveStatus={autosave.status}
+            onlyFailedSaves={demo !== undefined}
+            onSettingsChange={changeSettings}
+          />
+        }
+      />
+    </>
   );
   const formPanel = (
     <FormPanel

@@ -5,6 +5,7 @@ import {
   Download,
   FilePlusIcon,
   FileTextIcon,
+  RotateCcwIcon,
   Upload,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -63,6 +64,7 @@ type Step =
   | { kind: "choose" }
   | { kind: "questions" }
   | { kind: "confirmBlank" }
+  | { kind: "confirmSample"; sample: Draft }
   | { kind: "confirmImport"; draft: Draft; fileName: string }
   | { kind: "error"; message: string };
 
@@ -158,10 +160,12 @@ function Choice({
 export function NewFileDialog({
   form,
   settings,
+  sample,
   onReplace,
 }: {
   form: ResumeForm;
   settings: Settings;
+  sample: Draft | undefined;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
@@ -188,7 +192,7 @@ export function NewFileDialog({
     }
   }
 
-  function startBlank() {
+  function startOver(draft: Draft, replacement: Replacement) {
     setOpen(false);
     void navigate({
       to: ".",
@@ -199,7 +203,19 @@ export function NewFileDialog({
       }),
       replace: true,
     });
-    onReplace(blankDraft(form.state.values, settings, sections), "new");
+    onReplace(draft, replacement);
+  }
+
+  function startBlank() {
+    startOver(blankDraft(form.state.values, settings, sections), "new");
+  }
+
+  function chooseSample(draft: Draft) {
+    if (needsConfirm) {
+      setStep({ kind: "confirmSample", sample: draft });
+    } else {
+      startOver(draft, "sample");
+    }
   }
 
   function importDraft(draft: Draft) {
@@ -280,6 +296,14 @@ export function NewFileDialog({
                 description={m.editor_new_import_hint()}
                 onClick={picker.pick}
               />
+              {sample ? (
+                <Choice
+                  icon={RotateCcwIcon}
+                  title={m.editor_new_sample()}
+                  description={m.editor_new_sample_hint()}
+                  onClick={() => chooseSample(sample)}
+                />
+              ) : null}
             </div>
             <AlertDialogFooter>
               <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
@@ -340,6 +364,29 @@ export function NewFileDialog({
               <DestructiveAction onClick={startBlank}>
                 <FilePlusIcon data-icon="inline-start" />
                 {m.editor_new_blank_confirm()}
+              </DestructiveAction>
+            </AlertDialogFooter>
+          </>
+        );
+      case "confirmSample":
+        return (
+          <>
+            <AlertDialogHeader>
+              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
+                {m.editor_new_sample_title()}
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                {m.editor_new_sample_description()}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              {exportFirstButton}
+              {backButton}
+              <DestructiveAction
+                onClick={() => startOver(step.sample, "sample")}
+              >
+                <RotateCcwIcon data-icon="inline-start" />
+                {m.editor_new_sample_confirm()}
               </DestructiveAction>
             </AlertDialogFooter>
           </>

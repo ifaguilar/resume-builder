@@ -17,7 +17,7 @@ For anything bigger than a fix, open an issue first, so we can agree on the appr
 
 Say what you did, what you expected and what happened instead, along with your browser, the app's language, the CV's language and the page size (Letter or A4).
 
-**Never attach your real CV.** Reproduce the bug with the sample CV ("Try the sample" on the home page) or a cut-down JSON file with made-up details.
+**Never attach your real CV.** Reproduce the bug with the sample CV ("Try the demo" on the home page) or a cut-down JSON file with made-up details.
 
 ## Setting up
 

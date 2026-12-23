@@ -11,7 +11,7 @@ import { useRef } from "react";
 
 import { PDF_EXTENSION } from "#/features/export/constants";
 import {
-  SampleButton,
+  DemoButton,
   StartButton,
 } from "#/features/landing/components/start-actions";
 import {
@@ -188,7 +188,7 @@ export function Hero() {
           </p>
           <div className="mt-10 grid w-full gap-3 sm:flex sm:w-auto">
             <StartButton />
-            <SampleButton />
+            <DemoButton />
           </div>
           <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
             <LockIcon aria-hidden className="size-4 shrink-0" />

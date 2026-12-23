@@ -10,6 +10,8 @@
 
 <p align="center">
   <a href="https://resume-builder.isaacaguilar.dev"><strong>Try it</strong></a>
+  ·
+  <a href="https://resume-builder.isaacaguilar.dev/demo"><strong>Demo</strong></a>
 </p>
 
 <picture>
@@ -22,6 +24,7 @@
 Resume Builder has no server, no account and no analytics. Your CV is saved in this browser's local storage and leaves it only when you download a PDF or a JSON file.
 
 - The browser keeps four things for this site: your draft, a backup of a draft that couldn't be read, your theme and the app's language.
+- The [demo](https://resume-builder.isaacaguilar.dev/demo) keeps its made-up CV apart from yours, and forgets it when you close the tab.
 - The site that serves the app sees ordinary page requests, like any website. It never sees your CV.
 - Clearing this site's data in your browser deletes the draft. Export a JSON file to keep a copy you own.
 
@@ -61,7 +64,7 @@ pnpm test
 pnpm build
 ```
 
-`pnpm build` writes a static site to `dist/`. Serve it from any static host that answers every path with `index.html`, so `/editor` loads directly.
+`pnpm build` writes a static site to `dist/`. Serve it from any static host that answers every path with `index.html`, so `/editor` and `/demo` load directly.
 
 [AGENTS.md](AGENTS.md) describes the stack, the folder structure and the code conventions.
 
