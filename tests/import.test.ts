@@ -114,6 +114,12 @@ describe("fromJson", () => {
     });
   });
 
+  it("keeps the template through an export", () => {
+    const settings = { ...DEFAULT_SETTINGS, templateId: "classic" as const };
+    const result = fromJson(toJson({}, settings));
+    expect(result.ok && result.draft.settings).toEqual(settings);
+  });
+
   it("keeps the added sections through an export", () => {
     const settings = {
       ...DEFAULT_SETTINGS,

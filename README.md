@@ -37,7 +37,7 @@ So every template follows these rules:
 - **Real text.** Bullets are real `•` characters, nothing is a picture of text, no icon stands in for a word, and section titles are the standard ones parsers expect.
 - **No contact details in page headers or footers.** Many parsers skip them.
 
-The rules are tested, not just followed. In CI, the template renders every test CV in Letter and in A4, pdf.js extracts the text, and the text is compared word for word with the CV. A split word, a missing or out-of-order word, or a bullet on a line of its own fails the check.
+The rules are tested, not just followed. In CI, every template renders every test CV in Letter and in A4, pdf.js extracts the text, and the text is compared word for word with the CV. A split word, a missing or out-of-order word, or a bullet on a line of its own fails the check.
 
 ## Features
 

@@ -9,7 +9,11 @@ import {
   updateSection,
   withSectionTitle,
 } from "#/features/design/section-settings";
-import { FONT_SIZES, SPACINGS } from "#/features/resume/constants";
+import {
+  FONT_SIZES,
+  SPACINGS,
+  TEMPLATE_IDS,
+} from "#/features/resume/constants";
 import {
   DEFAULT_SETTINGS,
   parseSections,
@@ -40,6 +44,21 @@ describe("parseSettings", () => {
     (accentColor) => {
       expect(parseSettings({ pageSize: "A4", accentColor })).toEqual({
         ...DEFAULT_SETTINGS,
+        pageSize: "A4",
+      });
+    },
+  );
+
+  it.each(TEMPLATE_IDS)("keeps the template %s", (templateId) => {
+    expect(parseSettings({ templateId }).templateId).toBe(templateId);
+  });
+
+  it.each([[undefined], ["fancy"], [1], [null]])(
+    "falls back to the default template for %j",
+    (templateId) => {
+      expect(parseSettings({ pageSize: "A4", templateId })).toEqual({
+        ...DEFAULT_SETTINGS,
+        templateId: "default",
         pageSize: "A4",
       });
     },

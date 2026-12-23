@@ -1,5 +1,9 @@
 import { DEFAULT_FONT_SIZE } from "#/features/resume/constants";
-import type { FontSize, PageSize } from "#/features/resume/settings-schema";
+import type {
+  FontSize,
+  PageSize,
+  TemplateId,
+} from "#/features/resume/settings-schema";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 
 export const PDF_WORKER_FAILED = "The PDF worker failed";
@@ -31,6 +35,10 @@ export const TEL_PREFIX = "tel:";
 
 export const PDF_DATE_FEATURES = { ...PDF_FONT_FEATURES, tnum: 1 };
 
+export const ACCENT_ON_TEXT = {
+  default: true,
+  classic: false,
+} satisfies Record<TemplateId, boolean>;
 export const MIN_HEADING_CONTRAST = 4.5;
 export const SRGB_CHANNEL_MAX = 255;
 export const SRGB_LINEAR_LIMIT = 0.04045;

@@ -24,13 +24,19 @@ function Contact({ contact }: { contact: LinkedText }) {
   );
 }
 
-export function Header({ header }: { header: ResumeHeader }) {
+export function Header({
+  header,
+  centered = false,
+}: {
+  header: ResumeHeader;
+  centered?: boolean;
+}) {
   const tw = useTw();
   const spacing = useSpacing();
   const lineWidth = useLineWidth();
   const rows = packContacts(tw, withContentKeys(header.contacts), lineWidth);
   return (
-    <View>
+    <View style={centered ? tw("text-center") : undefined}>
       {header.name ? (
         <Text style={tw(`text-2xl ${HEADING_LEADING} font-bold`)}>
           {header.name}
@@ -52,7 +58,12 @@ export function Header({ header }: { header: ResumeHeader }) {
           )}
         >
           {withContentKeys(rows).map(({ key: rowKey, item: row }) => (
-            <View key={rowKey} style={tw("flex-row flex-wrap gap-x-2")}>
+            <View
+              key={rowKey}
+              style={tw(
+                cn("flex-row flex-wrap gap-x-2", centered && "justify-center"),
+              )}
+            >
               {row.map(({ key, item }, index) => (
                 <View key={key} style={tw("flex-row gap-x-2")}>
                   <Contact contact={item} />
