@@ -67,6 +67,7 @@ export function DesignPanel({
           <AccentColorField
             value={settings.accentColor}
             defaultValue={DEFAULT_SETTINGS.accentColor}
+            templateId={settings.templateId}
             onChange={(accentColor) =>
               onSettingsChange((current) =>
                 current.accentColor === accentColor
