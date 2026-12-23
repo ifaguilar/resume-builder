@@ -1,23 +1,19 @@
-import { Document, Page, Text, View } from "@react-pdf/renderer";
+import { Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 
-import { documentWord } from "#/features/languages/cv-language";
-import type { PageSize } from "#/features/resume/settings-schema";
 import {
   ASIDE_SEPARATOR,
   CONTACT_SEPARATOR,
-  DOCUMENT_TITLE_SEPARATOR,
   LABEL_SUFFIX,
-  PAGE_WIDTH_PT,
   PDF_DATE_FEATURES,
 } from "#/features/templates/constants";
 import { contactRows } from "#/features/templates/contact-rows";
 import { withContentKeys } from "#/features/templates/content-keys";
 import type { Keyed } from "#/features/templates/content-keys";
-import { HEADING_LEADING, pageTw } from "#/features/templates/design-tokens";
+import { HEADING_LEADING } from "#/features/templates/design-tokens";
 import type { TemplateTw } from "#/features/templates/design-tokens";
-import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 import { measureText } from "#/features/templates/fonts/measure-text";
+import { points } from "#/features/templates/points";
 import {
   Bullet,
   BulletList,
@@ -29,6 +25,7 @@ import {
   Section,
   SectionHeading,
 } from "#/features/templates/primitives/section";
+import { TemplatePage } from "#/features/templates/primitives/template-page";
 import { resumeContent } from "#/features/templates/resume-content";
 import type {
   CertificateLine,
@@ -37,28 +34,13 @@ import type {
   ResumeHeader,
   ResumeSection,
 } from "#/features/templates/resume-content";
-import { useSpacing, useTw } from "#/features/templates/template-theme";
+import {
+  useLineWidth,
+  useSpacing,
+  useTw,
+} from "#/features/templates/template-theme";
 import type { TemplateProps } from "#/features/templates/template-theme";
 import { cn } from "#/shared/lib/utils";
-
-const PAGE_PADDING = {
-  A4: "p-14",
-  LETTER: "px-14 py-10",
-} satisfies Record<PageSize, string>;
-
-function points(value: unknown): number | undefined {
-  return typeof value === "number" ? value : undefined;
-}
-
-function lineWidthOf(pageSize: PageSize): number | undefined {
-  const padding = pageTw(PAGE_PADDING[pageSize]);
-  const left = points(padding.paddingLeft ?? padding.padding);
-  const right = points(padding.paddingRight ?? padding.padding);
-  if (left === undefined || right === undefined) {
-    return undefined;
-  }
-  return PAGE_WIDTH_PT[pageSize] - left - right;
-}
 
 function packContacts(
   tw: TemplateTw,
@@ -112,15 +94,10 @@ function Aside({ aside }: { aside: LinkedText }) {
   );
 }
 
-function Header({
-  header,
-  lineWidth,
-}: {
-  header: ResumeHeader;
-  lineWidth: number | undefined;
-}) {
+function Header({ header }: { header: ResumeHeader }) {
   const tw = useTw();
   const spacing = useSpacing();
+  const lineWidth = useLineWidth();
   const rows = packContacts(tw, withContentKeys(header.contacts), lineWidth);
   return (
     <View>
@@ -282,42 +259,15 @@ function SectionBody({ section }: { section: ResumeSection }) {
 }
 
 export function DefaultTemplate({ resume, settings }: TemplateProps) {
-  const tw = useTw();
-  const spacing = useSpacing();
   const content = resumeContent(resume, settings);
-  const { name } = content.header;
-  const word = documentWord(content.language, settings.pageSize);
-
   return (
-    <Document
-      title={name ? name + DOCUMENT_TITLE_SEPARATOR + word : undefined}
-      author={name || undefined}
-      language={content.language}
-    >
-      <Page
-        size={settings.pageSize}
-        style={[
-          pageTw(PAGE_PADDING[settings.pageSize]),
-          tw(
-            cn(
-              "font-sans text-xs leading-snug text-foreground",
-              spacing === "compact" && "leading-tight",
-              spacing === "roomy" && "leading-normal",
-            ),
-          ),
-          { fontFeatureSettings: PDF_FONT_FEATURES },
-        ]}
-      >
-        <Header
-          header={content.header}
-          lineWidth={lineWidthOf(settings.pageSize)}
-        />
-        {content.sections.map((section) => (
-          <Section key={section.id}>
-            <SectionBody section={section} />
-          </Section>
-        ))}
-      </Page>
-    </Document>
+    <TemplatePage content={content} pageSize={settings.pageSize}>
+      <Header header={content.header} />
+      {content.sections.map((section) => (
+        <Section key={section.id}>
+          <SectionBody section={section} />
+        </Section>
+      ))}
+    </TemplatePage>
   );
 }

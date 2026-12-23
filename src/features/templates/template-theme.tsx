@@ -14,6 +14,7 @@ export type TemplateProps = { resume: Resume; settings: Settings };
 
 const TemplateTwContext = createContext<TemplateTw>(DEFAULT_TEMPLATE_TW);
 const SpacingContext = createContext<Spacing>(DEFAULT_SPACING);
+export const LineWidthContext = createContext<number | undefined>(undefined);
 
 export function TemplateTheme({
   settings,
@@ -39,4 +40,8 @@ export function useTw(): TemplateTw {
 
 export function useSpacing(): Spacing {
   return use(SpacingContext);
+}
+
+export function useLineWidth(): number | undefined {
+  return use(LineWidthContext);
 }
