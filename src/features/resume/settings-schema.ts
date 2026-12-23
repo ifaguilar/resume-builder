@@ -38,6 +38,7 @@ export const settingsSchema = z.strictObject({
 
 export type SectionSetting = z.infer<typeof sectionSettingSchema>;
 export type Settings = z.infer<typeof settingsSchema>;
+export type TemplateId = Settings["templateId"];
 export type FontSize = Settings["fontSize"];
 export type Spacing = Settings["spacing"];
 export type PageSize = Settings["pageSize"];

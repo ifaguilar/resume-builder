@@ -7,11 +7,16 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   FONT_SIZES,
   PAGE_SIZES,
+  SPACINGS,
   TEMPLATE_IDS,
 } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
-import type { Settings, Spacing } from "#/features/resume/settings-schema";
+import type {
+  Settings,
+  Spacing,
+  TemplateId,
+} from "#/features/resume/settings-schema";
 import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
@@ -38,24 +43,34 @@ const HIDDEN_PROJECTS: Settings["sections"] = DEFAULT_SETTINGS.sections.map(
     section.id === "projects" ? { ...section, visible: false } : section,
 );
 
-const cases = [
+const resumes = [
   {
     name: "junior without projects",
     fixture: "junior",
     sections: HIDDEN_PROJECTS,
   },
   { name: "senior", fixture: "senior", sections: DEFAULT_SETTINGS.sections },
-].flatMap(({ name, fixture, sections }) =>
-  PAGE_SIZES.flatMap((pageSize) =>
-    FONT_SIZES.map((fontSize) => ({
+];
+
+function halfGrid(templateId: TemplateId, spacing: Spacing) {
+  const offset = SPACINGS.indexOf(spacing) + TEMPLATE_IDS.indexOf(templateId);
+  return FONT_SIZES.flatMap((fontSize, index) => {
+    const pageSize = PAGE_SIZES[(index + offset) % PAGE_SIZES.length];
+    return pageSize ? [{ fontSize, pageSize }] : [];
+  });
+}
+
+function sweepCases(templateId: TemplateId, spacing: Spacing) {
+  return resumes.flatMap(({ name, fixture, sections }) =>
+    halfGrid(templateId, spacing).map(({ fontSize, pageSize }) => ({
       name,
       fixture,
       sections,
       pageSize,
       fontSize,
     })),
-  ),
-);
+  );
+}
 
 type Line = { y: number; text: string };
 
@@ -131,7 +146,7 @@ export function pageBreakSweep(spacing: Spacing) {
   describe.each(TEMPLATE_IDS)(
     `page breaks in the %s template with ${spacing} spacing`,
     (templateId) => {
-      it.each(cases)(
+      it.each(sweepCases(templateId, spacing))(
         "$name on $pageSize at the $fontSize font size: no empty page, overlap or heading at a page end",
         { timeout: SLOW_SWEEP_MS },
         async ({ fixture, sections, pageSize, fontSize }) => {

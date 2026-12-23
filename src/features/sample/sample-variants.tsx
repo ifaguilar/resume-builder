@@ -3,12 +3,15 @@ import { fileURLToPath } from "node:url";
 
 import { Font, renderToBuffer } from "@react-pdf/renderer";
 
-export { CV_IMAGE_WIDTHS } from "#/features/landing/constants";
+import { CV_IMAGE_WIDTHS, SMALL_CV_WIDTH } from "#/features/landing/constants";
 import type { CvLanguage } from "#/features/languages/constants";
-import { DEFAULT_ACCENT_COLOR } from "#/features/resume/constants";
+import {
+  DEFAULT_ACCENT_COLOR,
+  DEFAULT_TEMPLATE_ID,
+} from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
-import type { PageSize } from "#/features/resume/settings-schema";
+import type { PageSize, TemplateId } from "#/features/resume/settings-schema";
 import sample from "#/features/sample/sample-resume.json";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
@@ -25,6 +28,8 @@ type SampleVariant = {
   language: CvLanguage;
   accentColor: string;
   pageSize: PageSize;
+  templateId: TemplateId;
+  widths: readonly number[];
 };
 
 export const SAMPLE_VARIANTS: readonly SampleVariant[] = [
@@ -33,36 +38,56 @@ export const SAMPLE_VARIANTS: readonly SampleVariant[] = [
     language: "en",
     accentColor: DEFAULT_ACCENT_COLOR,
     pageSize: "LETTER",
+    templateId: DEFAULT_TEMPLATE_ID,
+    widths: CV_IMAGE_WIDTHS,
   },
   {
     name: "cv-es",
     language: "es",
     accentColor: DEFAULT_ACCENT_COLOR,
     pageSize: "LETTER",
+    templateId: DEFAULT_TEMPLATE_ID,
+    widths: CV_IMAGE_WIDTHS,
   },
   {
     name: "cv-fr",
     language: "fr",
     accentColor: DEFAULT_ACCENT_COLOR,
     pageSize: "LETTER",
+    templateId: DEFAULT_TEMPLATE_ID,
+    widths: CV_IMAGE_WIDTHS,
   },
   {
     name: "cv-de",
     language: "de",
     accentColor: DEFAULT_ACCENT_COLOR,
     pageSize: "LETTER",
+    templateId: DEFAULT_TEMPLATE_ID,
+    widths: CV_IMAGE_WIDTHS,
   },
   {
     name: "cv-es-teal",
     language: "es",
     accentColor: TEAL_700,
     pageSize: "LETTER",
+    templateId: DEFAULT_TEMPLATE_ID,
+    widths: CV_IMAGE_WIDTHS,
   },
   {
     name: "cv-es-teal-a4",
     language: "es",
     accentColor: TEAL_700,
     pageSize: "A4",
+    templateId: DEFAULT_TEMPLATE_ID,
+    widths: CV_IMAGE_WIDTHS,
+  },
+  {
+    name: "template-classic",
+    language: "en",
+    accentColor: DEFAULT_ACCENT_COLOR,
+    pageSize: "LETTER",
+    templateId: "classic",
+    widths: [SMALL_CV_WIDTH],
   },
 ];
 
@@ -90,12 +115,13 @@ export function renderSampleVariant({
   language,
   accentColor,
   pageSize,
+  templateId,
 }: SampleVariant): Promise<Buffer> {
   const resume: Resume = { ...sample, meta: { language } };
   return renderToBuffer(
     <ResumeDocument
       resume={resume}
-      settings={{ ...DEFAULT_SETTINGS, accentColor, pageSize }}
+      settings={{ ...DEFAULT_SETTINGS, accentColor, pageSize, templateId }}
     />,
   );
 }

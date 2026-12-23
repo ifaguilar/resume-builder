@@ -1,11 +1,25 @@
+import modernImage from "#/features/landing/images/cv-en-640.webp";
+import classicImage from "#/features/landing/images/template-classic-640.webp";
 import type { CvSectionId } from "#/features/resume/constants";
 import type {
   FontSize,
   PageSize,
   Spacing,
+  TemplateId,
 } from "#/features/resume/settings-schema";
 import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { m } from "#/paraglide/messages.js";
+
+export const TEMPLATE_OPTIONS = [
+  { value: "default", title: m.design_template_modern, image: modernImage },
+  { value: "classic", title: m.design_template_classic, image: classicImage },
+] as const satisfies readonly {
+  value: TemplateId;
+  title: () => string;
+  image: string;
+}[];
+export const TEMPLATE_IMAGE_WIDTH = 640;
+export const TEMPLATE_IMAGE_HEIGHT = 828;
 
 export const FONT_SIZE_OPTIONS = [
   {

@@ -10,9 +10,8 @@ import { createCanvas } from "@napi-rs/canvas";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { build, preview, runnerImport } from "vite";
 
-type SampleVariant = { name: string };
+type SampleVariant = { name: string; widths: readonly number[] };
 type SampleModule = {
-  CV_IMAGE_WIDTHS: readonly number[];
   SAMPLE_VARIANTS: readonly SampleVariant[];
   registerSampleFonts: (publicDir: URL) => Promise<void>;
   renderSampleVariant: (variant: SampleVariant) => Promise<Uint8Array>;
@@ -161,7 +160,7 @@ async function renderCvImages(): Promise<void> {
   await inSequence(module.SAMPLE_VARIANTS, async (variant) => {
     const pdf = await module.renderSampleVariant(variant);
     fingerprints[variant.name] = module.pdfFingerprint(pdf);
-    await inSequence(module.CV_IMAGE_WIDTHS, async (width) => {
+    await inSequence(variant.widths, async (width) => {
       const name = `${variant.name}-${width}`;
       await writeFile(imageFile(name, "webp"), await rasterize(pdf, width));
       console.log(`wrote ${name}.webp`);

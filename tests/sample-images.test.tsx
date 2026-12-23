@@ -3,7 +3,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import {
-  CV_IMAGE_WIDTHS,
   EDITOR_IMAGES,
   SAMPLE_VARIANTS,
   pdfFingerprint,
@@ -31,7 +30,7 @@ beforeAll(async () => {
   await registerSampleFonts(new URL("../public", import.meta.url));
 });
 
-describe("landing page images (run pnpm sample:image if these fail)", () => {
+describe("sample CV images (run pnpm sample:image if these fail)", () => {
   it.each(SAMPLE_VARIANTS)(
     "$name matches the sample CV as it renders now",
     async (variant) => {
@@ -43,8 +42,8 @@ describe("landing page images (run pnpm sample:image if these fail)", () => {
 
   it("are all written", () => {
     const names = [
-      ...SAMPLE_VARIANTS.flatMap(({ name }) =>
-        CV_IMAGE_WIDTHS.map((width) => `${name}-${width}`),
+      ...SAMPLE_VARIANTS.flatMap(({ name, widths }) =>
+        widths.map((width) => `${name}-${width}`),
       ),
       ...EDITOR_IMAGES,
     ];

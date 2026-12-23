@@ -3,8 +3,8 @@ import { useCallback, useId, useRef, useState } from "react";
 
 import { parseHexColor } from "#/features/design/accent-color";
 import { PREVIEW_DEBOUNCE_MS } from "#/features/editor/constants";
-import { contrastOnWhite } from "#/features/templates/color-contrast";
-import { MIN_HEADING_CONTRAST } from "#/features/templates/constants";
+import type { TemplateId } from "#/features/resume/settings-schema";
+import { isAccentHardToRead } from "#/features/templates/color-contrast";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
@@ -15,10 +15,12 @@ import { useDebouncedCommit } from "#/shared/lib/use-debounced-commit";
 export function AccentColorField({
   value,
   defaultValue,
+  templateId,
   onChange,
 }: {
   value: string;
   defaultValue: string;
+  templateId: TemplateId;
   onChange: (color: string) => void;
 }) {
   const noteId = useId();
@@ -59,7 +61,7 @@ export function AccentColorField({
     [saver],
   );
 
-  const lowContrast = contrastOnWhite(color) < MIN_HEADING_CONTRAST;
+  const lowContrast = isAccentHardToRead(color, templateId);
 
   return (
     <FieldSet>

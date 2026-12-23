@@ -26,6 +26,7 @@ import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize, Settings } from "#/features/resume/settings-schema";
 import {
+  ACCENT_ON_TEXT,
   BODY_SIZE_PT,
   CONTACT_SEPARATOR,
 } from "#/features/templates/constants";
@@ -74,7 +75,7 @@ async function renderPages(resume: Resume, settings: Settings) {
   return extractText(await renderPdf(resume, settings));
 }
 
-async function fillColors(pdf: Uint8Array): Promise<Set<unknown>> {
+async function drawnColors(pdf: Uint8Array) {
   const task = getDocument({ data: new Uint8Array(pdf) });
   try {
     const document = await task.promise;
@@ -82,12 +83,19 @@ async function fillColors(pdf: Uint8Array): Promise<Set<unknown>> {
       Array.from({ length: document.numPages }, async (_, index) => {
         const page = await document.getPage(index + FIRST_PAGE);
         const { fnArray, argsArray } = await page.getOperatorList();
-        return fnArray.flatMap((fn, at) =>
-          fn === OPS.setFillRGBColor ? [argsArray[at]?.[0]] : [],
-        );
+        return fnArray.map((fn, at) => ({ fn, color: argsArray[at]?.[0] }));
       }),
     );
-    return new Set(pages.flat());
+    const colorsOf = (operator: number) =>
+      new Set<unknown>(
+        pages
+          .flat()
+          .flatMap(({ fn, color }) => (fn === operator ? [color] : [])),
+      );
+    return {
+      fills: colorsOf(OPS.setFillRGBColor),
+      strokes: colorsOf(OPS.setStrokeRGBColor),
+    };
   } finally {
     await task.destroy();
   }
@@ -356,10 +364,18 @@ describe.each(TEMPLATE_IDS)("%s template text layer", (templateId) => {
       const settings = { ...defaults, pageSize };
       const custom = { ...settings, accentColor: CUSTOM_ACCENT_COLOR };
       const pdf = await renderPdf(resume, custom);
-      expect(await fillColors(pdf)).toContain(CUSTOM_ACCENT_COLOR);
-      expect(await fillColors(await renderPdf(resume, settings))).not.toContain(
-        CUSTOM_ACCENT_COLOR,
+      const drawn = await drawnColors(pdf);
+      expect({
+        fills: drawn.fills.has(CUSTOM_ACCENT_COLOR),
+        strokes: drawn.strokes.has(CUSTOM_ACCENT_COLOR),
+      }).toEqual({
+        fills: ACCENT_ON_TEXT[templateId],
+        strokes: !ACCENT_ON_TEXT[templateId],
+      });
+      const { fills, strokes } = await drawnColors(
+        await renderPdf(resume, settings),
       );
+      expect([...fills, ...strokes]).not.toContain(CUSTOM_ACCENT_COLOR);
       expect(pagesToText(await extractText(pdf))).toBe(
         pagesToText(await renderPages(resume, settings)),
       );
