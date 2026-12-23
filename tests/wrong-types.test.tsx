@@ -4,12 +4,12 @@ import { Font, renderToBuffer } from "@react-pdf/renderer";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { expectedWords } from "#/features/ats/resume-words";
-import { PAGE_SIZES } from "#/features/resume/constants";
+import { PAGE_SIZES, TEMPLATE_IDS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
-import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { resumeContent } from "#/features/templates/resume-content";
+import { ResumeDocument } from "#/features/templates/resume-document";
 
 const PDF_SIGNATURE = "%PDF";
 const PUBLIC_DIR = new URL("../public", import.meta.url);
@@ -81,21 +81,28 @@ describe("values of the wrong type", () => {
 
   it.each(
     cases.flatMap(([name, resume]) =>
-      PAGE_SIZES.map((pageSize) => [name, pageSize, resume] as const),
+      TEMPLATE_IDS.flatMap((templateId) =>
+        PAGE_SIZES.map(
+          (pageSize) => [name, pageSize, templateId, resume] as const,
+        ),
+      ),
     ),
-  )("renders %s on %s without warnings or errors", async (_n, size, resume) => {
-    const warn = vi.spyOn(console, "warn");
-    const error = vi.spyOn(console, "error");
-    const pdf = await renderToBuffer(
-      <DefaultTemplate
-        resume={resume}
-        settings={{ ...DEFAULT_SETTINGS, pageSize: size }}
-      />,
-    );
-    expect(pdf.subarray(0, PDF_SIGNATURE.length).toString()).toBe(
-      PDF_SIGNATURE,
-    );
-    expect(warn).not.toHaveBeenCalled();
-    expect(error).not.toHaveBeenCalled();
-  });
+  )(
+    "renders %s on %s with the %s template without warnings or errors",
+    async (_name, pageSize, templateId, resume) => {
+      const warn = vi.spyOn(console, "warn");
+      const error = vi.spyOn(console, "error");
+      const pdf = await renderToBuffer(
+        <ResumeDocument
+          resume={resume}
+          settings={{ ...DEFAULT_SETTINGS, templateId, pageSize }}
+        />,
+      );
+      expect(pdf.subarray(0, PDF_SIGNATURE.length).toString()).toBe(
+        PDF_SIGNATURE,
+      );
+      expect(warn).not.toHaveBeenCalled();
+      expect(error).not.toHaveBeenCalled();
+    },
+  );
 });

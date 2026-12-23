@@ -2,8 +2,7 @@ import { Document, Page, Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 
 import { documentWord } from "#/features/languages/cv-language";
-import type { Resume } from "#/features/resume/resume-schema";
-import type { PageSize, Settings } from "#/features/resume/settings-schema";
+import type { PageSize } from "#/features/resume/settings-schema";
 import {
   ASIDE_SEPARATOR,
   CONTACT_SEPARATOR,
@@ -38,11 +37,8 @@ import type {
   ResumeHeader,
   ResumeSection,
 } from "#/features/templates/resume-content";
-import {
-  TemplateTheme,
-  useSpacing,
-  useTw,
-} from "#/features/templates/template-theme";
+import { useSpacing, useTw } from "#/features/templates/template-theme";
+import type { TemplateProps } from "#/features/templates/template-theme";
 import { cn } from "#/shared/lib/utils";
 
 const PAGE_PADDING = {
@@ -285,17 +281,7 @@ function SectionBody({ section }: { section: ResumeSection }) {
   }
 }
 
-type TemplateProps = { resume: Resume; settings: Settings };
-
-export function DefaultTemplate(props: TemplateProps) {
-  return (
-    <TemplateTheme settings={props.settings}>
-      <DefaultDocument {...props} />
-    </TemplateTheme>
-  );
-}
-
-function DefaultDocument({ resume, settings }: TemplateProps) {
+export function DefaultTemplate({ resume, settings }: TemplateProps) {
   const tw = useTw();
   const spacing = useSpacing();
   const content = resumeContent(resume, settings);

@@ -10,9 +10,9 @@ import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize } from "#/features/resume/settings-schema";
 import sample from "#/features/sample/sample-resume.json";
-import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
+import { ResumeDocument } from "#/features/templates/resume-document";
 
 const TEAL_700 = "#0f766e";
 const PDF_DATE = /\(D:\d{14}Z\)/g;
@@ -93,7 +93,7 @@ export function renderSampleVariant({
 }: SampleVariant): Promise<Buffer> {
   const resume: Resume = { ...sample, meta: { language } };
   return renderToBuffer(
-    <DefaultTemplate
+    <ResumeDocument
       resume={resume}
       settings={{ ...DEFAULT_SETTINGS, accentColor, pageSize }}
     />,

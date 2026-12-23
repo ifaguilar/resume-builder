@@ -3,12 +3,12 @@ import { fileURLToPath } from "node:url";
 import { Font, renderToBuffer } from "@react-pdf/renderer";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { PAGE_SIZES } from "#/features/resume/constants";
+import { PAGE_SIZES, TEMPLATE_IDS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
-import { DefaultTemplate } from "#/features/templates/default/default-template";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
+import { ResumeDocument } from "#/features/templates/resume-document";
 
 const PDF_SIGNATURE = "%PDF";
 const PUBLIC_DIR = new URL("../public", import.meta.url);
@@ -42,7 +42,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("DefaultTemplate", () => {
+describe.each(TEMPLATE_IDS)("%s template", (templateId) => {
+  const defaults = { ...DEFAULT_SETTINGS, templateId };
   const cases = [
     ...Object.entries(fixtures),
     ["empty", {}] as const,
@@ -71,9 +72,9 @@ describe("DefaultTemplate", () => {
       const warn = vi.spyOn(console, "warn");
       const error = vi.spyOn(console, "error");
       const pdf = await renderToBuffer(
-        <DefaultTemplate
+        <ResumeDocument
           resume={resume}
-          settings={{ ...DEFAULT_SETTINGS, pageSize, accentColor }}
+          settings={{ ...defaults, pageSize, accentColor }}
         />,
       );
       expect(pdf.subarray(0, PDF_SIGNATURE.length).toString()).toBe(
@@ -89,11 +90,11 @@ describe("DefaultTemplate", () => {
     ["***halved***", SEMIBOLD_ITALIC_FONT],
   ])("embeds Inter's italic for %s", async (markdown, fontName) => {
     const pdf = await renderToBuffer(
-      <DefaultTemplate
+      <ResumeDocument
         resume={{
           work: [{ name: "Acme", highlights: [`It ${markdown} costs`] }],
         }}
-        settings={DEFAULT_SETTINGS}
+        settings={defaults}
       />,
     );
     expect(pdf.toString("latin1")).toContain(fontName);
@@ -101,11 +102,11 @@ describe("DefaultTemplate", () => {
 
   it("embeds no italic font when nothing is italic", async () => {
     const pdf = await renderToBuffer(
-      <DefaultTemplate
+      <ResumeDocument
         resume={{
           work: [{ name: "Acme", highlights: ["It **halved** costs"] }],
         }}
-        settings={DEFAULT_SETTINGS}
+        settings={defaults}
       />,
     );
     expect(pdf.toString("latin1")).not.toContain(ITALIC_FONT);
