@@ -39,7 +39,7 @@ export const ACCENT_STEP_MS = 900;
 export const CROSSFADE_DURATION_S = 0.4;
 export const VIEW_AMOUNT = 0.5;
 
-const SMALL_CV_WIDTH = 640;
+export const SMALL_CV_WIDTH = 640;
 const MEDIUM_CV_WIDTH = 960;
 const FULL_CV_WIDTH = 1224;
 export const CV_IMAGE_WIDTHS = [

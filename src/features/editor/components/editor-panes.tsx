@@ -1,6 +1,6 @@
 import { ArrowLeftIcon } from "lucide-react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { PANE_SLIDE_PX } from "#/features/editor/constants";
@@ -22,6 +22,10 @@ export function EditorPanes({
   const editRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const shown = useRef(customize);
+  const [opened, setOpened] = useState(customize);
+  if (customize && !opened) {
+    setOpened(true);
+  }
 
   useEffect(() => {
     if (shown.current === customize) {
@@ -79,7 +83,7 @@ export function EditorPanes({
             {m.editor_customize_title()}
           </h2>
         </div>
-        <div className="min-h-0 flex-1">{design}</div>
+        <div className="min-h-0 flex-1">{opened ? design : null}</div>
       </motion.div>
     </div>
   );

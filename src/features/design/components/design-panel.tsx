@@ -7,6 +7,7 @@ import { FontSizeField } from "#/features/design/components/font-size-field";
 import { PageSizeField } from "#/features/design/components/page-size-field";
 import { SectionsField } from "#/features/design/components/sections-field";
 import { SpacingField } from "#/features/design/components/spacing-field";
+import { TemplateField } from "#/features/design/components/template-field";
 import { CvLanguageField } from "#/features/languages/components/cv-language-field";
 import {
   cvLanguage,
@@ -34,6 +35,17 @@ export function DesignPanel({
   return (
     <ScrollArea className="@container/form h-full bg-background">
       <ScrollAreaPrimitive.Content className="flex min-w-0! flex-col gap-4 py-2 @lg/form:py-4">
+        <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
+          <h3 className="text-base font-semibold">
+            {m.design_template_title()}
+          </h3>
+          <TemplateField
+            value={settings.templateId}
+            onChange={(templateId) =>
+              onSettingsChange((current) => ({ ...current, templateId }))
+            }
+          />
+        </section>
         <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
           <h3 className="text-base font-semibold">
             {m.design_language_title()}
