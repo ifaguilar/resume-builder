@@ -3,7 +3,6 @@ import { evaluate, useSelector } from "@tanstack/react-form";
 import { stepStatuses } from "#/features/resume-form/step-status";
 import type { StepStatuses } from "#/features/resume-form/step-status";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
-import { isWarningIndex } from "#/features/resume-form/warning-index";
 import type { Settings } from "#/features/resume/settings-schema";
 
 export function useStepStatuses(
@@ -12,14 +11,8 @@ export function useStepStatuses(
 ): StepStatuses {
   return useSelector(
     store,
-    (state) => {
-      const formError: unknown = state.errorMap.onChange;
-      return stepStatuses(
-        state.values,
-        isWarningIndex(formError) ? formError : undefined,
-        addedSections,
-      );
-    },
+    (state) =>
+      stepStatuses(state.values, state.errorMap.onChange, addedSections),
     { compare: evaluate },
   );
 }
