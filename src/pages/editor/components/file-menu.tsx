@@ -2,6 +2,7 @@ import { useStore } from "@tanstack/react-form";
 import { ChevronDownIcon, Download, FileDown, PencilIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { SetStateAction } from "react";
+import { flushSync } from "react-dom";
 
 import { fileTitle } from "#/features/export/file-name";
 import { useExportJson } from "#/features/resume-form/use-export-json";
@@ -43,21 +44,20 @@ function RenameField({
 }: {
   name: string;
   automatic: string;
-  onDone: (next: string | null) => void;
+  onDone: (next: string | null, refocus: boolean) => void;
 }) {
   const [text, setText] = useState(name);
   const doneRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => inputRef.current?.focus());
-    return () => cancelAnimationFrame(frame);
+    inputRef.current?.focus();
   }, []);
 
-  function finish(next: string | null) {
+  function finish(next: string | null, refocus: boolean) {
     if (!doneRef.current) {
       doneRef.current = true;
-      onDone(next);
+      onDone(next, refocus);
     }
   }
 
@@ -70,14 +70,14 @@ function RenameField({
       className="w-64 max-w-full text-center"
       onFocus={(event) => event.currentTarget.select()}
       onChange={(event) => setText(event.target.value)}
-      onBlur={() => finish(text)}
+      onBlur={() => finish(text, false)}
       onKeyDown={(event) => {
         if (event.key === "Enter") {
           event.preventDefault();
-          finish(text);
+          finish(text, true);
         } else if (event.key === "Escape") {
           event.preventDefault();
-          finish(null);
+          finish(null, true);
         }
       }}
     />
@@ -104,6 +104,7 @@ export function FileMenu({
   const { exportJson } = useExportJson(form, settings);
   const [renaming, setRenaming] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const renamePendingRef = useRef(false);
   const untitled = m.editor_file_untitled();
   const title = useStore(form.store, (state) =>
     fileTitle(state.values, settings, untitled),
@@ -112,8 +113,24 @@ export function FileMenu({
     fileTitle(state.values, { ...settings, fileName: undefined }, untitled),
   );
 
-  function rename(next: string | null) {
-    setRenaming(false);
+  function handleMenuOpenChange(open: boolean) {
+    if (open) {
+      renamePendingRef.current = false;
+    }
+  }
+
+  function handleMenuOpenChangeComplete(open: boolean) {
+    if (!open && renamePendingRef.current) {
+      setRenaming(true);
+    }
+  }
+
+  function rename(next: string | null, refocus: boolean) {
+    flushSync(() => setRenaming(false));
+    renamePendingRef.current = false;
+    if (refocus) {
+      triggerRef.current?.focus();
+    }
     if (next !== null) {
       const cleaned = cleanFileName(next);
       const fileName =
@@ -124,7 +141,6 @@ export function FileMenu({
         onSettingsChange((current) => ({ ...current, fileName }));
       }
     }
-    requestAnimationFrame(() => triggerRef.current?.focus());
   }
 
   return (
@@ -132,7 +148,10 @@ export function FileMenu({
       {renaming ? (
         <RenameField name={title} automatic={automatic} onDone={rename} />
       ) : (
-        <DropdownMenu>
+        <DropdownMenu
+          onOpenChange={handleMenuOpenChange}
+          onOpenChangeComplete={handleMenuOpenChangeComplete}
+        >
           <Tooltip>
             <TooltipTrigger
               render={
@@ -159,8 +178,16 @@ export function FileMenu({
             </TooltipTrigger>
             <TooltipContent>{title}</TooltipContent>
           </Tooltip>
-          <DropdownMenuContent align="center" className="w-56">
-            <DropdownMenuItem onClick={() => setRenaming(true)}>
+          <DropdownMenuContent
+            align="center"
+            className="w-56"
+            finalFocus={() => !renamePendingRef.current}
+          >
+            <DropdownMenuItem
+              onClick={() => {
+                renamePendingRef.current = true;
+              }}
+            >
               <PencilIcon />
               {m.editor_file_rename()}
             </DropdownMenuItem>
