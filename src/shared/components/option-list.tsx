@@ -1,6 +1,5 @@
 import type { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { CheckIcon } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { FieldLegend, FieldSet } from "#/shared/components/ui/field";
@@ -40,13 +39,13 @@ export function OptionList({
 export function OptionRow({
   id,
   value,
-  icon: Icon,
+  icon,
   lang,
   children,
 }: {
   id: string;
   value: string;
-  icon?: LucideIcon;
+  icon: ReactNode;
   lang?: string;
   children: ReactNode;
 }) {
@@ -55,12 +54,12 @@ export function OptionRow({
       htmlFor={id}
       className="group/option w-full gap-2.5 rounded-lg px-2.5 py-2 leading-snug font-normal hover:bg-muted has-focus-visible:ring-3 has-focus-visible:ring-ring/50 has-data-checked:bg-muted"
     >
-      {Icon ? (
-        <Icon
-          aria-hidden
-          className="size-4 shrink-0 text-muted-foreground group-has-data-checked/option:text-primary"
-        />
-      ) : null}
+      <span
+        aria-hidden
+        className="flex size-4 shrink-0 items-center justify-center text-muted-foreground group-has-data-checked/option:text-primary"
+      >
+        {icon}
+      </span>
       <span lang={lang} className="flex-1">
         {children}
       </span>

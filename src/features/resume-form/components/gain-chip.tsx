@@ -14,7 +14,7 @@ export function GainChip({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap text-success tabular-nums",
+        "inline-flex shrink-0 items-center rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap text-success tabular-nums group-focus/dropdown-menu-item:bg-accent-foreground/10",
         className,
       )}
     >

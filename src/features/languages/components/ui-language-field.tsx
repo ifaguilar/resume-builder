@@ -29,6 +29,11 @@ export function UiLanguageField({
           id={`${id}-${locale}`}
           value={locale}
           lang={locale}
+          icon={
+            <span className="text-xs font-semibold tracking-tight uppercase">
+              {locale}
+            </span>
+          }
         >
           {languageName(locale)}
         </OptionRow>
