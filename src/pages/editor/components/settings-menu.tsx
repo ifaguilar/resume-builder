@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 import { CloseSettingsContext } from "#/pages/editor/close-settings";
@@ -16,32 +16,15 @@ export function SettingsMenu({
 }) {
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const [open, setOpen] = useState(false);
-  const leavingRef = useRef(false);
-
-  function changeOpen(next: boolean) {
-    leavingRef.current = false;
-    setOpen(next);
-  }
-
-  function leave() {
-    leavingRef.current = true;
-    setOpen(false);
-  }
 
   return (
-    <CloseSettingsContext value={leave}>
+    <CloseSettingsContext value={() => setOpen(false)}>
       {desktop ? (
-        <SettingsPopover
-          open={open}
-          onOpenChange={changeOpen}
-          finalFocus={() => !leavingRef.current}
-          extra={extra}
-        />
+        <SettingsPopover open={open} onOpenChange={setOpen} extra={extra} />
       ) : (
         <SettingsDrawer
           open={open}
-          onOpenChange={changeOpen}
-          finalFocus={() => !leavingRef.current}
+          onOpenChange={setOpen}
           extra={extra}
           compact={compact}
         />

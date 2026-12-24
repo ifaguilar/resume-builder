@@ -13,7 +13,6 @@ import { Button } from "#/shared/components/ui/button";
 export function SettingsDrawer({
   open,
   onOpenChange,
-  finalFocus,
   extra,
   compact,
 }: SettingsPanelProps & { compact: boolean }) {
@@ -35,7 +34,6 @@ export function SettingsDrawer({
         <Drawer.Viewport className="fixed inset-0 flex flex-col justify-end pt-14">
           <Drawer.Popup
             initialFocus={titleRef}
-            finalFocus={finalFocus}
             className="flex max-h-full translate-y-(--drawer-swipe-movement-y) flex-col rounded-t-2xl border-t bg-background shadow-2xl transition-transform duration-500 ease-out outline-none data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:transition-none motion-reduce:transition-none"
           >
             <DrawerHeader titleRef={titleRef}>

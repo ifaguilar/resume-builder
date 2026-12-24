@@ -183,7 +183,6 @@ export function NewFileDialog({
     ...BACKGROUND_SECTION_IDS,
   ]);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const leavingRef = useRef(false);
   const navigate = useNavigate();
   const search = editorRoute.useSearch();
   const { exportJson } = useExportJson(form, settings);
@@ -198,7 +197,6 @@ export function NewFileDialog({
   function changeOpen(next: boolean) {
     setOpen(next);
     if (next) {
-      leavingRef.current = false;
       setStep(CHOOSE);
     }
   }
@@ -230,7 +228,6 @@ export function NewFileDialog({
   }
 
   function choosePdf(openPage: () => void) {
-    leavingRef.current = true;
     setOpen(false);
     openPage();
   }
@@ -479,7 +476,7 @@ export function NewFileDialog({
           {m.editor_new_button()}
         </AlertDialogTrigger>
       )}
-      <AlertDialogContent finalFocus={() => !leavingRef.current}>
+      <AlertDialogContent>
         {content()}
         <input
           ref={picker.inputRef}
