@@ -1,13 +1,16 @@
 import { CircleCheckIcon, Trash2Icon } from "lucide-react";
 import type { RefObject } from "react";
 
+import type { AiProvider } from "#/features/ai/providers/provider";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 
 export function KeyReady({
+  provider,
   titleRef,
   onRemove,
 }: {
+  provider: AiProvider;
   titleRef: RefObject<HTMLHeadingElement | null>;
   onRemove: () => void;
 }) {
@@ -24,10 +27,12 @@ export function KeyReady({
             tabIndex={-1}
             className="text-base font-medium outline-none"
           >
-            {m.ai_key_ready_title()}
+            {m.ai_key_ready_title(provider)}
           </h3>
-          <p className="text-muted-foreground">{m.ai_key_ready_text()}</p>
-          <p className="text-muted-foreground">{m.ai_key_where()}</p>
+          <p className="text-muted-foreground">
+            {m.ai_key_ready_text(provider)}
+          </p>
+          <p className="text-muted-foreground">{m.ai_key_where(provider)}</p>
         </div>
       </div>
       <Button variant="outline" size="sm" onClick={onRemove}>

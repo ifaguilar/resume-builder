@@ -6,21 +6,24 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import { removeAiKey, useHasAiKey } from "#/features/ai/ai-key";
+import { removeAiKey, useAiProvider } from "#/features/ai/ai-key";
 import { KeyForm } from "#/features/ai/components/key-form";
 import { KeyReady } from "#/features/ai/components/key-ready";
-import { EDITOR_PATH } from "#/features/editor/constants";
+import { NewTabLink } from "#/features/ai/components/new-tab-link";
+import { ProviderField } from "#/features/ai/components/provider-field";
+import { DEMO_PATH, EDITOR_PATH } from "#/features/editor/constants";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
 
 const editorRoute = getRouteApi("/_editor");
 
-export function ImportPage() {
-  const hasKey = useHasAiKey();
+export function AiSetupPage() {
+  const saved = useAiProvider();
+  const [chosen, setChosen] = useState(saved);
   const router = useRouter();
   const navigate = useNavigate();
   const search = editorRoute.useSearch();
@@ -44,7 +47,10 @@ export function ImportPage() {
   }
 
   function removeKey() {
-    flushSync(removeAiKey);
+    flushSync(() => {
+      setChosen(saved);
+      removeAiKey();
+    });
     inputRef.current?.focus();
   }
 
@@ -53,7 +59,7 @@ export function ImportPage() {
       <div className="flex shrink-0 border-b px-3 py-2 sm:px-6">
         <Button variant="ghost" size="sm" className="-ml-2" onClick={goBack}>
           <ArrowLeftIcon data-icon="inline-start" />
-          {m.ai_import_back()}
+          {m.ai_setup_back()}
         </Button>
       </div>
       <ScrollArea className="min-h-0 flex-1">
@@ -65,19 +71,34 @@ export function ImportPage() {
                 tabIndex={-1}
                 className="font-heading text-2xl font-semibold tracking-tight text-balance outline-none"
               >
-                {m.ai_import_title()}
+                {m.ai_setup_title()}
               </h2>
               <p className="text-sm text-pretty text-muted-foreground">
-                {m.ai_import_intro()}
+                {m.ai_setup_intro()}
               </p>
             </div>
-            {hasKey ? (
-              <KeyReady titleRef={readyRef} onRemove={removeKey} />
-            ) : (
-              <KeyForm
-                inputRef={inputRef}
-                onSaved={() => readyRef.current?.focus()}
+            {saved ? (
+              <KeyReady
+                provider={saved}
+                titleRef={readyRef}
+                onRemove={removeKey}
               />
+            ) : (
+              <div className="flex flex-col gap-6">
+                <ProviderField value={chosen} onChange={setChosen} />
+                {chosen ? (
+                  <KeyForm
+                    key={chosen.id}
+                    provider={chosen}
+                    inputRef={inputRef}
+                    onSaved={() => readyRef.current?.focus()}
+                  />
+                ) : null}
+                <div className="flex flex-col gap-1 border-t pt-6 text-sm">
+                  <p className="text-muted-foreground">{m.ai_demo_text()}</p>
+                  <NewTabLink href={DEMO_PATH}>{m.ai_demo_link()}</NewTabLink>
+                </div>
+              </div>
             )}
           </div>
         </ScrollAreaPrimitive.Content>

@@ -1,9 +1,15 @@
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import type { ReactNode, SetStateAction } from "react";
 
-import { AiKeySetting } from "#/features/ai/components/ai-key-setting";
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
@@ -13,10 +19,10 @@ import { FileMenu } from "#/features/editor/components/file-menu";
 import { NewFileDialog } from "#/features/editor/components/new-file-dialog";
 import { PhoneLayout } from "#/features/editor/components/phone-layout";
 import {
+  AI_SETUP_PATH,
   DEMO_PATH,
   DESKTOP_QUERY,
   EDITOR_PATH,
-  IMPORT_PATH,
 } from "#/features/editor/constants";
 import type { EditorView, Replacement } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
@@ -35,6 +41,20 @@ import { TooltipProvider } from "#/shared/components/ui/tooltip";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
+
+function NoAiKeySetting() {
+  return null;
+}
+
+const AiKeySetting = lazy(async () => {
+  try {
+    const { AiKeySetting: Setting } =
+      await import("#/features/ai/components/ai-key-setting");
+    return { default: Setting };
+  } catch {
+    return { default: NoAiKeySetting };
+  }
+});
 
 type EditorProps = {
   draft: Draft | undefined;
@@ -85,9 +105,9 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
     });
   }
 
-  function openImportPage() {
+  function openAiSetup() {
     void navigate({
-      to: IMPORT_PATH,
+      to: AI_SETUP_PATH,
       search: { view, step },
       state: { fromEditor: true },
       replace: pageOpen,
@@ -105,7 +125,7 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
             sample={demo?.sample}
             homePath={demo ? DEMO_PATH : EDITOR_PATH}
             triggerRef={newButtonRef}
-            onImportPdf={demo ? undefined : openImportPage}
+            onImportPdf={demo ? undefined : openAiSetup}
             onReplace={replace}
           />
         }
@@ -118,7 +138,13 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
             onSettingsChange={changeSettings}
           />
         }
-        extraSettings={demo ? null : <AiKeySetting />}
+        extraSettings={
+          demo ? null : (
+            <Suspense>
+              <AiKeySetting onSetUp={pageOpen ? undefined : openAiSetup} />
+            </Suspense>
+          )
+        }
       />
     </>
   );
