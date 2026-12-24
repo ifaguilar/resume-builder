@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-import { PREVIEW_DEBOUNCE_MS } from "#/features/editor/constants";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Resume } from "#/features/resume/resume-schema";
+import { PREVIEW_DEBOUNCE_MS } from "#/shared/constants";
 import { createDebouncedSave } from "#/shared/lib/debounced-save";
 
 export function usePreviewResume(form: ResumeForm): Resume {

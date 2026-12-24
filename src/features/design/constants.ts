@@ -1,5 +1,3 @@
-import modernImage from "#/features/landing/images/cv-en-640.webp";
-import classicImage from "#/features/landing/images/cv-en-classic-640.webp";
 import { ACCENT_COLORS } from "#/features/resume/constants";
 import type { CvSectionId } from "#/features/resume/constants";
 import type {
@@ -8,6 +6,8 @@ import type {
   Spacing,
   TemplateId,
 } from "#/features/resume/settings-schema";
+import modernImage from "#/features/sample/images/cv-en-640.webp";
+import classicImage from "#/features/sample/images/cv-en-classic-640.webp";
 import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { m } from "#/paraglide/messages.js";
 
@@ -90,5 +90,6 @@ export const SECTION_NAMES = {
   certificates: m.design_section_certificates,
 } as const satisfies Record<CvSectionId, () => string>;
 
+export const SHORT_SCREEN_QUERY = "(max-height: 30rem)";
 export const PEEK_SNAP_POINT = 0.45;
 export const FULL_SNAP_POINT = 1;

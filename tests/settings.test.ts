@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  FONT_SIZES,
+  SPACINGS,
+  TEMPLATE_IDS,
+} from "#/features/resume/constants";
+import {
   isShownSection,
   moveShownSection,
   sectionSetting,
@@ -8,12 +13,7 @@ import {
   titleFieldText,
   updateSection,
   withSectionTitle,
-} from "#/features/design/section-settings";
-import {
-  FONT_SIZES,
-  SPACINGS,
-  TEMPLATE_IDS,
-} from "#/features/resume/constants";
+} from "#/features/resume/section-settings";
 import {
   DEFAULT_SETTINGS,
   parseSections,

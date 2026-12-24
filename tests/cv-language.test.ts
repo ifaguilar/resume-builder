@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { cvLanguageSample } from "#/features/design/cv-language-sample";
 import {
   cvLanguage,
-  cvLanguageSample,
   unsupportedCvLanguage,
 } from "#/features/languages/cv-language";
 import { languageName } from "#/features/languages/language-name";

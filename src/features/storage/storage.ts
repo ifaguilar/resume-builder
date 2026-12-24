@@ -1,11 +1,4 @@
-import type { Draft } from "#/features/storage/draft-format";
+import type { DraftStorage } from "#/features/storage/draft-storage";
 import { localDraftStorage } from "#/features/storage/local-storage";
-
-export type SaveResult = "saved" | "failed";
-
-export type DraftStorage = {
-  loadDraft(): Promise<Draft | undefined>;
-  saveDraft(draft: Draft): Promise<SaveResult>;
-};
 
 export const storage: DraftStorage = localDraftStorage;

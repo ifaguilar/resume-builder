@@ -4,13 +4,13 @@ import { useCallback, useId, useState } from "react";
 import { accentChoice, parseHexColor } from "#/features/design/accent-color";
 import { AccentSwatches } from "#/features/design/components/accent-swatches";
 import { CUSTOM_ACCENT } from "#/features/design/constants";
-import { PREVIEW_DEBOUNCE_MS } from "#/features/editor/constants";
 import type { TemplateId } from "#/features/resume/settings-schema";
 import { isAccentHardToRead } from "#/features/templates/color-contrast";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { FieldLegend, FieldSet } from "#/shared/components/ui/field";
 import { Input } from "#/shared/components/ui/input";
+import { PREVIEW_DEBOUNCE_MS } from "#/shared/constants";
 import { useDebouncedCommit } from "#/shared/lib/use-debounced-commit";
 
 export function AccentColorField({

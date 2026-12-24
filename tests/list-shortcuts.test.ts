@@ -4,15 +4,15 @@ import { bulletListInputRegex } from "@tiptap/extension-list";
 import { Text } from "@tiptap/extension-text";
 import { describe, expect, it } from "vitest";
 
-import { NUMBERED_LIST_SHORTCUT } from "#/features/resume-form/constants";
+import { NUMBERED_LIST_SHORTCUT } from "#/features/rich-text/constants";
 import {
   BULLET_LIST_NODE,
   ORDERED_LIST_NODE,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
+} from "#/features/rich-text/rich-text-doc";
 import {
   BULLET_LIST_NODES,
   TEXT_NODES,
-} from "#/features/resume-form/fields/rich-text/rich-text-nodes";
+} from "#/features/rich-text/rich-text-nodes";
 
 function inputRules(nodes: AnyExtension[], name: string): InputRule[] {
   const schema = getSchema([...nodes, Text]);

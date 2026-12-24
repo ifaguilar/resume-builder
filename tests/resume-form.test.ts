@@ -18,11 +18,6 @@ import {
   PROFILE_LAYOUT,
   WORK_LAYOUT,
 } from "#/features/resume-form/field-layouts";
-import {
-  pasteBullets,
-  tidyBullets,
-  toBulletLines,
-} from "#/features/resume-form/fields/bullet-list";
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
 import {
   formatDisplayDate,
@@ -78,6 +73,11 @@ import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { withHttps } from "#/features/resume/with-https";
+import {
+  pasteBullets,
+  tidyBullets,
+  toBulletLines,
+} from "#/features/rich-text/bullet-list";
 
 const fixtures = import.meta.glob<Resume>(
   ["/tests/fixtures/*.json", "/src/features/sample/*.json"],

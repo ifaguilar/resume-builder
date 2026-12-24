@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { createLatestRender } from "#/features/pdf-preview/latest-render";
 import { pageScale } from "#/features/pdf-preview/page-scale";
-import type { Zoom } from "#/features/pdf-preview/zoom";
+import type { Zoom } from "#/features/pdf-preview/zoom-level";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { renderPdf } from "#/features/templates/render-pdf";

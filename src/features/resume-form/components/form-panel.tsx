@@ -4,7 +4,6 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
-import { withSectionTitle } from "#/features/design/section-settings";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import {
   completeness,
@@ -49,6 +48,7 @@ import {
 import type { SectionStepId, StepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
+import { withSectionTitle } from "#/features/resume/section-settings";
 import type { Settings } from "#/features/resume/settings-schema";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
 

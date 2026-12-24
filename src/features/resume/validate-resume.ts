@@ -4,10 +4,9 @@ import { WARNING_MESSAGES } from "#/features/resume/constants";
 import { dateWarnings } from "#/features/resume/date-rules";
 import { markdownWarnings } from "#/features/resume/markdown-warnings";
 import { resumeSchema } from "#/features/resume/resume-schema";
+import type { ResumeWarning } from "#/features/resume/resume-warning";
 
-type WarningPath = (string | number)[];
-
-export type ResumeWarning = { path: WarningPath; message: string };
+type WarningPath = ResumeWarning["path"];
 
 function toPath(path: readonly PropertyKey[]): WarningPath {
   return path.map((key) => (typeof key === "number" ? key : String(key)));

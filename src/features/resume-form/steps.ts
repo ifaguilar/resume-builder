@@ -1,4 +1,3 @@
-import { isShownSection } from "#/features/design/section-settings";
 import {
   CV_SECTION_IDS,
   OPTIONAL_SECTION_IDS,
@@ -8,6 +7,7 @@ import type {
   OptionalSectionId,
 } from "#/features/resume/constants";
 import { cvSectionOf } from "#/features/resume/optional-section-ids";
+import { isShownSection } from "#/features/resume/section-settings";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 

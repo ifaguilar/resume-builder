@@ -4,7 +4,7 @@ import {
   MARKDOWN_HEADING_LINE,
   WARNING_MESSAGES,
 } from "#/features/resume/constants";
-import type { ResumeWarning } from "#/features/resume/validate-resume";
+import type { ResumeWarning } from "#/features/resume/resume-warning";
 import { isRecord } from "#/shared/lib/is-record";
 
 type WarningPath = ResumeWarning["path"];

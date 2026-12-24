@@ -10,8 +10,15 @@ import {
   renderSampleVariant,
 } from "#/features/sample/sample-variants";
 
-const IMAGES_DIR = new URL("../src/features/landing/images/", import.meta.url);
-const FINGERPRINTS = new URL("fingerprints.json", IMAGES_DIR);
+const EDITOR_IMAGES_DIR = new URL(
+  "../src/pages/landing/images/",
+  import.meta.url,
+);
+const CV_IMAGES_DIR = new URL(
+  "../src/features/sample/images/",
+  import.meta.url,
+);
+const FINGERPRINTS = new URL("fingerprints.json", CV_IMAGES_DIR);
 const SLOW_RENDER_MS = 30_000;
 
 function storedFingerprints(): Record<string, unknown> {
@@ -41,14 +48,16 @@ describe("sample CV images (run pnpm sample:image if these fail)", () => {
   );
 
   it("are all written", () => {
-    const names = [
+    const files = [
       ...SAMPLE_VARIANTS.flatMap(({ name, widths }) =>
-        widths.map((width) => `${name}-${width}`),
+        widths.map((width) => new URL(`${name}-${width}.webp`, CV_IMAGES_DIR)),
       ),
-      ...EDITOR_IMAGES,
+      ...EDITOR_IMAGES.map(
+        (name) => new URL(`${name}.webp`, EDITOR_IMAGES_DIR),
+      ),
     ];
     expect(
-      names.filter((name) => !existsSync(new URL(`${name}.webp`, IMAGES_DIR))),
+      files.filter((file) => !existsSync(file)).map((file) => file.pathname),
     ).toEqual([]);
   });
 

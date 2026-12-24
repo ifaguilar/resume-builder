@@ -8,7 +8,7 @@ import type { SectionStepId } from "#/features/resume-form/steps";
 import { isCareerBreak } from "#/features/resume/career-break";
 import { fieldPattern } from "#/features/resume/field-pattern";
 import type { Basics, Resume } from "#/features/resume/resume-schema";
-import type { ResumeWarning } from "#/features/resume/validate-resume";
+import type { ResumeWarning } from "#/features/resume/resume-warning";
 import { isRecord } from "#/shared/lib/is-record";
 
 const BASICS_SECTION = "basics" satisfies keyof Resume;

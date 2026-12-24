@@ -1,6 +1,4 @@
 import {
-  CV_LANGUAGE_SAMPLE_SEPARATOR,
-  CV_LANGUAGE_SAMPLE_START,
   CV_LANGUAGES,
   CV_WORDS,
   DEFAULT_CV_LANGUAGE,
@@ -8,7 +6,6 @@ import {
 import type { CvLanguage, CvWords } from "#/features/languages/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { PageSize } from "#/features/resume/settings-schema";
-import { formatDateRange } from "#/features/templates/format";
 
 const SUBTAG_SEPARATOR = "-";
 
@@ -39,15 +36,6 @@ export function unsupportedCvLanguage(resume: Resume): string | undefined {
 
 export function cvWords(language: CvLanguage): CvWords {
   return CV_WORDS[language];
-}
-
-export function cvLanguageSample(language: CvLanguage): string {
-  const words = CV_WORDS[language];
-  return (
-    words.sectionTitles.experience +
-    CV_LANGUAGE_SAMPLE_SEPARATOR +
-    formatDateRange(CV_LANGUAGE_SAMPLE_START, undefined, words)
-  );
 }
 
 export function documentWord(language: CvLanguage, pageSize: PageSize): string {

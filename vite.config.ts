@@ -6,12 +6,9 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 import { colorSchemeScript } from "#/features/color-scheme/color-scheme-script";
-import {
-  CV_IMAGE_WIDTHS,
-  HERO_CV_NAME,
-  HERO_IMAGE_SIZES,
-} from "#/features/landing/constants";
+import { CV_IMAGE_WIDTHS } from "#/features/sample/constants";
 import { FONT_REGULAR_URL } from "#/features/templates/fonts/constants";
+import { HERO_CV_NAME, HERO_IMAGE_SIZES } from "#/pages/landing/constants";
 import {
   APP_DESCRIPTION,
   APP_NAME,
@@ -23,7 +20,7 @@ import { rawPdfWorker } from "#/shared/lib/raw-pdf-worker";
 
 const PDF_WORKER_MODULES = /\/src\/features\/templates\//;
 const HERO_IMAGE_SOURCES = CV_IMAGE_WIDTHS.map((width) => ({
-  file: `src/features/landing/images/${HERO_CV_NAME}-${width}.webp`,
+  file: `src/features/sample/images/${HERO_CV_NAME}-${width}.webp`,
   width,
 }));
 

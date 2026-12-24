@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { markTourSeen, tourSeen } from "#/features/demo/tour-seen";
-import { dimPath, litBox } from "#/features/demo/tour-shape";
-import { TOUR_STEP_IDS, tourSteps } from "#/features/demo/tour-steps";
-import { EDITOR_VIEWS } from "#/features/editor/constants";
 import { FORM_STEPS } from "#/features/resume-form/steps";
 import {
   DRAFT_BACKUP_STORAGE_KEY,
   DRAFT_STORAGE_KEY,
 } from "#/features/storage/constants";
+import { markTourSeen, tourSeen } from "#/pages/demo/tour-seen";
+import { dimPath, litBox } from "#/pages/demo/tour-shape";
+import { TOUR_STEP_IDS, tourSteps } from "#/pages/demo/tour-steps";
+import { EDITOR_VIEWS } from "#/pages/editor/constants";
 
 const REAL_STORE = {
   [DRAFT_STORAGE_KEY]: "{unreadable real draft",

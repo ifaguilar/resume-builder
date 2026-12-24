@@ -3,12 +3,12 @@ import { useStore } from "@tanstack/react-form";
 import type { Dispatch, SetStateAction } from "react";
 
 import { AccentColorField } from "#/features/design/components/accent-color-field";
+import { CvLanguageField } from "#/features/design/components/cv-language-field";
 import { FontSizeField } from "#/features/design/components/font-size-field";
 import { PageSizeField } from "#/features/design/components/page-size-field";
 import { SectionsField } from "#/features/design/components/sections-field";
 import { SpacingField } from "#/features/design/components/spacing-field";
 import { TemplateField } from "#/features/design/components/template-field";
-import { CvLanguageField } from "#/features/languages/components/cv-language-field";
 import {
   cvLanguage,
   cvWords,

@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  caretWord,
-  wordRange,
-} from "#/features/resume-form/fields/rich-text/word-range";
+import { caretWord, wordRange } from "#/features/rich-text/word-range";
 
 function widened(text: string, start: number, end: number, locale?: string) {
   const range = wordRange(text, { start, end }, locale);

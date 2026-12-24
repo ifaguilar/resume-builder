@@ -4,11 +4,11 @@ import { readAiKey, removeAiKey, saveAiKey } from "#/features/ai/ai-key";
 import { AI_KEY_STORAGE_KEY } from "#/features/ai/constants";
 import { CLAUDE } from "#/features/ai/providers/claude";
 import { AI_PROVIDERS } from "#/features/ai/providers/providers";
-import { clearDemo } from "#/features/demo/clear-demo";
-import { demoStorage } from "#/features/demo/demo-storage";
-import { SAMPLE_DRAFT } from "#/features/demo/sample-draft";
 import { toJson } from "#/features/export/json-export";
 import { storage } from "#/features/storage/storage";
+import { clearDemo } from "#/pages/demo/clear-demo";
+import { demoStorage } from "#/pages/demo/demo-storage";
+import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
 
 const KEY = "made-up-key-123";
 const SAVED = { provider: CLAUDE, key: KEY };

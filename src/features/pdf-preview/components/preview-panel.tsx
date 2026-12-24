@@ -9,7 +9,7 @@ import { ZoomControls } from "#/features/pdf-preview/components/zoom-controls";
 import { REAL_SIZE_PERCENT } from "#/features/pdf-preview/constants";
 import { usePreviewResume } from "#/features/pdf-preview/use-preview-resume";
 import { FIT_ZOOM } from "#/features/pdf-preview/zoom";
-import type { Zoom } from "#/features/pdf-preview/zoom";
+import type { Zoom } from "#/features/pdf-preview/zoom-level";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";

@@ -12,7 +12,7 @@ import { PROJECT_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import { HighlightsField } from "#/features/resume-form/fields/highlights-field";
 import { KeywordsField } from "#/features/resume-form/fields/keywords-field";
-import { RichTextField } from "#/features/resume-form/fields/rich-text/rich-text-field";
+import { RichTextField } from "#/features/resume-form/fields/rich-text-field";
 import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { LandingPage } from "#/features/landing/components/landing-page";
 import { applyUiLanguage } from "#/features/languages/ui-language";
+import { LandingPage } from "#/pages/landing/components/landing-page";
 
 export const Route = createFileRoute("/")({
   beforeLoad: applyUiLanguage,

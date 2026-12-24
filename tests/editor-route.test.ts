@@ -1,24 +1,24 @@
 import { createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { DEMO_STORAGE_KEY } from "#/features/demo/constants";
-import { SAMPLE_DRAFT } from "#/features/demo/sample-draft";
 import {
   DRAFT_BACKUP_STORAGE_KEY,
   DRAFT_STORAGE_KEY,
 } from "#/features/storage/constants";
+import { DEMO_STORAGE_KEY } from "#/pages/demo/constants";
+import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
 import { routeTree } from "#/routeTree.gen";
 
-vi.mock("#/features/editor/components/editor-page", () => ({
+vi.mock("#/pages/editor/components/editor-page", () => ({
   EditorPage: () => null,
 }));
-vi.mock("#/features/demo/components/demo-page", () => ({
+vi.mock("#/pages/demo/components/demo-page", () => ({
   DemoPage: () => null,
 }));
 vi.mock("#/features/ai/components/ai-setup-page", () => ({
   AiSetupPage: () => null,
 }));
-vi.mock("#/features/landing/components/landing-page", () => ({
+vi.mock("#/pages/landing/components/landing-page", () => ({
   LandingPage: () => null,
 }));
 

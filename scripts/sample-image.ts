@@ -39,7 +39,8 @@ type Shot = {
 const ROOT = new URL("../", import.meta.url);
 const ROOT_DIR = fileURLToPath(ROOT);
 const PUBLIC_DIR = new URL("public", ROOT);
-const IMAGES_DIR = new URL("src/features/landing/images/", ROOT);
+const EDITOR_IMAGES_DIR = new URL("src/pages/landing/images/", ROOT);
+const CV_IMAGES_DIR = new URL("src/features/sample/images/", ROOT);
 const VARIANTS_MODULE = "/src/features/sample/sample-variants.tsx";
 const SAMPLE_RESUME = new URL("src/features/sample/sample-resume.json", ROOT);
 const SOCIAL_IMAGE = new URL("public/og-image.png", ROOT);
@@ -64,14 +65,14 @@ const DESKTOP = { width: 1440, height: 900, scale: 2, mobile: false };
 const PHONE = { width: 390, height: 844, scale: 3, mobile: true };
 const SOCIAL = { width: 1200, height: 630, scale: 1, mobile: false };
 
-function imageFile(name: string, extension: string): URL {
-  return new URL(`${name}.${extension}`, IMAGES_DIR);
+function imageFile(name: string, folder: URL): URL {
+  return new URL(`${name}.webp`, folder);
 }
 
 const SHOTS: readonly Shot[] = [
   ...(["light", "dark"] as const).flatMap((scheme): Shot[] => [
     {
-      file: imageFile(`editor-${scheme}`, "webp"),
+      file: imageFile(`editor-${scheme}`, EDITOR_IMAGES_DIR),
       path: "/editor",
       scheme,
       draft: true,
@@ -80,7 +81,7 @@ const SHOTS: readonly Shot[] = [
       ready: PREVIEW_DRAWN,
     },
     {
-      file: imageFile(`editor-phone-${scheme}`, "webp"),
+      file: imageFile(`editor-phone-${scheme}`, EDITOR_IMAGES_DIR),
       path: "/editor",
       scheme,
       draft: true,
@@ -162,12 +163,15 @@ async function renderCvImages(): Promise<void> {
     fingerprints[variant.name] = module.pdfFingerprint(pdf);
     await inSequence(variant.widths, async (width) => {
       const name = `${variant.name}-${width}`;
-      await writeFile(imageFile(name, "webp"), await rasterize(pdf, width));
+      await writeFile(
+        imageFile(name, CV_IMAGES_DIR),
+        await rasterize(pdf, width),
+      );
       console.log(`wrote ${name}.webp`);
     });
   });
   await writeFile(
-    new URL("fingerprints.json", IMAGES_DIR),
+    new URL("fingerprints.json", CV_IMAGES_DIR),
     `${JSON.stringify(fingerprints, null, JSON_INDENT)}\n`,
   );
 }

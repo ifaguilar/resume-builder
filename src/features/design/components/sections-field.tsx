@@ -4,14 +4,14 @@ import type { ReactNode } from "react";
 
 import { SectionTitleInput } from "#/features/design/components/section-title-input";
 import { SECTION_NAMES } from "#/features/design/constants";
+import type { CvSectionId } from "#/features/resume/constants";
 import {
   isShownSection,
   moveShownSection,
   sectionSetting,
   sectionTitleSetting,
   updateSection,
-} from "#/features/design/section-settings";
-import type { CvSectionId } from "#/features/resume/constants";
+} from "#/features/resume/section-settings";
 import type {
   SectionSetting,
   Settings,

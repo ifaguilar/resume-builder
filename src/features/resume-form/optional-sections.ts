@@ -1,14 +1,14 @@
 import {
-  sectionSetting,
-  updateSection,
-} from "#/features/design/section-settings";
-import {
   BACKGROUND_SECTION_IDS,
   OPTIONAL_SECTION_IDS,
 } from "#/features/resume/constants";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import { cvSectionOf } from "#/features/resume/optional-section-ids";
 import type { Resume } from "#/features/resume/resume-schema";
+import {
+  sectionSetting,
+  updateSection,
+} from "#/features/resume/section-settings";
 import type { Settings } from "#/features/resume/settings-schema";
 
 export function isSectionPresent(value: unknown): boolean {

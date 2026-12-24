@@ -13,7 +13,7 @@ import { pageScale } from "#/features/pdf-preview/page-scale";
 import { usePdfPreview } from "#/features/pdf-preview/use-pdf-preview";
 import { mostVisiblePage } from "#/features/pdf-preview/visible-page";
 import { FIT_ZOOM, fitPercent } from "#/features/pdf-preview/zoom";
-import type { Zoom } from "#/features/pdf-preview/zoom";
+import type { Zoom } from "#/features/pdf-preview/zoom-level";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";

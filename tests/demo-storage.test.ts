@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { clearDemo } from "#/features/demo/clear-demo";
-import { DEMO_STORAGE_KEY } from "#/features/demo/constants";
-import { demoStorage } from "#/features/demo/demo-storage";
-import { SAMPLE_DRAFT } from "#/features/demo/sample-draft";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import {
   DRAFT_BACKUP_STORAGE_KEY,
   DRAFT_STORAGE_KEY,
 } from "#/features/storage/constants";
 import type { Draft } from "#/features/storage/draft-format";
+import { clearDemo } from "#/pages/demo/clear-demo";
+import { DEMO_STORAGE_KEY } from "#/pages/demo/constants";
+import { demoStorage } from "#/pages/demo/demo-storage";
+import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
 
 const REAL_STORE = {
   [DRAFT_STORAGE_KEY]: "{unreadable real draft",
