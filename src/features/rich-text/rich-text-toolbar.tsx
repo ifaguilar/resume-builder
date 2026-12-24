@@ -1,3 +1,4 @@
+import { Toolbar } from "@base-ui/react/toolbar";
 import type { Editor } from "@tiptap/core";
 import { useEditorState } from "@tiptap/react";
 import {
@@ -47,11 +48,10 @@ function keepEditorFocus(event: MouseEvent) {
 function ToolbarButton({
   active,
   ...props
-}: ComponentProps<typeof Button> & { active: boolean }) {
+}: ComponentProps<typeof Toolbar.Button> & { active: boolean }) {
   return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
+    <Toolbar.Button
+      render={<Button variant="ghost" size="icon-sm" />}
       aria-pressed={active}
       className="text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
       onMouseDown={keepEditorFocus}
@@ -82,8 +82,7 @@ export function RichTextToolbar({
   });
 
   return (
-    <div
-      role="toolbar"
+    <Toolbar.Root
       aria-label={m.form_format_toolbar()}
       className="flex items-stretch gap-0.5"
     >
@@ -150,6 +149,6 @@ export function RichTextToolbar({
           />
         </PopoverContent>
       </Popover>
-    </div>
+    </Toolbar.Root>
   );
 }
