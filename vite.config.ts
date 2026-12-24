@@ -30,6 +30,7 @@ const HERO_IMAGE_SOURCES = CV_IMAGE_WIDTHS.map((width) => ({
 const config = defineConfig({
   server: { port: 3000 },
   worker: { format: "es" },
+  optimizeDeps: { include: ["@react-pdf/renderer", "@react-pdf/tailwind"] },
   plugins: [
     rawPdfWorker(),
     devtools(),
