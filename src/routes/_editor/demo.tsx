@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { DemoPage } from "#/features/demo/components/demo-page";
 import { DemoErrorPage } from "#/pages/demo/components/demo-error-page";
+import { DemoPage } from "#/pages/demo/components/demo-page";
 import { demoStorage } from "#/pages/demo/demo-storage";
 
 export const Route = createFileRoute("/_editor/demo")({

@@ -12,13 +12,13 @@ import { routeTree } from "#/routeTree.gen";
 vi.mock("#/pages/editor/components/editor-page", () => ({
   EditorPage: () => null,
 }));
-vi.mock("#/features/demo/components/demo-page", () => ({
+vi.mock("#/pages/demo/components/demo-page", () => ({
   DemoPage: () => null,
 }));
 vi.mock("#/features/ai/components/ai-setup-page", () => ({
   AiSetupPage: () => null,
 }));
-vi.mock("#/features/landing/components/landing-page", () => ({
+vi.mock("#/pages/landing/components/landing-page", () => ({
   LandingPage: () => null,
 }));
 
