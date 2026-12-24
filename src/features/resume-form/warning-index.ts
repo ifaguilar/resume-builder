@@ -62,20 +62,6 @@ export function isWarningIndex(value: unknown): value is WarningIndex {
   );
 }
 
-export function sameWarnings(
-  a: readonly ResumeWarning[],
-  b: readonly ResumeWarning[],
-): boolean {
-  return (
-    a.length === b.length &&
-    a.every(
-      (warning, index) =>
-        warning.message === b[index]?.message &&
-        warning.path.join() === b[index]?.path.join(),
-    )
-  );
-}
-
 export function stepWarnings(
   formError: unknown,
   step: SectionStepId,

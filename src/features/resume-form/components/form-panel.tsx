@@ -1,15 +1,11 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
-import { useSelector } from "@tanstack/react-form";
+import { evaluate, useSelector } from "@tanstack/react-form";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
-import {
-  completeness,
-  fieldGains,
-  sameFieldGains,
-} from "#/features/resume-form/completeness";
+import { completeness, fieldGains } from "#/features/resume-form/completeness";
 import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
@@ -118,7 +114,7 @@ export function FormPanel({
   const gains = useSelector(
     form.store,
     (state) => fieldGains(completeness(state.values, addedSections).items),
-    { compare: sameFieldGains },
+    { compare: evaluate },
   );
 
   useEffect(() => {

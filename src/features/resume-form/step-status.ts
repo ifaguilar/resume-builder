@@ -1,5 +1,4 @@
 import { completeness, stepGain } from "#/features/resume-form/completeness";
-import { FORM_STEPS } from "#/features/resume-form/steps";
 import type { SectionStepId, StepId } from "#/features/resume-form/steps";
 import type { WarningIndex } from "#/features/resume-form/warning-index";
 import type { Resume } from "#/features/resume/resume-schema";
@@ -33,11 +32,4 @@ export function stepStatuses(
     add: { warnings: 0, gain: 0 },
     finish: { warnings: 0, gain: 0 },
   };
-}
-
-export function sameStepStatuses(a: StepStatuses, b: StepStatuses): boolean {
-  return FORM_STEPS.every(
-    (step) =>
-      a[step].warnings === b[step].warnings && a[step].gain === b[step].gain,
-  );
 }

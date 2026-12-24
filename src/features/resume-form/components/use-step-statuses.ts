@@ -1,9 +1,6 @@
-import { useSelector } from "@tanstack/react-form";
+import { evaluate, useSelector } from "@tanstack/react-form";
 
-import {
-  sameStepStatuses,
-  stepStatuses,
-} from "#/features/resume-form/step-status";
+import { stepStatuses } from "#/features/resume-form/step-status";
 import type { StepStatuses } from "#/features/resume-form/step-status";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { isWarningIndex } from "#/features/resume-form/warning-index";
@@ -23,6 +20,6 @@ export function useStepStatuses(
         addedSections,
       );
     },
-    { compare: sameStepStatuses },
+    { compare: evaluate },
   );
 }
