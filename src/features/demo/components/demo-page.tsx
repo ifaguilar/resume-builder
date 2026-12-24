@@ -1,9 +1,9 @@
-import { DemoBanner } from "#/features/demo/components/demo-banner";
-import { demoStorage } from "#/features/demo/demo-storage";
-import { SAMPLE_DRAFT } from "#/features/demo/sample-draft";
-import { EditorPage } from "#/features/editor/components/editor-page";
-import type { EditorDemo } from "#/features/editor/components/editor-page";
 import type { Draft } from "#/features/storage/draft-format";
+import { DemoBanner } from "#/pages/demo/components/demo-banner";
+import { demoStorage } from "#/pages/demo/demo-storage";
+import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
+import { EditorPage } from "#/pages/editor/components/editor-page";
+import type { EditorDemo } from "#/pages/editor/components/editor-page";
 
 const DEMO: EditorDemo = { banner: <DemoBanner />, sample: SAMPLE_DRAFT };
 

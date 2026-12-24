@@ -11,7 +11,7 @@ import {
 } from "#/features/sample/sample-variants";
 
 const EDITOR_IMAGES_DIR = new URL(
-  "../src/features/landing/images/",
+  "../src/pages/landing/images/",
   import.meta.url,
 );
 const CV_IMAGES_DIR = new URL(

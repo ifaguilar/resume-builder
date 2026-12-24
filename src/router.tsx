@@ -1,7 +1,7 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 
-import { ErrorPage } from "#/features/app-errors/components/error-page";
-import { NotFoundPage } from "#/features/app-errors/components/not-found-page";
+import { ErrorPage } from "#/pages/app-errors/components/error-page";
+import { NotFoundPage } from "#/pages/app-errors/components/not-found-page";
 import { routeTree } from "#/routeTree.gen";
 
 export function getRouter() {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { blankDraft } from "#/features/editor/blank-draft";
 import { BACKGROUND_SECTION_IDS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
+import { blankDraft } from "#/pages/editor/blank-draft";
 
 const resume: Resume = {
   basics: { name: "Ana Torres", email: "ana@example.com" },

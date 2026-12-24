@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { draftFile } from "#/features/app-errors/download-draft";
 import { JSON_MIME_TYPE } from "#/features/export/constants";
 import { fromJson } from "#/features/import/json-import";
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
+import { draftFile } from "#/pages/app-errors/download-draft";
 
 const fixtures = import.meta.glob<Resume>(
   ["/tests/fixtures/*.json", "/src/features/sample/*.json"],

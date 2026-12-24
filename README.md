@@ -15,8 +15,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="src/features/landing/images/editor-dark.webp">
-  <img src="src/features/landing/images/editor-light.webp" alt="The editor: the form on the left, the live PDF preview of a sample CV on the right">
+  <source media="(prefers-color-scheme: dark)" srcset="src/pages/landing/images/editor-dark.webp">
+  <img src="src/pages/landing/images/editor-light.webp" alt="The editor: the form on the left, the live PDF preview of a sample CV on the right">
 </picture>
 
 ## Your data stays on your device

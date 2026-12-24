@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-import { DESKTOP_QUERY } from "#/features/editor/constants";
 import { CloseSettingsContext } from "#/features/settings/close-settings";
 import { SettingsDrawer } from "#/features/settings/components/settings-drawer";
 import { SettingsPopover } from "#/features/settings/components/settings-popover";
+import { DESKTOP_QUERY } from "#/pages/editor/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 export type SettingsPanelProps = {
