@@ -3,8 +3,7 @@ import {
   REAL_SIZE_PERCENT,
 } from "#/features/pdf-preview/constants";
 import { pageScale } from "#/features/pdf-preview/page-scale";
-
-export type Zoom = "fit" | number;
+import type { Zoom } from "#/features/pdf-preview/zoom-level";
 
 export const FIT_ZOOM = "fit" satisfies Zoom;
 

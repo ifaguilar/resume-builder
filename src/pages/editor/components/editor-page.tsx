@@ -2,14 +2,13 @@ import { use, useState } from "react";
 import type { ReactNode } from "react";
 
 import type { Draft } from "#/features/storage/draft-format";
-import type { DraftStorage } from "#/features/storage/storage";
+import type { DraftStorage } from "#/features/storage/draft-storage";
 import { Editor } from "#/pages/editor/components/editor";
 import { REPLACEMENT_MESSAGES } from "#/pages/editor/constants";
 import type { Replacement } from "#/pages/editor/constants";
+import type { EditorDemo } from "#/pages/editor/editor-demo";
 import { AnnounceContext } from "#/shared/components/announce-context";
 import { LiveAnnouncer } from "#/shared/components/live-announcer";
-
-export type EditorDemo = { banner: ReactNode; sample: Draft };
 
 type EditorPageProps = {
   draft: Draft | undefined;

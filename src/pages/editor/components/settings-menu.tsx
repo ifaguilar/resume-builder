@@ -7,13 +7,6 @@ import { SettingsPopover } from "#/pages/editor/components/settings-popover";
 import { DESKTOP_QUERY } from "#/pages/editor/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
-export type SettingsPanelProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  finalFocus: () => boolean;
-  extra: ReactNode;
-};
-
 export function SettingsMenu({
   compact,
   extra,

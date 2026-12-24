@@ -1,6 +1,6 @@
 import type { SectionStepId } from "#/features/resume-form/steps";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
-import type { ResumeWarning } from "#/features/resume/validate-resume";
+import type { ResumeWarning } from "#/features/resume/resume-warning";
 import { isRecord } from "#/shared/lib/is-record";
 
 export type StepWarnings = {

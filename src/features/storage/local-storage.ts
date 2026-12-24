@@ -4,7 +4,10 @@ import {
 } from "#/features/storage/constants";
 import { parseDraft, serializeDraft } from "#/features/storage/draft-format";
 import type { Draft } from "#/features/storage/draft-format";
-import type { DraftStorage, SaveResult } from "#/features/storage/storage";
+import type {
+  DraftStorage,
+  SaveResult,
+} from "#/features/storage/draft-storage";
 
 function backUp(text: string) {
   if (localStorage.getItem(DRAFT_BACKUP_STORAGE_KEY) === null) {

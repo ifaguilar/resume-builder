@@ -4,7 +4,7 @@ import { useRef } from "react";
 
 import { ColorSchemeField } from "#/features/color-scheme/color-scheme-field";
 import { UiLanguageField } from "#/features/languages/components/ui-language-field";
-import type { SettingsPanelProps } from "#/pages/editor/components/settings-menu";
+import type { SettingsPanelProps } from "#/pages/editor/settings-panel-props";
 import { m } from "#/paraglide/messages.js";
 import { DrawerHeader } from "#/shared/components/drawer-header";
 import { IconTooltip } from "#/shared/components/icon-tooltip";

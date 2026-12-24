@@ -1,6 +1,9 @@
 import { parseDraft, serializeDraft } from "#/features/storage/draft-format";
 import type { Draft } from "#/features/storage/draft-format";
-import type { DraftStorage, SaveResult } from "#/features/storage/storage";
+import type {
+  DraftStorage,
+  SaveResult,
+} from "#/features/storage/draft-storage";
 import { DEMO_STORAGE_KEY } from "#/pages/demo/constants";
 import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
 

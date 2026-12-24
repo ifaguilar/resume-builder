@@ -8,7 +8,7 @@ import {
   zoomOut,
   zoomPercent,
 } from "#/features/pdf-preview/zoom";
-import type { Zoom } from "#/features/pdf-preview/zoom";
+import type { Zoom } from "#/features/pdf-preview/zoom-level";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 

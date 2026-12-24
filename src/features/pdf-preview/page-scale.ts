@@ -2,7 +2,7 @@ import {
   CSS_PX_PER_PT,
   REAL_SIZE_PERCENT,
 } from "#/features/pdf-preview/constants";
-import type { Zoom } from "#/features/pdf-preview/zoom";
+import type { Zoom } from "#/features/pdf-preview/zoom-level";
 
 export function pageScale(
   columnWidth: number,

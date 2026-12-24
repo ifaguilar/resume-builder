@@ -4,7 +4,10 @@ import type { SetStateAction } from "react";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
-import type { DraftStorage, SaveResult } from "#/features/storage/storage";
+import type {
+  DraftStorage,
+  SaveResult,
+} from "#/features/storage/draft-storage";
 import { DRAFT_SAVE_DEBOUNCE_MS } from "#/pages/editor/constants";
 import { createDebouncedSave } from "#/shared/lib/debounced-save";
 import { createValueStore } from "#/shared/lib/value-store";
