@@ -6,6 +6,7 @@ import {
 } from "#/features/languages/language-scale";
 import { describedBy } from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
+import { keepValueOnEscape } from "#/features/resume-form/fields/keep-value-on-escape";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
@@ -83,6 +84,7 @@ export function CefrLevelField({ label }: { label: string }) {
           aria-invalid={isInvalid || undefined}
           aria-describedby={describedBy(id, { warnings })}
           className="w-full border-foreground/15 bg-background shadow-xs dark:bg-input/30"
+          onKeyDown={keepValueOnEscape}
           {...focusProps}
         />
         <ComboboxContent className="min-w-56">

@@ -2,13 +2,11 @@ import { Autocomplete } from "@base-ui/react/autocomplete";
 import { ChevronDownIcon } from "lucide-react";
 import { useId } from "react";
 
-import {
-  ESCAPE_KEY,
-  POPUP_SIDE_OFFSET_PX,
-} from "#/features/resume-form/constants";
+import { POPUP_SIDE_OFFSET_PX } from "#/features/resume-form/constants";
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
 import { describedBy } from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
+import { keepValueOnEscape } from "#/features/resume-form/fields/keep-value-on-escape";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
@@ -70,14 +68,7 @@ export function AutocompleteField({
             aria-invalid={isInvalid || undefined}
             aria-describedby={describedBy(id, { description, warnings })}
             render={<InputGroupInput className="pr-9" />}
-            onKeyDown={(event) => {
-              if (
-                event.key === ESCAPE_KEY &&
-                !event.currentTarget.hasAttribute("data-popup-open")
-              ) {
-                event.preventBaseUIHandler();
-              }
-            }}
+            onKeyDown={keepValueOnEscape}
             onFocus={focusProps.onFocus}
             onBlur={() => {
               commitIfChanged(field, toStored);
