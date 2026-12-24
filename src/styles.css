@@ -181,6 +181,7 @@
   [role="button"]:not(:disabled),
   [role^="menuitem"]:not([data-disabled]),
   [role="option"]:not([data-disabled]),
+  [role="radio"]:not([data-disabled]),
   [role="checkbox"]:not([data-disabled]),
   [role="checkbox"]:not([data-disabled]) ~ label,
   label:has([role="radio"], [role="checkbox"]):not(:has([data-disabled])) {

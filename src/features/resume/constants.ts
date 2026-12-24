@@ -109,7 +109,16 @@ export const RENAMED_TEMPLATE_IDS: ReadonlyMap<
   (typeof TEMPLATE_IDS)[number]
 > = new Map([["default", "modern"]]);
 export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
-export const DEFAULT_ACCENT_COLOR = "#7e22ce";
+export const ACCENT_COLORS = {
+  purple: "#7e22ce",
+  blue: "#1d4ed8",
+  teal: "#0f766e",
+  green: "#15803d",
+  orange: "#c2410c",
+  red: "#b91c1c",
+  slate: "#334155",
+} as const;
+export const DEFAULT_ACCENT_COLOR = ACCENT_COLORS.purple;
 export const PAGE_SIZES = ["LETTER", "A4"] as const;
 export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
 export const FONT_SIZES = ["small", "normal", "large"] as const;

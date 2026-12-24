@@ -15,7 +15,6 @@ import {
   unsupportedCvLanguage,
 } from "#/features/languages/cv-language";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
-import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
@@ -81,7 +80,6 @@ export function DesignPanel({
           <h3 className="text-base font-semibold">{m.design_color_title()}</h3>
           <AccentColorField
             value={settings.accentColor}
-            defaultValue={DEFAULT_SETTINGS.accentColor}
             templateId={settings.templateId}
             onChange={(accentColor) =>
               onSettingsChange((current) =>
