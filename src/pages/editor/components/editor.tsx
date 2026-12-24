@@ -45,7 +45,7 @@ function NoAiKeySetting() {
 const AiKeySetting = lazy(async () => {
   try {
     const { AiKeySetting: Setting } =
-      await import("#/features/ai/components/ai-key-setting");
+      await import("#/pages/editor/components/ai-key-setting");
     return { default: Setting };
   } catch {
     return { default: NoAiKeySetting };

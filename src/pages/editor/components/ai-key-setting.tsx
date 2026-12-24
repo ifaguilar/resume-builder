@@ -4,7 +4,7 @@ import { flushSync } from "react-dom";
 
 import { removeAiKey, useAiProvider } from "#/features/ai/ai-key";
 import type { AiProvider } from "#/features/ai/providers/provider";
-import { useCloseSettings } from "#/features/settings/close-settings";
+import { useCloseSettings } from "#/pages/editor/close-settings";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 

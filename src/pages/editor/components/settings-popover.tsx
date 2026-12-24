@@ -2,7 +2,7 @@ import { SettingsIcon } from "lucide-react";
 
 import { ColorSchemeField } from "#/features/color-scheme/color-scheme-field";
 import { UiLanguageField } from "#/features/languages/components/ui-language-field";
-import type { SettingsPanelProps } from "#/features/settings/components/settings-menu";
+import type { SettingsPanelProps } from "#/pages/editor/components/settings-menu";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";

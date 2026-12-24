@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { SettingsMenu } from "#/features/settings/components/settings-menu";
+import { SettingsMenu } from "#/pages/editor/components/settings-menu";
 import { WIDE_BAR_QUERY } from "#/pages/editor/constants";
 import { BrandLockup } from "#/shared/components/brand-lockup";
 import { APP_NAME, LOGOMARK_URL } from "#/shared/constants";

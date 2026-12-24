@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-import { CloseSettingsContext } from "#/features/settings/close-settings";
-import { SettingsDrawer } from "#/features/settings/components/settings-drawer";
-import { SettingsPopover } from "#/features/settings/components/settings-popover";
+import { CloseSettingsContext } from "#/pages/editor/close-settings";
+import { SettingsDrawer } from "#/pages/editor/components/settings-drawer";
+import { SettingsPopover } from "#/pages/editor/components/settings-popover";
 import { DESKTOP_QUERY } from "#/pages/editor/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
