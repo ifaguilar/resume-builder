@@ -1,4 +1,5 @@
 import { SettingsIcon } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { ColorSchemeField } from "#/features/color-scheme/color-scheme-field";
 import { UiLanguageField } from "#/features/languages/components/ui-language-field";
@@ -12,7 +13,7 @@ import {
   PopoverTrigger,
 } from "#/shared/components/ui/popover";
 
-export function SettingsPopover() {
+export function SettingsPopover({ extra }: { extra: ReactNode }) {
   return (
     <Popover>
       <IconTooltip label={m.settings_button()}>
@@ -24,6 +25,7 @@ export function SettingsPopover() {
         <PopoverTitle className="sr-only">{m.settings_button()}</PopoverTitle>
         <UiLanguageField />
         <ColorSchemeField />
+        {extra}
       </PopoverContent>
     </Popover>
   );

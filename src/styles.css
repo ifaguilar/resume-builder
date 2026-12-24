@@ -143,6 +143,10 @@
   --ring: var(--primary);
 }
 
+@utility concealed {
+  -webkit-text-security: disc;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
