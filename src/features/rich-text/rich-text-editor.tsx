@@ -1,14 +1,11 @@
 import { useEditorState } from "@tiptap/react";
 import { useEffect, useRef } from "react";
 
-import {
-  docMarkdown,
-  markdownDoc,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
-import { RichTextFrame } from "#/features/resume-form/fields/rich-text/rich-text-frame";
-import { TEXT_NODES } from "#/features/resume-form/fields/rich-text/rich-text-nodes";
-import type { KeyHandlers } from "#/features/resume-form/fields/rich-text/use-rich-editor";
-import { useRichEditor } from "#/features/resume-form/fields/rich-text/use-rich-editor";
+import { docMarkdown, markdownDoc } from "#/features/rich-text/rich-text-doc";
+import { RichTextFrame } from "#/features/rich-text/rich-text-frame";
+import { TEXT_NODES } from "#/features/rich-text/rich-text-nodes";
+import type { KeyHandlers } from "#/features/rich-text/use-rich-editor";
+import { useRichEditor } from "#/features/rich-text/use-rich-editor";
 
 type RichTextEditorProps = {
   value: string;

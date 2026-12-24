@@ -6,8 +6,8 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { EditorState, TextSelection } from "@tiptap/pm/state";
 import { describe, expect, it } from "vitest";
 
-import { emphasisTarget } from "#/features/resume-form/fields/rich-text/rich-text-commands";
-import { TEXT_NODES } from "#/features/resume-form/fields/rich-text/rich-text-nodes";
+import { emphasisTarget } from "#/features/rich-text/rich-text-commands";
+import { TEXT_NODES } from "#/features/rich-text/rich-text-nodes";
 
 const schema = getSchema([...TEXT_NODES, Text, Bold, Italic]);
 const LINE = "Recent graduate who builds accessible web interfaces";

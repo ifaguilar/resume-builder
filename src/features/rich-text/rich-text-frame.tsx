@@ -2,7 +2,7 @@ import type { Editor } from "@tiptap/core";
 import { EditorContent } from "@tiptap/react";
 import { cn } from "cn";
 
-import { RichTextToolbar } from "#/features/resume-form/fields/rich-text/rich-text-toolbar";
+import { RichTextToolbar } from "#/features/rich-text/rich-text-toolbar";
 
 type RichTextFrameProps = {
   editor: Editor;

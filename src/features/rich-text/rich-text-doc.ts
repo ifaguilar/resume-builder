@@ -1,7 +1,6 @@
 import type { JSONContent } from "@tiptap/core";
 import type { Fragment, Node as ProseMirrorNode } from "@tiptap/pm/model";
 
-import { LINK_MARK } from "#/features/resume-form/fields/rich-text/link-mark";
 import {
   BULLET_MARKER,
   HARD_BREAK,
@@ -16,6 +15,7 @@ import {
   parseBlocks,
 } from "#/features/resume/markdown-blocks";
 import type { RichText, TextRun } from "#/features/resume/rich-text";
+import { LINK_MARK } from "#/features/rich-text/link-mark";
 
 export const BOLD_MARK = "bold";
 export const ITALIC_MARK = "italic";

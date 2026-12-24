@@ -7,8 +7,9 @@ import { wrapInList } from "@tiptap/pm/schema-list";
 import { EditorState, TextSelection } from "@tiptap/pm/state";
 import { describe, expect, it } from "vitest";
 
-import { LinkMark } from "#/features/resume-form/fields/rich-text/link-mark";
-import { splitLines } from "#/features/resume-form/fields/rich-text/one-line-per-block";
+import type { Resume } from "#/features/resume/resume-schema";
+import { LinkMark } from "#/features/rich-text/link-mark";
+import { splitLines } from "#/features/rich-text/one-line-per-block";
 import {
   BULLET_LIST_NODE,
   HARD_BREAK_NODE,
@@ -18,12 +19,11 @@ import {
   docMarkdown,
   listDoc,
   markdownDoc,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
+} from "#/features/rich-text/rich-text-doc";
 import {
   BULLET_LIST_NODES,
   TEXT_NODES,
-} from "#/features/resume-form/fields/rich-text/rich-text-nodes";
-import type { Resume } from "#/features/resume/resume-schema";
+} from "#/features/rich-text/rich-text-nodes";
 
 const MARKS = [Text, Bold, Italic, LinkMark];
 const listSchema = getSchema([...BULLET_LIST_NODES, ...MARKS]);

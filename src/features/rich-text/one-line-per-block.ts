@@ -6,7 +6,7 @@ import { canSplit } from "@tiptap/pm/transform";
 import {
   HARD_BREAK_NODE,
   LIST_ITEM_NODE,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
+} from "#/features/rich-text/rich-text-doc";
 
 type Split = { position: number; depth: number; dropBreak: boolean };
 

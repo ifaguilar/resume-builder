@@ -1,19 +1,16 @@
 import { useId, useState } from "react";
 
 import { BULLET_LENGTH_LIMIT } from "#/features/resume-form/constants";
-import {
-  tidyBullets,
-  toBulletLines,
-} from "#/features/resume-form/fields/bullet-list";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
-import { BulletListEditor } from "#/features/resume-form/fields/rich-text/bullet-list-editor";
-import { joinIds } from "#/features/resume-form/fields/rich-text/join-ids";
-import { printedLength } from "#/features/resume-form/fields/rich-text/length-counter";
-import { RichTextFooter } from "#/features/resume-form/fields/rich-text/rich-text-footer";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { isListOrMissing, textValue } from "#/features/resume/stored-value";
+import { tidyBullets, toBulletLines } from "#/features/rich-text/bullet-list";
+import { BulletListEditor } from "#/features/rich-text/bullet-list-editor";
+import { joinIds } from "#/features/rich-text/join-ids";
+import { printedLength } from "#/features/rich-text/length-counter";
+import { RichTextFooter } from "#/features/rich-text/rich-text-footer";
 
 type HighlightsFieldProps = {
   label: string;

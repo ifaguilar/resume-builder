@@ -1,13 +1,13 @@
 import type { Editor } from "@tiptap/core";
 import { useId, useState } from "react";
 
-import { linkHref } from "#/features/resume-form/fields/rich-text/link-href";
+import { linkHref } from "#/features/rich-text/link-href";
 import {
   applyLink,
   currentHref,
   linkRange,
   removeLink,
-} from "#/features/resume-form/fields/rich-text/rich-text-commands";
+} from "#/features/rich-text/rich-text-commands";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 import { Field, FieldLabel } from "#/shared/components/ui/field";

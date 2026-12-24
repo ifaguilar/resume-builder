@@ -9,14 +9,14 @@ import type { EditorView } from "@tiptap/pm/view";
 import { useEditor } from "@tiptap/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import { LinkMark } from "#/features/resume-form/fields/rich-text/link-mark";
-import { toggleEmphasis } from "#/features/resume-form/fields/rich-text/rich-text-commands";
+import { LinkMark } from "#/features/rich-text/link-mark";
+import { toggleEmphasis } from "#/features/rich-text/rich-text-commands";
 import {
   BOLD_MARK,
   BULLET_LIST_NODE,
   ITALIC_MARK,
   ORDERED_LIST_NODE,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
+} from "#/features/rich-text/rich-text-doc";
 
 const KEYMAP_PRIORITY = 1000;
 

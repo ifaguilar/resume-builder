@@ -3,18 +3,15 @@ import type { Node as ProseMirrorNode, Slice } from "@tiptap/pm/model";
 import { TextSelection } from "@tiptap/pm/state";
 import type { EditorView } from "@tiptap/pm/view";
 
-import {
-  pasteBullets,
-  toBulletLines,
-} from "#/features/resume-form/fields/bullet-list";
+import { HARD_BREAK } from "#/features/resume/constants";
+import { pasteBullets, toBulletLines } from "#/features/rich-text/bullet-list";
 import {
   LIST_ITEM_NODE,
   blockLines,
   blockMarkdown,
   docItems,
   listDoc,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
-import { HARD_BREAK } from "#/features/resume/constants";
+} from "#/features/rich-text/rich-text-doc";
 
 const LIST_DEPTH = 1;
 const ITEM_DEPTH = 2;

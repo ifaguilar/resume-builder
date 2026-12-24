@@ -9,9 +9,9 @@ import {
 } from "@tiptap/extension-list";
 import { Paragraph } from "@tiptap/extension-paragraph";
 
-import { NUMBERED_LIST_SHORTCUT } from "#/features/resume-form/constants";
-import { OneLinePerBlock } from "#/features/resume-form/fields/rich-text/one-line-per-block";
-import { BULLET_LIST_NODE } from "#/features/resume-form/fields/rich-text/rich-text-doc";
+import { NUMBERED_LIST_SHORTCUT } from "#/features/rich-text/constants";
+import { OneLinePerBlock } from "#/features/rich-text/one-line-per-block";
+import { BULLET_LIST_NODE } from "#/features/rich-text/rich-text-doc";
 
 const LIST_KEYMAP_PRIORITY = 101;
 

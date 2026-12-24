@@ -2,13 +2,13 @@ import { useId } from "react";
 
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
-import { joinIds } from "#/features/resume-form/fields/rich-text/join-ids";
-import { RichTextEditor } from "#/features/resume-form/fields/rich-text/rich-text-editor";
-import { RichTextFooter } from "#/features/resume-form/fields/rich-text/rich-text-footer";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { textValue } from "#/features/resume/stored-value";
+import { joinIds } from "#/features/rich-text/join-ids";
+import { RichTextEditor } from "#/features/rich-text/rich-text-editor";
+import { RichTextFooter } from "#/features/rich-text/rich-text-footer";
 
 type RichTextFieldProps = {
   label: string;

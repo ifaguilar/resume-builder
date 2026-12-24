@@ -9,19 +9,19 @@ import {
 } from "lucide-react";
 import type { ComponentProps, MouseEvent } from "react";
 
-import { KEYBOARD_CLOSE } from "#/features/resume-form/constants";
-import { LinkForm } from "#/features/resume-form/fields/rich-text/link-form";
-import { LINK_MARK } from "#/features/resume-form/fields/rich-text/link-mark";
+import { KEYBOARD_CLOSE } from "#/features/rich-text/constants";
+import { LinkForm } from "#/features/rich-text/link-form";
+import { LINK_MARK } from "#/features/rich-text/link-mark";
 import {
   toggleEmphasis,
   toggleList,
-} from "#/features/resume-form/fields/rich-text/rich-text-commands";
+} from "#/features/rich-text/rich-text-commands";
 import {
   BOLD_MARK,
   BULLET_LIST_NODE,
   ITALIC_MARK,
   ORDERED_LIST_NODE,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
+} from "#/features/rich-text/rich-text-doc";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";

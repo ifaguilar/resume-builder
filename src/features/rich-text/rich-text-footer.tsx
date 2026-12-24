@@ -1,4 +1,4 @@
-import { LengthCounter } from "#/features/resume-form/fields/rich-text/length-counter";
+import { LengthCounter } from "#/features/rich-text/length-counter";
 import { FieldDescription } from "#/shared/components/ui/field";
 
 type RichTextFooterProps = {

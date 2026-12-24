@@ -3,13 +3,10 @@ import type { Editor } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import type { EditorState } from "@tiptap/pm/state";
 
-import { LINK_MARK } from "#/features/resume-form/fields/rich-text/link-mark";
-import { LIST_ITEM_NODE } from "#/features/resume-form/fields/rich-text/rich-text-doc";
-import {
-  caretWord,
-  wordRange,
-} from "#/features/resume-form/fields/rich-text/word-range";
 import { HARD_BREAK } from "#/features/resume/constants";
+import { LINK_MARK } from "#/features/rich-text/link-mark";
+import { LIST_ITEM_NODE } from "#/features/rich-text/rich-text-doc";
+import { caretWord, wordRange } from "#/features/rich-text/word-range";
 import { getLocale } from "#/paraglide/runtime.js";
 
 export type EditorRange = { from: number; to: number };

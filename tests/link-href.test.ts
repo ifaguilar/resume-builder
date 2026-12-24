@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { linkHref } from "#/features/resume-form/fields/rich-text/link-href";
+import { linkHref } from "#/features/rich-text/link-href";
 
 describe("linkHref", () => {
   it("keeps a full web address", () => {

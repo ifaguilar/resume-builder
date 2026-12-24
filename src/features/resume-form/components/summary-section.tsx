@@ -6,7 +6,7 @@ import { SectionWarnings } from "#/features/resume-form/components/section-warni
 import { SUMMARY_LENGTH_LIMIT } from "#/features/resume-form/constants";
 import { SUMMARY_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { RichTextField } from "#/features/resume-form/fields/rich-text/rich-text-field";
+import { RichTextField } from "#/features/resume-form/fields/rich-text-field";
 import {
   resumeFormOptions,
   withFieldGroup,

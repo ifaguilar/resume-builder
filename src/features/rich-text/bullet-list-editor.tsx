@@ -7,15 +7,12 @@ import {
   joinWithPrevious,
   pasteItems,
   splitItem,
-} from "#/features/resume-form/fields/rich-text/bullet-list-commands";
-import {
-  docItems,
-  listDoc,
-} from "#/features/resume-form/fields/rich-text/rich-text-doc";
-import { RichTextFrame } from "#/features/resume-form/fields/rich-text/rich-text-frame";
-import { BULLET_LIST_NODES } from "#/features/resume-form/fields/rich-text/rich-text-nodes";
-import type { KeyHandlers } from "#/features/resume-form/fields/rich-text/use-rich-editor";
-import { useRichEditor } from "#/features/resume-form/fields/rich-text/use-rich-editor";
+} from "#/features/rich-text/bullet-list-commands";
+import { docItems, listDoc } from "#/features/rich-text/rich-text-doc";
+import { RichTextFrame } from "#/features/rich-text/rich-text-frame";
+import { BULLET_LIST_NODES } from "#/features/rich-text/rich-text-nodes";
+import type { KeyHandlers } from "#/features/rich-text/use-rich-editor";
+import { useRichEditor } from "#/features/rich-text/use-rich-editor";
 
 type BulletListEditorProps = {
   items: readonly string[];
