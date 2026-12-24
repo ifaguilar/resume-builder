@@ -1,10 +1,9 @@
-import { Radio } from "@base-ui/react/radio";
-import { RadioGroup } from "@base-ui/react/radio-group";
-import { CheckIcon, PipetteIcon, TriangleAlertIcon } from "lucide-react";
+import { TriangleAlertIcon } from "lucide-react";
 import { useCallback, useId, useState } from "react";
 
 import { accentChoice, parseHexColor } from "#/features/design/accent-color";
-import { ACCENT_OPTIONS, CUSTOM_ACCENT } from "#/features/design/constants";
+import { AccentSwatches } from "#/features/design/components/accent-swatches";
+import { CUSTOM_ACCENT } from "#/features/design/constants";
 import { PREVIEW_DEBOUNCE_MS } from "#/features/editor/constants";
 import type { TemplateId } from "#/features/resume/settings-schema";
 import { isAccentHardToRead } from "#/features/templates/color-contrast";
@@ -13,10 +12,6 @@ import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { FieldLegend, FieldSet } from "#/shared/components/ui/field";
 import { Input } from "#/shared/components/ui/input";
 import { useDebouncedCommit } from "#/shared/lib/use-debounced-commit";
-import { cn } from "#/shared/lib/utils";
-
-const SWATCH =
-  "flex size-8 shrink-0 items-center justify-center rounded-full border ring-offset-2 ring-offset-background outline-none focus-visible:ring-3 focus-visible:ring-ring data-checked:not-focus-visible:ring-2 data-checked:not-focus-visible:ring-foreground";
 
 export function AccentColorField({
   value,
@@ -77,37 +72,7 @@ export function AccentColorField({
   return (
     <FieldSet>
       <FieldLegend variant="label">{m.design_accent_legend()}</FieldLegend>
-      <RadioGroup
-        aria-label={m.design_accent_legend()}
-        value={choice}
-        onValueChange={choose}
-        className="flex flex-wrap items-center gap-2"
-      >
-        {ACCENT_OPTIONS.map((option) => (
-          <IconTooltip key={option.value} label={option.title()}>
-            <Radio.Root
-              value={option.value}
-              className={cn(
-                SWATCH,
-                "border-black/10 text-white dark:border-white/30",
-              )}
-              style={{ backgroundColor: option.value }}
-            >
-              <Radio.Indicator>
-                <CheckIcon className="size-4" aria-hidden />
-              </Radio.Indicator>
-            </Radio.Root>
-          </IconTooltip>
-        ))}
-        <IconTooltip label={m.design_accent_custom()}>
-          <Radio.Root
-            value={CUSTOM_ACCENT}
-            className={cn(SWATCH, "border-input")}
-          >
-            <PipetteIcon className="size-4" aria-hidden />
-          </Radio.Root>
-        </IconTooltip>
-      </RadioGroup>
+      <AccentSwatches value={choice} onChange={choose} />
       {choice === CUSTOM_ACCENT ? (
         <>
           <div className="flex flex-wrap items-center gap-2">
