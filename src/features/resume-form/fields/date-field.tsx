@@ -46,6 +46,7 @@ import { Button } from "#/shared/components/ui/button";
 import {
   Popover,
   PopoverContent,
+  PopoverTitle,
   PopoverTrigger,
 } from "#/shared/components/ui/popover";
 import { Separator } from "#/shared/components/ui/separator";
@@ -230,6 +231,7 @@ export function DateField({ label, kind, description }: DateFieldProps) {
           className="w-72 gap-0 p-0"
           initialFocus={() => monthButtons.current[activeMonth - 1] ?? true}
         >
+          <PopoverTitle className="sr-only">{label}</PopoverTitle>
           {view === "months" ? (
             <div className="flex items-center justify-between p-2">
               <IconTooltip label={m.form_date_previous_year()}>
