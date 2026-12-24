@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { titleFieldText } from "#/features/design/section-settings";
 import { PREVIEW_DEBOUNCE_MS } from "#/features/editor/constants";
+import { titleFieldText } from "#/features/resume/section-settings";
 import { Input } from "#/shared/components/ui/input";
 import { useDebouncedCommit } from "#/shared/lib/use-debounced-commit";
 
