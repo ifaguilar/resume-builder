@@ -9,7 +9,7 @@ import {
 } from "#/features/landing/components/section-parts";
 import { ATS_LINE_COUNT } from "#/features/landing/constants";
 import { m } from "#/paraglide/messages.js";
-import atsText from "#tests/__snapshots__/ats/default/sample-resume-letter.txt?raw";
+import atsText from "#tests/__snapshots__/ats/modern/sample-resume-letter.txt?raw";
 
 const LINES = atsText.split(/\r?\n/).slice(0, ATS_LINE_COUNT);
 

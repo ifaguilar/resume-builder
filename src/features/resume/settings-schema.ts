@@ -13,6 +13,7 @@ import {
   HEX_COLOR_PATTERN,
   OPTIONAL_SECTION_IDS,
   PAGE_SIZES,
+  RENAMED_TEMPLATE_IDS,
   SPACINGS,
   TEMPLATE_IDS,
 } from "#/features/resume/constants";
@@ -118,7 +119,12 @@ export function parseFileName(value: unknown): string | undefined {
 }
 
 const lenientSettingsSchema = z.object({
-  templateId: settingsSchema.shape.templateId.catch(DEFAULT_TEMPLATE_ID),
+  templateId: z
+    .preprocess(
+      (id) => RENAMED_TEMPLATE_IDS.get(id) ?? id,
+      settingsSchema.shape.templateId,
+    )
+    .catch(DEFAULT_TEMPLATE_ID),
   accentColor: settingsSchema.shape.accentColor.catch(DEFAULT_ACCENT_COLOR),
   fontSize: settingsSchema.shape.fontSize.catch(DEFAULT_FONT_SIZE),
   spacing: settingsSchema.shape.spacing.catch(DEFAULT_SPACING),

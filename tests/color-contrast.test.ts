@@ -22,8 +22,8 @@ describe("contrastOnWhite", () => {
 
 describe("isAccentHardToRead", () => {
   it.each([
-    ["#16a34a", "default", true],
-    ["#767676", "default", false],
+    ["#16a34a", "modern", true],
+    ["#767676", "modern", false],
     ["#16a34a", "classic", false],
     ["#ffffff", "classic", false],
   ] as const)("for %s in the %s template is %s", (color, templateId, hard) => {
