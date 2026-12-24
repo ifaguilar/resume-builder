@@ -11,6 +11,7 @@ import {
   TEMPLATE_IMAGE_WIDTH,
   TEMPLATE_OPTIONS,
 } from "#/features/design/constants";
+import { cvLanguageSample } from "#/features/design/cv-language-sample";
 import {
   Eyebrow,
   SectionTitle,
@@ -25,7 +26,6 @@ import { cvImage } from "#/features/landing/cv-images";
 import { useTicker } from "#/features/landing/use-landing-motion";
 import { CV_LANGUAGES } from "#/features/languages/constants";
 import type { CvLanguage } from "#/features/languages/constants";
-import { cvLanguageSample } from "#/features/languages/cv-language";
 import { languageName } from "#/features/languages/language-name";
 import {
   ACCENT_COLORS,

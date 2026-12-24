@@ -1,9 +1,9 @@
 import { TriangleAlertIcon } from "lucide-react";
 import { useId } from "react";
 
+import { cvLanguageSample } from "#/features/design/cv-language-sample";
 import { CV_LANGUAGES, NO_CV_LANGUAGE } from "#/features/languages/constants";
 import type { CvLanguage } from "#/features/languages/constants";
-import { cvLanguageSample } from "#/features/languages/cv-language";
 import { languageName } from "#/features/languages/language-name";
 import { m } from "#/paraglide/messages.js";
 import {

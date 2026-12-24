@@ -196,6 +196,3 @@ export const CV_WORDS = {
 } as const satisfies Record<CvLanguage, CvWords>;
 
 export const NO_CV_LANGUAGE = "";
-
-export const CV_LANGUAGE_SAMPLE_START = "2023-09";
-export const CV_LANGUAGE_SAMPLE_SEPARATOR = " · ";
