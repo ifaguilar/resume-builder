@@ -99,7 +99,7 @@ export function AutocompleteField({
                     <Autocomplete.Item
                       key={suggestion}
                       value={suggestion}
-                      className="relative flex w-full cursor-default items-center gap-2.5 rounded-xl py-2 pr-8 pl-3 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+                      className="relative flex w-full items-center gap-2.5 rounded-xl py-2 pr-8 pl-3 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
                     >
                       {suggestion}
                     </Autocomplete.Item>
