@@ -1,15 +1,10 @@
-import {
-  GEMINI_KEY_HEADER,
-  GEMINI_MODEL,
-  GEMINI_ORIGIN,
-  KEY_CHECK_TIMEOUT_MS,
-} from "#/features/ai/constants";
-import { keyProblem } from "#/features/ai/key-problem";
+import { KEY_CHECK_TIMEOUT_MS } from "#/features/ai/constants";
 import type { KeyProblem } from "#/features/ai/key-problem";
+import type { AiProvider } from "#/features/ai/providers/provider";
+import { providerOfKey } from "#/features/ai/providers/providers";
 
 export type KeyCheck = "valid" | "cancelled" | KeyProblem;
 
-const KEY_CHECK_URL = `${GEMINI_ORIGIN}/v1beta/models/${GEMINI_MODEL}`;
 const HEADER_SAFE_KEY = /^[!-~]+$/;
 
 async function readBody(response: Response): Promise<unknown> {
@@ -21,11 +16,16 @@ async function readBody(response: Response): Promise<unknown> {
 }
 
 export async function checkKey(
+  provider: AiProvider,
   key: string,
   signal: AbortSignal,
 ): Promise<KeyCheck> {
   if (!HEADER_SAFE_KEY.test(key)) {
     return "wrong";
+  }
+  const owner = providerOfKey(key);
+  if (owner && owner.id !== provider.id) {
+    return "otherProvider";
   }
   const request = new AbortController();
   function abort() {
@@ -34,16 +34,19 @@ export async function checkKey(
   const timer = setTimeout(abort, KEY_CHECK_TIMEOUT_MS);
   signal.addEventListener("abort", abort);
   try {
-    const response = await fetch(KEY_CHECK_URL, {
-      headers: { [GEMINI_KEY_HEADER]: key },
-      signal: request.signal,
-      credentials: "omit",
-      cache: "no-store",
-      redirect: "error",
-    });
+    const response = await fetch(
+      `${provider.baseUrl}/models/${provider.model}`,
+      {
+        headers: provider.headers(key),
+        signal: request.signal,
+        credentials: "omit",
+        cache: "no-store",
+        redirect: "error",
+      },
+    );
     const result = response.ok
       ? "valid"
-      : keyProblem(response.status, await readBody(response));
+      : provider.keyProblem(response.status, await readBody(response));
     return signal.aborted ? "cancelled" : result;
   } catch {
     if (signal.aborted) {

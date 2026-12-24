@@ -1,6 +1,14 @@
 import { useSyncExternalStore } from "react";
 
 import { AI_KEY_STORAGE_KEY } from "#/features/ai/constants";
+import type { AiProvider } from "#/features/ai/providers/provider";
+import { providerById } from "#/features/ai/providers/providers";
+import { isRecord } from "#/shared/lib/is-record";
+
+export type AiKey = {
+  provider: AiProvider;
+  key: string;
+};
 
 const listeners = new Set<() => void>();
 
@@ -15,17 +23,41 @@ function subscribe(onChange: () => void): () => void {
   return () => listeners.delete(onChange);
 }
 
-export function readAiKey(): string | undefined {
+function parseAiKey(stored: string): AiKey | undefined {
   try {
-    return sessionStorage.getItem(AI_KEY_STORAGE_KEY) ?? undefined;
+    const value: unknown = JSON.parse(stored);
+    if (!isRecord(value) || typeof value.key !== "string") {
+      return undefined;
+    }
+    const provider = providerById(value.provider);
+    return provider ? { provider, key: value.key } : undefined;
   } catch {
     return undefined;
   }
 }
 
-export function saveAiKey(key: string): "saved" | "failed" {
+export function readAiKey(): AiKey | undefined {
   try {
-    sessionStorage.setItem(AI_KEY_STORAGE_KEY, key);
+    const stored = sessionStorage.getItem(AI_KEY_STORAGE_KEY);
+    if (stored === null) {
+      return undefined;
+    }
+    const aiKey = parseAiKey(stored);
+    if (!aiKey) {
+      sessionStorage.removeItem(AI_KEY_STORAGE_KEY);
+    }
+    return aiKey;
+  } catch {
+    return undefined;
+  }
+}
+
+export function saveAiKey({ provider, key }: AiKey): "saved" | "failed" {
+  try {
+    sessionStorage.setItem(
+      AI_KEY_STORAGE_KEY,
+      JSON.stringify({ provider: provider.id, key }),
+    );
   } catch {
     return "failed";
   }
@@ -42,10 +74,10 @@ export function removeAiKey(): void {
   notify();
 }
 
-function hasAiKey(): boolean {
-  return readAiKey() !== undefined;
+function savedProvider(): AiProvider | undefined {
+  return readAiKey()?.provider;
 }
 
-export function useHasAiKey(): boolean {
-  return useSyncExternalStore(subscribe, hasAiKey);
+export function useAiProvider(): AiProvider | undefined {
+  return useSyncExternalStore(subscribe, savedProvider);
 }

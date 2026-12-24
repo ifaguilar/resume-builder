@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EditorRouteImport } from './routes/_editor'
 import { Route as EditorDemoRouteImport } from './routes/_editor/demo'
 import { Route as EditorEditorRouteImport } from './routes/_editor/editor'
-import { Route as EditorEditorImportRouteImport } from './routes/_editor/editor.import'
+import { Route as EditorEditorAiRouteImport } from './routes/_editor/editor.ai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,9 +34,9 @@ const EditorEditorRoute = EditorEditorRouteImport.update({
   path: '/editor',
   getParentRoute: () => EditorRoute,
 } as any)
-const EditorEditorImportRoute = EditorEditorImportRouteImport.update({
-  id: '/import',
-  path: '/import',
+const EditorEditorAiRoute = EditorEditorAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
   getParentRoute: () => EditorEditorRoute,
 } as any)
 
@@ -44,13 +44,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo': typeof EditorDemoRoute
   '/editor': typeof EditorEditorRouteWithChildren
-  '/editor/import': typeof EditorEditorImportRoute
+  '/editor/ai': typeof EditorEditorAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo': typeof EditorDemoRoute
   '/editor': typeof EditorEditorRouteWithChildren
-  '/editor/import': typeof EditorEditorImportRoute
+  '/editor/ai': typeof EditorEditorAiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -58,20 +58,20 @@ export interface FileRoutesById {
   '/_editor': typeof EditorRouteWithChildren
   '/_editor/demo': typeof EditorDemoRoute
   '/_editor/editor': typeof EditorEditorRouteWithChildren
-  '/_editor/editor/import': typeof EditorEditorImportRoute
+  '/_editor/editor/ai': typeof EditorEditorAiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/demo' | '/editor' | '/editor/import'
+  fullPaths: '/' | '/demo' | '/editor' | '/editor/ai'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/demo' | '/editor' | '/editor/import'
+  to: '/' | '/demo' | '/editor' | '/editor/ai'
   id:
     | '__root__'
     | '/'
     | '/_editor'
     | '/_editor/demo'
     | '/_editor/editor'
-    | '/_editor/editor/import'
+    | '/_editor/editor/ai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -109,22 +109,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EditorEditorRouteImport
       parentRoute: typeof EditorRoute
     }
-    '/_editor/editor/import': {
-      id: '/_editor/editor/import'
-      path: '/import'
-      fullPath: '/editor/import'
-      preLoaderRoute: typeof EditorEditorImportRouteImport
+    '/_editor/editor/ai': {
+      id: '/_editor/editor/ai'
+      path: '/ai'
+      fullPath: '/editor/ai'
+      preLoaderRoute: typeof EditorEditorAiRouteImport
       parentRoute: typeof EditorEditorRoute
     }
   }
 }
 
 interface EditorEditorRouteChildren {
-  EditorEditorImportRoute: typeof EditorEditorImportRoute
+  EditorEditorAiRoute: typeof EditorEditorAiRoute
 }
 
 const EditorEditorRouteChildren: EditorEditorRouteChildren = {
-  EditorEditorImportRoute: EditorEditorImportRoute,
+  EditorEditorAiRoute: EditorEditorAiRoute,
 }
 
 const EditorEditorRouteWithChildren = EditorEditorRoute._addFileChildren(

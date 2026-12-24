@@ -12,13 +12,11 @@ import { flushSync } from "react-dom";
 import { saveAiKey } from "#/features/ai/ai-key";
 import { checkKey } from "#/features/ai/check-key";
 import { NewTabLink } from "#/features/ai/components/new-tab-link";
-import {
-  GET_KEY_URL,
-  KEY_FIELD_ID,
-  SPENDING_LIMIT_URL,
-} from "#/features/ai/constants";
+import { ProviderNotice } from "#/features/ai/components/provider-notice";
+import { KEY_FIELD_ID } from "#/features/ai/constants";
 import type { KeyProblem } from "#/features/ai/key-problem";
-import { DEMO_PATH } from "#/features/editor/constants";
+import type { AiProvider } from "#/features/ai/providers/provider";
+import { providerOfKey } from "#/features/ai/providers/providers";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
@@ -38,15 +36,37 @@ const PROBLEM_TEXT = {
   inactive: m.ai_key_problem_inactive,
   noCredit: m.ai_key_problem_no_credit,
   noPermission: m.ai_key_problem_no_permission,
+  browserBlocked: m.ai_key_problem_browser_blocked,
+  noWorkspace: m.ai_key_problem_no_workspace,
   offline: m.ai_key_problem_offline,
   unavailable: m.ai_key_problem_unavailable,
   notKept: m.ai_key_problem_not_kept,
-} as const satisfies Record<FormProblem, () => string>;
+} as const satisfies Record<
+  Exclude<FormProblem, "otherProvider">,
+  (provider: AiProvider) => string
+>;
+
+function problemText(
+  problem: FormProblem,
+  provider: AiProvider,
+  key: string,
+): string {
+  if (problem === "otherProvider") {
+    const owner = providerOfKey(key) ?? provider;
+    return m.ai_key_problem_other_provider({
+      owner: owner.name,
+      name: provider.name,
+    });
+  }
+  return PROBLEM_TEXT[problem](provider);
+}
 
 export function KeyForm({
+  provider,
   inputRef,
   onSaved,
 }: {
+  provider: AiProvider;
   inputRef: RefObject<HTMLInputElement | null>;
   onSaved: () => void;
 }) {
@@ -71,7 +91,7 @@ export function KeyForm({
     checkRef.current = request;
     setProblem(undefined);
     setChecking(true);
-    const result = await checkKey(key, request.signal);
+    const result = await checkKey(provider, key, request.signal);
     if (result === "cancelled") {
       return;
     }
@@ -80,7 +100,7 @@ export function KeyForm({
       setProblem(result);
       return;
     }
-    if (flushSync(() => saveAiKey(key)) === "failed") {
+    if (flushSync(() => saveAiKey({ provider, key })) === "failed") {
       setProblem("notKept");
       return;
     }
@@ -98,9 +118,11 @@ export function KeyForm({
     <form noValidate onSubmit={submit} className="flex flex-col gap-6">
       <Field>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <FieldLabel htmlFor={KEY_FIELD_ID}>{m.ai_key_label()}</FieldLabel>
+          <FieldLabel htmlFor={KEY_FIELD_ID}>
+            {m.ai_key_label(provider)}
+          </FieldLabel>
           <span className="text-sm">
-            <NewTabLink href={GET_KEY_URL}>{m.ai_key_get()}</NewTabLink>
+            <NewTabLink href={provider.keyUrl}>{m.ai_key_get()}</NewTabLink>
           </span>
         </div>
         <InputGroup>
@@ -133,7 +155,7 @@ export function KeyForm({
           </InputGroupAddon>
         </InputGroup>
         <p id={whereId} className="text-sm text-muted-foreground">
-          {m.ai_key_where()}
+          {m.ai_key_where(provider)}
         </p>
         <div id={problemId} role="alert" className="text-sm text-warning">
           {problem ? (
@@ -142,29 +164,18 @@ export function KeyForm({
                 aria-hidden
                 className="mt-0.5 size-4 shrink-0"
               />
-              {PROBLEM_TEXT[problem]()}
+              {problemText(problem, provider, text.trim())}
             </p>
           ) : null}
         </div>
       </Field>
-      <aside className="flex flex-col gap-2 rounded-2xl border border-warning/30 bg-warning/5 p-4 text-sm">
-        <p className="font-medium text-warning">{m.ai_billing_title()}</p>
-        <p>{m.ai_billing_text()}</p>
-        <p>{m.ai_billing_regions()}</p>
-        <NewTabLink href={SPENDING_LIMIT_URL}>
-          {m.ai_billing_limit()}
-        </NewTabLink>
-      </aside>
+      <ProviderNotice provider={provider} />
       <Button type="submit" size="lg" aria-disabled={checking}>
         {checking ? (
           <Loader2Icon data-icon="inline-start" className="animate-spin" />
         ) : null}
         {checking ? m.ai_key_checking() : m.ai_key_check()}
       </Button>
-      <div className="flex flex-col gap-1 border-t pt-6 text-sm">
-        <p className="text-muted-foreground">{m.ai_demo_text()}</p>
-        <NewTabLink href={DEMO_PATH}>{m.ai_demo_link()}</NewTabLink>
-      </div>
     </form>
   );
 }

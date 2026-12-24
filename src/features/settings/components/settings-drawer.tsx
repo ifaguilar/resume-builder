@@ -1,26 +1,26 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { SettingsIcon } from "lucide-react";
 import { useRef } from "react";
-import type { ReactNode } from "react";
 
 import { ColorSchemeField } from "#/features/color-scheme/color-scheme-field";
 import { UiLanguageField } from "#/features/languages/components/ui-language-field";
+import type { SettingsPanelProps } from "#/features/settings/components/settings-menu";
 import { m } from "#/paraglide/messages.js";
 import { DrawerHeader } from "#/shared/components/drawer-header";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
 
 export function SettingsDrawer({
-  compact,
+  open,
+  onOpenChange,
+  finalFocus,
   extra,
-}: {
-  compact: boolean;
-  extra: ReactNode;
-}) {
+  compact,
+}: SettingsPanelProps & { compact: boolean }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   return (
-    <Drawer.Root>
+    <Drawer.Root open={open} onOpenChange={onOpenChange}>
       <IconTooltip label={m.settings_button()}>
         <Drawer.Trigger
           render={
@@ -35,6 +35,7 @@ export function SettingsDrawer({
         <Drawer.Viewport className="fixed inset-0 flex flex-col justify-end pt-14">
           <Drawer.Popup
             initialFocus={titleRef}
+            finalFocus={finalFocus}
             className="flex max-h-full translate-y-(--drawer-swipe-movement-y) flex-col rounded-t-2xl border-t bg-background shadow-2xl transition-transform duration-500 ease-out outline-none data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:transition-none motion-reduce:transition-none"
           >
             <DrawerHeader titleRef={titleRef}>

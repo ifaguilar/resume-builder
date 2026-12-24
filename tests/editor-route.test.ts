@@ -15,8 +15,8 @@ vi.mock("#/features/editor/components/editor-page", () => ({
 vi.mock("#/features/demo/components/demo-page", () => ({
   DemoPage: () => null,
 }));
-vi.mock("#/features/ai-import/components/import-page", () => ({
-  ImportPage: () => null,
+vi.mock("#/features/ai/components/ai-setup-page", () => ({
+  AiSetupPage: () => null,
 }));
 vi.mock("#/features/landing/components/landing-page", () => ({
   LandingPage: () => null,
@@ -100,26 +100,26 @@ describe("/editor", () => {
   });
 });
 
-describe("/editor/import", () => {
+describe("/editor/ai", () => {
   it("opens over the editor without loading the draft again", async () => {
     local.set(DRAFT_STORAGE_KEY, draftText("First"));
     const { router } = openAt("/editor");
     await router.load();
     local.set(DRAFT_STORAGE_KEY, draftText("Second"));
     await router.navigate({
-      to: "/editor/import",
+      to: "/editor/ai",
       search: { view: "edit", step: "personal" },
     });
 
     const [editor, page] = router.state.matches.slice(-2);
-    expect(page?.routeId).toBe("/_editor/editor/import");
+    expect(page?.routeId).toBe("/_editor/editor/ai");
     expect(editor?.loaderData).toMatchObject({
       resume: { basics: { name: "First" } },
     });
   });
 
   it("doesn't exist in the demo", async () => {
-    const { router } = openAt("/demo/import");
+    const { router } = openAt("/demo/ai");
     await router.load();
 
     expect(
