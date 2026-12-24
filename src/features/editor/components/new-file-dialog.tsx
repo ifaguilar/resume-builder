@@ -23,12 +23,12 @@ import type {
   EDITOR_PATH,
   Replacement,
 } from "#/features/editor/constants";
-import { useExportJson } from "#/features/export/use-export-json";
 import { JSON_FILE_ACCEPT } from "#/features/import/constants";
 import { useJsonFilePicker } from "#/features/import/use-import-json";
 import type { PickedFile } from "#/features/import/use-import-json";
 import { hasResumeContent } from "#/features/resume-form/has-content";
 import { DEFAULT_STEP } from "#/features/resume-form/steps";
+import { useExportJson } from "#/features/resume-form/use-export-json";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { BACKGROUND_SECTION_IDS } from "#/features/resume/constants";
 import type { BackgroundSectionId } from "#/features/resume/constants";

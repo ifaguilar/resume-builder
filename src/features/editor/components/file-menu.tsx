@@ -10,8 +10,8 @@ import {
 import { WIDE_BAR_QUERY } from "#/features/editor/constants";
 import type { SaveStatus } from "#/features/editor/use-draft-autosave";
 import { fileTitle } from "#/features/export/file-name";
-import { useExportJson } from "#/features/export/use-export-json";
-import { useExportPdf } from "#/features/export/use-export-pdf";
+import { useExportJson } from "#/features/resume-form/use-export-json";
+import { useExportPdf } from "#/features/resume-form/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { cleanFileName } from "#/features/resume/file-name";
 import type { Settings } from "#/features/resume/settings-schema";
