@@ -31,11 +31,14 @@ pnpm sample:image   # regenerate the landing page images (needs Chrome)
 ```
 src/
   routes/           thin TanStack file routes
-  features/<name>/  code grouped by feature; features/resume is the shared domain model
-  shared/           code used by several features (never imports from features/)
+  pages/<name>/     landing, editor, demo, app-errors: they put features together
+  features/<name>/  one folder per feature, never one inside another; features/resume is the shared domain model
+  shared/           code used by several features
     components/ui/  shadcn components; don't hand-edit
 tests/              Vitest suites and fixtures
 ```
+
+Imports go one way: shared, features, pages, routes. The ordered lists in `oxlint.config.ts` say which features and pages each one may import, and `pnpm lint` enforces them; add a line for a new folder.
 
 ## Conventions
 
