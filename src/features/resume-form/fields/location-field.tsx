@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { TextField } from "#/features/resume-form/fields/text-field";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
@@ -45,10 +47,11 @@ function StructuredLocation({
 }) {
   const field = useFieldContext<string | Location | undefined>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
+  const id = useId();
   const text = formatLocation(location);
 
   return (
-    <FieldShell label={label} warnings={warnings} isInvalid={isInvalid}>
+    <FieldShell id={id} label={label} warnings={warnings} isInvalid={isInvalid}>
       <p>{text || m.form_location_empty_address()}</p>
       <FieldDescription>{m.form_location_structured()}</FieldDescription>
       <Button

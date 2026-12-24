@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { Trash2Icon } from "lucide-react";
 import * as motion from "motion/react-m";
-import { use, useRef, useState } from "react";
+import { use, useId, useRef, useState } from "react";
 import type { KeyboardEvent, Ref } from "react";
 import { flushSync } from "react-dom";
 
@@ -13,6 +13,10 @@ import {
   KEYWORD_COMMIT_KEYS,
   KEYWORD_SEPARATOR,
 } from "#/features/resume-form/constants";
+import {
+  describedBy,
+  warningsIdOf,
+} from "#/features/resume-form/fields/field-messages";
 import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
 import {
   addKeywords,
@@ -86,6 +90,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
   const keys = useListKeys(items.length);
   const announce = use(AnnounceContext);
   const [draft, setDraft] = useState("");
+  const id = useId();
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const addInput = useRef<HTMLInputElement>(null);
 
@@ -214,6 +219,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
             ref={addInput}
             aria-label={m.form_add_keyword({ list: label })}
             aria-invalid={isInvalid || undefined}
+            aria-describedby={describedBy(id, { warnings })}
             value={draft}
             placeholder={placeholder}
             className="h-8 min-w-0 border-foreground/15 bg-background shadow-xs aria-invalid:border-warning aria-invalid:ring-warning/20 dark:bg-input/30 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
@@ -229,7 +235,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
           <span className="w-18 shrink-0" />
         </div>
       </div>
-      <FieldWarnings warnings={warnings} />
+      <FieldWarnings id={warningsIdOf(id)} warnings={warnings} />
     </LabeledGroup>
   );
 }

@@ -1,6 +1,10 @@
 import { useId } from "react";
 
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
+import {
+  describedBy,
+  descriptionIdOf,
+} from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
@@ -26,18 +30,20 @@ export function RichTextField({
   const field = useFieldContext<unknown>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
   const id = useId();
-  const descriptionId = `${id}-description`;
   const counterId = `${id}-count`;
   const value = textValue(field.state.value);
 
   return (
-    <FieldShell label={label} warnings={warnings} isInvalid={isInvalid}>
+    <FieldShell id={id} label={label} warnings={warnings} isInvalid={isInvalid}>
       <RichTextEditor
         value={value}
         label={label}
         placeholder={placeholder}
         invalid={isInvalid}
-        describedBy={joinIds(description && descriptionId, counterId)}
+        describedBy={joinIds(
+          describedBy(id, { description, warnings }),
+          counterId,
+        )}
         onChange={(markdown) => field.handleChange(toOptionalText(markdown))}
         onFocus={focusProps.onFocus}
         onBlur={() => {
@@ -47,7 +53,7 @@ export function RichTextField({
       />
       <RichTextFooter
         description={description}
-        descriptionId={descriptionId}
+        descriptionId={descriptionIdOf(id)}
         counterId={counterId}
         countedText={value}
         limit={lengthLimit}
