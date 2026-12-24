@@ -22,7 +22,6 @@ import {
   CHOICE_CYCLE_MS,
   STAGE_IMAGE_SIZES,
 } from "#/features/landing/constants";
-import { cvImage } from "#/features/landing/cv-images";
 import { useTicker } from "#/features/landing/use-landing-motion";
 import { CV_LANGUAGES } from "#/features/languages/constants";
 import type { CvLanguage } from "#/features/languages/constants";
@@ -33,6 +32,7 @@ import {
   DEFAULT_TEMPLATE_ID,
 } from "#/features/resume/constants";
 import type { TemplateId } from "#/features/resume/settings-schema";
+import { cvImage } from "#/features/sample/cv-images";
 import { m } from "#/paraglide/messages.js";
 import {
   Field,

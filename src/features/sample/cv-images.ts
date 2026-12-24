@@ -1,4 +1,4 @@
-import { CV_IMAGE_WIDTHS } from "#/features/landing/constants";
+import { CV_IMAGE_WIDTHS } from "#/features/sample/constants";
 
 const CV_FILES = import.meta.glob<string>("./images/cv-*.webp", {
   eager: true,

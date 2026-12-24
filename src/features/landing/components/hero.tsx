@@ -29,7 +29,6 @@ import {
   HERO_RISE_PX,
   REVEAL_EASE,
 } from "#/features/landing/constants";
-import { cvImage } from "#/features/landing/cv-images";
 import { sampleFileName } from "#/features/landing/sample-file-name";
 import {
   useCountedText,
@@ -38,6 +37,7 @@ import {
 import { formatPercent } from "#/features/resume-form/completeness-format";
 import { ChecklistMark } from "#/features/resume-form/components/checklist-mark";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
+import { cvImage } from "#/features/sample/cv-images";
 import { m } from "#/paraglide/messages.js";
 
 const HERO_CV = cvImage(HERO_CV_NAME);

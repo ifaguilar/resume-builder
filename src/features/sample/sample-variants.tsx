@@ -3,7 +3,6 @@ import { fileURLToPath } from "node:url";
 
 import { Font, renderToBuffer } from "@react-pdf/renderer";
 
-import { CV_IMAGE_WIDTHS } from "#/features/landing/constants";
 import type { CvLanguage } from "#/features/languages/constants";
 import {
   ACCENT_COLORS,
@@ -13,6 +12,7 @@ import {
 import type { Resume } from "#/features/resume/resume-schema";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { PageSize, TemplateId } from "#/features/resume/settings-schema";
+import { CV_IMAGE_WIDTHS } from "#/features/sample/constants";
 import sample from "#/features/sample/sample-resume.json";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";

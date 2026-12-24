@@ -29,7 +29,6 @@ import {
   SAMPLE_HEADLINE,
   TYPING_STEP_MS,
 } from "#/features/landing/constants";
-import { cvImage } from "#/features/landing/cv-images";
 import { sampleFileName } from "#/features/landing/sample-file-name";
 import {
   useCountedText,
@@ -37,6 +36,7 @@ import {
   useTypedText,
 } from "#/features/landing/use-landing-motion";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
+import { cvImage } from "#/features/sample/cv-images";
 import { m } from "#/paraglide/messages.js";
 import {
   Item,
