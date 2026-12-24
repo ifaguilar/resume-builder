@@ -6,7 +6,6 @@ import { SectionWarnings } from "#/features/resume-form/components/section-warni
 import { SUMMARY_LENGTH_LIMIT } from "#/features/resume-form/constants";
 import { SUMMARY_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { RichTextField } from "#/features/resume-form/fields/rich-text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -17,8 +16,8 @@ import { isRecordOrMissing } from "#/features/resume/stored-value";
 import { m } from "#/paraglide/messages.js";
 
 const SUMMARY_FIELDS = {
-  summary: () => (
-    <RichTextField
+  summary: (field) => (
+    <field.RichTextField
       label={m.form_summary_label()}
       placeholder={m.form_summary_placeholder()}
       description={m.form_summary_tip()}
@@ -37,7 +36,7 @@ const SummaryFields = withFieldGroup({
         rows={SUMMARY_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => SUMMARY_FIELDS[name]()}
+            {(field) => SUMMARY_FIELDS[name](field)}
           </group.AppField>
         )}
       />

@@ -10,10 +10,6 @@ import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { PROJECT_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { HighlightsField } from "#/features/resume-form/fields/highlights-field";
-import { KeywordsField } from "#/features/resume-form/fields/keywords-field";
-import { RichTextField } from "#/features/resume-form/fields/rich-text-field";
-import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -25,36 +21,36 @@ import { m } from "#/paraglide/messages.js";
 const EMPTY_PROJECT: Project = {};
 
 const PROJECT_FIELDS = {
-  name: () => (
-    <TextField
+  name: (field) => (
+    <field.TextField
       label={m.form_project_name_label()}
       placeholder={m.form_project_name_placeholder()}
     />
   ),
-  description: () => (
-    <RichTextField
+  description: (field) => (
+    <field.RichTextField
       label={m.form_project_description_label()}
       placeholder={m.form_project_description_placeholder()}
       description={m.form_project_description_tip()}
       lengthLimit={PROJECT_DESCRIPTION_LENGTH_LIMIT}
     />
   ),
-  url: () => (
-    <TextField
+  url: (field) => (
+    <field.TextField
       label={m.form_project_url_label()}
       type="url"
       placeholder={m.form_project_url_placeholder()}
     />
   ),
-  highlights: () => (
-    <HighlightsField
+  highlights: (field) => (
+    <field.HighlightsField
       label={m.form_achievements_label()}
       placeholder={m.form_project_achievements_placeholder()}
       description={m.form_project_achievements_tip()}
     />
   ),
-  keywords: () => (
-    <KeywordsField
+  keywords: (field) => (
+    <field.KeywordsField
       label={m.form_technologies_label()}
       placeholder={m.form_technologies_placeholder()}
     />
@@ -69,7 +65,7 @@ const ProjectFields = withFieldGroup({
         rows={PROJECT_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => PROJECT_FIELDS[name]()}
+            {(field) => PROJECT_FIELDS[name](field)}
           </group.AppField>
         )}
       />

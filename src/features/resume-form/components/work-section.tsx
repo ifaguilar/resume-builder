@@ -18,11 +18,6 @@ import {
   WORK_LAYOUT,
 } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-field";
-import { DateField } from "#/features/resume-form/fields/date-field";
-import { HighlightsField } from "#/features/resume-form/fields/highlights-field";
-import { LocationField } from "#/features/resume-form/fields/location-field";
-import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -43,26 +38,26 @@ const WORK_FIELDS_PROPS: { careerBreak: boolean; words: CvWords } = {
 type WorkProps = { careerBreak: boolean; words: CvWords };
 
 const WORK_FIELDS = {
-  summary: () => (
-    <TextField
+  summary: (field) => (
+    <field.TextField
       label={m.form_career_break_reason_label()}
       placeholder={m.form_career_break_reason_placeholder()}
     />
   ),
-  position: () => (
-    <TextField
+  position: (field) => (
+    <field.TextField
       label={m.form_position_label()}
       placeholder={m.form_position_placeholder()}
     />
   ),
-  name: () => (
-    <TextField
+  name: (field) => (
+    <field.TextField
       label={m.form_company_label()}
       placeholder={m.form_company_placeholder()}
     />
   ),
-  type: ({ words }) => (
-    <AutocompleteField
+  type: (field, { words }) => (
+    <field.AutocompleteField
       label={m.form_employment_type_label()}
       placeholder={m.form_example({ text: words.employmentTypes.contract })}
       description={m.form_employment_type_tip()}
@@ -71,16 +66,20 @@ const WORK_FIELDS = {
       toStored={(text) => employmentTypeValue(text, words)}
     />
   ),
-  location: () => (
-    <LocationField
+  location: (field) => (
+    <field.LocationField
       label={m.form_work_location_label()}
       placeholder={m.form_work_location_placeholder()}
     />
   ),
-  startDate: () => <DateField label={m.form_start_date_label()} kind="start" />,
-  endDate: () => <DateField label={m.form_end_date_label()} kind="end" />,
-  highlights: ({ careerBreak }) => (
-    <HighlightsField
+  startDate: (field) => (
+    <field.DateField label={m.form_start_date_label()} kind="start" />
+  ),
+  endDate: (field) => (
+    <field.DateField label={m.form_end_date_label()} kind="end" />
+  ),
+  highlights: (field, { careerBreak }) => (
+    <field.HighlightsField
       label={m.form_achievements_label()}
       placeholder={m.form_work_achievements_placeholder()}
       description={
@@ -104,7 +103,7 @@ const WorkEntryFields = withFieldGroup({
         rows={careerBreak ? CAREER_BREAK_LAYOUT : WORK_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => WORK_FIELDS[name]({ careerBreak, words })}
+            {(field) => WORK_FIELDS[name](field, { careerBreak, words })}
           </group.AppField>
         )}
       />

@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import type { ReactNode } from "react";
 
 import type { FieldRow } from "#/features/resume-form/field-layouts";
+import type { FieldComponents } from "#/features/resume-form/use-resume-form";
 
 type FieldRowsProps<N extends string> = {
   rows: readonly FieldRow<N>[];
@@ -41,5 +42,5 @@ export function FieldRows<N extends string>({
 
 export type FieldRenderers<N extends string, P = undefined> = Record<
   N,
-  (props: P) => ReactNode
+  (field: FieldComponents, props: P) => ReactNode
 >;

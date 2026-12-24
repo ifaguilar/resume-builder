@@ -9,8 +9,6 @@ import {
 import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { SKILL_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { KeywordsField } from "#/features/resume-form/fields/keywords-field";
-import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -32,14 +30,14 @@ function keywordList(entry: Skill | undefined): string {
 const EMPTY_SKILL: Skill = {};
 
 const SKILL_FIELDS = {
-  name: () => (
-    <TextField
+  name: (field) => (
+    <field.TextField
       label={m.form_category_label()}
       placeholder={m.form_category_placeholder()}
     />
   ),
-  keywords: () => (
-    <KeywordsField
+  keywords: (field) => (
+    <field.KeywordsField
       label={m.form_skills_label()}
       placeholder={m.form_skills_placeholder()}
       description={m.form_skills_tip()}
@@ -55,7 +53,7 @@ const SkillFields = withFieldGroup({
         rows={SKILL_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => SKILL_FIELDS[name]()}
+            {(field) => SKILL_FIELDS[name](field)}
           </group.AppField>
         )}
       />

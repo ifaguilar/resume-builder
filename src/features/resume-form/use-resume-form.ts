@@ -26,6 +26,8 @@ const fieldComponents = {
   TextField,
 };
 
+export type FieldComponents = typeof fieldComponents;
+
 export const { useAppForm, withForm, withFieldGroup } = createFormHook({
   fieldContext,
   formContext,
