@@ -102,7 +102,7 @@ export const BACKGROUND_SECTION_IDS = [
 export type BackgroundSectionId = (typeof BACKGROUND_SECTION_IDS)[number];
 export const FIXED_SECTION_ID = "summary" satisfies CvSectionId;
 
-export const TEMPLATE_IDS = ["default", "classic"] as const;
+export const TEMPLATE_IDS = ["modern", "classic"] as const;
 export const DEFAULT_TEMPLATE_ID = TEMPLATE_IDS[0];
 export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 export const DEFAULT_ACCENT_COLOR = "#7e22ce";

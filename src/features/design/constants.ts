@@ -11,7 +11,7 @@ import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { m } from "#/paraglide/messages.js";
 
 export const TEMPLATE_OPTIONS = [
-  { value: "default", title: m.design_template_modern, image: modernImage },
+  { value: "modern", title: m.design_template_modern, image: modernImage },
   { value: "classic", title: m.design_template_classic, image: classicImage },
 ] as const satisfies readonly {
   value: TemplateId;
