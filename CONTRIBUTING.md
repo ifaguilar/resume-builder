@@ -4,7 +4,7 @@ Thanks for helping. Resume Builder is small and opinionated, so please read this
 
 ## What fits the project
 
-- **Local-first.** No server, no account, no analytics. A CV never leaves the browser unless the user downloads it.
+- **Local-first.** No server, no account, no analytics. A CV never leaves the browser unless the user downloads it or uses AI with their own key.
 - **ATS-safe PDFs.** Every template keeps one clean reading order, and tests check its extracted text word for word. The README explains the rules.
 - **JSON Resume is the data model.** New fields come from the [JSON Resume schema](https://jsonresume.org/schema), not from new keys of our own.
 - **Data and design stay separate.** Any CV renders with any template, and templates never change the data.

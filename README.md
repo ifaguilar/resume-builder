@@ -5,7 +5,7 @@
 <h1 align="center">Resume Builder</h1>
 
 <p align="center">
-  Build a CV that hiring software reads perfectly. Free and open source, with no account: your CV stays in your browser.
+  Build a CV that hiring software reads perfectly. Free and open source, with no account: your CV is saved in your browser.
 </p>
 
 <p align="center">
@@ -21,9 +21,10 @@
 
 ## Your data stays on your device
 
-Resume Builder has no server, no account and no analytics. Your CV is saved in this browser's local storage and leaves it only when you download a PDF or a JSON file.
+Resume Builder has no server, no account and no analytics. Your CV is saved in this browser's local storage and leaves it only when you download a PDF or a JSON file, or when you use AI with your own key.
 
 - The browser keeps four things for this site: your draft, a backup of a draft that couldn't be read, your theme and the app's language.
+- AI is off until you enter your own key. Your browser then talks straight to the AI provider (Google's Gemini). The key is kept in that tab only, and closing the tab forgets it.
 - The [demo](https://resume-builder.isaacaguilar.dev/demo) keeps its made-up CV apart from yours, and forgets it when you close the tab.
 - The site that serves the app sees ordinary page requests, like any website. It never sees your CV.
 - Clearing this site's data in your browser deletes the draft. Export a JSON file to keep a copy you own.
