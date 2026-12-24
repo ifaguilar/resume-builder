@@ -1,5 +1,5 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
@@ -109,16 +109,16 @@ export function FormPanel({
   const active = steps.includes(step) ? step : DEFAULT_STEP;
   const navigate = useNavigate();
   const statuses = useStepStatuses(form.store, addedSections);
-  const meta = useStore(form.store, (state) => state.values.meta);
+  const meta = useSelector(form.store, (state) => state.values.meta);
   const defaultTitles = cvWords(cvLanguage({ meta })).sectionTitles;
   const panelRef = useRef<HTMLDivElement>(null);
   const shownStep = useRef(active);
   const idPrefix = useId();
   const [revealers] = useState<EntryRevealers>(() => new Map());
-  const gains = useStore(
+  const gains = useSelector(
     form.store,
     (state) => fieldGains(completeness(state.values, addedSections).items),
-    sameFieldGains,
+    { compare: sameFieldGains },
   );
 
   useEffect(() => {

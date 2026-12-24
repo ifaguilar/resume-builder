@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 import { Trash2Icon } from "lucide-react";
 
 import { RemoveTextButton } from "#/features/resume-form/components/remove-button";
@@ -34,7 +34,7 @@ export function RemoveSectionButton({
   section: OptionalSectionId;
   onRemove: (section: OptionalSectionId) => void;
 }) {
-  const count = useStore(form.store, (state) =>
+  const count = useSelector(form.store, (state) =>
     entryCount(state.values[section]),
   );
 

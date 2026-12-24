@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 import { cn } from "cn";
 import { use } from "react";
 import type { MouseEvent } from "react";
@@ -75,10 +75,10 @@ export function StepChecklist({
   step: SectionStepId;
   addedSections: Settings["addedSections"];
 }) {
-  const lines = useStore(
+  const lines = useSelector(
     store,
     (state) => checklistLines(state.values, addedSections, step),
-    sameLines,
+    { compare: sameLines },
   );
   const revealers = use(EntryRevealContext);
   if (lines.length === 0) {

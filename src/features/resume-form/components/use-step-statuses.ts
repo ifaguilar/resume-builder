@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 
 import {
   sameStepStatuses,
@@ -13,7 +13,7 @@ export function useStepStatuses(
   store: ResumeForm["store"],
   addedSections: Settings["addedSections"],
 ): StepStatuses {
-  return useStore(
+  return useSelector(
     store,
     (state) => {
       const formError: unknown = state.errorMap.onChange;
@@ -23,6 +23,6 @@ export function useStepStatuses(
         addedSections,
       );
     },
-    sameStepStatuses,
+    { compare: sameStepStatuses },
   );
 }

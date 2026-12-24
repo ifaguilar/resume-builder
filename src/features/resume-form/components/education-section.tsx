@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { EntrySection } from "#/features/resume-form/components/entry-section";
@@ -74,7 +74,7 @@ const EducationEntryFields = withFieldGroup({
 export const EducationSection = withForm({
   ...resumeFormOptions,
   render: function EducationSection({ form }) {
-    const meta = useStore(form.store, (state) => state.values.meta);
+    const meta = useSelector(form.store, (state) => state.values.meta);
     const words = cvWords(cvLanguage({ meta }));
     return (
       <div className="flex flex-col gap-6">

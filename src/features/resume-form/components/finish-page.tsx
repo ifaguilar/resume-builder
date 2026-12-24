@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 import { DownloadIcon, FileBracesIcon, FileTextIcon } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useId } from "react";
@@ -89,10 +89,10 @@ export function FinishPage({
 }) {
   const pdf = useExportPdf(form, settings);
   const { exportJson } = useExportJson(form, settings);
-  const pdfName = useStore(form.store, (state) =>
+  const pdfName = useSelector(form.store, (state) =>
     downloadName(state.values, settings, PDF_EXTENSION),
   );
-  const jsonName = useStore(form.store, (state) =>
+  const jsonName = useSelector(form.store, (state) =>
     downloadName(state.values, settings, JSON_EXTENSION),
   );
 

@@ -1,5 +1,5 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 import type { Dispatch, SetStateAction } from "react";
 
 import { AccentColorField } from "#/features/design/components/accent-color-field";
@@ -28,7 +28,7 @@ export function DesignPanel({
   settings: Settings;
   onSettingsChange: Dispatch<SetStateAction<Settings>>;
 }) {
-  const meta = useStore(form.store, (state) => state.values.meta);
+  const meta = useSelector(form.store, (state) => state.values.meta);
   const language = cvLanguage({ meta });
 
   return (

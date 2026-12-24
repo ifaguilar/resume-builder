@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
@@ -48,7 +48,7 @@ const SummaryFields = withFieldGroup({
 export const SummarySection = withForm({
   ...resumeFormOptions,
   render: function SummarySection({ form }) {
-    const basics: unknown = useStore(form.store, (state) =>
+    const basics: unknown = useSelector(form.store, (state) =>
       isRecordOrMissing(state.values.basics)
         ? EMPTY_BASICS
         : state.values.basics,

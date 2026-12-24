@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 
 import type { CvWords } from "#/features/languages/constants";
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
@@ -115,7 +115,7 @@ const WorkEntryFields = withFieldGroup({
 export const WorkSection = withForm({
   ...resumeFormOptions,
   render: function WorkSection({ form }) {
-    const meta = useStore(form.store, (state) => state.values.meta);
+    const meta = useSelector(form.store, (state) => state.values.meta);
     const words = cvWords(cvLanguage({ meta }));
     return (
       <div className="flex flex-col gap-6">
