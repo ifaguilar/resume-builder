@@ -173,6 +173,7 @@ export function Tour({
         focused.hasAttribute(FOCUS_GUARD) ||
         popupRef.current?.contains(focused) ||
         target.contains(focused) ||
+        focused.contains(target) ||
         (alsoLit && focused.closest(alsoLit))
       ) {
         return;
