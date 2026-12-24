@@ -19,8 +19,6 @@ export const PREVIEW_ZOOM_START = 100;
 export const PREVIEW_ZOOM = 79;
 export const ATS_LINE_COUNT = 16;
 
-export const ACCENT_CYCLE = ["#7e22ce", "#be123c", "#0369a1", "#0f766e"];
-
 export const REVEAL_OFFSET_PX = 24;
 export const REVEAL_DURATION_S = 0.6;
 const REVEAL_EASE_X1 = 0.22;
@@ -35,7 +33,7 @@ export const HERO_POP_S = 0.5;
 export const HERO_CARD_DELAY_S = 0.35;
 export const HERO_CARD_STAGGER_S = 0.2;
 export const TYPING_STEP_MS = 70;
-export const LANGUAGE_CYCLE_MS = 2400;
+export const CHOICE_CYCLE_MS = 2400;
 export const ACCENT_STEP_MS = 900;
 export const CROSSFADE_DURATION_S = 0.4;
 export const VIEW_AMOUNT = 0.5;

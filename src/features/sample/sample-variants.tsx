@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { Font, renderToBuffer } from "@react-pdf/renderer";
 
-import { CV_IMAGE_WIDTHS, SMALL_CV_WIDTH } from "#/features/landing/constants";
+import { CV_IMAGE_WIDTHS } from "#/features/landing/constants";
 import type { CvLanguage } from "#/features/languages/constants";
 import {
   ACCENT_COLORS,
@@ -82,12 +82,12 @@ export const SAMPLE_VARIANTS: readonly SampleVariant[] = [
     widths: CV_IMAGE_WIDTHS,
   },
   {
-    name: "template-classic",
+    name: "cv-en-classic",
     language: "en",
     accentColor: DEFAULT_ACCENT_COLOR,
     pageSize: "LETTER",
     templateId: "classic",
-    widths: [SMALL_CV_WIDTH],
+    widths: CV_IMAGE_WIDTHS,
   },
 ];
 

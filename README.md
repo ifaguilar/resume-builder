@@ -48,7 +48,8 @@ The rules are tested, not just followed. In CI, every template renders every tes
 - A step-by-step form, with CV tips under the key fields and a score that shows what to add next
 - A live PDF preview that updates as you type
 - Letter or A4 pages
-- An accent color for titles and links
+- Two templates, Modern and Classic
+- Seven accent colors, or one of your own
 - Sections you can reorder, rename and hide
 - A CV in English, Spanish, French or German, set apart from the app's own language (the same four)
 - Import and export in [JSON Resume](https://jsonresume.org), an open standard
