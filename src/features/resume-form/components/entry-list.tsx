@@ -91,9 +91,11 @@ export function EntryList({
   }
 
   function remove(index: number) {
-    onRemove(index);
-    keys.remove(index);
-    requestAnimationFrame(() => addButtonRef.current?.focus());
+    flushSync(() => {
+      onRemove(index);
+      keys.remove(index);
+    });
+    addButtonRef.current?.focus();
   }
 
   function move(from: number, to: number) {
