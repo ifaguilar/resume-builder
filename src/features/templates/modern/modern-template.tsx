@@ -28,7 +28,7 @@ function SectionHeading({ title }: { title: string }) {
   );
 }
 
-export function DefaultTemplate({ resume, settings }: TemplateProps) {
+export function ModernTemplate({ resume, settings }: TemplateProps) {
   const content = resumeContent(resume, settings);
   return (
     <TemplatePage content={content} pageSize={settings.pageSize}>

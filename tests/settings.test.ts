@@ -58,7 +58,7 @@ describe("parseSettings", () => {
     (templateId) => {
       expect(parseSettings({ pageSize: "A4", templateId })).toEqual({
         ...DEFAULT_SETTINGS,
-        templateId: "default",
+        templateId: "modern",
         pageSize: "A4",
       });
     },

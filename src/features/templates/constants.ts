@@ -36,7 +36,7 @@ export const TEL_PREFIX = "tel:";
 export const PDF_DATE_FEATURES = { ...PDF_FONT_FEATURES, tnum: 1 };
 
 export const ACCENT_ON_TEXT = {
-  default: true,
+  modern: true,
   classic: false,
 } satisfies Record<TemplateId, boolean>;
 export const MIN_HEADING_CONTRAST = 4.5;
