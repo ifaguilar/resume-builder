@@ -90,5 +90,6 @@ export const SECTION_NAMES = {
   certificates: m.design_section_certificates,
 } as const satisfies Record<CvSectionId, () => string>;
 
+export const SHORT_SCREEN_QUERY = "(max-height: 30rem)";
 export const PEEK_SNAP_POINT = 0.45;
 export const FULL_SNAP_POINT = 1;

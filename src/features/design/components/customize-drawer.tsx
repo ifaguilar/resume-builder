@@ -2,8 +2,11 @@ import { Drawer } from "@base-ui/react/drawer";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 
-import { FULL_SNAP_POINT, PEEK_SNAP_POINT } from "#/features/design/constants";
-import { SHORT_SCREEN_QUERY } from "#/features/editor/constants";
+import {
+  FULL_SNAP_POINT,
+  PEEK_SNAP_POINT,
+  SHORT_SCREEN_QUERY,
+} from "#/features/design/constants";
 import { m } from "#/paraglide/messages.js";
 import { DrawerHeader } from "#/shared/components/drawer-header";
 import { useMediaQuery } from "#/shared/lib/use-media-query";

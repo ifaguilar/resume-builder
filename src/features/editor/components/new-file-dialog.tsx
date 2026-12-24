@@ -18,11 +18,7 @@ import {
   DEFAULT_EDITOR_VIEW,
   WIDE_BAR_QUERY,
 } from "#/features/editor/constants";
-import type {
-  DEMO_PATH,
-  EDITOR_PATH,
-  Replacement,
-} from "#/features/editor/constants";
+import type { Replacement } from "#/features/editor/constants";
 import { JSON_FILE_ACCEPT } from "#/features/import/constants";
 import { useJsonFilePicker } from "#/features/import/use-import-json";
 import type { PickedFile } from "#/features/import/use-import-json";
@@ -64,6 +60,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "#/shared/components/ui/item";
+import type { DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");

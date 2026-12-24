@@ -24,3 +24,7 @@ export const SOCIAL_IMAGE = {
   width: 1200,
   height: 630,
 };
+
+export const EDITOR_PATH = "/editor";
+export const DEMO_PATH = "/demo";
+export const PREVIEW_DEBOUNCE_MS = 1000;

@@ -14,10 +14,10 @@ import { KeyForm } from "#/features/ai/components/key-form";
 import { KeyReady } from "#/features/ai/components/key-ready";
 import { NewTabLink } from "#/features/ai/components/new-tab-link";
 import { ProviderField } from "#/features/ai/components/provider-field";
-import { DEMO_PATH, EDITOR_PATH } from "#/features/editor/constants";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
+import { DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
 
 const editorRoute = getRouteApi("/_editor");
 

@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-import { PREVIEW_DEBOUNCE_MS } from "#/features/editor/constants";
 import { titleFieldText } from "#/features/resume/section-settings";
 import { Input } from "#/shared/components/ui/input";
+import { PREVIEW_DEBOUNCE_MS } from "#/shared/constants";
 import { useDebouncedCommit } from "#/shared/lib/use-debounced-commit";
 
 export function SectionTitleInput({

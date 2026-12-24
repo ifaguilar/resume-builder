@@ -18,12 +18,7 @@ import { EditorPanes } from "#/features/editor/components/editor-panes";
 import { FileMenu } from "#/features/editor/components/file-menu";
 import { NewFileDialog } from "#/features/editor/components/new-file-dialog";
 import { PhoneLayout } from "#/features/editor/components/phone-layout";
-import {
-  AI_SETUP_PATH,
-  DEMO_PATH,
-  DESKTOP_QUERY,
-  EDITOR_PATH,
-} from "#/features/editor/constants";
+import { AI_SETUP_PATH, DESKTOP_QUERY } from "#/features/editor/constants";
 import type { EditorView, Replacement } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
 import { PillButton } from "#/features/pdf-preview/components/pill-button";
@@ -38,6 +33,7 @@ import type { DraftStorage } from "#/features/storage/storage";
 import { m } from "#/paraglide/messages.js";
 import { MotionProvider } from "#/shared/components/motion-provider";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
+import { DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
