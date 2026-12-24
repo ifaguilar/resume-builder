@@ -10,6 +10,8 @@
 
 <p align="center">
   <a href="https://resume-builder.isaacaguilar.dev"><strong>Try it</strong></a>
+  ·
+  <a href="https://resume-builder.isaacaguilar.dev/demo"><strong>Demo</strong></a>
 </p>
 
 <picture>
@@ -22,6 +24,7 @@
 Resume Builder has no server, no account and no analytics. Your CV is saved in this browser's local storage and leaves it only when you download a PDF or a JSON file.
 
 - The browser keeps four things for this site: your draft, a backup of a draft that couldn't be read, your theme and the app's language.
+- The [demo](https://resume-builder.isaacaguilar.dev/demo) keeps its made-up CV apart from yours, and forgets it when you close the tab.
 - The site that serves the app sees ordinary page requests, like any website. It never sees your CV.
 - Clearing this site's data in your browser deletes the draft. Export a JSON file to keep a copy you own.
 
@@ -37,14 +40,15 @@ So every template follows these rules:
 - **Real text.** Bullets are real `•` characters, nothing is a picture of text, no icon stands in for a word, and section titles are the standard ones parsers expect.
 - **No contact details in page headers or footers.** Many parsers skip them.
 
-The rules are tested, not just followed. In CI, the template renders every test CV in Letter and in A4, pdf.js extracts the text, and the text is compared word for word with the CV. A split word, a missing or out-of-order word, or a bullet on a line of its own fails the check.
+The rules are tested, not just followed. In CI, every template renders every test CV in Letter and in A4, pdf.js extracts the text, and the text is compared word for word with the CV. A split word, a missing or out-of-order word, or a bullet on a line of its own fails the check.
 
 ## Features
 
 - A step-by-step form, with CV tips under the key fields and a score that shows what to add next
 - A live PDF preview that updates as you type
 - Letter or A4 pages
-- An accent color for titles and links
+- Two templates, Modern and Classic
+- Seven accent colors, or one of your own
 - Sections you can reorder, rename and hide
 - A CV in English, Spanish, French or German, set apart from the app's own language (the same four)
 - Import and export in [JSON Resume](https://jsonresume.org), an open standard
@@ -61,7 +65,7 @@ pnpm test
 pnpm build
 ```
 
-`pnpm build` writes a static site to `dist/`. Serve it from any static host that answers every path with `index.html`, so `/editor` loads directly.
+`pnpm build` writes a static site to `dist/`. Serve it from any static host that answers every path with `index.html`, so `/editor` and `/demo` load directly.
 
 [AGENTS.md](AGENTS.md) describes the stack, the folder structure and the code conventions.
 

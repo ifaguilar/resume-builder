@@ -5,15 +5,20 @@ import * as motion from "motion/react-m";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 
+import { AccentSwatches } from "#/features/design/components/accent-swatches";
+import {
+  TEMPLATE_IMAGE_HEIGHT,
+  TEMPLATE_IMAGE_WIDTH,
+  TEMPLATE_OPTIONS,
+} from "#/features/design/constants";
 import {
   Eyebrow,
   SectionTitle,
 } from "#/features/landing/components/section-parts";
 import {
-  ACCENT_CYCLE,
   ACCENT_STEP_MS,
   CROSSFADE_DURATION_S,
-  LANGUAGE_CYCLE_MS,
+  CHOICE_CYCLE_MS,
   STAGE_IMAGE_SIZES,
 } from "#/features/landing/constants";
 import { cvImage } from "#/features/landing/cv-images";
@@ -22,6 +27,12 @@ import { CV_LANGUAGES } from "#/features/languages/constants";
 import type { CvLanguage } from "#/features/languages/constants";
 import { cvLanguageSample } from "#/features/languages/cv-language";
 import { languageName } from "#/features/languages/language-name";
+import {
+  ACCENT_COLORS,
+  DEFAULT_ACCENT_COLOR,
+  DEFAULT_TEMPLATE_ID,
+} from "#/features/resume/constants";
+import type { TemplateId } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import {
   Field,
@@ -30,11 +41,11 @@ import {
   FieldLabel,
   FieldTitle,
 } from "#/shared/components/ui/field";
-import { Input } from "#/shared/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
 
 const CV_IMAGES = {
   en: cvImage("cv-en"),
+  classic: cvImage("cv-en-classic"),
   es: cvImage("cv-es"),
   fr: cvImage("cv-fr"),
   de: cvImage("cv-de"),
@@ -46,7 +57,7 @@ const CV_IMAGE_NAMES = Object.keys(CV_IMAGES).filter(
   (name): name is CvImage => name in CV_IMAGES,
 );
 
-const STEP_IDS = ["language", "accent", "page"] as const;
+const STEP_IDS = ["template", "language", "accent", "page"] as const;
 type StepId = (typeof STEP_IDS)[number];
 
 const SETTLED_LANGUAGE: CvLanguage = "es";
@@ -59,6 +70,7 @@ const A4_RATIO = A4_IMAGE_WIDTH / A4_IMAGE_HEIGHT;
 const A4_WIDTH = "97%";
 const FULL_WIDTH = "100%";
 const CURSOR_SCALE = 0.6;
+const ACCENT_STEPS = 2;
 const PAGE_STEPS = 2;
 const ACTIVE_LINE = 0.5;
 
@@ -170,6 +182,64 @@ function Step({
   );
 }
 
+function Cursor({ className }: { className: string }) {
+  return (
+    <motion.span
+      initial={{ scale: CURSOR_SCALE, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring" }}
+      className={cn("absolute text-foreground drop-shadow-md", className)}
+    >
+      <MousePointer2Icon className="size-5 fill-background" />
+    </motion.span>
+  );
+}
+
+function TemplateCards({
+  template,
+  cursor,
+}: {
+  template: TemplateId;
+  cursor: boolean;
+}) {
+  const id = useId();
+  return (
+    <div inert aria-hidden className="mt-6 max-w-sm">
+      <RadioGroup value={template} className="grid-cols-2">
+        {TEMPLATE_OPTIONS.map((option) => (
+          <FieldLabel
+            key={option.value}
+            htmlFor={`${id}-${option.value}`}
+            className="relative bg-card"
+          >
+            <Field>
+              <img
+                src={option.image}
+                alt=""
+                width={TEMPLATE_IMAGE_WIDTH}
+                height={TEMPLATE_IMAGE_HEIGHT}
+                loading="lazy"
+                decoding="async"
+                className="rounded-sm bg-white ring-1 ring-neutral-950/10 dark:ring-white/10"
+              />
+              <div className="flex items-center justify-between gap-2">
+                <FieldTitle>{option.title()}</FieldTitle>
+                <RadioGroupItem
+                  value={option.value}
+                  id={`${id}-${option.value}`}
+                />
+              </div>
+            </Field>
+            {cursor && option.value === template ? (
+              <Cursor className="right-1 bottom-1" />
+            ) : null}
+          </FieldLabel>
+        ))}
+      </RadioGroup>
+    </div>
+  );
+}
+
 function LanguageCards({
   language,
   cursor,
@@ -197,15 +267,7 @@ function LanguageCards({
               <RadioGroupItem value={option} id={`${id}-${option}`} />
             </Field>
             {cursor && option === language ? (
-              <motion.span
-                key={option}
-                initial={{ scale: CURSOR_SCALE, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring" }}
-                className="absolute top-5 right-2 text-foreground drop-shadow-md"
-              >
-                <MousePointer2Icon className="size-5 fill-background" />
-              </motion.span>
+              <Cursor className="top-5 right-2" />
             ) : null}
           </FieldLabel>
         ))}
@@ -214,19 +276,11 @@ function LanguageCards({
   );
 }
 
-function AccentControl({ color }: { color: string }) {
+function AccentRow({ teal }: { teal: boolean }) {
   return (
-    <div inert aria-hidden className="mt-6 flex max-w-md items-center gap-2">
-      <motion.span
-        initial={false}
-        animate={{ backgroundColor: color }}
-        className="size-9 shrink-0 rounded-4xl border border-input"
-      />
-      <Input
-        value={color}
-        readOnly
-        tabIndex={-1}
-        className="w-28 tabular-nums"
+    <div inert aria-hidden className="mt-6 max-w-md">
+      <AccentSwatches
+        value={teal ? ACCENT_COLORS.teal : DEFAULT_ACCENT_COLOR}
       />
     </div>
   );
@@ -308,10 +362,12 @@ function useActiveStep(
 
 export function MakeItYours() {
   const reduced = useReducedMotion() ?? false;
+  const templateRef = useRef<HTMLDivElement>(null);
   const languageRef = useRef<HTMLDivElement>(null);
   const accentRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [steps] = useState(() => ({
+    template: templateRef,
     language: languageRef,
     accent: accentRef,
     page: pageRef,
@@ -319,9 +375,20 @@ export function MakeItYours() {
   const active = useActiveStep(steps);
   const cycling = !reduced;
 
+  const templateTick = useTicker(
+    cycling && active === "template",
+    CHOICE_CYCLE_MS,
+    TEMPLATE_OPTIONS.length,
+    true,
+  );
+  const template =
+    cycling && active === "template"
+      ? (TEMPLATE_OPTIONS[templateTick]?.value ?? DEFAULT_TEMPLATE_ID)
+      : DEFAULT_TEMPLATE_ID;
+
   const languageTick = useTicker(
     cycling && active === "language",
-    LANGUAGE_CYCLE_MS,
+    CHOICE_CYCLE_MS,
     CV_LANGUAGES.length,
     true,
   );
@@ -330,15 +397,13 @@ export function MakeItYours() {
       ? (CV_LANGUAGES[languageTick] ?? SETTLED_LANGUAGE)
       : SETTLED_LANGUAGE;
 
-  const lastAccent = ACCENT_CYCLE.length - 1;
   const accentTick = useTicker(
     cycling && (active === "accent" || active === "page"),
     ACCENT_STEP_MS,
-    ACCENT_CYCLE.length,
+    ACCENT_STEPS,
     false,
   );
-  const accentIndex = reduced ? lastAccent : accentTick;
-  const teal = accentIndex === lastAccent;
+  const teal = reduced || accentTick === ACCENT_STEPS - 1;
 
   const pageTick = useTicker(
     cycling && active === "page",
@@ -348,6 +413,7 @@ export function MakeItYours() {
   );
   const a4 = reduced || pageTick === PAGE_STEPS - 1;
 
+  const templateImage: CvImage = template === "classic" ? "classic" : "en";
   const accentImage: CvImage = teal ? "teal" : SETTLED_LANGUAGE;
   const pageImage: CvImage = a4 ? "a4" : "teal";
   const stageImage: CvImage =
@@ -357,7 +423,7 @@ export function MakeItYours() {
         ? accentImage
         : active === "page"
           ? pageImage
-          : "en";
+          : templateImage;
 
   return (
     <section className="mx-auto max-w-6xl px-6 pb-24 lg:pb-32 2xl:max-w-7xl">
@@ -368,9 +434,23 @@ export function MakeItYours() {
       <div className="mt-14 grid grid-cols-1 gap-20 lg:mt-0 lg:grid-cols-2 lg:gap-16">
         <div className="grid gap-20 lg:gap-0">
           <Step
-            id="language"
+            id="template"
             active={active}
             number="01"
+            title={m.landing_make_template_title()}
+            text={m.landing_make_template_text()}
+            stepRef={templateRef}
+          >
+            <TemplateCards
+              template={template}
+              cursor={cycling && active === "template"}
+            />
+            <InlineCv shown={templateImage} reduced={reduced} cropped />
+          </Step>
+          <Step
+            id="language"
+            active={active}
+            number="02"
             title={m.landing_make_language_title()}
             text={m.landing_make_language_text()}
             stepRef={languageRef}
@@ -384,18 +464,18 @@ export function MakeItYours() {
           <Step
             id="accent"
             active={active}
-            number="02"
+            number="03"
             title={m.landing_make_accent_title()}
             text={m.landing_make_accent_text()}
             stepRef={accentRef}
           >
-            <AccentControl color={ACCENT_CYCLE[accentIndex] ?? ""} />
+            <AccentRow teal={teal} />
             <InlineCv shown={accentImage} reduced={reduced} cropped />
           </Step>
           <Step
             id="page"
             active={active}
-            number="03"
+            number="04"
             title={m.landing_make_page_title()}
             text={m.landing_make_page_text()}
             stepRef={pageRef}

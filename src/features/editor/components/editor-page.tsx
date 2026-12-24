@@ -1,14 +1,23 @@
 import { use, useState } from "react";
+import type { ReactNode } from "react";
 
 import { Editor } from "#/features/editor/components/editor";
 import { REPLACEMENT_MESSAGES } from "#/features/editor/constants";
 import type { Replacement } from "#/features/editor/constants";
 import type { Draft } from "#/features/storage/draft-format";
-import { storage } from "#/features/storage/storage";
+import type { DraftStorage } from "#/features/storage/storage";
 import { AnnounceContext } from "#/shared/components/announce-context";
 import { LiveAnnouncer } from "#/shared/components/live-announcer";
 
-function ReplaceableEditor({ draft }: { draft: Draft | undefined }) {
+export type EditorDemo = { banner: ReactNode; sample: Draft };
+
+type EditorPageProps = {
+  draft: Draft | undefined;
+  storage: DraftStorage;
+  demo?: EditorDemo;
+};
+
+function ReplaceableEditor({ draft, storage, demo }: EditorPageProps) {
   const announce = use(AnnounceContext);
   const [current, setCurrent] = useState({ draft, count: 0 });
 
@@ -19,14 +28,20 @@ function ReplaceableEditor({ draft }: { draft: Draft | undefined }) {
   }
 
   return (
-    <Editor key={current.count} draft={current.draft} onReplace={replace} />
+    <Editor
+      key={current.count}
+      draft={current.draft}
+      storage={storage}
+      demo={demo}
+      onReplace={replace}
+    />
   );
 }
 
-export function EditorPage({ draft }: { draft: Draft | undefined }) {
+export function EditorPage(props: EditorPageProps) {
   return (
     <LiveAnnouncer>
-      <ReplaceableEditor draft={draft} />
+      <ReplaceableEditor {...props} />
     </LiveAnnouncer>
   );
 }

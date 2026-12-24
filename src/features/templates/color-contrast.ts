@@ -1,8 +1,11 @@
+import type { TemplateId } from "#/features/resume/settings-schema";
 import {
+  ACCENT_ON_TEXT,
   CONTRAST_FLARE,
   HEX_CHANNEL_LENGTH,
   HEX_RADIX,
   LUMINANCE_WEIGHTS,
+  MIN_HEADING_CONTRAST,
   SRGB_CHANNEL_MAX,
   SRGB_GAMMA,
   SRGB_GAMMA_DIVISOR,
@@ -26,4 +29,13 @@ export function contrastOnWhite(color: string): number {
     return sum + weight * linearChannel(channel);
   }, 0);
   return (WHITE_LUMINANCE + CONTRAST_FLARE) / (luminance + CONTRAST_FLARE);
+}
+
+export function isAccentHardToRead(
+  color: string,
+  templateId: TemplateId,
+): boolean {
+  return (
+    ACCENT_ON_TEXT[templateId] && contrastOnWhite(color) < MIN_HEADING_CONTRAST
+  );
 }

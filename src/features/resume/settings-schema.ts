@@ -5,11 +5,16 @@ import {
   CV_SECTION_IDS,
   FIXED_SECTION_ID,
   DEFAULT_ACCENT_COLOR,
+  DEFAULT_FONT_SIZE,
   DEFAULT_PAGE_SIZE,
+  DEFAULT_SPACING,
   DEFAULT_TEMPLATE_ID,
+  FONT_SIZES,
   HEX_COLOR_PATTERN,
   OPTIONAL_SECTION_IDS,
   PAGE_SIZES,
+  RENAMED_TEMPLATE_IDS,
+  SPACINGS,
   TEMPLATE_IDS,
 } from "#/features/resume/constants";
 import { cleanFileName } from "#/features/resume/file-name";
@@ -24,6 +29,8 @@ export const sectionSettingSchema = z.strictObject({
 export const settingsSchema = z.strictObject({
   templateId: z.enum(TEMPLATE_IDS),
   accentColor: z.string().regex(HEX_COLOR_PATTERN).toLowerCase(),
+  fontSize: z.enum(FONT_SIZES),
+  spacing: z.enum(SPACINGS),
   pageSize: z.enum(PAGE_SIZES),
   sections: z.array(sectionSettingSchema),
   addedSections: z.array(z.enum(OPTIONAL_SECTION_IDS)),
@@ -32,6 +39,9 @@ export const settingsSchema = z.strictObject({
 
 export type SectionSetting = z.infer<typeof sectionSettingSchema>;
 export type Settings = z.infer<typeof settingsSchema>;
+export type TemplateId = Settings["templateId"];
+export type FontSize = Settings["fontSize"];
+export type Spacing = Settings["spacing"];
 export type PageSize = Settings["pageSize"];
 
 function defaultSections(): SectionSetting[] {
@@ -41,6 +51,8 @@ function defaultSections(): SectionSetting[] {
 export const DEFAULT_SETTINGS: Settings = {
   templateId: DEFAULT_TEMPLATE_ID,
   accentColor: DEFAULT_ACCENT_COLOR,
+  fontSize: DEFAULT_FONT_SIZE,
+  spacing: DEFAULT_SPACING,
   pageSize: DEFAULT_PAGE_SIZE,
   sections: defaultSections(),
   addedSections: [...BACKGROUND_SECTION_IDS],
@@ -107,8 +119,15 @@ export function parseFileName(value: unknown): string | undefined {
 }
 
 const lenientSettingsSchema = z.object({
-  templateId: settingsSchema.shape.templateId.catch(DEFAULT_TEMPLATE_ID),
+  templateId: z
+    .preprocess(
+      (id) => RENAMED_TEMPLATE_IDS.get(id) ?? id,
+      settingsSchema.shape.templateId,
+    )
+    .catch(DEFAULT_TEMPLATE_ID),
   accentColor: settingsSchema.shape.accentColor.catch(DEFAULT_ACCENT_COLOR),
+  fontSize: settingsSchema.shape.fontSize.catch(DEFAULT_FONT_SIZE),
+  spacing: settingsSchema.shape.spacing.catch(DEFAULT_SPACING),
   pageSize: settingsSchema.shape.pageSize.catch(DEFAULT_PAGE_SIZE),
   sections: z.unknown().optional().transform(parseSections),
   addedSections: z.unknown().optional().transform(parseAddedSections),

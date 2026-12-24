@@ -7,6 +7,7 @@ const CV_FILES = import.meta.glob<string>("./images/cv-*.webp", {
 
 export type CvImageName =
   | "cv-en"
+  | "cv-en-classic"
   | "cv-es"
   | "cv-fr"
   | "cv-de"

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { contrastOnWhite } from "#/features/templates/color-contrast";
+import {
+  contrastOnWhite,
+  isAccentHardToRead,
+} from "#/features/templates/color-contrast";
 
 const PRECISION = 2;
 
@@ -14,5 +17,16 @@ describe("contrastOnWhite", () => {
     ["#767676", 4.54],
   ])("gives %s a ratio of %s", (color, ratio) => {
     expect(contrastOnWhite(color)).toBeCloseTo(ratio, PRECISION);
+  });
+});
+
+describe("isAccentHardToRead", () => {
+  it.each([
+    ["#16a34a", "modern", true],
+    ["#767676", "modern", false],
+    ["#16a34a", "classic", false],
+    ["#ffffff", "classic", false],
+  ] as const)("for %s in the %s template is %s", (color, templateId, hard) => {
+    expect(isAccentHardToRead(color, templateId)).toBe(hard);
   });
 });

@@ -9,15 +9,9 @@ import {
 } from "#/features/landing/components/section-parts";
 import { ATS_LINE_COUNT } from "#/features/landing/constants";
 import { m } from "#/paraglide/messages.js";
+import atsText from "#tests/__snapshots__/ats/modern/sample-resume-letter.txt?raw";
 
-const ATS_SNAPSHOTS = import.meta.glob<string>(
-  "/tests/__snapshots__/ats/sample-resume-letter.txt",
-  { query: "?raw", import: "default", eager: true },
-);
-const LINES = Object.values(ATS_SNAPSHOTS)
-  .join("")
-  .split(/\r?\n/)
-  .slice(0, ATS_LINE_COUNT);
+const LINES = atsText.split(/\r?\n/).slice(0, ATS_LINE_COUNT);
 
 function isHeading(line: string, index: number): boolean {
   return index === 0 || (line === line.toUpperCase() && /\p{L}/u.test(line));

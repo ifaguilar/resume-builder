@@ -21,7 +21,10 @@ export function CompletenessMeter({
   const label = m.form_completeness_label();
   const text = formatPercent(percent);
   return (
-    <div className="border-b px-3 py-2 text-sm @lg/form:px-6">
+    <div
+      data-slot="completeness"
+      className="border-b px-3 py-2 text-sm @lg/form:px-6"
+    >
       <div aria-hidden className="flex items-center justify-between gap-3">
         <span className="text-muted-foreground">{label}</span>
         <span className="font-semibold tabular-nums">{text}</span>

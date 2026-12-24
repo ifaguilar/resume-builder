@@ -13,8 +13,10 @@ const resume: Resume = {
 };
 
 const customized: Settings = {
-  templateId: DEFAULT_SETTINGS.templateId,
+  templateId: "classic",
   accentColor: "#7c3aed",
+  fontSize: "small",
+  spacing: "roomy",
   pageSize: "A4",
   sections: DEFAULT_SETTINGS.sections.map((section) =>
     section.id === "skills"
@@ -41,12 +43,15 @@ describe("blankDraft", () => {
     ).toEqual({});
   });
 
-  it("keeps the page size and accent color, and resets the sections", () => {
+  it("keeps the template, page size, font size, spacing and accent color, and resets the sections", () => {
     expect(
       blankDraft(resume, customized, BACKGROUND_SECTION_IDS).settings,
     ).toEqual({
       ...DEFAULT_SETTINGS,
+      templateId: "classic",
       accentColor: "#7c3aed",
+      fontSize: "small",
+      spacing: "roomy",
       pageSize: "A4",
     });
   });

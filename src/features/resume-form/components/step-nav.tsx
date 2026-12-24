@@ -123,7 +123,12 @@ export function StepNav({
               </span>
               <span className="min-w-0 flex-1 truncate">{title(step)}</span>
               {step === ADD_SECTION_STEP ? (
-                <Badge variant="outline">{m.form_optional()}</Badge>
+                <Badge
+                  variant="outline"
+                  className="group-focus/dropdown-menu-item:border-transparent group-focus/dropdown-menu-item:bg-accent-foreground/10"
+                >
+                  {m.form_optional()}
+                </Badge>
               ) : null}
               <StepMark status={statuses[step]} />
             </DropdownMenuItem>

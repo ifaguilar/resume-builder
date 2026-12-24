@@ -4,6 +4,7 @@ import {
   Reveal,
   SectionTitle,
 } from "#/features/landing/components/section-parts";
+import { DemoButton } from "#/features/landing/components/start-actions";
 import editorDark from "#/features/landing/images/editor-dark.webp";
 import editorLight from "#/features/landing/images/editor-light.webp";
 import editorPhoneDark from "#/features/landing/images/editor-phone-dark.webp";
@@ -65,6 +66,9 @@ export function EditorShowcase() {
             decoding="async"
             className="hidden w-full dark:block"
           />
+        </div>
+        <div className="mt-10 grid sm:flex sm:justify-center">
+          <DemoButton />
         </div>
       </Reveal>
     </section>

@@ -1,0 +1,38 @@
+Elif Marchetti
+Product Designer
+Denver, Colorado, United States · +1 555 0163 · elif.marchetti@example.com · elifmarchetti.example.com
+linkedin.example.com/in/elifmarchetti · dribbble.example.com/elifm
+SUMMARY
+Product designer with seven years of experience shaping health and fintech products from research to release.
+Turns complicated workflows into clear, accessible interfaces and works closely with engineers to ship and
+measure them.
+SKILLS
+• Design: Interaction design, Prototyping, Design systems, Accessibility
+• Research: Usability testing, User interviews, Journey mapping
+• Tools: Figma, FigJam, Maze, HTML and CSS
+• Languages: English (Native speaker), Italian (Professional, B2)
+WORK EXPERIENCE
+Senior Product Designer Apr 2022 - Present
+Lumenfield Health Denver, CO
+• Redesigned the patient intake flow, raising completed sign-ups by 27% in the first quarter
+• Built and documented a design system of 60 components now used by four product teams
+• Ran 40 interviews and usability tests a year and turned the findings into a shared research library
+• Brought the web app to WCAG 2.2 AA with engineering, closing 120 accessibility issues
+Product Designer Jun 2019 - Mar 2022
+Copperline Finance Remote
+• Designed the budgeting app's onboarding, cutting drop-off from 48% to 31%
+• Prototyped and tested a bill-splitting feature that became the app's second most used tool
+• Set up the team's first product metrics dashboard with the data analysts
+UX Designer Aug 2017 - May 2019
+Atlas & Pine Studio Boulder, CO
+• Delivered wireframes and prototypes for 12 client websites in retail and education
+• Introduced moderated usability testing to the studio's design process
+PROJECTS
+Open Wayfinding Kit Feb 2021 - Present
+Accessible map and route patterns for transit apps, shared as a free design library. wayfinding.example.com
+• Adopted by three city transit agencies as the starting point for their trip planners
+EDUCATION
+Bachelor of Fine Arts in Interaction Design 2017
+Westmere University
+CERTIFICATIONS
+Inclusive Design Practitioner · Open Access Guild May 2023

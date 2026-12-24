@@ -2,18 +2,34 @@ import { Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 
 import { BULLET } from "#/features/templates/constants";
-import { useTw } from "#/features/templates/template-theme";
+import { useSpacing, useTw } from "#/features/templates/template-theme";
 import { cn } from "#/shared/lib/utils";
 
 export function BulletList({
-  topMargin,
+  spaced = false,
   children,
 }: {
-  topMargin?: string;
+  spaced?: boolean;
   children: ReactNode;
 }) {
   const tw = useTw();
-  return <View style={tw(cn("gap-1 pl-2.5", topMargin))}>{children}</View>;
+  const spacing = useSpacing();
+  return (
+    <View
+      style={tw(
+        cn(
+          "gap-1 pl-2.5",
+          spaced && "mt-1",
+          spacing === "compact" && "gap-0.5",
+          spacing === "compact" && spaced && "mt-0.5",
+          spacing === "roomy" && "gap-1.5",
+          spacing === "roomy" && spaced && "mt-1.5",
+        ),
+      )}
+    >
+      {children}
+    </View>
+  );
 }
 
 export function Bullet({

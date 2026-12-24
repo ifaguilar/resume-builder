@@ -10,6 +10,11 @@ import {
   withSectionTitle,
 } from "#/features/design/section-settings";
 import {
+  FONT_SIZES,
+  SPACINGS,
+  TEMPLATE_IDS,
+} from "#/features/resume/constants";
+import {
   DEFAULT_SETTINGS,
   parseSections,
   parseSettings,
@@ -39,6 +44,60 @@ describe("parseSettings", () => {
     (accentColor) => {
       expect(parseSettings({ pageSize: "A4", accentColor })).toEqual({
         ...DEFAULT_SETTINGS,
+        pageSize: "A4",
+      });
+    },
+  );
+
+  it.each(TEMPLATE_IDS)("keeps the template %s", (templateId) => {
+    expect(parseSettings({ templateId }).templateId).toBe(templateId);
+  });
+
+  it("reads the Modern template's old id", () => {
+    const settings = { accentColor: "#0f766e", pageSize: "A4" };
+    expect(parseSettings({ ...settings, templateId: "default" })).toEqual({
+      ...DEFAULT_SETTINGS,
+      ...settings,
+      templateId: "modern",
+    });
+  });
+
+  it.each([[undefined], ["fancy"], [1], [null]])(
+    "falls back to the default template for %j",
+    (templateId) => {
+      expect(parseSettings({ pageSize: "A4", templateId })).toEqual({
+        ...DEFAULT_SETTINGS,
+        templateId: "modern",
+        pageSize: "A4",
+      });
+    },
+  );
+
+  it.each(FONT_SIZES)("keeps the font size %s", (fontSize) => {
+    expect(parseSettings({ fontSize }).fontSize).toBe(fontSize);
+  });
+
+  it.each([[undefined], ["huge"], [11], [null]])(
+    "falls back to the normal font size for %j",
+    (fontSize) => {
+      expect(parseSettings({ pageSize: "A4", fontSize })).toEqual({
+        ...DEFAULT_SETTINGS,
+        fontSize: "normal",
+        pageSize: "A4",
+      });
+    },
+  );
+
+  it.each(SPACINGS)("keeps the spacing %s", (spacing) => {
+    expect(parseSettings({ spacing }).spacing).toBe(spacing);
+  });
+
+  it.each([[undefined], ["tight"], [4], [null]])(
+    "falls back to the normal spacing for %j",
+    (spacing) => {
+      expect(parseSettings({ pageSize: "A4", spacing })).toEqual({
+        ...DEFAULT_SETTINGS,
+        spacing: "normal",
         pageSize: "A4",
       });
     },

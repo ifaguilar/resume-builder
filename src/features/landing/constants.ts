@@ -1,4 +1,5 @@
 export const EDITOR_PATH = "/editor";
+export const DEMO_PATH = "/demo";
 export const GITHUB_URL = "https://github.com/ifaguilar/resume-builder";
 export const AUTHOR_URL = "https://isaacaguilar.dev";
 export const AUTHOR_NAME = "Isaac Aguilar";
@@ -18,8 +19,6 @@ export const PREVIEW_ZOOM_START = 100;
 export const PREVIEW_ZOOM = 79;
 export const ATS_LINE_COUNT = 16;
 
-export const ACCENT_CYCLE = ["#7e22ce", "#be123c", "#0369a1", "#0f766e"];
-
 export const REVEAL_OFFSET_PX = 24;
 export const REVEAL_DURATION_S = 0.6;
 const REVEAL_EASE_X1 = 0.22;
@@ -34,12 +33,12 @@ export const HERO_POP_S = 0.5;
 export const HERO_CARD_DELAY_S = 0.35;
 export const HERO_CARD_STAGGER_S = 0.2;
 export const TYPING_STEP_MS = 70;
-export const LANGUAGE_CYCLE_MS = 2400;
+export const CHOICE_CYCLE_MS = 2400;
 export const ACCENT_STEP_MS = 900;
 export const CROSSFADE_DURATION_S = 0.4;
 export const VIEW_AMOUNT = 0.5;
 
-const SMALL_CV_WIDTH = 640;
+export const SMALL_CV_WIDTH = 640;
 const MEDIUM_CV_WIDTH = 960;
 const FULL_CV_WIDTH = 1224;
 export const CV_IMAGE_WIDTHS = [

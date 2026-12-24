@@ -102,12 +102,29 @@ export const BACKGROUND_SECTION_IDS = [
 export type BackgroundSectionId = (typeof BACKGROUND_SECTION_IDS)[number];
 export const FIXED_SECTION_ID = "summary" satisfies CvSectionId;
 
-export const TEMPLATE_IDS = ["default"] as const;
+export const TEMPLATE_IDS = ["modern", "classic"] as const;
 export const DEFAULT_TEMPLATE_ID = TEMPLATE_IDS[0];
+export const RENAMED_TEMPLATE_IDS: ReadonlyMap<
+  unknown,
+  (typeof TEMPLATE_IDS)[number]
+> = new Map([["default", "modern"]]);
 export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
-export const DEFAULT_ACCENT_COLOR = "#7e22ce";
+export const ACCENT_COLORS = {
+  purple: "#7e22ce",
+  blue: "#1d4ed8",
+  teal: "#0f766e",
+  green: "#15803d",
+  orange: "#c2410c",
+  red: "#b91c1c",
+  slate: "#334155",
+} as const;
+export const DEFAULT_ACCENT_COLOR = ACCENT_COLORS.purple;
 export const PAGE_SIZES = ["LETTER", "A4"] as const;
 export const DEFAULT_PAGE_SIZE = PAGE_SIZES[0];
+export const FONT_SIZES = ["small", "normal", "large"] as const;
+export const DEFAULT_FONT_SIZE = "normal" satisfies (typeof FONT_SIZES)[number];
+export const SPACINGS = ["compact", "normal", "roomy"] as const;
+export const DEFAULT_SPACING = "normal" satisfies (typeof SPACINGS)[number];
 
 export const FIELD_PATH_SEPARATOR = ".";
 export const LIST_INDEX_PATTERN = "[]";

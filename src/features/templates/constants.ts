@@ -1,11 +1,20 @@
-import type { PageSize } from "#/features/resume/settings-schema";
+import { DEFAULT_FONT_SIZE } from "#/features/resume/constants";
+import type {
+  FontSize,
+  PageSize,
+  TemplateId,
+} from "#/features/resume/settings-schema";
 import { PDF_FONT_FEATURES } from "#/features/templates/fonts/constants";
 
 export const PDF_WORKER_FAILED = "The PDF worker failed";
 
-const BODY_SIZE_PT = 10;
-const TEXT_XS_REM = 0.75;
-export const PT_PER_REM = BODY_SIZE_PT / TEXT_XS_REM;
+export const BODY_SIZE_PT = {
+  small: 9,
+  normal: 10,
+  large: 11,
+} satisfies Record<FontSize, number>;
+export const TEXT_XS_REM = 0.75;
+export const PAGE_PT_PER_REM = BODY_SIZE_PT[DEFAULT_FONT_SIZE] / TEXT_XS_REM;
 
 export const PAGE_WIDTH_PT = {
   LETTER: 612,
@@ -26,6 +35,10 @@ export const TEL_PREFIX = "tel:";
 
 export const PDF_DATE_FEATURES = { ...PDF_FONT_FEATURES, tnum: 1 };
 
+export const ACCENT_ON_TEXT = {
+  modern: true,
+  classic: false,
+} satisfies Record<TemplateId, boolean>;
 export const MIN_HEADING_CONTRAST = 4.5;
 export const SRGB_CHANNEL_MAX = 255;
 export const SRGB_LINEAR_LIMIT = 0.04045;

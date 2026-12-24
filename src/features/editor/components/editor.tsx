@@ -1,4 +1,4 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import type { SetStateAction } from "react";
@@ -6,6 +6,7 @@ import type { SetStateAction } from "react";
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
+import type { EditorDemo } from "#/features/editor/components/editor-page";
 import { EditorPanes } from "#/features/editor/components/editor-panes";
 import { FileMenu } from "#/features/editor/components/file-menu";
 import { NewFileDialog } from "#/features/editor/components/new-file-dialog";
@@ -21,26 +22,29 @@ import { useResumeForm } from "#/features/resume-form/use-resume-form";
 import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
+import type { DraftStorage } from "#/features/storage/storage";
 import { m } from "#/paraglide/messages.js";
 import { MotionProvider } from "#/shared/components/motion-provider";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
-const editorRoute = getRouteApi("/editor");
+const editorRoute = getRouteApi("/_editor");
 
 type EditorProps = {
   draft: Draft | undefined;
+  storage: DraftStorage;
+  demo: EditorDemo | undefined;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 };
 
-function EditorLayout({ draft, onReplace }: EditorProps) {
+function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
   const form = useResumeForm(draft?.resume);
   const [settings, setSettings] = useState(() =>
     withPresentSections(draft?.settings ?? DEFAULT_SETTINGS, draft?.resume),
   );
-  const autosave = useDraftAutosave(form, settings);
+  const autosave = useDraftAutosave(form, settings, storage);
   const { view } = editorRoute.useSearch();
-  const navigate = editorRoute.useNavigate();
+  const navigate = useNavigate();
   const customize = view === "customize";
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const customizeButtonRef = useRef<HTMLButtonElement>(null);
@@ -58,25 +62,35 @@ function EditorLayout({ draft, onReplace }: EditorProps) {
 
   function show(next: EditorView) {
     void navigate({
+      to: ".",
       search: (prev) => ({ ...prev, view: next }),
       replace: true,
     });
   }
 
   const header = (
-    <AppHeader
-      newFile={
-        <NewFileDialog form={form} settings={settings} onReplace={replace} />
-      }
-      fileMenu={
-        <FileMenu
-          form={form}
-          settings={settings}
-          saveStatus={autosave.status}
-          onSettingsChange={changeSettings}
-        />
-      }
-    />
+    <>
+      {demo?.banner}
+      <AppHeader
+        newFile={
+          <NewFileDialog
+            form={form}
+            settings={settings}
+            sample={demo?.sample}
+            onReplace={replace}
+          />
+        }
+        fileMenu={
+          <FileMenu
+            form={form}
+            settings={settings}
+            saveStatus={autosave.status}
+            onlyFailedSaves={demo !== undefined}
+            onSettingsChange={changeSettings}
+          />
+        }
+      />
+    </>
   );
   const formPanel = (
     <FormPanel

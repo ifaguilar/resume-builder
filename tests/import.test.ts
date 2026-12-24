@@ -114,6 +114,45 @@ describe("fromJson", () => {
     });
   });
 
+  it("opens a file exported under the Modern template's old id", () => {
+    const settings = {
+      templateId: "default",
+      accentColor: "#0f766e",
+      fontSize: "large",
+      spacing: "compact",
+      pageSize: "A4",
+      sections: [
+        { id: "summary", visible: true },
+        { id: "education", visible: true, title: "Studies" },
+        { id: "experience", visible: true },
+        { id: "skills", visible: false },
+        { id: "projects", visible: true },
+        { id: "certificates", visible: true },
+      ],
+      addedSections: ["projects"],
+      fileName: "Ana_Torres_CV",
+    };
+    const result = fromJson(
+      json({
+        basics: { name: "Ana Torres" },
+        meta: { [SETTINGS_META_KEY]: { settings } },
+      }),
+    );
+    expect(result).toEqual({
+      ok: true,
+      draft: {
+        resume: { basics: { name: "Ana Torres" } },
+        settings: { ...settings, templateId: "modern" },
+      },
+    });
+  });
+
+  it("keeps the template through an export", () => {
+    const settings = { ...DEFAULT_SETTINGS, templateId: "classic" as const };
+    const result = fromJson(toJson({}, settings));
+    expect(result.ok && result.draft.settings).toEqual(settings);
+  });
+
   it("keeps the added sections through an export", () => {
     const settings = {
       ...DEFAULT_SETTINGS,

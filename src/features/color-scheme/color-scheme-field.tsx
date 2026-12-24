@@ -35,7 +35,7 @@ export function ColorSchemeField() {
             key={option}
             id={`${id}-${option}`}
             value={option}
-            icon={Icon}
+            icon={<Icon className="size-4" />}
           >
             {label()}
           </OptionRow>

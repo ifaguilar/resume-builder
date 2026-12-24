@@ -1,6 +1,6 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { useStore } from "@tanstack/react-form";
-import { getRouteApi } from "@tanstack/react-router";
+import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -63,7 +63,7 @@ const STEP_COMPONENTS = {
   certificates: CertificatesSection,
 } satisfies Record<SectionStepId, unknown>;
 
-const editorRoute = getRouteApi("/editor");
+const editorRoute = getRouteApi("/_editor");
 
 const StepBody = memo(function StepBody({
   step,
@@ -107,7 +107,7 @@ export function FormPanel({
   const { sections, addedSections } = settings;
   const steps = shownSteps({ sections, addedSections });
   const active = steps.includes(step) ? step : DEFAULT_STEP;
-  const navigate = editorRoute.useNavigate();
+  const navigate = useNavigate();
   const statuses = useStepStatuses(form.store, addedSections);
   const meta = useStore(form.store, (state) => state.values.meta);
   const defaultTitles = cvWords(cvLanguage({ meta })).sectionTitles;
@@ -138,6 +138,7 @@ export function FormPanel({
   const select = useCallback(
     (next: StepId) =>
       void navigate({
+        to: ".",
         search: (prev) => ({ ...prev, step: next }),
         replace: true,
       }),
