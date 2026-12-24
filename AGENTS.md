@@ -4,7 +4,7 @@ A free, open-source, local-first resume builder. The user edits a [JSON Resume](
 
 ## Principles
 
-- **Local-first:** no backend, account, telemetry or network calls. Resume data never leaves the device.
+- **Local-first:** no backend, account or telemetry. The only network calls go from the browser to the AI provider, with the user's own key; without a key, resume data never leaves the device.
 - **ATS-safe PDFs:** a clean text layer in reading order.
 - **One source of truth:** a single JSON Resume object; the form, preview and exports derive from it. Presentation and the file name live in a separate `settings` object.
 - **Warn, never block:** validation shows warnings; unknown data and values a control can't produce are kept and shown, never dropped.

@@ -1,6 +1,7 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { SettingsIcon } from "lucide-react";
 import { useRef } from "react";
+import type { ReactNode } from "react";
 
 import { ColorSchemeField } from "#/features/color-scheme/color-scheme-field";
 import { UiLanguageField } from "#/features/languages/components/ui-language-field";
@@ -9,7 +10,13 @@ import { DrawerHeader } from "#/shared/components/drawer-header";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
 
-export function SettingsDrawer({ compact }: { compact: boolean }) {
+export function SettingsDrawer({
+  compact,
+  extra,
+}: {
+  compact: boolean;
+  extra: ReactNode;
+}) {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   return (
@@ -37,6 +44,7 @@ export function SettingsDrawer({ compact }: { compact: boolean }) {
               <div className="mx-auto flex w-full max-w-lg flex-col gap-6 px-4 pt-4 pb-6">
                 <UiLanguageField />
                 <ColorSchemeField />
+                {extra}
               </div>
             </Drawer.Content>
           </Drawer.Popup>

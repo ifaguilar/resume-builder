@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -6,17 +6,23 @@ import {
   FilePlusIcon,
   FileTextIcon,
   RotateCcwIcon,
+  SparklesIcon,
   Upload,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 import { blankDraft } from "#/features/editor/blank-draft";
 import {
   DEFAULT_EDITOR_VIEW,
   WIDE_BAR_QUERY,
 } from "#/features/editor/constants";
-import type { Replacement } from "#/features/editor/constants";
+import type {
+  DEMO_PATH,
+  EDITOR_PATH,
+  Replacement,
+} from "#/features/editor/constants";
 import { useExportJson } from "#/features/export/use-export-json";
 import { JSON_FILE_ACCEPT } from "#/features/import/constants";
 import { useJsonFilePicker } from "#/features/import/use-import-json";
@@ -59,6 +65,8 @@ import {
   ItemTitle,
 } from "#/shared/components/ui/item";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
+
+const editorRoute = getRouteApi("/_editor");
 
 type Step =
   | { kind: "choose" }
@@ -161,11 +169,17 @@ export function NewFileDialog({
   form,
   settings,
   sample,
+  homePath,
+  triggerRef,
+  onImportPdf,
   onReplace,
 }: {
   form: ResumeForm;
   settings: Settings;
   sample: Draft | undefined;
+  homePath: typeof EDITOR_PATH | typeof DEMO_PATH;
+  triggerRef: RefObject<HTMLButtonElement | null>;
+  onImportPdf: (() => void) | undefined;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
@@ -175,7 +189,9 @@ export function NewFileDialog({
     ...BACKGROUND_SECTION_IDS,
   ]);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const leavingRef = useRef(false);
   const navigate = useNavigate();
+  const search = editorRoute.useSearch();
   const { exportJson } = useExportJson(form, settings);
   const picker = useJsonFilePicker(handlePick);
 
@@ -188,6 +204,7 @@ export function NewFileDialog({
   function changeOpen(next: boolean) {
     setOpen(next);
     if (next) {
+      leavingRef.current = false;
       setStep(CHOOSE);
     }
   }
@@ -195,7 +212,7 @@ export function NewFileDialog({
   function startOver(draft: Draft, replacement: Replacement) {
     setOpen(false);
     void navigate({
-      to: ".",
+      to: homePath,
       search: (prev) => ({
         ...prev,
         step: DEFAULT_STEP,
@@ -218,8 +235,15 @@ export function NewFileDialog({
     }
   }
 
+  function choosePdf(openPage: () => void) {
+    leavingRef.current = true;
+    setOpen(false);
+    openPage();
+  }
+
   function importDraft(draft: Draft) {
     setOpen(false);
+    void navigate({ to: homePath, search, replace: true });
     onReplace(draft, "import");
   }
 
@@ -296,6 +320,14 @@ export function NewFileDialog({
                 description={m.editor_new_import_hint()}
                 onClick={picker.pick}
               />
+              {onImportPdf ? (
+                <Choice
+                  icon={SparklesIcon}
+                  title={m.editor_new_pdf()}
+                  description={m.editor_new_pdf_hint()}
+                  onClick={() => choosePdf(onImportPdf)}
+                />
+              ) : null}
               {sample ? (
                 <Choice
                   icon={RotateCcwIcon}
@@ -438,18 +470,22 @@ export function NewFileDialog({
       {compact ? (
         <IconTooltip label={m.editor_new_button()}>
           <AlertDialogTrigger
+            ref={triggerRef}
             render={<Button variant="ghost" size="icon-lg" />}
           >
             <FilePlusIcon />
           </AlertDialogTrigger>
         </IconTooltip>
       ) : (
-        <AlertDialogTrigger render={<Button variant="outline" size="sm" />}>
+        <AlertDialogTrigger
+          ref={triggerRef}
+          render={<Button variant="outline" size="sm" />}
+        >
           <FilePlusIcon data-icon="inline-start" />
           {m.editor_new_button()}
         </AlertDialogTrigger>
       )}
-      <AlertDialogContent>
+      <AlertDialogContent finalFocus={() => !leavingRef.current}>
         {content()}
         <input
           ref={picker.inputRef}

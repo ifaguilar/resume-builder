@@ -10,9 +10,11 @@ import { useMediaQuery } from "#/shared/lib/use-media-query";
 export function AppHeader({
   newFile,
   fileMenu,
+  extraSettings,
 }: {
   newFile: ReactNode;
   fileMenu: ReactNode;
+  extraSettings: ReactNode;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
 
@@ -36,7 +38,7 @@ export function AppHeader({
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {newFile}
-          <SettingsMenu compact={compact} />
+          <SettingsMenu compact={compact} extra={extraSettings} />
         </div>
       </header>
     </div>

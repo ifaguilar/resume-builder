@@ -15,9 +15,10 @@ type EditorPageProps = {
   draft: Draft | undefined;
   storage: DraftStorage;
   demo?: EditorDemo;
+  page?: ReactNode;
 };
 
-function ReplaceableEditor({ draft, storage, demo }: EditorPageProps) {
+function ReplaceableEditor({ draft, storage, demo, page }: EditorPageProps) {
   const announce = use(AnnounceContext);
   const [current, setCurrent] = useState({ draft, count: 0 });
 
@@ -33,6 +34,7 @@ function ReplaceableEditor({ draft, storage, demo }: EditorPageProps) {
       draft={current.draft}
       storage={storage}
       demo={demo}
+      page={page}
       onReplace={replace}
     />
   );

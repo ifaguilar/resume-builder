@@ -1,8 +1,9 @@
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { PaletteIcon } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
-import type { SetStateAction } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ReactNode, SetStateAction } from "react";
 
+import { AiKeySetting } from "#/features/ai/components/ai-key-setting";
 import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { AppHeader } from "#/features/editor/components/app-header";
@@ -11,7 +12,12 @@ import { EditorPanes } from "#/features/editor/components/editor-panes";
 import { FileMenu } from "#/features/editor/components/file-menu";
 import { NewFileDialog } from "#/features/editor/components/new-file-dialog";
 import { PhoneLayout } from "#/features/editor/components/phone-layout";
-import { DESKTOP_QUERY } from "#/features/editor/constants";
+import {
+  DEMO_PATH,
+  DESKTOP_QUERY,
+  EDITOR_PATH,
+  IMPORT_PATH,
+} from "#/features/editor/constants";
 import type { EditorView, Replacement } from "#/features/editor/constants";
 import { useDraftAutosave } from "#/features/editor/use-draft-autosave";
 import { PillButton } from "#/features/pdf-preview/components/pill-button";
@@ -34,20 +40,31 @@ type EditorProps = {
   draft: Draft | undefined;
   storage: DraftStorage;
   demo: EditorDemo | undefined;
+  page: ReactNode;
   onReplace: (draft: Draft, replacement: Replacement) => void;
 };
 
-function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
+function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
   const form = useResumeForm(draft?.resume);
   const [settings, setSettings] = useState(() =>
     withPresentSections(draft?.settings ?? DEFAULT_SETTINGS, draft?.resume),
   );
   const autosave = useDraftAutosave(form, settings, storage);
-  const { view } = editorRoute.useSearch();
+  const { view, step } = editorRoute.useSearch();
   const navigate = useNavigate();
   const customize = view === "customize";
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const customizeButtonRef = useRef<HTMLButtonElement>(null);
+  const newButtonRef = useRef<HTMLButtonElement>(null);
+  const pageOpen = page !== undefined;
+  const pageWasOpen = useRef(pageOpen);
+
+  useEffect(() => {
+    if (pageWasOpen.current && !pageOpen) {
+      newButtonRef.current?.focus();
+    }
+    pageWasOpen.current = pageOpen;
+  }, [pageOpen]);
 
   function replace(next: Draft, replacement: Replacement) {
     autosave.cancel();
@@ -68,6 +85,15 @@ function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
     });
   }
 
+  function openImportPage() {
+    void navigate({
+      to: IMPORT_PATH,
+      search: { view, step },
+      state: { fromEditor: true },
+      replace: pageOpen,
+    });
+  }
+
   const header = (
     <>
       {demo?.banner}
@@ -77,6 +103,9 @@ function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
             form={form}
             settings={settings}
             sample={demo?.sample}
+            homePath={demo ? DEMO_PATH : EDITOR_PATH}
+            triggerRef={newButtonRef}
+            onImportPdf={demo ? undefined : openImportPage}
             onReplace={replace}
           />
         }
@@ -89,6 +118,7 @@ function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
             onSettingsChange={changeSettings}
           />
         }
+        extraSettings={demo ? null : <AiKeySetting />}
       />
     </>
   );
@@ -113,6 +143,7 @@ function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
         view={view}
         onShow={show}
         header={header}
+        page={page}
         saveStatus={autosave.status}
         edit={formPanel}
         preview={
@@ -134,7 +165,7 @@ function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
         }
         drawer={
           <CustomizeDrawer
-            open={customize}
+            open={customize && !pageOpen}
             onClose={() => show("preview")}
             returnFocus={customizeButtonRef}
           >
@@ -148,7 +179,8 @@ function EditorLayout({ draft, storage, demo, onReplace }: EditorProps) {
   return (
     <div className="flex h-dvh flex-col">
       {header}
-      <div className="flex min-h-0 flex-1">
+      {page}
+      <div hidden={pageOpen} className="flex min-h-0 flex-1">
         <div className="w-1/2 max-w-3xl shrink-0 border-r">
           <EditorPanes
             customize={customize}
