@@ -1,5 +1,5 @@
 import modernImage from "#/features/landing/images/cv-en-640.webp";
-import classicImage from "#/features/landing/images/template-classic-640.webp";
+import classicImage from "#/features/landing/images/cv-en-classic-640.webp";
 import { ACCENT_COLORS } from "#/features/resume/constants";
 import type { CvSectionId } from "#/features/resume/constants";
 import type {
