@@ -1,5 +1,6 @@
 import modernImage from "#/features/landing/images/cv-en-640.webp";
 import classicImage from "#/features/landing/images/template-classic-640.webp";
+import { ACCENT_COLORS } from "#/features/resume/constants";
 import type { CvSectionId } from "#/features/resume/constants";
 import type {
   FontSize,
@@ -20,6 +21,17 @@ export const TEMPLATE_OPTIONS = [
 }[];
 export const TEMPLATE_IMAGE_WIDTH = 640;
 export const TEMPLATE_IMAGE_HEIGHT = 828;
+
+export const ACCENT_OPTIONS = [
+  { value: ACCENT_COLORS.purple, title: m.design_accent_purple },
+  { value: ACCENT_COLORS.blue, title: m.design_accent_blue },
+  { value: ACCENT_COLORS.teal, title: m.design_accent_teal },
+  { value: ACCENT_COLORS.green, title: m.design_accent_green },
+  { value: ACCENT_COLORS.orange, title: m.design_accent_orange },
+  { value: ACCENT_COLORS.red, title: m.design_accent_red },
+  { value: ACCENT_COLORS.slate, title: m.design_accent_slate },
+] as const satisfies readonly { value: string; title: () => string }[];
+export const CUSTOM_ACCENT = "custom";
 
 export const FONT_SIZE_OPTIONS = [
   {

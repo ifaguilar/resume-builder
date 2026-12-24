@@ -6,6 +6,7 @@ import { Font, renderToBuffer } from "@react-pdf/renderer";
 import { CV_IMAGE_WIDTHS, SMALL_CV_WIDTH } from "#/features/landing/constants";
 import type { CvLanguage } from "#/features/languages/constants";
 import {
+  ACCENT_COLORS,
   DEFAULT_ACCENT_COLOR,
   DEFAULT_TEMPLATE_ID,
 } from "#/features/resume/constants";
@@ -17,7 +18,6 @@ import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
 import { ResumeDocument } from "#/features/templates/resume-document";
 
-const TEAL_700 = "#0f766e";
 const PDF_DATE = /\(D:\d{14}Z\)/g;
 const BLANK_DATE = "(D:)";
 const PDF_ID = /\/ID \[<[\da-f]+> <[\da-f]+>\]/g;
@@ -68,7 +68,7 @@ export const SAMPLE_VARIANTS: readonly SampleVariant[] = [
   {
     name: "cv-es-teal",
     language: "es",
-    accentColor: TEAL_700,
+    accentColor: ACCENT_COLORS.teal,
     pageSize: "LETTER",
     templateId: DEFAULT_TEMPLATE_ID,
     widths: CV_IMAGE_WIDTHS,
@@ -76,7 +76,7 @@ export const SAMPLE_VARIANTS: readonly SampleVariant[] = [
   {
     name: "cv-es-teal-a4",
     language: "es",
-    accentColor: TEAL_700,
+    accentColor: ACCENT_COLORS.teal,
     pageSize: "A4",
     templateId: DEFAULT_TEMPLATE_ID,
     widths: CV_IMAGE_WIDTHS,
