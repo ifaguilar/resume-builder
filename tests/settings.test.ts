@@ -53,6 +53,15 @@ describe("parseSettings", () => {
     expect(parseSettings({ templateId }).templateId).toBe(templateId);
   });
 
+  it("reads the Modern template's old id", () => {
+    const settings = { accentColor: "#0f766e", pageSize: "A4" };
+    expect(parseSettings({ ...settings, templateId: "default" })).toEqual({
+      ...DEFAULT_SETTINGS,
+      ...settings,
+      templateId: "modern",
+    });
+  });
+
   it.each([[undefined], ["fancy"], [1], [null]])(
     "falls back to the default template for %j",
     (templateId) => {

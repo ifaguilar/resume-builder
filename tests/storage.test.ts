@@ -76,6 +76,31 @@ describe("parseDraft", () => {
     expect(parseDraft(text)).toBeUndefined();
   });
 
+  it("opens a draft saved under the Modern template's old id", () => {
+    const resume = { basics: { name: "Ana Torres" } };
+    const settings = {
+      templateId: "default",
+      accentColor: "#0f766e",
+      fontSize: "large",
+      spacing: "compact",
+      pageSize: "A4",
+      sections: [
+        { id: "summary", visible: true },
+        { id: "education", visible: true, title: "Studies" },
+        { id: "experience", visible: true },
+        { id: "skills", visible: false },
+        { id: "projects", visible: true },
+        { id: "certificates", visible: true },
+      ],
+      addedSections: ["projects"],
+      fileName: "Ana_Torres_CV",
+    };
+    expect(parseDraft(draftText({ resume, settings }))).toEqual({
+      resume,
+      settings: { ...settings, templateId: "modern" },
+    });
+  });
+
   it("reads saved settings", () => {
     const draft = { resume: {}, settings: A4_SETTINGS };
     expect(parseDraft(serializeDraft(draft))).toEqual(draft);
