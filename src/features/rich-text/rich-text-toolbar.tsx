@@ -29,6 +29,7 @@ import { Button } from "#/shared/components/ui/button";
 import {
   Popover,
   PopoverContent,
+  PopoverTitle,
   PopoverTrigger,
 } from "#/shared/components/ui/popover";
 import { Separator } from "#/shared/components/ui/separator";
@@ -140,6 +141,9 @@ export function RichTextToolbar({
             closeType === KEYBOARD_CLOSE ? editor.view.dom : false
           }
         >
+          <PopoverTitle className="sr-only">
+            {m.form_link_address_label()}
+          </PopoverTitle>
           <LinkForm
             editor={editor}
             onDone={() => {
