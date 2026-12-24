@@ -3,6 +3,7 @@ import { useId } from "react";
 
 import { countryName, listCountries } from "#/features/languages/countries";
 import type { Country } from "#/features/languages/countries";
+import { describedBy } from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
@@ -39,6 +40,7 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
   return (
     <FieldShell
       label={label}
+      id={id}
       htmlFor={id}
       warnings={warnings}
       isInvalid={isInvalid}
@@ -57,6 +59,7 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
             name={field.name}
             placeholder={placeholder}
             aria-invalid={isInvalid || undefined}
+            aria-describedby={describedBy(id, { warnings })}
             className="w-full border-foreground/15 bg-background shadow-xs has-[[data-slot][aria-invalid=true]]:border-warning has-[[data-slot][aria-invalid=true]]:ring-warning/20 dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:ring-warning/40 [&_input]:pr-9"
             showTrigger={false}
             {...focusProps}

@@ -4,6 +4,7 @@ import {
   cefrLevel,
   formatLanguageScale,
 } from "#/features/languages/language-scale";
+import { describedBy } from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
@@ -54,6 +55,7 @@ export function CefrLevelField({ label }: { label: string }) {
   return (
     <FieldShell
       label={label}
+      id={id}
       htmlFor={id}
       warnings={warnings}
       isInvalid={isInvalid}
@@ -79,6 +81,7 @@ export function CefrLevelField({ label }: { label: string }) {
           id={id}
           name={field.name}
           aria-invalid={isInvalid || undefined}
+          aria-describedby={describedBy(id, { warnings })}
           className="w-full border-foreground/15 bg-background shadow-xs dark:bg-input/30"
           {...focusProps}
         />

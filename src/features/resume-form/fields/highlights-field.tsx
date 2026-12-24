@@ -1,6 +1,10 @@
 import { useId, useState } from "react";
 
 import { BULLET_LENGTH_LIMIT } from "#/features/resume-form/constants";
+import {
+  describedBy,
+  descriptionIdOf,
+} from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
@@ -62,7 +66,6 @@ function BulletList({ label, description, placeholder }: HighlightsFieldProps) {
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
   const [activeItem, setActiveItem] = useState<number | null>(null);
   const id = useId();
-  const descriptionId = `${id}-description`;
   const counterId = `${id}-count`;
   const items = (field.state.value ?? []).map(textValue);
 
@@ -78,13 +81,16 @@ function BulletList({ label, description, placeholder }: HighlightsFieldProps) {
   }
 
   return (
-    <FieldShell label={label} warnings={warnings} isInvalid={isInvalid}>
+    <FieldShell id={id} label={label} warnings={warnings} isInvalid={isInvalid}>
       <BulletListEditor
         items={items}
         label={label}
         placeholder={placeholder}
         invalid={isInvalid}
-        describedBy={joinIds(description && descriptionId, counterId)}
+        describedBy={joinIds(
+          describedBy(id, { description, warnings }),
+          counterId,
+        )}
         onChange={(next) => field.handleChange(next)}
         onActiveItemChange={setActiveItem}
         onFocus={focusProps.onFocus}
@@ -95,7 +101,7 @@ function BulletList({ label, description, placeholder }: HighlightsFieldProps) {
       />
       <RichTextFooter
         description={description}
-        descriptionId={descriptionId}
+        descriptionId={descriptionIdOf(id)}
         counterId={counterId}
         countedText={
           activeItem === null ? longest(items) : (items[activeItem] ?? "")

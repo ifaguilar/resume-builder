@@ -7,6 +7,7 @@ import {
   POPUP_SIDE_OFFSET_PX,
 } from "#/features/resume-form/constants";
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
+import { describedBy } from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
@@ -44,6 +45,7 @@ export function AutocompleteField({
   return (
     <FieldShell
       label={label}
+      id={id}
       htmlFor={id}
       description={description}
       warnings={warnings}
@@ -66,6 +68,7 @@ export function AutocompleteField({
             name={field.name}
             placeholder={placeholder}
             aria-invalid={isInvalid || undefined}
+            aria-describedby={describedBy(id, { description, warnings })}
             render={<InputGroupInput className="pr-9" />}
             onKeyDown={(event) => {
               if (

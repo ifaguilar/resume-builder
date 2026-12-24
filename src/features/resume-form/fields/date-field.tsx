@@ -28,6 +28,7 @@ import {
   toMonthValue,
   yearPageStart,
 } from "#/features/resume-form/fields/date-picker-utils";
+import { describedBy } from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
@@ -196,6 +197,7 @@ export function DateField({ label, kind, description }: DateFieldProps) {
   return (
     <FieldShell
       label={label}
+      id={id}
       htmlFor={id}
       description={description}
       warnings={warnings}
@@ -209,6 +211,7 @@ export function DateField({ label, kind, description }: DateFieldProps) {
               variant="outline"
               className="justify-between border-foreground/15 bg-background font-normal tabular-nums shadow-xs hover:bg-background aria-invalid:border-warning aria-invalid:ring-warning/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
               aria-invalid={isInvalid || undefined}
+              aria-describedby={describedBy(id, { description, warnings })}
               {...focusProps}
             />
           }

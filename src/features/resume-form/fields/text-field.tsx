@@ -1,6 +1,7 @@
 import { useId } from "react";
 
 import { commitIfChanged } from "#/features/resume-form/fields/commit-if-changed";
+import { describedBy } from "#/features/resume-form/fields/field-messages";
 import { FieldShell } from "#/features/resume-form/fields/field-shell";
 import { useVisibleWarnings } from "#/features/resume-form/fields/use-visible-warnings";
 import { useFieldContext } from "#/features/resume-form/form-context";
@@ -31,6 +32,7 @@ export function TextField({
   return (
     <FieldShell
       label={label}
+      id={id}
       htmlFor={id}
       description={description}
       warnings={warnings}
@@ -44,6 +46,7 @@ export function TextField({
         value={textValue(field.state.value)}
         placeholder={placeholder}
         aria-invalid={isInvalid || undefined}
+        aria-describedby={describedBy(id, { description, warnings })}
         className="border-foreground/15 bg-background shadow-xs hover:bg-background aria-invalid:border-warning aria-invalid:ring-warning/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
         onChange={(event) =>
           field.handleChange(toOptionalText(event.target.value))
