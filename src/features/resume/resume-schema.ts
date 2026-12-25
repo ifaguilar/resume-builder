@@ -198,24 +198,30 @@ export const metaSchema = z.strictObject({
   translations: z.array(z.strictObject({ language: text, url })).optional(),
 });
 
-export const resumeSchema = z.strictObject({
-  $schema: url,
-  basics: basicsSchema.optional(),
-  objective: text,
-  work: z.array(workSchema).optional(),
-  volunteer: z.array(volunteerSchema).optional(),
-  education: z.array(educationSchema).optional(),
-  awards: z.array(awardSchema).optional(),
-  certificates: z.array(certificateSchema).optional(),
-  publications: z.array(publicationSchema).optional(),
-  skills: z.array(skillSchema).optional(),
-  languages: z.array(languageSchema).optional(),
-  interests: z.array(interestSchema).optional(),
-  references: z.array(referenceSchema).optional(),
-  projects: z.array(projectSchema).optional(),
-  meta: metaSchema.optional(),
-  custom,
-});
+export const resumeSchema = z.strictObject(
+  {
+    $schema: url,
+    basics: basicsSchema.optional(),
+    objective: text,
+    work: z.array(workSchema).optional(),
+    volunteer: z.array(volunteerSchema).optional(),
+    education: z.array(educationSchema).optional(),
+    awards: z.array(awardSchema).optional(),
+    certificates: z.array(certificateSchema).optional(),
+    publications: z.array(publicationSchema).optional(),
+    skills: z.array(skillSchema).optional(),
+    languages: z.array(languageSchema).optional(),
+    interests: z.array(interestSchema).optional(),
+    references: z.array(referenceSchema).optional(),
+    projects: z.array(projectSchema).optional(),
+    meta: metaSchema.optional(),
+    custom,
+  },
+  {
+    error: ({ code }) =>
+      code === "invalid_type" ? WARNING_MESSAGES.notAnObject() : undefined,
+  },
+);
 
 export type Resume = z.infer<typeof resumeSchema>;
 export type Basics = z.infer<typeof basicsSchema>;
