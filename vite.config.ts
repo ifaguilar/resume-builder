@@ -16,7 +16,6 @@ import {
   SOCIAL_IMAGE,
 } from "#/shared/constants";
 import { htmlHead } from "#/shared/lib/html-head";
-import { rawPdfWorker } from "#/shared/lib/raw-pdf-worker";
 
 const PDF_WORKER_MODULES = /\/src\/features\/templates\//;
 const HERO_IMAGE_SOURCES = CV_IMAGE_WIDTHS.map((width) => ({
@@ -29,7 +28,6 @@ const config = defineConfig({
   worker: { format: "es" },
   optimizeDeps: { include: ["@react-pdf/renderer", "@react-pdf/tailwind"] },
   plugins: [
-    rawPdfWorker(),
     devtools(),
     paraglideVitePlugin({ project: "./project.inlang" }),
     htmlHead({
