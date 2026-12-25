@@ -573,5 +573,12 @@
   "landing_built_by": "Creado por",
   "landing_built_by_label": "Creado por {name} (se abre en una pestaña nueva)",
   "landing_license": "Licencia MIT",
-  "landing_language_legend": "Idioma"
+  "landing_language_legend": "Idioma",
+  "fact_check_missing": "Esto no está en tu PDF.",
+  "fact_check_reworded": "Tu PDF lo dice de otra forma.",
+  "fact_check_shortened": "Tu PDF dice algo más aquí.",
+  "fact_check_accent": "Tu PDF lo escribe con otras tildes.",
+  "fact_check_month": "Tu PDF indica el año, pero no este mes.",
+  "fact_check_prefix": "Tu PDF no muestra este prefijo de país.",
+  "fact_check_no_text": "No podemos leer el texto de este PDF, así que revísalo tú."
 }

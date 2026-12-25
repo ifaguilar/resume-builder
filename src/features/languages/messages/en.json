@@ -573,5 +573,12 @@
   "landing_built_by": "Built by",
   "landing_built_by_label": "Built by {name} (opens in a new tab)",
   "landing_license": "MIT license",
-  "landing_language_legend": "Language"
+  "landing_language_legend": "Language",
+  "fact_check_missing": "This isn't in your PDF.",
+  "fact_check_reworded": "Your PDF says this differently.",
+  "fact_check_shortened": "Your PDF says more here.",
+  "fact_check_accent": "Your PDF writes this with other accents.",
+  "fact_check_month": "Your PDF gives the year, but not this month.",
+  "fact_check_prefix": "Your PDF doesn't show this country code.",
+  "fact_check_no_text": "We can't read the text in this PDF, so check this yourself."
 }
