@@ -12,10 +12,13 @@ const VALIDATION_LOCALES = {
   de: () => import("zod/v4/locales/de.js"),
 } satisfies Record<Locale, (() => Promise<ValidationLocale>) | undefined>;
 
-export async function applyUiLanguage(): Promise<void> {
-  const locale = getLocale();
-  document.documentElement.lang = locale;
-  const load = VALIDATION_LOCALES[locale];
+export function applyUiLanguage(): void {
+  document.documentElement.lang = getLocale();
+}
+
+export async function applyEditorLanguage(): Promise<void> {
+  applyUiLanguage();
+  const load = VALIDATION_LOCALES[getLocale()];
   if (load) {
     config((await load()).default());
   }
