@@ -1,0 +1,271 @@
+{
+  "resume": {
+    "basics": {
+      "name": "Íñigo Peñalver Núñez",
+      "label": "Ingeniero de datos sénior",
+      "summary": "Ingeniero de datos con más de nueve años de experiencia en analítica, modelización y migración de sistemas críticos. Interesado en la calidad y la documentación.",
+      "email": "inigo.penalver@example.es",
+      "phone": "+34 600 000 123",
+      "url": "https://penalver.example.es",
+      "location": {
+        "city": "Zaragoza",
+        "region": "Aragón",
+        "countryCode": "ES"
+      },
+      "profiles": [
+        {
+          "network": "github",
+          "username": "ipenalver",
+          "url": "https://github.example.com/ipenalver"
+        }
+      ]
+    },
+    "work": [
+      {
+        "name": "Almacenes Cierzo",
+        "position": "Ingeniero de datos sénior",
+        "location": "Zaragoza",
+        "startDate": "2022-01",
+        "endDate": "",
+        "highlights": [
+          "Diseñé la plataforma que procesa 1.200 millones de eventos al mes",
+          "Reduje un **37 %** el coste de almacenamiento en la nube",
+          "Colaboré en la contratación de seis analistas"
+        ]
+      },
+      {
+        "name": "Banco Moncayo",
+        "position": "Ingeniero de datos",
+        "location": "Madrid",
+        "startDate": "2018-10",
+        "endDate": "2021-12",
+        "highlights": [
+          "Migré 85 informes de SAS a Python sin interrupciones del servicio",
+          "Automaticé la conciliación diaria, que pasó de 4 horas a 20 minutos"
+        ]
+      },
+      {
+        "name": "Consultora Ebro",
+        "position": "Analista en prácticas",
+        "location": "Zaragoza",
+        "startDate": "2016-02",
+        "endDate": "2018-09",
+        "highlights": [
+          "Preparé cuadros de mando para doce clientes del sector público"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Universidad Ejemplo de Aragón",
+        "studyType": "Grado",
+        "area": "Ingeniería Informática",
+        "startDate": "2012",
+        "endDate": "2016"
+      }
+    ],
+    "skills": [
+      { "name": "Lenguajes", "keywords": ["Python", "SQL", "Scala"] },
+      {
+        "name": "Plataformas",
+        "keywords": ["Spark", "Airflow", "dbt", "BigQuery"]
+      }
+    ],
+    "languages": [
+      { "language": "Español", "fluency": "Nativo" },
+      { "language": "Inglés", "scale": { "framework": "CEFR", "level": "C1" } }
+    ],
+    "certificates": [
+      {
+        "name": "Arquitecto de datos certificado",
+        "issuer": "Instituto Ejemplo",
+        "date": "2020-11"
+      }
+    ]
+  },
+  "pdf": {
+    "lines": [
+      {
+        "page": 1,
+        "text": "Íñigo Peñalver Núñez",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 698, "right": 337.8, "top": 722 }
+      },
+      {
+        "page": 1,
+        "text": "Ingeniero de datos sénior",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 669.1, "right": 189.9, "top": 679.7 }
+      },
+      {
+        "page": 1,
+        "text": "Zaragoza, Aragón, España | +34 600 000 123 | inigo.penalver@example.es | penalver.example.es |",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 643.2, "right": 539.9, "top": 653.7 }
+      },
+      {
+        "page": 1,
+        "text": "github.example.com/ipenalver",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 631.3, "right": 214.7, "top": 641.9 }
+      },
+      {
+        "page": 1,
+        "text": "PERFIL",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 603.8, "right": 120.3, "top": 615.8 }
+      },
+      {
+        "page": 1,
+        "text": "Ingeniero de datos con más de nueve años de experiencia en analítica, modelización y migración de",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 577.7, "right": 539.8, "top": 588.2 }
+      },
+      {
+        "page": 1,
+        "text": "sistemas críticos. Interesado en la calidad y la documentación.",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 565.8, "right": 359.8, "top": 576.3 }
+      },
+      {
+        "page": 1,
+        "text": "EXPERIENCIA LABORAL",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 538.4, "right": 230.3, "top": 550.4 }
+      },
+      {
+        "page": 1,
+        "text": "Ingeniero de datos sénior ene 2022 – actualidad",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 512.1, "right": 540.3, "top": 522.7 }
+      },
+      {
+        "page": 1,
+        "text": "Almacenes Cierzo, Zaragoza",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 500.2, "right": 202.7, "top": 510.8 }
+      },
+      {
+        "page": 1,
+        "text": "• Diseñé la plataforma que procesa 1.200 millones de eventos al mes",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 473.8, "right": 416.8, "top": 484.4 }
+      },
+      {
+        "page": 1,
+        "text": "• Reduje un 37 % el coste de almacenamiento en la nube",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 461.5, "right": 360.6, "top": 472 }
+      },
+      {
+        "page": 1,
+        "text": "• Colaboré en la contratación de seis analistas",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 449.1, "right": 312.2, "top": 459.7 }
+      },
+      {
+        "page": 1,
+        "text": "Ingeniero de datos oct 2018 – dic 2021",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 423.2, "right": 540.2, "top": 433.8 }
+      },
+      {
+        "page": 1,
+        "text": "Banco Moncayo, Madrid",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 411.3, "right": 187.7, "top": 421.9 }
+      },
+      {
+        "page": 1,
+        "text": "• Migré 85 informes de SAS a Python sin interrupciones del servicio",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 384.9, "right": 414.2, "top": 395.5 }
+      },
+      {
+        "page": 1,
+        "text": "• Automaticé la conciliación diaria, que pasó de 4 horas a 20 minutos",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 372.5, "right": 420.5, "top": 383.1 }
+      },
+      {
+        "page": 1,
+        "text": "Analista en prácticas feb 2016 – sept 2018",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 346.6, "right": 540.1, "top": 357.2 }
+      },
+      {
+        "page": 1,
+        "text": "Consultora Ebro, Zaragoza",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 334.7, "right": 197.6, "top": 345.3 }
+      },
+      {
+        "page": 1,
+        "text": "• Preparé cuadros de mando para doce clientes del sector público",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 308.3, "right": 401.9, "top": 318.9 }
+      },
+      {
+        "page": 1,
+        "text": "FORMACIÓN",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 281, "right": 154.8, "top": 293 }
+      },
+      {
+        "page": 1,
+        "text": "Grado en Ingeniería Informática",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 254.8, "right": 540.2, "top": 265.3 }
+      },
+      {
+        "page": 1,
+        "text": "Universidad Ejemplo de Aragón, 2012 – 2016",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 242.8, "right": 283, "top": 253.3 }
+      },
+      {
+        "page": 1,
+        "text": "HABILIDADES",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 215.4, "right": 165.7, "top": 227.4 }
+      },
+      {
+        "page": 1,
+        "text": "Lenguajes: Python, SQL, Scala",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 189.3, "right": 221.5, "top": 199.8 }
+      },
+      {
+        "page": 1,
+        "text": "Plataformas: Spark, Airflow, dbt, BigQuery",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 163.3, "right": 281.4, "top": 173.9 }
+      },
+      {
+        "page": 1,
+        "text": "IDIOMAS",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 136, "right": 131.7, "top": 148 }
+      },
+      {
+        "page": 1,
+        "text": "Español (Nativo), Inglés (C1)",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 109.8, "right": 206.4, "top": 120.4 }
+      },
+      {
+        "page": 1,
+        "text": "CERTIFICACIONES",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 82.3, "right": 193.9, "top": 94.3 }
+      },
+      {
+        "page": 2,
+        "text": "Arquitecto de datos certificado, Instituto Ejemplo, nov 2020",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 710.4, "right": 351, "top": 720.9 }
+      }
+    ],
+    "links": []
+  }
+}
