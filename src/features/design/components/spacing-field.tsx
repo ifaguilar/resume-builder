@@ -1,5 +1,5 @@
 import { OptionCards } from "#/features/design/components/option-cards";
-import { SPACING_OPTIONS } from "#/features/design/constants";
+import type { CardOption } from "#/features/design/constants";
 import type { Spacing } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import {
@@ -7,6 +7,12 @@ import {
   FieldLegend,
   FieldSet,
 } from "#/shared/components/ui/field";
+
+const SPACING_OPTIONS = [
+  { value: "compact", title: m.design_spacing_compact },
+  { value: "normal", title: m.design_spacing_normal },
+  { value: "roomy", title: m.design_spacing_roomy },
+] as const satisfies readonly CardOption<Spacing>[];
 
 export function SpacingField({
   value,

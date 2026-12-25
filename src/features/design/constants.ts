@@ -4,15 +4,9 @@ import type { CvLanguage } from "#/features/languages/constants";
 import { languageName } from "#/features/languages/language-name";
 import { ACCENT_COLORS } from "#/features/resume/constants";
 import type { CvSectionId } from "#/features/resume/constants";
-import type {
-  FontSize,
-  PageSize,
-  Spacing,
-  TemplateId,
-} from "#/features/resume/settings-schema";
+import type { PageSize, TemplateId } from "#/features/resume/settings-schema";
 import modernImage from "#/features/sample/images/cv-en-640.webp";
 import classicImage from "#/features/sample/images/cv-en-classic-640.webp";
-import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { m } from "#/paraglide/messages.js";
 
 export type CardOption<T extends string> = {
@@ -48,30 +42,6 @@ export const ACCENT_OPTIONS = [
   { value: ACCENT_COLORS.slate, title: m.design_accent_slate },
 ] as const satisfies readonly { value: string; title: () => string }[];
 export const CUSTOM_ACCENT = "custom";
-
-export const FONT_SIZE_OPTIONS = [
-  {
-    value: "small",
-    title: m.design_font_size_small,
-    details: () => [m.design_font_size_points({ points: BODY_SIZE_PT.small })],
-  },
-  {
-    value: "normal",
-    title: m.design_font_size_normal,
-    details: () => [m.design_font_size_points({ points: BODY_SIZE_PT.normal })],
-  },
-  {
-    value: "large",
-    title: m.design_font_size_large,
-    details: () => [m.design_font_size_points({ points: BODY_SIZE_PT.large })],
-  },
-] as const satisfies readonly CardOption<FontSize>[];
-
-export const SPACING_OPTIONS = [
-  { value: "compact", title: m.design_spacing_compact },
-  { value: "normal", title: m.design_spacing_normal },
-  { value: "roomy", title: m.design_spacing_roomy },
-] as const satisfies readonly CardOption<Spacing>[];
 
 export const PAGE_SIZE_OPTIONS = [
   {
