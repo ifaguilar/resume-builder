@@ -13,15 +13,11 @@ export type WarningIndex = {
   byStep: Record<SectionStepId, StepWarnings>;
 };
 
-const NO_STEP_WARNINGS: StepWarnings = {
-  count: 0,
-  section: [],
-  byEntry: {},
-};
-
 function emptyStepWarnings(): StepWarnings {
   return { count: 0, section: [], byEntry: {} };
 }
+
+const NO_STEP_WARNINGS = emptyStepWarnings();
 
 export function indexWarnings(
   warnings: ResumeWarning[],
