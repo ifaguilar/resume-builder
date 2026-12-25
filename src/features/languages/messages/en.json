@@ -410,6 +410,7 @@
   "form_location_empty_address": "Empty address",
   "form_location_structured": "Saved as a structured address.",
   "form_location_convert": "Convert to text",
+  "form_warning_entry": "Entry {number}",
   "form_stored_value_convert": "Convert to a list",
   "form_stored_value_clear": "Clear",
 

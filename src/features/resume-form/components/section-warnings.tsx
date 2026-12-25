@@ -5,6 +5,7 @@ import type { SectionStepId } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { stepWarnings } from "#/features/resume-form/warning-index";
+import { warningPlace } from "#/features/resume-form/warning-place";
 
 type SectionWarningsProps = {
   store: ResumeForm["store"];
@@ -26,10 +27,12 @@ export function SectionWarnings({ store, step }: SectionWarningsProps) {
       <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-warning" />
       <ul className="flex flex-col gap-1">
         {warnings.map((warning) => {
-          const name = toFieldName(warning.path);
+          const place = warningPlace(warning);
           return (
-            <li key={`${name}:${warning.message}`}>
-              <code className="font-mono text-xs">{name}</code>:{" "}
+            <li key={`${toFieldName(warning.path)}:${warning.message}`}>
+              {place === "" ? null : (
+                <span className="font-medium">{place}: </span>
+              )}
               {warning.message}
             </li>
           );
