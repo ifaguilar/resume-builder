@@ -1,20 +1,7 @@
-import { Trash2Icon } from "lucide-react";
-
-import { RemoveTextButton } from "#/features/resume-form/components/remove-button";
+import { ConfirmRemoveButton } from "#/features/resume-form/components/confirm-remove-button";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { hasContent } from "#/features/resume-form/has-content";
 import { m } from "#/paraglide/messages.js";
-import { DestructiveAction } from "#/shared/components/destructive-action";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "#/shared/components/ui/alert-dialog";
 
 type RemoveEntryButtonProps = {
   entry: unknown;
@@ -29,39 +16,14 @@ export function RemoveEntryButton({
   messages,
   onRemove,
 }: RemoveEntryButtonProps) {
-  const label = messages.remove();
-
-  const content = (
-    <>
-      <Trash2Icon aria-hidden data-icon="inline-start" />
-      {label}
-    </>
-  );
-
-  if (!hasContent(entry)) {
-    return <RemoveTextButton onClick={onRemove}>{content}</RemoveTextButton>;
-  }
-
   return (
-    <AlertDialog>
-      <AlertDialogTrigger render={<RemoveTextButton />}>
-        {content}
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{messages.removeTitle()}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {m.form_remove_entry_description({ name: entryName })}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-          <DestructiveAction onClick={onRemove}>
-            <Trash2Icon data-icon="inline-start" />
-            {m.form_remove_entry_confirm()}
-          </DestructiveAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmRemoveButton
+      label={messages.remove()}
+      needsConfirm={hasContent(entry)}
+      title={messages.removeTitle()}
+      description={m.form_remove_entry_description({ name: entryName })}
+      confirmLabel={m.form_remove_entry_confirm()}
+      onRemove={onRemove}
+    />
   );
 }

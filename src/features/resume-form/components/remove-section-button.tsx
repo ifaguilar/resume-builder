@@ -1,22 +1,10 @@
 import { useSelector } from "@tanstack/react-form";
-import { Trash2Icon } from "lucide-react";
 
-import { RemoveTextButton } from "#/features/resume-form/components/remove-button";
+import { ConfirmRemoveButton } from "#/features/resume-form/components/confirm-remove-button";
 import { STEP_TEXT } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import { m } from "#/paraglide/messages.js";
-import { DestructiveAction } from "#/shared/components/destructive-action";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "#/shared/components/ui/alert-dialog";
 
 function entryCount(value: unknown): number {
   if (value === undefined) {
@@ -43,39 +31,14 @@ export function RemoveSectionButton({
     onRemove(section);
   }
 
-  const button = (
-    <>
-      <Trash2Icon aria-hidden data-icon="inline-start" />
-      {m.form_remove_section()}
-    </>
-  );
-
-  if (count === 0) {
-    return <RemoveTextButton onClick={remove}>{button}</RemoveTextButton>;
-  }
-
   return (
-    <AlertDialog>
-      <AlertDialogTrigger render={<RemoveTextButton />}>
-        {button}
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>
-            {m.form_remove_section_title({ step: STEP_TEXT[section].title() })}
-          </AlertDialogTitle>
-          <AlertDialogDescription>
-            {m.form_remove_section_description({ count })}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-          <DestructiveAction onClick={remove}>
-            <Trash2Icon data-icon="inline-start" />
-            {m.form_remove_section_confirm()}
-          </DestructiveAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmRemoveButton
+      label={m.form_remove_section()}
+      needsConfirm={count > 0}
+      title={m.form_remove_section_title({ step: STEP_TEXT[section].title() })}
+      description={m.form_remove_section_description({ count })}
+      confirmLabel={m.form_remove_section_confirm()}
+      onRemove={remove}
+    />
   );
 }
