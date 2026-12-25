@@ -1,3 +1,7 @@
+import { cvLanguageSample } from "#/features/design/cv-language-sample";
+import { CV_LANGUAGES } from "#/features/languages/constants";
+import type { CvLanguage } from "#/features/languages/constants";
+import { languageName } from "#/features/languages/language-name";
 import { ACCENT_COLORS } from "#/features/resume/constants";
 import type { CvSectionId } from "#/features/resume/constants";
 import type {
@@ -11,16 +15,28 @@ import classicImage from "#/features/sample/images/cv-en-classic-640.webp";
 import { BODY_SIZE_PT } from "#/features/templates/constants";
 import { m } from "#/paraglide/messages.js";
 
+export type CardOption<T extends string> = {
+  value: T;
+  title: () => string;
+  details?: () => string[];
+  lang?: string;
+  image?: string;
+};
+
 export const TEMPLATE_OPTIONS = [
   { value: "modern", title: m.design_template_modern, image: modernImage },
   { value: "classic", title: m.design_template_classic, image: classicImage },
-] as const satisfies readonly {
-  value: TemplateId;
-  title: () => string;
-  image: string;
-}[];
+] as const satisfies readonly CardOption<TemplateId>[];
 export const TEMPLATE_IMAGE_WIDTH = 640;
 export const TEMPLATE_IMAGE_HEIGHT = 828;
+
+export const CV_LANGUAGE_OPTIONS: readonly CardOption<CvLanguage>[] =
+  CV_LANGUAGES.map((language) => ({
+    value: language,
+    lang: language,
+    title: () => languageName(language),
+    details: () => [cvLanguageSample(language)],
+  }));
 
 export const ACCENT_OPTIONS = [
   { value: ACCENT_COLORS.purple, title: m.design_accent_purple },
@@ -37,49 +53,38 @@ export const FONT_SIZE_OPTIONS = [
   {
     value: "small",
     title: m.design_font_size_small,
-    points: BODY_SIZE_PT.small,
+    details: () => [m.design_font_size_points({ points: BODY_SIZE_PT.small })],
   },
   {
     value: "normal",
     title: m.design_font_size_normal,
-    points: BODY_SIZE_PT.normal,
+    details: () => [m.design_font_size_points({ points: BODY_SIZE_PT.normal })],
   },
   {
     value: "large",
     title: m.design_font_size_large,
-    points: BODY_SIZE_PT.large,
+    details: () => [m.design_font_size_points({ points: BODY_SIZE_PT.large })],
   },
-] as const satisfies readonly {
-  value: FontSize;
-  title: () => string;
-  points: number;
-}[];
+] as const satisfies readonly CardOption<FontSize>[];
 
 export const SPACING_OPTIONS = [
   { value: "compact", title: m.design_spacing_compact },
   { value: "normal", title: m.design_spacing_normal },
   { value: "roomy", title: m.design_spacing_roomy },
-] as const satisfies readonly { value: Spacing; title: () => string }[];
+] as const satisfies readonly CardOption<Spacing>[];
 
 export const PAGE_SIZE_OPTIONS = [
   {
     value: "LETTER",
     title: m.design_letter_title,
-    dimensions: m.design_letter_dimensions,
-    regions: m.design_letter_regions,
+    details: () => [m.design_letter_dimensions(), m.design_letter_regions()],
   },
   {
     value: "A4",
     title: m.design_a4_title,
-    dimensions: m.design_a4_dimensions,
-    regions: m.design_a4_regions,
+    details: () => [m.design_a4_dimensions(), m.design_a4_regions()],
   },
-] as const satisfies readonly {
-  value: PageSize;
-  title: () => string;
-  dimensions: () => string;
-  regions: () => string;
-}[];
+] as const satisfies readonly CardOption<PageSize>[];
 
 export const SECTION_NAMES = {
   summary: m.design_section_summary,
