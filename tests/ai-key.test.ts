@@ -9,24 +9,11 @@ import { storage } from "#/features/storage/storage";
 import { clearDemo } from "#/pages/demo/clear-demo";
 import { demoStorage } from "#/pages/demo/demo-storage";
 import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
+import { blockStorage, stubStorage } from "#tests/stub-storage";
 
 const KEY = "made-up-key-123";
 const SAVED = { provider: CLAUDE, key: KEY };
 const STORED = JSON.stringify({ provider: "claude", key: KEY });
-
-function stubStorage(name: "localStorage" | "sessionStorage") {
-  const store = new Map<string, string>();
-  vi.stubGlobal(name, {
-    getItem: (key: string) => store.get(key) ?? null,
-    setItem: (key: string, value: string) => store.set(key, value),
-    removeItem: (key: string) => store.delete(key),
-  });
-  return store;
-}
-
-function blocked(): never {
-  throw new DOMException("blocked", "SecurityError");
-}
 
 let local: Map<string, string>;
 let session: Map<string, string>;
@@ -78,11 +65,7 @@ describe("the AI key", () => {
   });
 
   it("says so when storage is blocked", () => {
-    vi.stubGlobal("sessionStorage", {
-      getItem: blocked,
-      setItem: blocked,
-      removeItem: blocked,
-    });
+    blockStorage("sessionStorage");
     expect(saveAiKey(SAVED)).toBe("failed");
     expect(readAiKey()).toBeUndefined();
     expect(removeAiKey).not.toThrow();
