@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 import type { DeepValue } from "@tanstack/react-form";
 import type { ReactNode } from "react";
 
@@ -69,7 +69,10 @@ function EntrySectionCard<K extends EntryKey>({
   children,
 }: EntrySectionCardProps<K>) {
   const entries = ENTRIES[name];
-  const entry = useStore(form.store, (state) => entries(state.values)?.[index]);
+  const entry = useSelector(
+    form.store,
+    (state) => entries(state.values)?.[index],
+  );
   const entryTitle = title(entry);
   const key: EntryKey = name;
   const warnings = useEntryWarningCount(

@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldGainMark } from "#/features/resume-form/components/field-gain-mark";
@@ -167,7 +167,7 @@ const ProfileFields = withFieldGroup({
 export const BasicsSection = withForm({
   ...resumeFormOptions,
   render: function BasicsSection({ form }) {
-    const basics: unknown = useStore(form.store, (state) =>
+    const basics: unknown = useSelector(form.store, (state) =>
       isRecordOrMissing(state.values.basics)
         ? EMPTY_BASICS
         : state.values.basics,

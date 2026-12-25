@@ -208,25 +208,6 @@ export function stepGain(
   );
 }
 
-export function sameItems(
-  a: readonly CompletenessItem[],
-  b: readonly CompletenessItem[],
-): boolean {
-  return (
-    a.length === b.length &&
-    a.every((item, position) => {
-      const other = b[position];
-      return (
-        other !== undefined &&
-        item.kind === other.kind &&
-        item.done === other.done &&
-        item.points === other.points &&
-        item.path.join() === other.path.join()
-      );
-    })
-  );
-}
-
 export type FieldGains = ReadonlyMap<string, number>;
 
 export function fieldGains(items: readonly CompletenessItem[]): FieldGains {
@@ -239,12 +220,5 @@ export function fieldGains(items: readonly CompletenessItem[]): FieldGains {
           : toFieldName(item.path),
         item.points,
       ]),
-  );
-}
-
-export function sameFieldGains(a: FieldGains, b: FieldGains): boolean {
-  return (
-    a.size === b.size &&
-    [...a].every(([name, points]) => b.get(name) === points)
   );
 }

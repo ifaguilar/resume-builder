@@ -1,13 +1,10 @@
-import { useStore } from "@tanstack/react-form";
+import { evaluate, useSelector } from "@tanstack/react-form";
 import { TriangleAlertIcon } from "lucide-react";
 
 import type { SectionStepId } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
-import {
-  sameWarnings,
-  stepWarnings,
-} from "#/features/resume-form/warning-index";
+import { stepWarnings } from "#/features/resume-form/warning-index";
 
 type SectionWarningsProps = {
   store: ResumeForm["store"];
@@ -15,10 +12,10 @@ type SectionWarningsProps = {
 };
 
 export function SectionWarnings({ store, step }: SectionWarningsProps) {
-  const warnings = useStore(
+  const warnings = useSelector(
     store,
     (state) => stepWarnings(state.errorMap.onChange, step).section,
-    sameWarnings,
+    { compare: evaluate },
   );
   if (warnings.length === 0) {
     return null;

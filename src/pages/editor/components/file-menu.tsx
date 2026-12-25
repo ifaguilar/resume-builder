@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 import { ChevronDownIcon, Download, FileDown, PencilIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { SetStateAction } from "react";
@@ -106,10 +106,10 @@ export function FileMenu({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const renamePendingRef = useRef(false);
   const untitled = m.editor_file_untitled();
-  const title = useStore(form.store, (state) =>
+  const title = useSelector(form.store, (state) =>
     fileTitle(state.values, settings, untitled),
   );
-  const automatic = useStore(form.store, (state) =>
+  const automatic = useSelector(form.store, (state) =>
     fileTitle(state.values, { ...settings, fileName: undefined }, untitled),
   );
 

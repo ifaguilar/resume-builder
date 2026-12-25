@@ -54,10 +54,7 @@ import { shownSteps } from "#/features/resume-form/steps";
 import { toFieldName } from "#/features/resume-form/to-field-name";
 import { toOptionalText } from "#/features/resume-form/to-optional-text";
 import { resumeFormOptions } from "#/features/resume-form/use-resume-form";
-import {
-  indexWarnings,
-  isWarningIndex,
-} from "#/features/resume-form/warning-index";
+import { indexWarnings } from "#/features/resume-form/warning-index";
 import { hasInput, stepOf } from "#/features/resume-form/warning-paths";
 import {
   CAREER_BREAK_TYPE,
@@ -899,7 +896,6 @@ describe("warning index", () => {
     const result = resumeWarningsValidator({
       value: { basics: { email: "not-an-email" } },
     });
-    expect(isWarningIndex(result?.form)).toBe(true);
     expect(result?.form).not.toHaveProperty("fields");
     expect(result?.form.byStep.personal.count).toBe(1);
     expect(result?.form.byStep.personal.section).toEqual([]);

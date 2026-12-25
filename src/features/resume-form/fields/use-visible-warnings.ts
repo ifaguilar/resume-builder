@@ -1,3 +1,4 @@
+import { useSelector } from "@tanstack/react-form";
 import type { AnyFieldApi } from "@tanstack/react-form";
 import { useState } from "react";
 
@@ -8,12 +9,11 @@ export function useVisibleWarnings(
   field: AnyFieldApi,
   { hideWhileFocused = true }: { hideWhileFocused?: boolean } = {},
 ) {
+  const errors = useSelector(field.store, (state) => state.meta.errors);
   const [isFocused, setIsFocused] = useState(false);
 
   const warnings: FieldWarning[] =
-    hideWhileFocused && isFocused
-      ? []
-      : field.state.meta.errors.flat().filter(isFieldWarning);
+    hideWhileFocused && isFocused ? [] : errors.flat().filter(isFieldWarning);
 
   return {
     warnings,

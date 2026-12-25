@@ -1,4 +1,4 @@
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 
 import type { SectionStepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
@@ -9,7 +9,7 @@ export function useEntryWarningCount(
   step: SectionStepId,
   index: number,
 ): number {
-  return useStore(
+  return useSelector(
     store,
     (state) => stepWarnings(state.errorMap.onChange, step).byEntry[index] ?? 0,
   );

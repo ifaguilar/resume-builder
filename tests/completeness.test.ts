@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   completeness,
   fieldGains,
-  sameFieldGains,
   stepGain,
 } from "#/features/resume-form/completeness";
 import { COMPLETENESS_WEIGHTS } from "#/features/resume-form/constants";
@@ -233,14 +232,6 @@ describe("field gains", () => {
     expect(gains.get("work[1].startDate")).toBe(5);
     expect(gains.has("work[1].position")).toBe(false);
     expect(gains.has("work[0].startDate")).toBe(false);
-  });
-
-  it("compares by name and points", () => {
-    const empty = gainsOf({});
-    expect(sameFieldGains(empty, gainsOf({}))).toBe(true);
-    expect(sameFieldGains(empty, gainsOf({ basics: { name: "Ana" } }))).toBe(
-      false,
-    );
   });
 });
 

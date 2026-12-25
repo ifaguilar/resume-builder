@@ -1,10 +1,10 @@
-import { useStore } from "@tanstack/react-form";
+import { evaluate, useSelector } from "@tanstack/react-form";
 import { cn } from "cn";
 import { use } from "react";
 import type { MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
-import { completeness, sameItems } from "#/features/resume-form/completeness";
+import { completeness } from "#/features/resume-form/completeness";
 import type {
   CompletenessItem,
   CompletenessKind,
@@ -56,16 +56,6 @@ function checklistLines(
     });
 }
 
-function sameLines(
-  a: readonly ChecklistLine[],
-  b: readonly ChecklistLine[],
-): boolean {
-  return (
-    sameItems(a, b) &&
-    a.every((line, position) => line.text === b[position]?.text)
-  );
-}
-
 export function StepChecklist({
   store,
   step,
@@ -75,10 +65,10 @@ export function StepChecklist({
   step: SectionStepId;
   addedSections: Settings["addedSections"];
 }) {
-  const lines = useStore(
+  const lines = useSelector(
     store,
     (state) => checklistLines(state.values, addedSections, step),
-    sameLines,
+    { compare: evaluate },
   );
   const revealers = use(EntryRevealContext);
   if (lines.length === 0) {

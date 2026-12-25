@@ -1,5 +1,5 @@
 import { Meter } from "@base-ui/react/meter";
-import { useStore } from "@tanstack/react-form";
+import { useSelector } from "@tanstack/react-form";
 
 import { completeness } from "#/features/resume-form/completeness";
 import { PERCENT_SCALE } from "#/features/resume-form/constants";
@@ -15,7 +15,7 @@ export function CompletenessMeter({
   store: ResumeForm["store"];
   addedSections: Settings["addedSections"];
 }) {
-  const percent = useStore(
+  const percent = useSelector(
     store,
     (state) => completeness(state.values, addedSections).percent,
   );
