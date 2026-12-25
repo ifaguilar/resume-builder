@@ -1,0 +1,324 @@
+{
+  "resume": {
+    "basics": {
+      "name": "Maëlle Ruffié-Garçon",
+      "label": "Cheffe de projet événementiel",
+      "summary": "Cheffe de projet passionnée par l’organisation d’événements professionnels, l’accueil du public et la coordination d’équipes pluridisciplinaires.",
+      "email": "maelle.ruffie@example.fr",
+      "phone": "01 99 00 12 34",
+      "url": "https://ruffie.example.fr",
+      "location": { "city": "Lyon", "region": "", "countryCode": "FR" },
+      "profiles": [
+        {
+          "network": "linkedin",
+          "username": "maelleruffie",
+          "url": "https://linkedin.example.com/in/maelleruffie"
+        }
+      ]
+    },
+    "work": [
+      {
+        "name": "Agence Belle Œuvre",
+        "position": "Cheffe de projet événementiel",
+        "location": "Lyon",
+        "startDate": "2020-02",
+        "endDate": "",
+        "highlights": [
+          "Piloté 28 événements par an, jusqu'à 3 500 participants",
+          "Négocié les contrats fournisseurs pour un budget de 1,8 M€",
+          "Réduit de **15 %** les coûts logistiques"
+        ]
+      },
+      {
+        "name": "Festival des Traboules",
+        "position": "Assistante de production",
+        "location": "Lyon",
+        "startDate": "2017-08",
+        "endDate": "2020-01",
+        "highlights": [
+          "Coordonné 120 bénévoles pendant quatre éditions",
+          "Assuré l'accueil des artistes et la gestion des plannings"
+        ]
+      },
+      {
+        "name": "Office du Tourisme d’Exempleville",
+        "position": "Stagiaire communication",
+        "location": "Annecy",
+        "startDate": "2016-12",
+        "endDate": "2017-07",
+        "highlights": [
+          "Rédigé la lettre d'information hebdomadaire envoyée à 9 000 abonnés"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "École Exemple de Commerce",
+        "studyType": "Master",
+        "area": "Communication",
+        "startDate": "2014",
+        "endDate": "2016"
+      }
+    ],
+    "skills": [
+      { "name": "Logiciels", "keywords": ["InDesign", "Notion", "Excel"] },
+      {
+        "name": "Savoir-faire",
+        "keywords": ["Gestion budgétaire", "Relations presse"]
+      }
+    ],
+    "languages": [
+      { "language": "Français", "fluency": "Langue maternelle" },
+      {
+        "language": "Allemand",
+        "scale": { "framework": "CEFR", "level": "B1" }
+      }
+    ],
+    "certificates": [
+      {
+        "name": "Sécurité des événements",
+        "issuer": "Centre Exemple",
+        "date": "2018-04"
+      }
+    ]
+  },
+  "pdf": {
+    "lines": [
+      {
+        "page": 1,
+        "text": "Maëlle Ruffié-Garçon",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 717.2, "right": 223.6, "top": 737.1 }
+      },
+      {
+        "page": 1,
+        "text": "Cheffe de projet événementiel",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 688.9, "right": 171, "top": 698.8 }
+      },
+      {
+        "page": 1,
+        "text": "Lyon, France",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 656.1, "right": 99.8, "top": 666 }
+      },
+      {
+        "page": 1,
+        "text": "01 99 00 12 34",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 632.9, "right": 108.8, "top": 642.9 }
+      },
+      {
+        "page": 1,
+        "text": "maelle.ruffie@example.fr",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 610.6, "right": 152.5, "top": 620.5 }
+      },
+      {
+        "page": 1,
+        "text": "ruffie.example.fr",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 588.2, "right": 116.5, "top": 598.2 }
+      },
+      {
+        "page": 1,
+        "text": "linkedin.example.com/in/maelleruffie",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 565.1, "right": 201.5, "top": 575 }
+      },
+      {
+        "page": 1,
+        "text": "Compétences",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 539, "right": 121.9, "top": 551.9 }
+      },
+      {
+        "page": 1,
+        "text": "Logiciels: InDesign, Notion, Excel",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 515.1, "right": 181.5, "top": 525.1 }
+      },
+      {
+        "page": 1,
+        "text": "Savoir-faire: Gestion budgétaire,",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 492, "right": 180.8, "top": 502 }
+      },
+      {
+        "page": 1,
+        "text": "Relations presse",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 479.4, "right": 114.9, "top": 489.3 }
+      },
+      {
+        "page": 1,
+        "text": "Langues",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 453.3, "right": 93, "top": 466.2 }
+      },
+      {
+        "page": 1,
+        "text": "Français (Langue maternelle),",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 428.7, "right": 168.2, "top": 438.6 }
+      },
+      {
+        "page": 1,
+        "text": "Allemand (B1)",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 416, "right": 106.6, "top": 425.9 }
+      },
+      {
+        "page": 1,
+        "text": "Certifications",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 389.9, "right": 120.3, "top": 402.8 }
+      },
+      {
+        "page": 1,
+        "text": "Sécurité des événements, Centre",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 366, "right": 182.2, "top": 376 }
+      },
+      {
+        "page": 1,
+        "text": "Exemple, avril 2018",
+        "gaps": [],
+        "box": { "left": 49.5, "bottom": 353.4, "right": 127.9, "top": 363.3 }
+      },
+      {
+        "page": 1,
+        "text": "Profil",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 652.3, "right": 250.7, "top": 665.2 }
+      },
+      {
+        "page": 1,
+        "text": "Cheffe de projet passionnée par l’organisation d’événements professionnels, l’accueil",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 627.7, "right": 562.8, "top": 637.7 }
+      },
+      {
+        "page": 1,
+        "text": "du public et la coordination d’équipes pluridisciplinaires.",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 615.1, "right": 448.8, "top": 625 }
+      },
+      {
+        "page": 1,
+        "text": "Expérience professionnelle",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 589, "right": 366.1, "top": 601.9 }
+      },
+      {
+        "page": 1,
+        "text": "Agence Belle Œuvre · Lyon",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 564.4, "right": 329.9, "top": 574.3 }
+      },
+      {
+        "page": 1,
+        "text": "Cheffe de projet événementiel",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 551.7, "right": 344.4, "top": 561.6 }
+      },
+      {
+        "page": 1,
+        "text": "février 2020 – aujourd'hui",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 539, "right": 326.5, "top": 548.9 }
+      },
+      {
+        "page": 1,
+        "text": "Piloté 28 événements par an, jusqu’à 3 500 participants",
+        "gaps": [],
+        "box": { "left": 251.9, "bottom": 516.6, "right": 475, "top": 526.6 }
+      },
+      {
+        "page": 1,
+        "text": "Négocié les contrats fournisseurs pour un budget de 1,8 M€",
+        "gaps": [],
+        "box": { "left": 251.9, "bottom": 504, "right": 492.5, "top": 513.9 }
+      },
+      {
+        "page": 1,
+        "text": "Réduit de 15 % les coûts logistiques",
+        "gaps": [],
+        "box": { "left": 251.9, "bottom": 491.3, "right": 394.9, "top": 501.2 }
+      },
+      {
+        "page": 1,
+        "text": "Festival des Traboules · Lyon",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 468.9, "right": 337.6, "top": 478.9 }
+      },
+      {
+        "page": 1,
+        "text": "Assistante de production",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 456.3, "right": 322, "top": 466.2 }
+      },
+      {
+        "page": 1,
+        "text": "août 2017 – janvier 2020",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 443.6, "right": 322.2, "top": 453.5 }
+      },
+      {
+        "page": 1,
+        "text": "Coordonné 120 bénévoles pendant quatre éditions",
+        "gaps": [],
+        "box": { "left": 251.9, "bottom": 420.5, "right": 457.1, "top": 430.4 }
+      },
+      {
+        "page": 1,
+        "text": "Assuré l’accueil des artistes et la gestion des plannings",
+        "gaps": [],
+        "box": { "left": 251.9, "bottom": 407.8, "right": 469.9, "top": 417.7 }
+      },
+      {
+        "page": 1,
+        "text": "Office du Tourisme d’Exempleville · Annecy",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 385.4, "right": 398.2, "top": 395.4 }
+      },
+      {
+        "page": 1,
+        "text": "Stagiaire communication",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 372.8, "right": 321.9, "top": 382.7 }
+      },
+      {
+        "page": 1,
+        "text": "décembre 2016 – juillet 2017",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 360.1, "right": 339.7, "top": 370 }
+      },
+      {
+        "page": 1,
+        "text": "Rédigé la lettre d’information hebdomadaire envoyée à 9 000 abonnés",
+        "gaps": [],
+        "box": { "left": 251.9, "bottom": 337.7, "right": 535.8, "top": 347.6 }
+      },
+      {
+        "page": 1,
+        "text": "Formation",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 310.9, "right": 277.6, "top": 323.8 }
+      },
+      {
+        "page": 1,
+        "text": "Master en Communication",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 287, "right": 331.5, "top": 297 }
+      },
+      {
+        "page": 1,
+        "text": "École Exemple de Commerce, 2014 – 2016",
+        "gaps": [],
+        "box": { "left": 222.1, "bottom": 274.3, "right": 392.8, "top": 284.3 }
+      }
+    ],
+    "links": []
+  }
+}

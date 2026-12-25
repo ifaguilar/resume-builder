@@ -1,0 +1,292 @@
+{
+  "resume": {
+    "basics": {
+      "name": "Priya Holloway",
+      "label": "Operations Manager",
+      "summary": "Operations manager with 11 years in retail and logistics. Known for efficient, well-documented processes and calm, first-rate office leadership across different sites.",
+      "email": "priya.holloway@example.com",
+      "phone": "(555) 010-4417",
+      "location": { "city": "Austin", "region": "TX" },
+      "profiles": [
+        {
+          "network": "linkedin",
+          "username": "priya-holloway",
+          "url": "https://linkedin.example.com/in/priya-holloway"
+        }
+      ]
+    },
+    "work": [
+      {
+        "name": "Fennimore Freight",
+        "position": "Operations Manager",
+        "location": "Austin",
+        "startDate": "2021-04",
+        "endDate": "",
+        "highlights": [
+          "Cut average delivery time from 5.2 to 3.1 days by redesigning cross-docking at 14 warehouses",
+          "Managed a $2.4M annual budget and a team of 35 people",
+          "Helped negotiate carrier contracts that saved $310,000 in the first year"
+        ]
+      },
+      {
+        "name": "Halden & Pike Retail",
+        "position": "Assistant Store Manager",
+        "location": "Dallas",
+        "startDate": "2017-09",
+        "endDate": "2021-03",
+        "highlights": [
+          "Supervised 22 associates across three departments and first-floor fulfillment",
+          "Raised customer satisfaction scores from **78%** to 91% in 18 months",
+          "Trained 40+ seasonal employees each year"
+        ]
+      },
+      {
+        "name": "Halden & Pike Retail",
+        "position": "Sales Associate",
+        "location": "Dallas",
+        "startDate": "2015-06",
+        "endDate": "2017-08",
+        "highlights": [
+          "Exceeded quarterly sales targets by **12%** on average",
+          "Did not require supervision for opening and closing procedures"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Lone Prairie State College",
+        "studyType": "Bachelor of Business Administration",
+        "area": "",
+        "startDate": "2011",
+        "endDate": "2015"
+      }
+    ],
+    "skills": [
+      { "name": "Tools", "keywords": ["SAP", "Excel", "C++", "Power BI", "R"] },
+      {
+        "name": "Methods",
+        "keywords": ["Lean", "Six Sigma", "Inventory forecasting"]
+      }
+    ],
+    "languages": [
+      { "language": "English", "fluency": "Native" },
+      { "language": "Spanish", "scale": { "framework": "CEFR", "level": "B2" } }
+    ],
+    "certificates": [
+      {
+        "name": "Certified Supply Chain Professional",
+        "issuer": "Example Institute of Logistics",
+        "date": "2019-05"
+      }
+    ]
+  },
+  "pdf": {
+    "lines": [
+      {
+        "page": 1,
+        "text": "PRIYA HOLLOWAY",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 695.9, "right": 320.9, "top": 719.9 }
+      },
+      {
+        "page": 1,
+        "text": "Operations Manager",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 667.8, "right": 163.3, "top": 676.8 }
+      },
+      {
+        "page": 1,
+        "text": "Austin, TX • (555) 010-4417 • priya.holloway@example.com • linkedin",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 642.8, "right": 395, "top": 651.8 }
+      },
+      {
+        "page": 1,
+        "text": "Summary",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 608.9, "right": 168.4, "top": 626.9 }
+      },
+      {
+        "page": 1,
+        "text": "Operations manager with 11 years in retail and logistics. Known for efficient, well-documented pro-",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 582.1, "right": 523.7, "top": 591.1 }
+      },
+      {
+        "page": 1,
+        "text": "cesses and calm, first-rate office leadership across different sites.",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 571.2, "right": 370, "top": 580.2 }
+      },
+      {
+        "page": 1,
+        "text": "Skills",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 537.1, "right": 126, "top": 555.1 }
+      },
+      {
+        "page": 1,
+        "text": "Tools: SAP / Excel / C++ / Power BI / R",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 510.3, "right": 253.5, "top": 519.3 }
+      },
+      {
+        "page": 1,
+        "text": "Methods: Lean / Six Sigma / Inventory forecasting",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 485.4, "right": 302.1, "top": 494.4 }
+      },
+      {
+        "page": 1,
+        "text": "Experience",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 451.3, "right": 183.4, "top": 469.3 }
+      },
+      {
+        "page": 1,
+        "text": "FENNIMORE FREIGHT",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 424.5, "right": 181.6, "top": 433.5 }
+      },
+      {
+        "page": 1,
+        "text": "Operations Manager, Austin",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 413.6, "right": 197.9, "top": 422.6 }
+      },
+      {
+        "page": 1,
+        "text": "Apr '21 – Present",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 402.7, "right": 150.7, "top": 411.7 }
+      },
+      {
+        "page": 1,
+        "text": "• Cut average delivery time from 5.2 to 3.1 days by redesigning cross-docking at 14 ware-",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 376.6, "right": 512.9, "top": 386.6 }
+      },
+      {
+        "page": 1,
+        "text": "houses",
+        "gaps": [],
+        "box": { "left": 108, "bottom": 365.7, "right": 139.7, "top": 374.7 }
+      },
+      {
+        "page": 1,
+        "text": "• Managed a $2.4M annual budget and a team of 35 people",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 353.8, "right": 370.7, "top": 363.8 }
+      },
+      {
+        "page": 1,
+        "text": "• Helped negotiate carrier contracts that saved $310,000 in the first year",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 341.8, "right": 432.5, "top": 351.8 }
+      },
+      {
+        "page": 1,
+        "text": "HALDEN & PIKE RETAIL",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 317, "right": 192, "top": 326 }
+      },
+      {
+        "page": 1,
+        "text": "Assistant Store Manager, Dallas",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 305.9, "right": 216.3, "top": 314.9 }
+      },
+      {
+        "page": 1,
+        "text": "Sep '17 – Mar '21",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 295, "right": 152, "top": 304 }
+      },
+      {
+        "page": 1,
+        "text": "• Supervised 22 associates across three departments and first-floor fulfillment",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 269.1, "right": 455.6, "top": 279 }
+      },
+      {
+        "page": 1,
+        "text": "• Raised customer satisfaction scores from 78% to 91% in 18 months",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 257.1, "right": 417.3, "top": 267 }
+      },
+      {
+        "page": 1,
+        "text": "• Trained 40+ seasonal employees each year",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 245.1, "right": 305.2, "top": 255 }
+      },
+      {
+        "page": 1,
+        "text": "HALDEN & PIKE RETAIL",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 220.2, "right": 192.1, "top": 229.2 }
+      },
+      {
+        "page": 1,
+        "text": "Sales Associate, Dallas",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 209.3, "right": 175.7, "top": 218.3 }
+      },
+      {
+        "page": 1,
+        "text": "Jun '15 – Aug '17",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 198.4, "right": 151.2, "top": 207.4 }
+      },
+      {
+        "page": 1,
+        "text": "• Exceeded quarterly sales targets by 12% on average",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 172.5, "right": 348.3, "top": 182.4 }
+      },
+      {
+        "page": 1,
+        "text": "• Did not require supervision for opening and closing procedures",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 160.5, "right": 392.8, "top": 170.4 }
+      },
+      {
+        "page": 1,
+        "text": "Education",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 126.4, "right": 171.9, "top": 144.4 }
+      },
+      {
+        "page": 1,
+        "text": "2011–2015 Bachelor of Business Administration, Lone Prairie State College",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 99.6, "right": 412.3, "top": 108.6 }
+      },
+      {
+        "page": 2,
+        "text": "Languages",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 701.9, "right": 181.1, "top": 719.9 }
+      },
+      {
+        "page": 2,
+        "text": "English: Native; Spanish: B2",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 675.1, "right": 202.5, "top": 684.1 }
+      },
+      {
+        "page": 2,
+        "text": "Certifications",
+        "gaps": [],
+        "box": { "left": 72, "bottom": 641, "right": 206.8, "top": 659 }
+      },
+      {
+        "page": 2,
+        "text": "• Certified Supply Chain Professional – Example Institute of Logistics (May 2019)",
+        "gaps": [2],
+        "box": { "left": 90, "bottom": 613.2, "right": 467.7, "top": 623.1 }
+      }
+    ],
+    "links": ["https://linkedin.example.com/in/priya-holloway"]
+  }
+}

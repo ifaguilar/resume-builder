@@ -1,0 +1,324 @@
+{
+  "resume": {
+    "basics": {
+      "name": "Jürgen Großmann",
+      "label": "Leiter Qualitätssicherung",
+      "summary": "Qualitätsingenieur mit zwölf Jahren Erfahrung in Automobilzulieferung, Prüfmittelüberwachung und kontinuierlicher Verbesserung. Schwerpunkt Lieferantenentwicklung.",
+      "email": "j.grossmann@example.de",
+      "phone": "0170 0000 482",
+      "location": { "city": "Köln", "region": "", "countryCode": "DE" },
+      "profiles": [
+        {
+          "network": "xing",
+          "username": "JuergenGrossmann",
+          "url": "https://xing.example.com/profile/JuergenGrossmann"
+        }
+      ]
+    },
+    "work": [
+      {
+        "name": "Rheinwerk Beispiel GmbH",
+        "position": "Leiter Qualitätssicherung",
+        "location": "Köln",
+        "startDate": "2019-03",
+        "endDate": "",
+        "highlights": [
+          "Ausschussquote in der Druckgussfertigung von 4,**8 %** auf 1,9 % gesenkt",
+          "Team von 16 Mitarbeitenden an zwei Standorten geführt",
+          "Einführung eines elektronischen Reklamationsmanagements begleitet"
+        ]
+      },
+      {
+        "name": "Mustertechnik AG",
+        "position": "Stellvertretender Leiter Messtechnik",
+        "location": "Stuttgart",
+        "startDate": "2014-10",
+        "endDate": "2019-02",
+        "highlights": [
+          "Über 200 Prüfmittel nach Norm kalibriert",
+          "Lieferantenaudits in fünf Ländern durchgeführt"
+        ]
+      },
+      {
+        "name": "Gießerei Süd",
+        "position": "Werkstudent Qualitätsprüfung",
+        "location": "Ulm",
+        "startDate": "2012-05",
+        "endDate": "2014-09",
+        "highlights": ["Wareneingangsprüfungen dokumentiert und ausgewertet"]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Technische Hochschule Beispiel",
+        "studyType": "Diplom",
+        "area": "Maschinenbau",
+        "startDate": "2008",
+        "endDate": "2014"
+      }
+    ],
+    "skills": [
+      { "name": "Methoden", "keywords": ["FMEA", "8D", "SPC"] },
+      { "name": "Software", "keywords": ["CAQ", "Minitab", "C#"] }
+    ],
+    "languages": [
+      { "language": "Deutsch", "fluency": "Muttersprache" },
+      {
+        "language": "Englisch",
+        "scale": { "framework": "CEFR", "level": "C1" }
+      }
+    ],
+    "certificates": [
+      {
+        "name": "Auditor Qualitätsmanagement",
+        "issuer": "Beispiel Akademie",
+        "date": "2016-06"
+      }
+    ]
+  },
+  "pdf": {
+    "lines": [
+      {
+        "page": 1,
+        "text": "JÜRGEN GROSSMANN",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 713.5, "right": 265.5, "top": 731.4 }
+      },
+      {
+        "page": 1,
+        "text": "Leiter Qualitätssicherung",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 679.9, "right": 160.9, "top": 688.9 }
+      },
+      {
+        "page": 1,
+        "text": "Köln, Deutschland • 0170 0000 482 •",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 659.8, "right": 218.4, "top": 668.7 }
+      },
+      {
+        "page": 1,
+        "text": "j.grossmann@example.de • xing",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 648.6, "right": 195.9, "top": 657.5 }
+      },
+      {
+        "page": 1,
+        "text": "Profil",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 621.8, "right": 89.3, "top": 635.2 }
+      },
+      {
+        "page": 1,
+        "text": "Qualitätsingenieur mit zwölf Jahren Erfahrung in",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 598.7, "right": 266.6, "top": 607.6 }
+      },
+      {
+        "page": 1,
+        "text": "Automobilzulieferung, Prüfmittelüberwachung und",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 587.5, "right": 274.5, "top": 596.4 }
+      },
+      {
+        "page": 1,
+        "text": "kontinuierlicher Verbesserung. Schwerpunkt",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 576.3, "right": 247.5, "top": 585.2 }
+      },
+      {
+        "page": 1,
+        "text": "Lieferantenentwicklung.",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 565.1, "right": 156, "top": 574 }
+      },
+      {
+        "page": 1,
+        "text": "Kenntnisse",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 538.3, "right": 132.2, "top": 551.7 }
+      },
+      {
+        "page": 1,
+        "text": "Methoden: FMEA / 8D / SPC",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 515.1, "right": 175.5, "top": 524.1 }
+      },
+      {
+        "page": 1,
+        "text": "Software: CAQ / Minitab / C#",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 495, "right": 182.2, "top": 504 }
+      },
+      {
+        "page": 1,
+        "text": "Berufserfahrung",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 468.2, "right": 172.7, "top": 481.6 }
+      },
+      {
+        "page": 1,
+        "text": "RHEINWERK BEISPIEL GMBH",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 445.1, "right": 195.5, "top": 454 }
+      },
+      {
+        "page": 1,
+        "text": "Leiter Qualitätssicherung, Köln",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 433.9, "right": 187, "top": 442.8 }
+      },
+      {
+        "page": 1,
+        "text": "Mär '19 – heute",
+        "gaps": [],
+        "box": { "left": 48.7, "bottom": 422.7, "right": 119.9, "top": 431.6 }
+      },
+      {
+        "page": 1,
+        "text": "Ausschussquote in der Druckgussfertigung von",
+        "gaps": [],
+        "box": { "left": 78.5, "bottom": 402.6, "right": 289.8, "top": 411.5 }
+      },
+      {
+        "page": 1,
+        "text": "4,8 % auf 1,9 % gesenkt",
+        "gaps": [],
+        "box": { "left": 78.5, "bottom": 391.4, "right": 192.3, "top": 400.3 }
+      },
+      {
+        "page": 1,
+        "text": "Team von 16 Mitarbeitenden an zwei Standorten",
+        "gaps": [],
+        "box": { "left": 78.5, "bottom": 380.2, "right": 297.1, "top": 389.2 }
+      },
+      {
+        "page": 1,
+        "text": "geführt",
+        "gaps": [],
+        "box": { "left": 78.5, "bottom": 369, "right": 111.3, "top": 378 }
+      },
+      {
+        "page": 1,
+        "text": "Einführung eines elektronischen",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 688.9, "right": 487.6, "top": 697.8 }
+      },
+      {
+        "page": 1,
+        "text": "Reklamationsmanagements begleitet",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 677.7, "right": 510.1, "top": 686.6 }
+      },
+      {
+        "page": 1,
+        "text": "MUSTERTECHNIK AG",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 657.5, "right": 417.9, "top": 666.5 }
+      },
+      {
+        "page": 1,
+        "text": "Stellvertretender Leiter Messtechnik, Stuttgart",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 646.4, "right": 523.5, "top": 655.3 }
+      },
+      {
+        "page": 1,
+        "text": "Okt '14 – Feb '19",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 635.2, "right": 391.3, "top": 644.1 }
+      },
+      {
+        "page": 1,
+        "text": "Über 200 Prüfmittel nach Norm kalibriert",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 615.1, "right": 527.8, "top": 624 }
+      },
+      {
+        "page": 1,
+        "text": "Lieferantenaudits in fünf Ländern durchgeführt",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 603.9, "right": 554.2, "top": 612.8 }
+      },
+      {
+        "page": 1,
+        "text": "GIESSEREI SÜD",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 583.7, "right": 393, "top": 592.7 }
+      },
+      {
+        "page": 1,
+        "text": "Werkstudent Qualitätsprüfung, Ulm",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 572.6, "right": 473, "top": 581.5 }
+      },
+      {
+        "page": 1,
+        "text": "Mai '12 – Sep '14",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 561.4, "right": 392, "top": 570.3 }
+      },
+      {
+        "page": 1,
+        "text": "Wareneingangsprüfungen dokumentiert und",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 541.2, "right": 542.1, "top": 550.2 }
+      },
+      {
+        "page": 1,
+        "text": "ausgewertet",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 530.1, "right": 399.1, "top": 539 }
+      },
+      {
+        "page": 1,
+        "text": "Ausbildung",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 503.2, "right": 398.2, "top": 516.6 }
+      },
+      {
+        "page": 1,
+        "text": "2008–2014 Diplom, Maschinenbau, Technische",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 480.1, "right": 524.7, "top": 489.1 }
+      },
+      {
+        "page": 1,
+        "text": "Hochschule Beispiel",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 468.9, "right": 402.3, "top": 477.9 }
+      },
+      {
+        "page": 1,
+        "text": "Sprachen",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 442.1, "right": 384.3, "top": 455.5 }
+      },
+      {
+        "page": 1,
+        "text": "Deutsch: Muttersprache; Englisch: C1",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 419, "right": 484.9, "top": 427.9 }
+      },
+      {
+        "page": 1,
+        "text": "Zertifikate",
+        "gaps": [],
+        "box": { "left": 313.8, "bottom": 392.1, "right": 392.7, "top": 405.6 }
+      },
+      {
+        "page": 1,
+        "text": "Auditor Qualitätsmanagement – Beispiel",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 369, "right": 525, "top": 378 }
+      },
+      {
+        "page": 1,
+        "text": "Akademie (Juni 2016)",
+        "gaps": [],
+        "box": { "left": 343.7, "bottom": 357.8, "right": 442.8, "top": 366.8 }
+      }
+    ],
+    "links": ["https://xing.example.com/profile/JuergenGrossmann"]
+  }
+}
