@@ -109,7 +109,7 @@ export function usePdfPreview(
   } | null>(null);
 
   useEffect(() => {
-    void loadPdfjs();
+    loadPdfjs().catch(() => setDocumentError(true));
     const draw = createLatestRender<DrawInput, DrawnPage[]>({
       render: drawPages,
       onResult: (result) => {

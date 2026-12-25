@@ -8,14 +8,22 @@ type Pdfjs = typeof import("pdfjs-dist/legacy/build/pdf.mjs");
 let pdfjs: Promise<Pdfjs> | undefined;
 let worker: PDFWorker | undefined;
 
-export function loadPdfjs(): Promise<Pdfjs> {
-  pdfjs ??= Promise.all([
-    import("pdfjs-dist/legacy/build/pdf.mjs"),
-    import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
-  ]).then(([lib, { default: workerUrl }]) => {
+async function importPdfjs(): Promise<Pdfjs> {
+  try {
+    const [lib, { default: workerUrl }] = await Promise.all([
+      import("pdfjs-dist/legacy/build/pdf.mjs"),
+      import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
+    ]);
     lib.GlobalWorkerOptions.workerSrc = workerUrl;
     return lib;
-  });
+  } catch (error) {
+    pdfjs = undefined;
+    throw error;
+  }
+}
+
+export function loadPdfjs(): Promise<Pdfjs> {
+  pdfjs ??= importPdfjs();
   return pdfjs;
 }
 
