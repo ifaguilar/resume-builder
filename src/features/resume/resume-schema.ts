@@ -6,22 +6,32 @@ import {
 } from "#/features/resume/constants";
 import { isRealCalendarDate } from "#/features/resume/partial-date";
 
-function optionalFormat(schema: z.ZodType<string, string>) {
+function optionalFormat(
+  schema: z.ZodType<string, string>,
+  error: () => string,
+) {
   return z
-    .string()
+    .string({ error })
     .pipe(z.union([z.literal(""), schema]))
     .optional();
 }
 
 const text = z.string().optional();
 const textList = z.array(z.string()).optional();
-const email = optionalFormat(z.email({ error: WARNING_MESSAGES.email }));
-const url = optionalFormat(z.httpUrl({ error: WARNING_MESSAGES.url }));
+const email = optionalFormat(
+  z.email({ error: WARNING_MESSAGES.email }),
+  WARNING_MESSAGES.email,
+);
+const url = optionalFormat(
+  z.httpUrl({ error: WARNING_MESSAGES.url }),
+  WARNING_MESSAGES.url,
+);
 const partialDate = optionalFormat(
   z
     .string()
     .regex(PARTIAL_DATE_PATTERN, { error: WARNING_MESSAGES.date })
     .refine(isRealCalendarDate, { error: WARNING_MESSAGES.nonexistentDate }),
+  WARNING_MESSAGES.date,
 );
 const custom = z.record(z.string(), z.unknown()).optional();
 
@@ -56,10 +66,10 @@ export const basicsSchema = z.strictObject({
   custom,
 });
 
-const skillReference = z.union([
-  z.string(),
-  z.strictObject({ name: text, level: text, keywords: textList }),
-]);
+const skillReference = z.union(
+  [z.string(), z.strictObject({ name: text, level: text, keywords: textList })],
+  { error: WARNING_MESSAGES.skill },
+);
 const skillReferences = z.array(skillReference).optional();
 
 export const workSchema = z.strictObject({

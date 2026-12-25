@@ -255,18 +255,17 @@ describe("validateResume", () => {
   });
 
   it.each([[2020], [null], [true], [[]], [{}]])(
-    "asks for text when an email, url or date is %j",
+    "names the format of an email, url or date that is %j",
     (value) => {
-      const [plainText] = warningsOf({ basics: { name: value } });
       expect(
         warningsOf({
           basics: { email: value, url: value },
           work: [{ startDate: value }],
         }),
       ).toEqual([
-        { path: ["basics", "email"], message: plainText?.message },
-        { path: ["basics", "url"], message: plainText?.message },
-        { path: ["work", 0, "startDate"], message: plainText?.message },
+        { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
+        { path: ["basics", "url"], message: WARNING_MESSAGES.url() },
+        { path: ["work", 0, "startDate"], message: WARNING_MESSAGES.date() },
       ]);
     },
   );
@@ -297,13 +296,25 @@ describe("validateResume", () => {
     expect(shown.filter((message) => zodMessages.has(message))).toEqual([]);
   });
 
-  it("says what a value of the wrong type should be", () => {
+  it("names the format each kind of field expects", () => {
     expect(
-      warningsOf({ basics: { name: 5 }, work: "Acme", education: [5] }),
+      warningsOf({
+        basics: { name: 5, custom: "text" },
+        work: "Acme",
+        education: [5],
+        projects: [{ skills: [5] }],
+        references: [{ availableOnRequest: "yes" }],
+      }),
     ).toEqual([
-      { path: ["basics", "name"], message: WARNING_MESSAGES.notText() },
-      { path: ["work"], message: WARNING_MESSAGES.notAList() },
-      { path: ["education", 0], message: WARNING_MESSAGES.unreadable() },
+      { path: ["basics", "name"], message: WARNING_MESSAGES.text() },
+      { path: ["basics", "custom"], message: WARNING_MESSAGES.fields() },
+      { path: ["work"], message: WARNING_MESSAGES.list() },
+      { path: ["education", 0], message: WARNING_MESSAGES.fields() },
+      {
+        path: ["references", 0, "availableOnRequest"],
+        message: WARNING_MESSAGES.yesOrNo(),
+      },
+      { path: ["projects", 0, "skills", 0], message: WARNING_MESSAGES.skill() },
     ]);
   });
 
