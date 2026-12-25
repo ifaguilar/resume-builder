@@ -245,7 +245,7 @@ describe("malformed input", () => {
   it.each([
     { work: "not a list" },
     { work: [null, "job", 1] },
-    { work: [{ startDate: 2030 }] },
+    { work: [{ startDate: { year: 2030 } }] },
   ])("doesn't add date warnings for %j", (input) => {
     expect(
       warningsOf(input).filter(
@@ -256,6 +256,30 @@ describe("malformed input", () => {
           warning.message === WARNING_MESSAGES.dateTooFar(),
       ),
     ).toEqual([]);
+  });
+});
+
+function entries(start: unknown, end: unknown) {
+  return {
+    work: [{ startDate: start, endDate: end }],
+    certificates: [{ date: start, expiryDate: end }],
+  };
+}
+
+describe("dates stored as numbers", () => {
+  it("follow the same rules as dates stored as text", () => {
+    for (const [start, end] of [
+      [2020, 2021],
+      [2021, 2020],
+      [2999, 3000],
+      [1500, 2020],
+      [20, 202013],
+    ]) {
+      expect(warningsOf(entries(start, end))).toEqual(
+        warningsOf(entries(String(start), String(end))),
+      );
+    }
+    expect(warningsOf(entries(2020, 2021))).toEqual([]);
   });
 });
 

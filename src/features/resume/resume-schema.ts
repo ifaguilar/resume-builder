@@ -6,18 +6,25 @@ import {
 } from "#/features/resume/constants";
 import { isRealCalendarDate } from "#/features/resume/partial-date";
 
+function numberAsText(value: unknown): unknown {
+  return typeof value === "number" ? String(value) : value;
+}
+
+function writtenText(error?: () => string) {
+  return z.preprocess(numberAsText, z.string({ error }));
+}
+
 function optionalFormat(
   schema: z.ZodType<string, string>,
   error: () => string,
 ) {
-  return z
-    .string({ error })
+  return writtenText(error)
     .pipe(z.union([z.literal(""), schema]))
     .optional();
 }
 
-const text = z.string().optional();
-const textList = z.array(z.string()).optional();
+const text = writtenText().optional();
+const textList = z.array(writtenText()).optional();
 const email = optionalFormat(
   z.email({ error: WARNING_MESSAGES.email }),
   WARNING_MESSAGES.email,
@@ -44,7 +51,7 @@ export const locationSchema = z.strictObject({
 });
 
 const entryLocation = z
-  .union([z.string(), locationSchema], { error: WARNING_MESSAGES.location })
+  .union([writtenText(), locationSchema], { error: WARNING_MESSAGES.location })
   .optional();
 
 export const profileSchema = z.strictObject({
@@ -67,7 +74,10 @@ export const basicsSchema = z.strictObject({
 });
 
 const skillReference = z.union(
-  [z.string(), z.strictObject({ name: text, level: text, keywords: textList })],
+  [
+    writtenText(),
+    z.strictObject({ name: text, level: text, keywords: textList }),
+  ],
   { error: WARNING_MESSAGES.skill },
 );
 const skillReferences = z.array(skillReference).optional();
@@ -145,7 +155,7 @@ export const publicationSchema = z.strictObject({
   pages: text,
   identifiers: z
     .object({ doi: text, isbn: text, arxiv: text })
-    .catchall(z.string())
+    .catchall(writtenText())
     .optional(),
   url,
   summary: text,

@@ -17,6 +17,7 @@ import type {
   WorkEntry,
 } from "#/features/resume/resume-schema";
 import type { ResumeWarning } from "#/features/resume/resume-warning";
+import { textValue } from "#/features/resume/stored-value";
 import { isRecord } from "#/shared/lib/is-record";
 
 type RangeKey = keyof (WorkEntry | EducationEntry | Project) &
@@ -56,11 +57,8 @@ const DATE_RULES: readonly {
 ];
 
 function dateAt(entry: Record<string, unknown>, key: DateKey) {
-  const value = entry[key];
-  if (typeof value !== "string" || !isRealCalendarDate(value)) {
-    return undefined;
-  }
-  return parsePartialDate(value);
+  const value = textValue(entry[key]);
+  return isRealCalendarDate(value) ? parsePartialDate(value) : undefined;
 }
 
 export function isFutureDate(
