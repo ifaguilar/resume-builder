@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { createLatestRender } from "#/features/pdf-preview/latest-render";
 import { pageScale } from "#/features/pdf-preview/page-scale";
+import { usePixelRatio } from "#/features/pdf-preview/use-pixel-ratio";
 import type { Zoom } from "#/features/pdf-preview/zoom-level";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
@@ -14,7 +15,7 @@ import { loadDocument, loadPdfjs } from "#/shared/lib/pdfjs";
 
 type DocumentInput = { resume: Resume; settings: Settings };
 type LoadedDocument = { task: PDFDocumentLoadingTask; proxy: PDFDocumentProxy };
-type Layout = { width: number; zoom: Zoom };
+type Layout = { width: number; zoom: Zoom; pixelRatio: number };
 type DrawInput = { document: LoadedDocument; layout: Layout };
 
 export type DrawnPage = {
@@ -46,7 +47,7 @@ async function loadPreviewDocument({
 async function drawPage(
   proxy: PDFDocumentProxy,
   pageNumber: number,
-  { width, zoom }: Layout,
+  { width, zoom, pixelRatio }: Layout,
 ): Promise<DrawnPage> {
   const lib = await loadPdfjs();
   const page = await proxy.getPage(pageNumber);
@@ -54,7 +55,6 @@ async function drawPage(
   const viewport = page.getViewport({
     scale: pageScale(width, unscaled.width, zoom),
   });
-  const pixelRatio = window.devicePixelRatio;
 
   const canvas = document.createElement("canvas");
   canvas.width = Math.floor(viewport.width * pixelRatio);
@@ -98,18 +98,19 @@ export function usePdfPreview(
   width: number,
   zoom: Zoom,
 ) {
+  const pixelRatio = usePixelRatio();
   const [pages, setPages] = useState<DrawnPage[] | undefined>(undefined);
   const [documentError, setDocumentError] = useState(false);
   const [drawError, setDrawError] = useState(false);
   const documentRef = useRef<LoadedDocument | null>(null);
-  const layoutRef = useRef<Layout>({ width, zoom });
+  const layoutRef = useRef<Layout>({ width, zoom, pixelRatio });
   const stagesRef = useRef<{
     load: ReturnType<typeof createLatestRender<DocumentInput, LoadedDocument>>;
     draw: ReturnType<typeof createLatestRender<DrawInput, DrawnPage[]>>;
   } | null>(null);
 
   useEffect(() => {
-    void loadPdfjs();
+    loadPdfjs().catch(() => setDocumentError(true));
     const draw = createLatestRender<DrawInput, DrawnPage[]>({
       render: drawPages,
       onResult: (result) => {
@@ -146,13 +147,13 @@ export function usePdfPreview(
   }, [resume, settings]);
 
   useEffect(() => {
-    const layout = { width, zoom };
+    const layout = { width, zoom, pixelRatio };
     layoutRef.current = layout;
     const loaded = documentRef.current;
     if (loaded && width > 0) {
       stagesRef.current?.draw.request({ document: loaded, layout });
     }
-  }, [width, zoom]);
+  }, [width, zoom, pixelRatio]);
 
   return { pages, error: documentError || drawError };
 }

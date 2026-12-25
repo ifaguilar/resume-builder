@@ -10,3 +10,11 @@ export function PreviewError() {
     </output>
   );
 }
+
+export function CenteredPreviewError() {
+  return (
+    <div className="flex h-full items-center justify-center p-4">
+      <PreviewError />
+    </div>
+  );
+}

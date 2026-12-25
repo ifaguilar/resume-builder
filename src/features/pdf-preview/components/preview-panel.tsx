@@ -4,7 +4,10 @@ import type { ReactNode } from "react";
 import { PageCountPill } from "#/features/pdf-preview/components/page-count-pill";
 import type { PreviewStatus } from "#/features/pdf-preview/components/pdf-preview";
 import { PreviewBar } from "#/features/pdf-preview/components/preview-bar";
-import { PreviewError } from "#/features/pdf-preview/components/preview-error";
+import {
+  CenteredPreviewError,
+  PreviewError,
+} from "#/features/pdf-preview/components/preview-error";
 import { ZoomControls } from "#/features/pdf-preview/components/zoom-controls";
 import { REAL_SIZE_PERCENT } from "#/features/pdf-preview/constants";
 import { usePreviewResume } from "#/features/pdf-preview/use-preview-resume";
@@ -14,16 +17,33 @@ import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 
-const PdfPreview = lazy(
-  () => import("#/features/pdf-preview/components/pdf-preview"),
-);
-
 const NO_PAGES: PreviewStatus = {
   current: 0,
   total: 0,
   stale: false,
   fit: REAL_SIZE_PERCENT,
 };
+
+function PreviewUnavailable({
+  overlay,
+}: {
+  overlay: (status: PreviewStatus) => ReactNode;
+}) {
+  return (
+    <>
+      <CenteredPreviewError />
+      {overlay(NO_PAGES)}
+    </>
+  );
+}
+
+const PdfPreview = lazy(async () => {
+  try {
+    return await import("#/features/pdf-preview/components/pdf-preview");
+  } catch {
+    return { default: PreviewUnavailable };
+  }
+});
 
 function PreviewSkeleton() {
   return (
