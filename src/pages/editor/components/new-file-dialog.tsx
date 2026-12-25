@@ -10,7 +10,7 @@ import {
   Upload,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 
 import { JSON_FILE_ACCEPT } from "#/features/import/constants";
 import { useJsonFilePicker } from "#/features/import/use-import-json";
@@ -111,6 +111,13 @@ function SectionQuestion({
     </FieldLabel>
   );
 }
+
+type StepContent = {
+  title: string;
+  description: string;
+  body?: ReactNode;
+  footer: ReactNode;
+};
 
 export function NewFileDialog({
   form,
@@ -216,14 +223,6 @@ export function NewFileDialog({
 
   const needsConfirm = hasResumeContent(form.state.values);
 
-  function answerQuestions() {
-    if (needsConfirm) {
-      setStep({ kind: "confirmBlank" });
-    } else {
-      startBlank();
-    }
-  }
-
   function backTo(target: Step) {
     return (
       <Button variant="outline" onClick={() => setStep(target)}>
@@ -240,17 +239,13 @@ export function NewFileDialog({
     </Button>
   );
 
-  function content() {
+  function stepContent(): StepContent {
     switch (step.kind) {
       case "choose":
-        return (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{m.editor_new_title()}</AlertDialogTitle>
-              <AlertDialogDescription>
-                {m.editor_new_description()}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
+        return {
+          title: m.editor_new_title(),
+          description: m.editor_new_description(),
+          body: (
             <div className="flex flex-col gap-2">
               <ActionCard
                 icon={FileTextIcon}
@@ -281,22 +276,14 @@ export function NewFileDialog({
                 />
               ) : null}
             </div>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>
-            </AlertDialogFooter>
-          </>
-        );
+          ),
+          footer: <AlertDialogCancel>{m.shared_cancel()}</AlertDialogCancel>,
+        };
       case "questions":
-        return (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
-                {m.editor_new_sections_title()}
-              </AlertDialogTitle>
-              <AlertDialogDescription>
-                {m.editor_new_sections_description()}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
+        return {
+          title: m.editor_new_sections_title(),
+          description: m.editor_new_sections_description(),
+          body: (
             <FieldGroup className="gap-2">
               {BACKGROUND_SECTION_IDS.map((id) => (
                 <SectionQuestion
@@ -307,55 +294,45 @@ export function NewFileDialog({
                 />
               ))}
             </FieldGroup>
-            <AlertDialogFooter>
+          ),
+          footer: (
+            <>
               {backButton}
               {needsConfirm ? (
-                <Button onClick={answerQuestions}>
+                <Button onClick={() => setStep({ kind: "confirmBlank" })}>
                   {m.editor_new_next()}
                   <ArrowRightIcon data-icon="inline-end" />
                 </Button>
               ) : (
-                <Button onClick={answerQuestions}>
+                <Button onClick={startBlank}>
                   <FilePlusIcon data-icon="inline-start" />
                   {m.editor_new_blank_confirm()}
                 </Button>
               )}
-            </AlertDialogFooter>
-          </>
-        );
+            </>
+          ),
+        };
       case "confirmBlank":
-        return (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
-                {m.editor_new_blank_title()}
-              </AlertDialogTitle>
-              <AlertDialogDescription>
-                {m.editor_new_blank_description()}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
+        return {
+          title: m.editor_new_blank_title(),
+          description: m.editor_new_blank_description(),
+          footer: (
+            <>
               {exportFirstButton}
               {backTo(QUESTIONS)}
               <DestructiveAction onClick={startBlank}>
                 <FilePlusIcon data-icon="inline-start" />
                 {m.editor_new_blank_confirm()}
               </DestructiveAction>
-            </AlertDialogFooter>
-          </>
-        );
+            </>
+          ),
+        };
       case "confirmSample":
-        return (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
-                {m.editor_new_sample_title()}
-              </AlertDialogTitle>
-              <AlertDialogDescription>
-                {m.editor_new_sample_description()}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
+        return {
+          title: m.editor_new_sample_title(),
+          description: m.editor_new_sample_description(),
+          footer: (
+            <>
               {exportFirstButton}
               {backButton}
               <DestructiveAction
@@ -364,50 +341,42 @@ export function NewFileDialog({
                 <RotateCcwIcon data-icon="inline-start" />
                 {m.editor_new_sample_confirm()}
               </DestructiveAction>
-            </AlertDialogFooter>
-          </>
-        );
+            </>
+          ),
+        };
       case "confirmImport":
-        return (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
-                {m.import_replace_title()}
-              </AlertDialogTitle>
-              <AlertDialogDescription className="wrap-break-word">
-                {m.import_replace_description({ file: step.fileName })}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
+        return {
+          title: m.import_replace_title(),
+          description: m.import_replace_description({ file: step.fileName }),
+          footer: (
+            <>
               {exportFirstButton}
               {backButton}
               <DestructiveAction onClick={() => importDraft(step.draft)}>
                 <Upload data-icon="inline-start" />
                 {m.import_replace_confirm()}
               </DestructiveAction>
-            </AlertDialogFooter>
-          </>
-        );
+            </>
+          ),
+        };
       default:
-        return (
-          <>
-            <AlertDialogHeader>
-              <AlertDialogTitle ref={titleRef} tabIndex={-1}>
-                {m.import_error_title()}
-              </AlertDialogTitle>
-              <AlertDialogDescription>{step.message}</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
+        return {
+          title: m.import_error_title(),
+          description: step.message,
+          footer: (
+            <>
               {backButton}
               <Button onClick={picker.pick}>
                 <Upload data-icon="inline-start" />
                 {m.import_error_retry()}
               </Button>
-            </AlertDialogFooter>
-          </>
-        );
+            </>
+          ),
+        };
     }
   }
+
+  const { title, description, body, footer } = stepContent();
 
   return (
     <AlertDialog open={open} onOpenChange={changeOpen}>
@@ -430,7 +399,19 @@ export function NewFileDialog({
         </AlertDialogTrigger>
       )}
       <AlertDialogContent>
-        {content()}
+        <AlertDialogHeader>
+          <AlertDialogTitle
+            ref={titleRef}
+            tabIndex={step.kind === "choose" ? undefined : -1}
+          >
+            {title}
+          </AlertDialogTitle>
+          <AlertDialogDescription className="wrap-break-word">
+            {description}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        {body}
+        <AlertDialogFooter>{footer}</AlertDialogFooter>
         <input
           ref={picker.inputRef}
           type="file"
