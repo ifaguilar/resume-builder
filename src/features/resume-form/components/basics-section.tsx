@@ -5,12 +5,7 @@ import { FieldGainMark } from "#/features/resume-form/components/field-gain-mark
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
-import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
-import {
-  ENTRY_MESSAGES,
-  LOCATION_GROUP_FIELD,
-} from "#/features/resume-form/constants";
-import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
+import { LOCATION_GROUP_FIELD } from "#/features/resume-form/constants";
 import {
   BASICS_LAYOUT,
   LOCATION_LAYOUT,
@@ -172,19 +167,15 @@ export const BasicsSection = withForm({
     );
     if (!isRecordOrMissing(basics)) {
       return (
-        <FieldGroup className="flex flex-col gap-6">
-          <SectionWarnings store={form.store} step="personal" />
-          <StoredValueCard
-            value={basics}
-            onClear={() => form.setFieldValue("basics", undefined)}
-          />
-        </FieldGroup>
+        <StoredValueCard
+          value={basics}
+          onClear={() => form.setFieldValue("basics", undefined)}
+        />
       );
     }
 
     return (
       <FieldGroup className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} step="personal" />
         <BasicsFields form={form} fields="basics" />
 
         <LabeledGroup
@@ -198,8 +189,6 @@ export const BasicsSection = withForm({
           <EntrySection
             form={form}
             name="basics.profiles"
-            messages={ENTRY_MESSAGES.profile}
-            title={ENTRY_TITLES["basics.profiles"]}
             renderFields={(index) => (
               <ProfileFields
                 key={index}

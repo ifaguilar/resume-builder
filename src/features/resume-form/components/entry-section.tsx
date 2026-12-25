@@ -10,7 +10,8 @@ import {
 import { EntryList } from "#/features/resume-form/components/entry-list";
 import { RemoveEntryButton } from "#/features/resume-form/components/remove-entry-button";
 import { useEntryWarningCount } from "#/features/resume-form/components/use-entry-warning-count";
-import type { EntryMessages } from "#/features/resume-form/constants";
+import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
+import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import type { EntryKey } from "#/features/resume-form/entry-titles";
 import { isEntrySection } from "#/features/resume-form/field-layouts";
 import {
@@ -49,8 +50,6 @@ type EntrySectionCardProps<K extends EntryKey> = {
   form: ResumeForm;
   name: K;
   index: number;
-  messages: EntryMessages;
-  title: EntryText<K>;
   subtitle?: EntryText<K>;
   collapse: Collapse;
   remove: () => void;
@@ -61,8 +60,6 @@ function EntrySectionCard<K extends EntryKey>({
   form,
   name,
   index,
-  messages,
-  title,
   subtitle,
   collapse,
   remove,
@@ -73,8 +70,9 @@ function EntrySectionCard<K extends EntryKey>({
     form.store,
     (state) => entries(state.values)?.[index],
   );
-  const entryTitle = title(entry);
   const key: EntryKey = name;
+  const messages = ENTRY_MESSAGES[key];
+  const title = ENTRY_TITLES[key](entry);
   const warnings = useEntryWarningCount(
     form.store,
     isEntrySection(key) ? key : PROFILES_STEP,
@@ -87,17 +85,17 @@ function EntrySectionCard<K extends EntryKey>({
       remove={
         <RemoveEntryButton
           entry={entry}
-          entryName={entryTitle}
+          entryName={title}
           messages={messages}
           onRemove={remove}
         />
       }
       header={
         subtitle === undefined ? (
-          <EntryHeader title={entryTitle} messages={messages} />
+          <EntryHeader title={title} messages={messages} />
         ) : (
           <CollapsibleEntryHeader
-            title={entryTitle}
+            title={title}
             subtitle={subtitle(entry)}
             warnings={warnings}
             messages={messages}
@@ -113,8 +111,6 @@ function EntrySectionCard<K extends EntryKey>({
 type EntrySectionProps<K extends EntryKey> = {
   form: ResumeForm;
   name: K;
-  messages: EntryMessages;
-  title: EntryText<K>;
   subtitle?: EntryText<K>;
   otherAdd?: { label: string; entry: EntryOf<K> };
   renderFields: (index: number, entry: unknown) => ReactNode;
@@ -123,8 +119,6 @@ type EntrySectionProps<K extends EntryKey> = {
 export function EntrySection<K extends EntryKey>({
   form,
   name,
-  messages,
-  title,
   subtitle,
   otherAdd,
   renderFields,
@@ -147,7 +141,7 @@ export function EntrySection<K extends EntryKey>({
           <EntryList
             revealKey={key}
             count={entries.length}
-            messages={messages}
+            messages={ENTRY_MESSAGES[key]}
             onAdd={() => field.pushValue({})}
             otherAdd={
               otherAdd && {
@@ -163,8 +157,6 @@ export function EntrySection<K extends EntryKey>({
                 form={form}
                 name={name}
                 index={index}
-                messages={messages}
-                title={title}
                 subtitle={subtitle}
                 collapse={collapse}
                 remove={remove}

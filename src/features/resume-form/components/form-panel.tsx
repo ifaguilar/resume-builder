@@ -19,6 +19,7 @@ import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { LanguagesSection } from "#/features/resume-form/components/languages-section";
 import { ProjectsSection } from "#/features/resume-form/components/projects-section";
 import { RemoveSectionButton } from "#/features/resume-form/components/remove-section-button";
+import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { SkillsSection } from "#/features/resume-form/components/skills-section";
 import { StepChecklist } from "#/features/resume-form/components/step-checklist";
 import { StepHeading } from "#/features/resume-form/components/step-heading";
@@ -80,6 +81,7 @@ const StepBody = memo(function StepBody({
         step={step}
         addedSections={addedSections}
       />
+      <SectionWarnings store={form.store} step={step} />
       <Step form={form} />
       {isOptionalStep(step) ? (
         <div className="flex border-t pt-4">

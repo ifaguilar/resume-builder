@@ -1,12 +1,7 @@
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
-import {
-  ENTRY_MESSAGES,
-  KEYWORD_LIST_SEPARATOR,
-} from "#/features/resume-form/constants";
-import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
+import { KEYWORD_LIST_SEPARATOR } from "#/features/resume-form/constants";
 import { SKILL_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import {
@@ -65,19 +60,14 @@ export const SkillsSection = withForm({
   ...resumeFormOptions,
   render: function SkillsSection({ form }) {
     return (
-      <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} step="skills" />
-        <EntrySection
-          form={form}
-          name="skills"
-          messages={ENTRY_MESSAGES.category}
-          title={ENTRY_TITLES.skills}
-          subtitle={keywordList}
-          renderFields={(index) => (
-            <SkillFields key={index} form={form} fields={`skills[${index}]`} />
-          )}
-        />
-      </div>
+      <EntrySection
+        form={form}
+        name="skills"
+        subtitle={keywordList}
+        renderFields={(index) => (
+          <SkillFields key={index} form={form} fields={`skills[${index}]`} />
+        )}
+      />
     );
   },
 });

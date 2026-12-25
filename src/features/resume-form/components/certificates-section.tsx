@@ -1,9 +1,6 @@
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
-import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { CERTIFICATE_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
@@ -62,25 +59,20 @@ export const CertificatesSection = withForm({
   ...resumeFormOptions,
   render: function CertificatesSection({ form }) {
     return (
-      <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} step="certificates" />
-        <EntrySection
-          form={form}
-          name="certificates"
-          messages={ENTRY_MESSAGES.certificate}
-          title={ENTRY_TITLES.certificates}
-          subtitle={(entry) =>
-            entryYears(undefined, entry?.date, m.form_date_present())
-          }
-          renderFields={(index) => (
-            <CertificateFields
-              key={index}
-              form={form}
-              fields={`certificates[${index}]`}
-            />
-          )}
-        />
-      </div>
+      <EntrySection
+        form={form}
+        name="certificates"
+        subtitle={(entry) =>
+          entryYears(undefined, entry?.date, m.form_date_present())
+        }
+        renderFields={(index) => (
+          <CertificateFields
+            key={index}
+            form={form}
+            fields={`certificates[${index}]`}
+          />
+        )}
+      />
     );
   },
 });
