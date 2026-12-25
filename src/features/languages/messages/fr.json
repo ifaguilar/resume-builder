@@ -154,8 +154,11 @@
   "resume_warning_location": "Utilisez du texte ou une adresse",
   "resume_warning_markdown_block": "Les titres, listes et tableaux apparaissent tels quels sur le CV. Écrivez plutôt des phrases.",
   "resume_warning_markdown_heading": "Les titres et les tableaux apparaissent tels quels sur le CV. Écrivez plutôt des phrases ou une liste.",
-  "resume_warning_not_an_object": "Un CV doit être un objet JSON",
-  "resume_warning_unknown_key": "« {key} » ne fait pas partie de JSON Resume. Il sera conservé ; pensez à le déplacer sous « custom ».",
+  "resume_warning_not_text": "Cette valeur a été mal enregistrée. Saisissez-la à nouveau pour la corriger.",
+  "resume_warning_not_a_list": "Ce champ devrait être une liste d’éléments séparés.",
+  "resume_warning_unreadable": "Cette valeur a été mal enregistrée et pourrait ne pas apparaître sur votre CV.",
+  "resume_warning_not_an_object": "Ce fichier ne ressemble pas à un CV.",
+  "resume_warning_unknown_key": "Cette application n’utilise pas le champ « {key} ». Il reste dans votre fichier, mais n’apparaîtra pas sur votre CV.",
 
   "form_warning_count": [
     {

@@ -22,6 +22,9 @@ export const WARNING_MESSAGES = {
   location: () => m.resume_warning_location(),
   markdownBlock: () => m.resume_warning_markdown_block(),
   markdownHeading: () => m.resume_warning_markdown_heading(),
+  notText: () => m.resume_warning_not_text(),
+  notAList: () => m.resume_warning_not_a_list(),
+  unreadable: () => m.resume_warning_unreadable(),
   notAnObject: () => m.resume_warning_not_an_object(),
   unknownKey: (key: string) => m.resume_warning_unknown_key({ key }),
 } as const;

@@ -190,6 +190,14 @@ describe("official conformance suite", () => {
   );
 });
 
+const fieldNames = [
+  ...new Set(
+    [...propertyPaths(officialSchema)].map(
+      (path) => path.split(/[.[\]]+/).findLast((part) => part !== "") ?? "",
+    ),
+  ),
+];
+
 describe("validateResume", () => {
   it("accepts an empty resume", () => {
     expect(warningsOf({})).toEqual([]);
@@ -262,6 +270,42 @@ describe("validateResume", () => {
       ]);
     },
   );
+
+  it("never shows Zod's own wording", () => {
+    const wrongValues = [null, 5, true, "text", [], {}, [5, null, {}]];
+    const contents = wrongValues.flatMap((value): unknown[] => {
+      const entries = fieldNames.map((name) => ({ [name]: value }));
+      return [value, [value]].concat(
+        entries,
+        entries.map((entry) => [entry]),
+      );
+    });
+    const inputs = Object.keys(resumeSchema.shape).flatMap((key) =>
+      contents.map((content) => ({ [key]: content })),
+    );
+    const zodMessages = new Set(
+      inputs.flatMap((input) =>
+        (resumeSchema.safeParse(input).error?.issues ?? [])
+          .map(({ message }) => message)
+          .filter((message) => message.startsWith("Invalid input")),
+      ),
+    );
+    const shown = inputs.flatMap((input) =>
+      warningsOf(input).map(({ message }) => message),
+    );
+    expect(zodMessages.size).toBeGreaterThan(0);
+    expect(shown.filter((message) => zodMessages.has(message))).toEqual([]);
+  });
+
+  it("says what a value of the wrong type should be", () => {
+    expect(
+      warningsOf({ basics: { name: 5 }, work: "Acme", education: [5] }),
+    ).toEqual([
+      { path: ["basics", "name"], message: WARNING_MESSAGES.notText() },
+      { path: ["work"], message: WARNING_MESSAGES.notAList() },
+      { path: ["education", 0], message: WARNING_MESSAGES.unreadable() },
+    ]);
+  });
 
   it("treats empty email, url and date fields as not filled in", () => {
     const resume = {

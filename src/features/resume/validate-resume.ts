@@ -12,6 +12,16 @@ function toPath(path: readonly PropertyKey[]): WarningPath {
   return path.map((key) => (typeof key === "number" ? key : String(key)));
 }
 
+function plainMessage(issue: z.core.$ZodRawIssue): string {
+  if (issue.code === "invalid_type" && issue.expected === "string") {
+    return WARNING_MESSAGES.notText();
+  }
+  if (issue.code === "invalid_type" && issue.expected === "array") {
+    return WARNING_MESSAGES.notAList();
+  }
+  return WARNING_MESSAGES.unreadable();
+}
+
 function isRootTypeMismatch(issue: z.core.$ZodIssue): boolean {
   return issue.code === "invalid_type" && issue.path.length === 0;
 }
@@ -46,7 +56,7 @@ export function validateResume(
   input: unknown,
   { today = Temporal.Now.plainDateISO() }: { today?: Temporal.PlainDate } = {},
 ): { warnings: ResumeWarning[] } {
-  const result = resumeSchema.safeParse(input);
+  const result = resumeSchema.safeParse(input, { error: plainMessage });
   const schemaWarnings = result.success
     ? []
     : result.error.issues.flatMap((issue) => toWarnings(issue, []));
