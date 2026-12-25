@@ -11,15 +11,7 @@ export function mediaQueryStore(query: string) {
   };
 }
 
-function serverSnapshot() {
-  return false;
-}
-
 export function useMediaQuery(query: string) {
   const store = useMemo(() => mediaQueryStore(query), [query]);
-  return useSyncExternalStore(
-    store.subscribe,
-    store.getSnapshot,
-    serverSnapshot,
-  );
+  return useSyncExternalStore(store.subscribe, store.getSnapshot);
 }
