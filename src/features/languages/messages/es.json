@@ -580,5 +580,8 @@
   "fact_check_accent": "Tu PDF lo escribe con otras tildes.",
   "fact_check_month": "Tu PDF indica el año, pero no este mes.",
   "fact_check_prefix": "Tu PDF no muestra este prefijo de país.",
-  "fact_check_no_text": "No podemos leer el texto de este PDF, así que revísalo tú."
+  "fact_check_no_text": "No podemos leer el texto de este PDF, así que revísalo tú.",
+  "fact_check_other_entry": "Tu PDF lo tiene en otro lugar, quizá en otro trabajo o centro de estudios.",
+  "fact_check_other_end": "En tu PDF esta es la otra fecha. Puede que el inicio y el fin estén cambiados.",
+  "fact_check_ended": "Tu PDF indica una fecha de fin aquí."
 }

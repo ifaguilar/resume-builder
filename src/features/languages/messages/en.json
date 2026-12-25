@@ -580,5 +580,8 @@
   "fact_check_accent": "Your PDF writes this with other accents.",
   "fact_check_month": "Your PDF gives the year, but not this month.",
   "fact_check_prefix": "Your PDF doesn't show this country code.",
-  "fact_check_no_text": "We can't read the text in this PDF, so check this yourself."
+  "fact_check_no_text": "We can't read the text in this PDF, so check this yourself.",
+  "fact_check_other_entry": "Your PDF has this somewhere else, maybe under another job or school.",
+  "fact_check_other_end": "Your PDF gives this as the other date. Start and end may be swapped.",
+  "fact_check_ended": "Your PDF gives an end date here."
 }

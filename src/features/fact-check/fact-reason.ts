@@ -7,6 +7,9 @@ export const FACT_REASON_TEXTS = {
   accent: () => m.fact_check_accent(),
   month: () => m.fact_check_month(),
   prefix: () => m.fact_check_prefix(),
+  otherEntry: () => m.fact_check_other_entry(),
+  otherEnd: () => m.fact_check_other_end(),
+  ended: () => m.fact_check_ended(),
   noText: () => m.fact_check_no_text(),
 } as const;
 

@@ -580,5 +580,8 @@
   "fact_check_accent": "Votre PDF l’écrit avec d’autres accents.",
   "fact_check_month": "Votre PDF indique l’année, mais pas ce mois.",
   "fact_check_prefix": "Votre PDF n’indique pas cet indicatif de pays.",
-  "fact_check_no_text": "Nous ne pouvons pas lire le texte de ce PDF : vérifiez ceci vous-même."
+  "fact_check_no_text": "Nous ne pouvons pas lire le texte de ce PDF : vérifiez ceci vous-même.",
+  "fact_check_other_entry": "Votre PDF l’indique ailleurs, peut-être pour un autre poste ou une autre école.",
+  "fact_check_other_end": "Dans votre PDF, c’est l’autre date. Le début et la fin sont peut-être inversés.",
+  "fact_check_ended": "Votre PDF indique une date de fin ici."
 }

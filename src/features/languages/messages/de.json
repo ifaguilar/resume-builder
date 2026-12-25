@@ -580,5 +580,8 @@
   "fact_check_accent": "In Ihrem PDF steht das mit anderen Akzenten.",
   "fact_check_month": "Ihr PDF nennt das Jahr, aber nicht diesen Monat.",
   "fact_check_prefix": "Ihr PDF nennt diese Ländervorwahl nicht.",
-  "fact_check_no_text": "Wir können den Text dieses PDFs nicht lesen. Prüfen Sie dies bitte selbst."
+  "fact_check_no_text": "Wir können den Text dieses PDFs nicht lesen. Prüfen Sie dies bitte selbst.",
+  "fact_check_other_entry": "Das steht in Ihrem PDF woanders, vielleicht bei einem anderen Arbeitgeber oder einer anderen Schule.",
+  "fact_check_other_end": "In Ihrem PDF ist das das andere Datum. Beginn und Ende sind vielleicht vertauscht.",
+  "fact_check_ended": "Ihr PDF nennt hier ein Enddatum."
 }
