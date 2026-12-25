@@ -6,6 +6,7 @@ const FEATURES: Record<string, string[]> = {
   resume: [],
   languages: ["resume"],
   "fact-check": ["resume", "languages"],
+  "ai-import": ["ai", "resume", "languages", "fact-check"],
   templates: ["resume", "languages"],
   storage: ["resume"],
   export: ["resume", "languages"],
