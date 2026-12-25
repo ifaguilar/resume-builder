@@ -2,8 +2,6 @@ import { expect, it, vi } from "vitest";
 
 import { loadPdfjs } from "#/shared/lib/pdfjs";
 
-const WORKER_URL = "/pdf.worker.mjs";
-
 const download = vi.hoisted(() => ({ fails: true }));
 
 vi.mock("pdfjs-dist/legacy/build/pdf.mjs", () => ({
@@ -14,9 +12,6 @@ vi.mock("pdfjs-dist/legacy/build/pdf.mjs", () => ({
       }
     },
   },
-}));
-vi.mock("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url", () => ({
-  default: WORKER_URL,
 }));
 
 it("loads pdf.js again after a failed load, then keeps it", async () => {

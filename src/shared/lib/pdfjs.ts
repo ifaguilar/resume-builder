@@ -5,16 +5,23 @@ import type {
 
 type Pdfjs = typeof import("pdfjs-dist/legacy/build/pdf.mjs");
 
+const WORKER_URL = new URL(
+  "pdfjs-dist/legacy/build/pdf.worker.min.mjs",
+  import.meta.url,
+).href;
+const RENDERER_URL = new URL(
+  "pdfjs-dist/legacy/build/pdf.renderer.min.mjs",
+  import.meta.url,
+).href;
+
 let pdfjs: Promise<Pdfjs> | undefined;
 let worker: PDFWorker | undefined;
 
 async function importPdfjs(): Promise<Pdfjs> {
   try {
-    const [lib, { default: workerUrl }] = await Promise.all([
-      import("pdfjs-dist/legacy/build/pdf.mjs"),
-      import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
-    ]);
-    lib.GlobalWorkerOptions.workerSrc = workerUrl;
+    const lib = await import("pdfjs-dist/legacy/build/pdf.mjs");
+    lib.GlobalWorkerOptions.workerSrc = WORKER_URL;
+    lib.GlobalWorkerOptions.rendererSrc = RENDERER_URL;
     return lib;
   } catch (error) {
     pdfjs = undefined;
