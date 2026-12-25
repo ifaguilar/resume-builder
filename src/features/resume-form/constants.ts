@@ -133,7 +133,7 @@ export type EntryMessages = {
 };
 
 export const ENTRY_MESSAGES = {
-  profile: {
+  "basics.profiles": {
     empty: m.form_profile_empty,
     add: m.form_profile_add,
     untitled: m.form_profile_untitled,
@@ -142,7 +142,7 @@ export const ENTRY_MESSAGES = {
     removeTitle: m.form_profile_remove_title,
     moved: m.form_profile_moved,
   },
-  category: {
+  skills: {
     empty: m.form_category_empty,
     add: m.form_category_add,
     untitled: m.form_category_untitled,
@@ -151,7 +151,7 @@ export const ENTRY_MESSAGES = {
     removeTitle: m.form_category_remove_title,
     moved: m.form_category_moved,
   },
-  language: {
+  languages: {
     empty: m.form_language_empty,
     add: m.form_language_add,
     untitled: m.form_language_untitled,
@@ -169,7 +169,7 @@ export const ENTRY_MESSAGES = {
     removeTitle: m.form_work_remove_title,
     moved: m.form_work_moved,
   },
-  project: {
+  projects: {
     empty: m.form_project_empty,
     add: m.form_project_add,
     untitled: m.form_project_untitled,
@@ -187,7 +187,7 @@ export const ENTRY_MESSAGES = {
     removeTitle: m.form_education_remove_title,
     moved: m.form_education_moved,
   },
-  certificate: {
+  certificates: {
     empty: m.form_certificate_empty,
     add: m.form_certificate_add,
     untitled: m.form_certificate_untitled,

@@ -25,16 +25,19 @@ export const ENTRY_TITLES = {
       ENTRY_MESSAGES.education.untitled(),
     ),
   skills: (entry: unknown) =>
-    entryTitle(parts(entry, ["name"]), ENTRY_MESSAGES.category.untitled()),
+    entryTitle(parts(entry, ["name"]), ENTRY_MESSAGES.skills.untitled()),
   projects: (entry: unknown) =>
-    entryTitle(parts(entry, ["name"]), ENTRY_MESSAGES.project.untitled()),
+    entryTitle(parts(entry, ["name"]), ENTRY_MESSAGES.projects.untitled()),
   languages: (entry: unknown) =>
-    entryTitle(parts(entry, ["language"]), ENTRY_MESSAGES.language.untitled()),
+    entryTitle(parts(entry, ["language"]), ENTRY_MESSAGES.languages.untitled()),
   certificates: (entry: unknown) =>
     entryTitle(
       parts(entry, ["name", "issuer"]),
-      ENTRY_MESSAGES.certificate.untitled(),
+      ENTRY_MESSAGES.certificates.untitled(),
     ),
   "basics.profiles": (entry: unknown) =>
-    entryTitle(parts(entry, ["network"]), ENTRY_MESSAGES.profile.untitled()),
+    entryTitle(
+      parts(entry, ["network"]),
+      ENTRY_MESSAGES["basics.profiles"].untitled(),
+    ),
 } as const satisfies Record<EntryKey, (entry: unknown) => string>;

@@ -4,8 +4,6 @@ import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { LANGUAGE_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import {
@@ -66,8 +64,6 @@ export const LanguagesSection = withForm({
       <EntrySection
         form={form}
         name="languages"
-        messages={ENTRY_MESSAGES.language}
-        title={ENTRY_TITLES.languages}
         renderFields={(index) => (
           <LanguageFields
             key={index}

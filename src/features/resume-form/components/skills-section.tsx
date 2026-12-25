@@ -1,11 +1,7 @@
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import {
-  ENTRY_MESSAGES,
-  KEYWORD_LIST_SEPARATOR,
-} from "#/features/resume-form/constants";
-import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
+import { KEYWORD_LIST_SEPARATOR } from "#/features/resume-form/constants";
 import { SKILL_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
 import {
@@ -67,8 +63,6 @@ export const SkillsSection = withForm({
       <EntrySection
         form={form}
         name="skills"
-        messages={ENTRY_MESSAGES.category}
-        title={ENTRY_TITLES.skills}
         subtitle={keywordList}
         renderFields={(index) => (
           <SkillFields key={index} form={form} fields={`skills[${index}]`} />

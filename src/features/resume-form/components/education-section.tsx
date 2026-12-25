@@ -4,8 +4,6 @@ import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { EDUCATION_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
@@ -78,8 +76,6 @@ export const EducationSection = withForm({
       <EntrySection
         form={form}
         name="education"
-        messages={ENTRY_MESSAGES.education}
-        title={ENTRY_TITLES.education}
         subtitle={(entry) =>
           entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
         }

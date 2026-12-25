@@ -9,8 +9,6 @@ import {
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
-import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import {
   CAREER_BREAK_LAYOUT,
@@ -119,8 +117,6 @@ export const WorkSection = withForm({
       <EntrySection
         form={form}
         name="work"
-        messages={ENTRY_MESSAGES.work}
-        title={ENTRY_TITLES.work}
         subtitle={(entry) =>
           entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
         }
