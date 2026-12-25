@@ -1,5 +1,3 @@
-export const EDITOR_PATH = "/editor";
-export const DEMO_PATH = "/demo";
 export const GITHUB_URL = "https://github.com/ifaguilar/resume-builder";
 export const AUTHOR_URL = "https://isaacaguilar.dev";
 export const AUTHOR_NAME = "Isaac Aguilar";

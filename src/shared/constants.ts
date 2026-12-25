@@ -27,4 +27,8 @@ export const SOCIAL_IMAGE = {
 
 export const EDITOR_PATH = "/editor";
 export const DEMO_PATH = "/demo";
+
+export const ENTER_KEY = "Enter";
+export const ESCAPE_KEY = "Escape";
+
 export const PREVIEW_DEBOUNCE_MS = 1000;

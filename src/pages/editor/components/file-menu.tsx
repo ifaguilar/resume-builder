@@ -33,6 +33,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "#/shared/components/ui/tooltip";
+import { ENTER_KEY, ESCAPE_KEY } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 import { useValueStore } from "#/shared/lib/value-store";
 import type { ValueStore } from "#/shared/lib/value-store";
@@ -72,10 +73,10 @@ function RenameField({
       onChange={(event) => setText(event.target.value)}
       onBlur={() => finish(text, false)}
       onKeyDown={(event) => {
-        if (event.key === "Enter") {
+        if (event.key === ENTER_KEY) {
           event.preventDefault();
           finish(text, true);
-        } else if (event.key === "Escape") {
+        } else if (event.key === ESCAPE_KEY) {
           event.preventDefault();
           finish(null, true);
         }

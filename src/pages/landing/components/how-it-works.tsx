@@ -46,9 +46,9 @@ import {
   ItemMedia,
   ItemTitle,
 } from "#/shared/components/ui/item";
+import { ICON_POP_SCALE } from "#/shared/constants";
 
 const PREVIEW_CV = cvImage("cv-en");
-const POP_SCALE = 0.5;
 
 function formatZoom(percent: number): string {
   return m.preview_zoom_percent({ percent: String(percent) });
@@ -65,7 +65,7 @@ function HeadlineField() {
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium">{m.form_headline_label()}</span>
           <motion.span
-            initial={reduced ? false : { scale: POP_SCALE, opacity: 0 }}
+            initial={reduced ? false : { scale: ICON_POP_SCALE, opacity: 0 }}
             animate={done ? { scale: 1, opacity: 1 } : undefined}
             transition={{ type: "spring" }}
           >

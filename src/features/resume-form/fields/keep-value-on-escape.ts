@@ -1,4 +1,4 @@
-import { ESCAPE_KEY } from "#/features/resume-form/constants";
+import { ESCAPE_KEY } from "#/shared/constants";
 
 type InputKeyDown = {
   key: string;

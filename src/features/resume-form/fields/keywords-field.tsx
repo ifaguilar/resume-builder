@@ -8,8 +8,6 @@ import { flushSync } from "react-dom";
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
 import { RemoveButton } from "#/features/resume-form/components/remove-button";
 import {
-  ENTER_KEY,
-  ESCAPE_KEY,
   KEYWORD_COMMIT_KEYS,
   KEYWORD_SEPARATOR,
 } from "#/features/resume-form/constants";
@@ -35,6 +33,7 @@ import { ReorderMenu } from "#/shared/components/reorder-menu";
 import { SortableItemContext } from "#/shared/components/sortable-item-context";
 import { SortableItem, SortableList } from "#/shared/components/sortable-list";
 import { Input } from "#/shared/components/ui/input";
+import { ENTER_KEY, ESCAPE_KEY } from "#/shared/constants";
 import { listItemPresence } from "#/shared/lib/motion-transitions";
 
 type KeywordsFieldProps = {
