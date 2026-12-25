@@ -18,6 +18,7 @@ import {
 import { FieldWarnings } from "#/features/resume-form/fields/field-warnings";
 import {
   addKeywords,
+  findExisting,
   replaceKeyword,
 } from "#/features/resume-form/fields/keyword-list";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
@@ -41,18 +42,6 @@ type KeywordsFieldProps = {
   placeholder?: string;
   description?: string;
 };
-
-function findExisting(
-  current: readonly string[],
-  candidates: readonly string[],
-): string | undefined {
-  const keys = new Set(
-    current.map((keyword) => textValue(keyword).toLowerCase()),
-  );
-  return candidates
-    .map((candidate) => candidate.trim())
-    .find((keyword) => keys.has(keyword.toLowerCase()));
-}
 
 export function KeywordsField(props: KeywordsFieldProps) {
   const field = useFieldContext<string[] | undefined>();

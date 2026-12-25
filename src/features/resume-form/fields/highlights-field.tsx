@@ -1,3 +1,4 @@
+import { evaluate } from "@tanstack/react-form";
 import { useId, useState } from "react";
 
 import { BULLET_LENGTH_LIMIT } from "#/features/resume-form/constants";
@@ -54,13 +55,6 @@ function longest(items: readonly string[]): string {
   );
 }
 
-function sameItems(first: readonly unknown[], second: readonly unknown[]) {
-  return (
-    first.length === second.length &&
-    first.every((item, index) => item === second[index])
-  );
-}
-
 function BulletList({ label, description, placeholder }: HighlightsFieldProps) {
   const field = useFieldContext<unknown[] | undefined>();
   const { warnings, isInvalid, focusProps } = useVisibleWarnings(field);
@@ -75,7 +69,7 @@ function BulletList({ label, description, placeholder }: HighlightsFieldProps) {
       return;
     }
     const next = tidyBullets(current);
-    if (!sameItems(next, current)) {
+    if (!evaluate(next, current)) {
       field.handleChange(next.length > 0 ? next : undefined);
     }
   }

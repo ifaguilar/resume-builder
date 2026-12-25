@@ -72,13 +72,16 @@ export function parseBlocks(markdown: string): RichBlock[] {
   return blocks;
 }
 
-export function blocksText(blocks: readonly RichBlock[]): string {
+export function blockTexts(blocks: readonly RichBlock[]): string[] {
   return blocks
     .flatMap((block) =>
       block.kind === "paragraph" ? [block.text] : block.items,
     )
-    .map(richTextString)
-    .join(HARD_BREAK);
+    .map(richTextString);
+}
+
+export function blocksText(blocks: readonly RichBlock[]): string {
+  return blockTexts(blocks).join(HARD_BREAK);
 }
 
 export function escapeListMarker(line: string): string {
