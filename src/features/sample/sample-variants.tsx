@@ -32,62 +32,36 @@ type SampleVariant = {
   widths: readonly number[];
 };
 
+const BASE_VARIANT = {
+  accentColor: DEFAULT_ACCENT_COLOR,
+  pageSize: "LETTER",
+  templateId: DEFAULT_TEMPLATE_ID,
+  widths: CV_IMAGE_WIDTHS,
+} as const;
+
 export const SAMPLE_VARIANTS: readonly SampleVariant[] = [
+  { ...BASE_VARIANT, name: "cv-en", language: "en" },
+  { ...BASE_VARIANT, name: "cv-es", language: "es" },
+  { ...BASE_VARIANT, name: "cv-fr", language: "fr" },
+  { ...BASE_VARIANT, name: "cv-de", language: "de" },
   {
-    name: "cv-en",
-    language: "en",
-    accentColor: DEFAULT_ACCENT_COLOR,
-    pageSize: "LETTER",
-    templateId: DEFAULT_TEMPLATE_ID,
-    widths: CV_IMAGE_WIDTHS,
-  },
-  {
-    name: "cv-es",
-    language: "es",
-    accentColor: DEFAULT_ACCENT_COLOR,
-    pageSize: "LETTER",
-    templateId: DEFAULT_TEMPLATE_ID,
-    widths: CV_IMAGE_WIDTHS,
-  },
-  {
-    name: "cv-fr",
-    language: "fr",
-    accentColor: DEFAULT_ACCENT_COLOR,
-    pageSize: "LETTER",
-    templateId: DEFAULT_TEMPLATE_ID,
-    widths: CV_IMAGE_WIDTHS,
-  },
-  {
-    name: "cv-de",
-    language: "de",
-    accentColor: DEFAULT_ACCENT_COLOR,
-    pageSize: "LETTER",
-    templateId: DEFAULT_TEMPLATE_ID,
-    widths: CV_IMAGE_WIDTHS,
-  },
-  {
+    ...BASE_VARIANT,
     name: "cv-es-teal",
     language: "es",
     accentColor: ACCENT_COLORS.teal,
-    pageSize: "LETTER",
-    templateId: DEFAULT_TEMPLATE_ID,
-    widths: CV_IMAGE_WIDTHS,
   },
   {
+    ...BASE_VARIANT,
     name: "cv-es-teal-a4",
     language: "es",
     accentColor: ACCENT_COLORS.teal,
     pageSize: "A4",
-    templateId: DEFAULT_TEMPLATE_ID,
-    widths: CV_IMAGE_WIDTHS,
   },
   {
+    ...BASE_VARIANT,
     name: "cv-en-classic",
     language: "en",
-    accentColor: DEFAULT_ACCENT_COLOR,
-    pageSize: "LETTER",
     templateId: "classic",
-    widths: CV_IMAGE_WIDTHS,
   },
 ];
 
