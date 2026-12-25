@@ -246,6 +246,23 @@ describe("validateResume", () => {
     ]);
   });
 
+  it.each([[2020], [null], [true], [[]], [{}]])(
+    "asks for text when an email, url or date is %j",
+    (value) => {
+      const [plainText] = warningsOf({ basics: { name: value } });
+      expect(
+        warningsOf({
+          basics: { email: value, url: value },
+          work: [{ startDate: value }],
+        }),
+      ).toEqual([
+        { path: ["basics", "email"], message: plainText?.message },
+        { path: ["basics", "url"], message: plainText?.message },
+        { path: ["work", 0, "startDate"], message: plainText?.message },
+      ]);
+    },
+  );
+
   it("treats empty email, url and date fields as not filled in", () => {
     const resume = {
       basics: { email: "", url: "" },

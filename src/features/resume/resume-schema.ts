@@ -6,8 +6,11 @@ import {
 } from "#/features/resume/constants";
 import { isRealCalendarDate } from "#/features/resume/partial-date";
 
-function optionalFormat<T extends z.ZodType<string>>(schema: T) {
-  return z.union([z.literal(""), schema]).optional();
+function optionalFormat(schema: z.ZodType<string, string>) {
+  return z
+    .string()
+    .pipe(z.union([z.literal(""), schema]))
+    .optional();
 }
 
 const text = z.string().optional();
