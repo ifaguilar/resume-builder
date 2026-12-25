@@ -3,9 +3,9 @@ import { ArrowRightIcon } from "lucide-react";
 import { useState } from "react";
 
 import { hasStoredDraft } from "#/features/storage/has-draft";
-import { DEMO_PATH, EDITOR_PATH } from "#/pages/landing/constants";
 import { m } from "#/paraglide/messages.js";
 import { buttonVariants } from "#/shared/components/ui/button";
+import { DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
 
 export function StartButton() {
   const [hasDraft] = useState(hasStoredDraft);

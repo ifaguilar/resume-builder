@@ -28,9 +28,5 @@ export function createValueStore<T>(initial: T): ValueStore<T> {
 }
 
 export function useValueStore<T>(store: ValueStore<T>): T {
-  return useSyncExternalStore(
-    store.subscribe,
-    store.getSnapshot,
-    store.getSnapshot,
-  );
+  return useSyncExternalStore(store.subscribe, store.getSnapshot);
 }

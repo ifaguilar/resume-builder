@@ -1,11 +1,9 @@
 import type { Resume } from "#/features/resume/resume-schema";
 import { m } from "#/paraglide/messages.js";
+import { ENTER_KEY } from "#/shared/constants";
 
 export const EMPTY_RESUME: Resume = {};
 
-export const ENTER_KEY = "Enter";
-export const ESCAPE_KEY = "Escape";
-export const BACKSPACE_KEY = "Backspace";
 export const ARROW_LEFT_KEY = "ArrowLeft";
 export const ARROW_RIGHT_KEY = "ArrowRight";
 export const ARROW_UP_KEY = "ArrowUp";

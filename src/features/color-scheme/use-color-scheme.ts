@@ -32,10 +32,6 @@ function getSnapshot(): ColorScheme {
   }
 }
 
-function getServerSnapshot(): ColorScheme | null {
-  return null;
-}
-
 export function setColorScheme(scheme: ColorScheme) {
   unsavedScheme = scheme;
   try {
@@ -46,33 +42,22 @@ export function setColorScheme(scheme: ColorScheme) {
   }
 }
 
-function useStoredColorScheme(): ColorScheme | null {
-  return useSyncExternalStore<ColorScheme | null>(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
-}
-
 export function useColorScheme(): ColorScheme {
-  return useStoredColorScheme() ?? DEFAULT_COLOR_SCHEME;
+  return useSyncExternalStore(subscribe, getSnapshot);
 }
 
 export function useApplyColorScheme() {
-  const stored = useStoredColorScheme();
+  const scheme = useColorScheme();
 
   useEffect(() => {
-    if (stored === null) {
-      return undefined;
-    }
     const query = matchMedia(DARK_SCHEME_QUERY);
     const apply = () =>
-      applyColorScheme(resolveColorScheme(stored, query.matches));
+      applyColorScheme(resolveColorScheme(scheme, query.matches));
     apply();
-    if (stored !== "system") {
+    if (scheme !== "system") {
       return undefined;
     }
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
-  }, [stored]);
+  }, [scheme]);
 }

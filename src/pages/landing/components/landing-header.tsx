@@ -3,7 +3,7 @@ import { MoonIcon, SunIcon } from "lucide-react";
 
 import { ColorSchemeField } from "#/features/color-scheme/color-scheme-field";
 import { GithubMark } from "#/pages/landing/components/github-mark";
-import { EDITOR_PATH, GITHUB_URL } from "#/pages/landing/constants";
+import { GITHUB_URL } from "#/pages/landing/constants";
 import { useScrolled } from "#/pages/landing/use-landing-motion";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
@@ -14,6 +14,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "#/shared/components/ui/popover";
+import { EDITOR_PATH } from "#/shared/constants";
 import { APP_NAME, LOGOMARK_URL } from "#/shared/constants";
 
 export function LandingHeader() {

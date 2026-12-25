@@ -2,9 +2,9 @@ import { cn } from "cn";
 import { FilePenLineIcon, FileQuestionIcon } from "lucide-react";
 
 import { StatusPage } from "#/pages/app-errors/components/status-page";
-import { EDITOR_PATH } from "#/pages/app-errors/constants";
 import { m } from "#/paraglide/messages.js";
 import { buttonVariants } from "#/shared/components/ui/button";
+import { EDITOR_PATH } from "#/shared/constants";
 
 export function NotFoundPage() {
   return (

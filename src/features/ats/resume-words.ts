@@ -1,5 +1,5 @@
 import { toWords } from "#/features/ats/extract-text";
-import type { RichBlock } from "#/features/resume/markdown-blocks";
+import { blockTexts } from "#/features/resume/markdown-blocks";
 import type { Resume } from "#/features/resume/resume-schema";
 import { richTextString } from "#/features/resume/rich-text";
 import type { Settings } from "#/features/resume/settings-schema";
@@ -9,14 +9,6 @@ import {
 } from "#/features/templates/constants";
 import { resumeContent } from "#/features/templates/resume-content";
 import type { ResumeSection } from "#/features/templates/resume-content";
-
-function blockTexts(blocks: readonly RichBlock[]): string[] {
-  return blocks.flatMap((block) =>
-    block.kind === "paragraph"
-      ? [richTextString(block.text)]
-      : block.items.map(richTextString),
-  );
-}
 
 function labeled(label: string, value: string): string {
   if (!label) {

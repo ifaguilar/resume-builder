@@ -22,6 +22,16 @@ export function addKeywords(
   return next;
 }
 
+export function findExisting(
+  current: readonly string[],
+  candidates: readonly string[],
+): string | undefined {
+  const keys = new Set(current.map(keywordKey));
+  return candidates
+    .map((candidate) => candidate.trim())
+    .find((keyword) => keys.has(keywordKey(keyword)));
+}
+
 export function replaceKeyword(
   current: readonly string[],
   index: number,

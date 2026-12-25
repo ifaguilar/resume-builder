@@ -3,13 +3,13 @@ import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 
-import { ENTER_KEY, ESCAPE_KEY } from "#/features/resume-form/constants";
 import { ADD_SECTION_STEP, STEP_TEXT } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
 import { Input } from "#/shared/components/ui/input";
+import { ENTER_KEY, ESCAPE_KEY } from "#/shared/constants";
 
 type HeadingProps = { step: StepId; headingId: string };
 

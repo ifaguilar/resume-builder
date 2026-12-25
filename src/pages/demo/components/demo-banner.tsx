@@ -3,8 +3,8 @@ import { useState } from "react";
 
 import { hasStoredDraft } from "#/features/storage/has-draft";
 import { TourStart } from "#/pages/demo/components/tour-start";
-import { EDITOR_PATH } from "#/pages/demo/constants";
 import { m } from "#/paraglide/messages.js";
+import { EDITOR_PATH } from "#/shared/constants";
 
 export function DemoBanner() {
   const [hasDraft] = useState(hasStoredDraft);

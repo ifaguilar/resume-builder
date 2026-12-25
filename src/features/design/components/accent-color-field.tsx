@@ -10,7 +10,7 @@ import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { FieldLegend, FieldSet } from "#/shared/components/ui/field";
 import { Input } from "#/shared/components/ui/input";
-import { PREVIEW_DEBOUNCE_MS } from "#/shared/constants";
+import { ENTER_KEY, ESCAPE_KEY, PREVIEW_DEBOUNCE_MS } from "#/shared/constants";
 import { useDebouncedCommit } from "#/shared/lib/use-debounced-commit";
 
 export function AccentColorField({
@@ -105,10 +105,10 @@ export function AccentColorField({
               onChange={(event) => setText(event.target.value)}
               onBlur={commitText}
               onKeyDown={(event) => {
-                if (event.key === "Enter") {
+                if (event.key === ENTER_KEY) {
                   commitText();
                 }
-                if (event.key === "Escape") {
+                if (event.key === ESCAPE_KEY) {
                   setText(color);
                 }
               }}

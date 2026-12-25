@@ -13,6 +13,7 @@ import { DESKTOP_QUERY } from "#/pages/editor/constants";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
+import { ESCAPE_KEY } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const TOUR_TEXT = {
@@ -153,13 +154,13 @@ export function Tour({
     function onKeyDown(event: KeyboardEvent) {
       if (
         event.isComposing ||
-        (event.key !== "Escape" && event.key !== "Tab")
+        (event.key !== ESCAPE_KEY && event.key !== "Tab")
       ) {
         return;
       }
       event.preventDefault();
       event.stopPropagation();
-      if (event.key === "Escape") {
+      if (event.key === ESCAPE_KEY) {
         end();
         return;
       }
