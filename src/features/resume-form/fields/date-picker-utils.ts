@@ -22,7 +22,7 @@ import { getLocale } from "#/paraglide/runtime.js";
 const shortMonthNames = new Map<string, readonly string[]>();
 const formattedDates = new Map<string, string>();
 
-function shortMonthName(month: number): string {
+export function formatShortMonth(month: number): string {
   const locale = getLocale();
   let names = shortMonthNames.get(locale);
   if (!names) {
@@ -114,10 +114,6 @@ export function moveMonth(
 export function toMonthValue(year: number, month: number): string {
   const paddedMonth = String(month).padStart(MONTH_DIGITS, "0");
   return `${year}${DATE_PART_SEPARATOR}${paddedMonth}`;
-}
-
-export function formatShortMonth(month: number): string {
-  return shortMonthName(month);
 }
 
 export function formatLongMonthYear(year: number, month: number): string {
