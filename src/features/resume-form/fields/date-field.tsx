@@ -184,16 +184,47 @@ export function DateField({ label, kind, description }: DateFieldProps) {
     focusMonth(month);
   }
 
-  function turnYearPage(direction: -1 | 1) {
-    setActiveYear((year) =>
-      Math.min(Math.max(year + direction * YEARS_PER_PAGE, minYear), maxYear),
-    );
+  function switchView() {
+    if (view === "months") {
+      showYears();
+    } else {
+      showMonths(shownYear);
+    }
+  }
+
+  function turnPage(direction: -1 | 1) {
+    if (view === "months") {
+      setShownYear((year) => year + direction);
+    } else {
+      setActiveYear((year) =>
+        Math.min(Math.max(year + direction * YEARS_PER_PAGE, minYear), maxYear),
+      );
+    }
   }
 
   function select(next: string | undefined) {
     field.handleChange(next);
     setIsOpen(false);
   }
+
+  const header =
+    view === "months"
+      ? {
+          text: shownYear,
+          label: m.form_date_choose_year({ year: shownYear }),
+          previousLabel: m.form_date_previous_year(),
+          nextLabel: m.form_date_next_year(),
+          hasPrevious: shownYear > minYear,
+          hasNext: shownYear < maxYear,
+        }
+      : {
+          text: [pageStart, YEAR_RANGE_SEPARATOR, pageEnd],
+          label: m.form_date_back_to_months(),
+          previousLabel: m.form_date_previous_years(),
+          nextLabel: m.form_date_next_years(),
+          hasPrevious: pageStart > minYear,
+          hasNext: pageEnd < maxYear,
+        };
 
   return (
     <FieldShell
@@ -232,76 +263,40 @@ export function DateField({ label, kind, description }: DateFieldProps) {
           initialFocus={() => monthButtons.current[activeMonth - 1] ?? true}
         >
           <PopoverTitle className="sr-only">{label}</PopoverTitle>
-          {view === "months" ? (
-            <div className="flex items-center justify-between p-2">
-              <IconTooltip label={m.form_date_previous_year()}>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  disabled={shownYear <= minYear}
-                  onClick={() => setShownYear((year) => year - 1)}
-                >
-                  <ChevronLeftIcon />
-                </Button>
-              </IconTooltip>
+          <div className="flex items-center justify-between p-2">
+            <IconTooltip label={header.previousLabel}>
               <Button
                 variant="ghost"
-                size="sm"
-                className="font-semibold tabular-nums"
-                aria-label={m.form_date_choose_year({ year: shownYear })}
-                onClick={showYears}
+                size="icon-sm"
+                disabled={!header.hasPrevious}
+                onClick={() => turnPage(-1)}
               >
-                <span aria-live="polite">{shownYear}</span>
+                <ChevronLeftIcon />
+              </Button>
+            </IconTooltip>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="font-semibold tabular-nums"
+              aria-label={header.label}
+              onClick={switchView}
+            >
+              <span aria-live="polite">{header.text}</span>
+              {view === "months" ? (
                 <ChevronDownIcon className="text-muted-foreground" />
-              </Button>
-              <IconTooltip label={m.form_date_next_year()}>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  disabled={shownYear >= maxYear}
-                  onClick={() => setShownYear((year) => year + 1)}
-                >
-                  <ChevronRightIcon />
-                </Button>
-              </IconTooltip>
-            </div>
-          ) : (
-            <div className="flex items-center justify-between p-2">
-              <IconTooltip label={m.form_date_previous_years()}>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  disabled={pageStart <= minYear}
-                  onClick={() => turnYearPage(-1)}
-                >
-                  <ChevronLeftIcon />
-                </Button>
-              </IconTooltip>
+              ) : null}
+            </Button>
+            <IconTooltip label={header.nextLabel}>
               <Button
                 variant="ghost"
-                size="sm"
-                className="font-semibold tabular-nums"
-                aria-label={m.form_date_back_to_months()}
-                onClick={() => showMonths(shownYear)}
+                size="icon-sm"
+                disabled={!header.hasNext}
+                onClick={() => turnPage(1)}
               >
-                <span aria-live="polite">
-                  {pageStart}
-                  {YEAR_RANGE_SEPARATOR}
-                  {pageEnd}
-                </span>
+                <ChevronRightIcon />
               </Button>
-              <IconTooltip label={m.form_date_next_years()}>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  disabled={pageEnd >= maxYear}
-                  onClick={() => turnYearPage(1)}
-                >
-                  <ChevronRightIcon />
-                </Button>
-              </IconTooltip>
-            </div>
-          )}
+            </IconTooltip>
+          </div>
           <Separator />
           <PresenceContext value={null}>
             <motion.div
