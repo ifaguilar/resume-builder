@@ -9,6 +9,7 @@ import { markTourSeen, tourSeen } from "#/pages/demo/tour-seen";
 import { dimPath, litBox } from "#/pages/demo/tour-shape";
 import { TOUR_STEP_IDS, tourSteps } from "#/pages/demo/tour-steps";
 import { EDITOR_VIEWS } from "#/pages/editor/constants";
+import { blockStorage, stubStorage } from "#tests/stub-storage";
 
 const REAL_STORE = {
   [DRAFT_STORAGE_KEY]: "{unreadable real draft",
@@ -17,23 +18,6 @@ const REAL_STORE = {
 const SIZE = { width: 400, height: 300 };
 const PADDING = 6;
 const RADIUS = 4;
-
-function stubStorage(
-  name: "localStorage" | "sessionStorage",
-  items: Record<string, string>,
-) {
-  const store = new Map(Object.entries(items));
-  vi.stubGlobal(name, {
-    getItem: (key: string) => store.get(key) ?? null,
-    setItem: (key: string, value: string) => store.set(key, value),
-    removeItem: (key: string) => store.delete(key),
-  });
-  return store;
-}
-
-function blocked(): never {
-  throw new DOMException("blocked", "SecurityError");
-}
 
 function viewOf(desktop: boolean, id: string) {
   return tourSteps(desktop).find((step) => step.id === id)?.view;
@@ -106,7 +90,7 @@ describe("tour seen", () => {
 
   beforeEach(() => {
     local = stubStorage("localStorage", REAL_STORE);
-    stubStorage("sessionStorage", {});
+    stubStorage("sessionStorage");
   });
 
   afterEach(() => {
@@ -126,7 +110,7 @@ describe("tour seen", () => {
   });
 
   it("counts as not seen when storage is blocked", () => {
-    vi.stubGlobal("sessionStorage", { getItem: blocked, setItem: blocked });
+    blockStorage("sessionStorage");
     expect(markTourSeen).not.toThrow();
     expect(tourSeen()).toBe(false);
   });

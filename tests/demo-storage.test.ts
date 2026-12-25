@@ -10,6 +10,7 @@ import { clearDemo } from "#/pages/demo/clear-demo";
 import { DEMO_STORAGE_KEY } from "#/pages/demo/constants";
 import { demoStorage } from "#/pages/demo/demo-storage";
 import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
+import { blockStorage, stubStorage } from "#tests/stub-storage";
 
 const REAL_STORE = {
   [DRAFT_STORAGE_KEY]: "{unreadable real draft",
@@ -21,37 +22,12 @@ const EDITED: Draft = {
   settings: { ...DEFAULT_SETTINGS, templateId: "classic" },
 };
 
-function stubStorage(
-  name: "localStorage" | "sessionStorage",
-  items: Record<string, string>,
-) {
-  const store = new Map(Object.entries(items));
-  vi.stubGlobal(name, {
-    getItem: (key: string) => store.get(key) ?? null,
-    setItem: (key: string, value: string) => store.set(key, value),
-    removeItem: (key: string) => store.delete(key),
-  });
-  return store;
-}
-
-function blocked(): never {
-  throw new DOMException("blocked", "SecurityError");
-}
-
-function blockSessionStorage() {
-  vi.stubGlobal("sessionStorage", {
-    getItem: blocked,
-    setItem: blocked,
-    removeItem: blocked,
-  });
-}
-
 let local: Map<string, string>;
 let session: Map<string, string>;
 
 beforeEach(() => {
   local = stubStorage("localStorage", REAL_STORE);
-  session = stubStorage("sessionStorage", {});
+  session = stubStorage("sessionStorage");
 });
 
 afterEach(() => {
@@ -66,7 +42,7 @@ describe("demoStorage", () => {
     session.set(DEMO_STORAGE_KEY, "{broken");
     await demoStorage.loadDraft();
     clearDemo();
-    blockSessionStorage();
+    blockStorage("sessionStorage");
     await demoStorage.loadDraft();
     await demoStorage.saveDraft(EDITED);
 
@@ -94,7 +70,7 @@ describe("demoStorage", () => {
   });
 
   it("works without saving when storage is blocked", async () => {
-    blockSessionStorage();
+    blockStorage("sessionStorage");
     await expect(demoStorage.loadDraft()).resolves.toEqual(SAMPLE_DRAFT);
     await expect(demoStorage.saveDraft(EDITED)).resolves.toBe("failed");
     expect(clearDemo).not.toThrow();

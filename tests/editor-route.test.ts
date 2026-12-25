@@ -8,6 +8,7 @@ import {
 import { DEMO_STORAGE_KEY } from "#/pages/demo/constants";
 import { SAMPLE_DRAFT } from "#/pages/demo/sample-draft";
 import { routeTree } from "#/routeTree.gen";
+import { stubStorage } from "#tests/stub-storage";
 
 vi.mock("#/pages/editor/components/editor-page", () => ({
   EditorPage: () => null,
@@ -23,16 +24,6 @@ vi.mock("#/pages/landing/components/landing-page", () => ({
 }));
 
 const ORIGIN = "http://localhost";
-
-function stubStorage(name: "localStorage" | "sessionStorage") {
-  const store = new Map<string, string>();
-  vi.stubGlobal(name, {
-    getItem: (key: string) => store.get(key) ?? null,
-    setItem: (key: string, value: string) => store.set(key, value),
-    removeItem: (key: string) => store.delete(key),
-  });
-  return store;
-}
 
 function draftText(name: string): string {
   return JSON.stringify({ version: 1, resume: { basics: { name } } });
