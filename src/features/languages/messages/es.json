@@ -154,8 +154,13 @@
   "resume_warning_location": "Usa texto o una dirección",
   "resume_warning_markdown_block": "Los títulos, listas y tablas aparecen en el CV tal como los escribes. Usa frases normales.",
   "resume_warning_markdown_heading": "Los títulos y las tablas aparecen en el CV tal como los escribes. Usa frases normales o una lista.",
-  "resume_warning_not_an_object": "Un currículum debe ser un objeto JSON",
-  "resume_warning_unknown_key": "«{key}» no forma parte de JSON Resume. Se conservará; considera moverlo a «custom».",
+  "resume_warning_text": "Usa texto normal: letras, números o símbolos",
+  "resume_warning_list": "Usa una lista, con cada elemento por separado",
+  "resume_warning_fields": "Usa campos separados, como un nombre y una fecha",
+  "resume_warning_skill": "Usa el nombre de una habilidad",
+  "resume_warning_yes_or_no": "Usa sí o no",
+  "resume_warning_not_an_object": "Esto no parece un archivo de CV.",
+  "resume_warning_unknown_key": "Esta aplicación no usa el campo «{key}». Se queda en tu archivo, pero no aparecerá en tu CV.",
 
   "form_warning_count": [
     {
@@ -407,6 +412,7 @@
   "form_location_empty_address": "Dirección vacía",
   "form_location_structured": "Guardada como dirección estructurada.",
   "form_location_convert": "Convertir en texto",
+  "form_warning_entry": "Entrada {number}",
   "form_stored_value_convert": "Convertir en lista",
   "form_stored_value_clear": "Borrar",
 

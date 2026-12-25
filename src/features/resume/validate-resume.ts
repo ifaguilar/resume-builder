@@ -12,6 +12,20 @@ function toPath(path: readonly PropertyKey[]): WarningPath {
   return path.map((key) => (typeof key === "number" ? key : String(key)));
 }
 
+const EXPECTED_FORMATS: ReadonlyMap<string, () => string> = new Map([
+  ["string", WARNING_MESSAGES.text],
+  ["array", WARNING_MESSAGES.list],
+  ["object", WARNING_MESSAGES.fields],
+  ["record", WARNING_MESSAGES.fields],
+  ["boolean", WARNING_MESSAGES.yesOrNo],
+]);
+
+function expectedFormat(issue: z.core.$ZodRawIssue): string | undefined {
+  return issue.code === "invalid_type"
+    ? EXPECTED_FORMATS.get(issue.expected)?.()
+    : undefined;
+}
+
 function isRootTypeMismatch(issue: z.core.$ZodIssue): boolean {
   return issue.code === "invalid_type" && issue.path.length === 0;
 }
@@ -39,10 +53,6 @@ function toWarnings(
     }
   }
 
-  if (path.length === 0 && issue.code === "invalid_type") {
-    return [{ path, message: WARNING_MESSAGES.notAnObject() }];
-  }
-
   return [{ path, message: issue.message }];
 }
 
@@ -50,7 +60,7 @@ export function validateResume(
   input: unknown,
   { today = Temporal.Now.plainDateISO() }: { today?: Temporal.PlainDate } = {},
 ): { warnings: ResumeWarning[] } {
-  const result = resumeSchema.safeParse(input);
+  const result = resumeSchema.safeParse(input, { error: expectedFormat });
   const schemaWarnings = result.success
     ? []
     : result.error.issues.flatMap((issue) => toWarnings(issue, []));

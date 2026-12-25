@@ -6,19 +6,39 @@ import {
 } from "#/features/resume/constants";
 import { isRealCalendarDate } from "#/features/resume/partial-date";
 
-function optionalFormat<T extends z.ZodType<string>>(schema: T) {
-  return z.union([z.literal(""), schema]).optional();
+function numberAsText(value: unknown): unknown {
+  return typeof value === "number" ? String(value) : value;
 }
 
-const text = z.string().optional();
-const textList = z.array(z.string()).optional();
-const email = optionalFormat(z.email({ error: WARNING_MESSAGES.email }));
-const url = optionalFormat(z.httpUrl({ error: WARNING_MESSAGES.url }));
+function writtenText(error?: () => string) {
+  return z.preprocess(numberAsText, z.string({ error }));
+}
+
+function optionalFormat(
+  schema: z.ZodType<string, string>,
+  error: () => string,
+) {
+  return writtenText(error)
+    .pipe(z.union([z.literal(""), schema]))
+    .optional();
+}
+
+const text = writtenText().optional();
+const textList = z.array(writtenText()).optional();
+const email = optionalFormat(
+  z.email({ error: WARNING_MESSAGES.email }),
+  WARNING_MESSAGES.email,
+);
+const url = optionalFormat(
+  z.httpUrl({ error: WARNING_MESSAGES.url }),
+  WARNING_MESSAGES.url,
+);
 const partialDate = optionalFormat(
   z
     .string()
     .regex(PARTIAL_DATE_PATTERN, { error: WARNING_MESSAGES.date })
     .refine(isRealCalendarDate, { error: WARNING_MESSAGES.nonexistentDate }),
+  WARNING_MESSAGES.date,
 );
 const custom = z.record(z.string(), z.unknown()).optional();
 
@@ -31,7 +51,7 @@ export const locationSchema = z.strictObject({
 });
 
 const entryLocation = z
-  .union([z.string(), locationSchema], { error: WARNING_MESSAGES.location })
+  .union([writtenText(), locationSchema], { error: WARNING_MESSAGES.location })
   .optional();
 
 export const profileSchema = z.strictObject({
@@ -53,10 +73,13 @@ export const basicsSchema = z.strictObject({
   custom,
 });
 
-const skillReference = z.union([
-  z.string(),
-  z.strictObject({ name: text, level: text, keywords: textList }),
-]);
+const skillReference = z.union(
+  [
+    writtenText(),
+    z.strictObject({ name: text, level: text, keywords: textList }),
+  ],
+  { error: WARNING_MESSAGES.skill },
+);
 const skillReferences = z.array(skillReference).optional();
 
 export const workSchema = z.strictObject({
@@ -132,7 +155,7 @@ export const publicationSchema = z.strictObject({
   pages: text,
   identifiers: z
     .object({ doi: text, isbn: text, arxiv: text })
-    .catchall(z.string())
+    .catchall(writtenText())
     .optional(),
   url,
   summary: text,
@@ -195,24 +218,30 @@ export const metaSchema = z.strictObject({
   translations: z.array(z.strictObject({ language: text, url })).optional(),
 });
 
-export const resumeSchema = z.strictObject({
-  $schema: url,
-  basics: basicsSchema.optional(),
-  objective: text,
-  work: z.array(workSchema).optional(),
-  volunteer: z.array(volunteerSchema).optional(),
-  education: z.array(educationSchema).optional(),
-  awards: z.array(awardSchema).optional(),
-  certificates: z.array(certificateSchema).optional(),
-  publications: z.array(publicationSchema).optional(),
-  skills: z.array(skillSchema).optional(),
-  languages: z.array(languageSchema).optional(),
-  interests: z.array(interestSchema).optional(),
-  references: z.array(referenceSchema).optional(),
-  projects: z.array(projectSchema).optional(),
-  meta: metaSchema.optional(),
-  custom,
-});
+export const resumeSchema = z.strictObject(
+  {
+    $schema: url,
+    basics: basicsSchema.optional(),
+    objective: text,
+    work: z.array(workSchema).optional(),
+    volunteer: z.array(volunteerSchema).optional(),
+    education: z.array(educationSchema).optional(),
+    awards: z.array(awardSchema).optional(),
+    certificates: z.array(certificateSchema).optional(),
+    publications: z.array(publicationSchema).optional(),
+    skills: z.array(skillSchema).optional(),
+    languages: z.array(languageSchema).optional(),
+    interests: z.array(interestSchema).optional(),
+    references: z.array(referenceSchema).optional(),
+    projects: z.array(projectSchema).optional(),
+    meta: metaSchema.optional(),
+    custom,
+  },
+  {
+    error: ({ code }) =>
+      code === "invalid_type" ? WARNING_MESSAGES.notAnObject() : undefined,
+  },
+);
 
 export type Resume = z.infer<typeof resumeSchema>;
 export type Basics = z.infer<typeof basicsSchema>;

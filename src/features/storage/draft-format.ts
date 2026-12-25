@@ -1,10 +1,16 @@
+import { z } from "zod";
+
 import type { Resume } from "#/features/resume/resume-schema";
 import { parseSettings } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { DRAFT_FORMAT_VERSION } from "#/features/storage/constants";
-import { isRecord } from "#/shared/lib/is-record";
 
 export type Draft = { resume: Resume; settings: Settings };
+
+const storedDraftSchema = z.looseObject({
+  version: z.literal(DRAFT_FORMAT_VERSION),
+  resume: z.looseObject({}),
+});
 
 export function serializeDraft(draft: Draft): string {
   return JSON.stringify({
@@ -21,10 +27,7 @@ export function parseDraft(text: string): Draft | undefined {
   } catch {
     return undefined;
   }
-  if (!isRecord(parsed) || parsed.version !== DRAFT_FORMAT_VERSION) {
-    return undefined;
-  }
-  if (!isRecord(parsed.resume)) {
+  if (!storedDraftSchema.validate(parsed)) {
     return undefined;
   }
   return { resume: parsed.resume, settings: parseSettings(parsed.settings) };

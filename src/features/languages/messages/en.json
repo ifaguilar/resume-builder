@@ -154,8 +154,13 @@
   "resume_warning_location": "Use text or an address",
   "resume_warning_markdown_block": "Headings, lists and tables show as typed on the CV. Write plain sentences instead.",
   "resume_warning_markdown_heading": "Headings and tables show as typed on the CV. Write plain sentences or a list instead.",
-  "resume_warning_not_an_object": "A resume must be a JSON object",
-  "resume_warning_unknown_key": "\"{key}\" is not part of JSON Resume. It will be kept; consider moving it under \"custom\".",
+  "resume_warning_text": "Use plain text: letters, numbers or symbols",
+  "resume_warning_list": "Use a list, with each item on its own",
+  "resume_warning_fields": "Use separate fields, such as a name and a date",
+  "resume_warning_skill": "Use the name of a skill",
+  "resume_warning_yes_or_no": "Use yes or no",
+  "resume_warning_not_an_object": "This doesn't look like a CV file.",
+  "resume_warning_unknown_key": "\"{key}\" isn't a field this app uses. It stays in your file but won't appear on your CV.",
 
   "form_warning_count": [
     {
@@ -407,6 +412,7 @@
   "form_location_empty_address": "Empty address",
   "form_location_structured": "Saved as a structured address.",
   "form_location_convert": "Convert to text",
+  "form_warning_entry": "Entry {number}",
   "form_stored_value_convert": "Convert to a list",
   "form_stored_value_clear": "Clear",
 

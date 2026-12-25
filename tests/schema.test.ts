@@ -40,6 +40,12 @@ const resumeCases = conformanceManifest.cases
     document: conformanceDocuments[`${CONFORMANCE_ROOT}${file}`],
   }));
 const UNKNOWN_PROPERTIES_CASE = "resume/valid/unknown-properties.json";
+const NUMBER_READ_AS_TEXT_CASES = new Set([
+  "resume/invalid/name-number.json",
+  "resume/invalid/date-number.json",
+  "resume/invalid/highlights-numbers.json",
+  "resume/invalid/meta-language-number.json",
+]);
 
 type JsonObject = Record<string, unknown>;
 
@@ -182,13 +188,28 @@ describe("official conformance suite", () => {
     expect(document).toEqual(before);
   });
 
-  it.each(resumeCases.filter(({ valid }) => !valid))(
-    "$file warns",
-    ({ document }) => {
-      expect(warningsOf(document)).not.toEqual([]);
-    },
-  );
+  it.each(
+    resumeCases.filter(({ file }) => NUMBER_READ_AS_TEXT_CASES.has(file)),
+  )("$file reads its numbers as text", ({ document }) => {
+    expect(warningsOf(document)).toEqual([]);
+  });
+
+  it.each(
+    resumeCases.filter(
+      ({ valid, file }) => !valid && !NUMBER_READ_AS_TEXT_CASES.has(file),
+    ),
+  )("$file warns", ({ document }) => {
+    expect(warningsOf(document)).not.toEqual([]);
+  });
 });
+
+const fieldNames = [
+  ...new Set(
+    [...propertyPaths(officialSchema)].map(
+      (path) => path.split(/[.[\]]+/).findLast((part) => part !== "") ?? "",
+    ),
+  ),
+];
 
 describe("validateResume", () => {
   it("accepts an empty resume", () => {
@@ -246,6 +267,96 @@ describe("validateResume", () => {
     ]);
   });
 
+  it.each([[null], [true], [[]], [{}]])(
+    "names the format of an email, url or date that is %j",
+    (value) => {
+      expect(
+        warningsOf({
+          basics: { email: value, url: value },
+          work: [{ startDate: value }],
+        }),
+      ).toEqual([
+        { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
+        { path: ["basics", "url"], message: WARNING_MESSAGES.url() },
+        { path: ["work", 0, "startDate"], message: WARNING_MESSAGES.date() },
+      ]);
+    },
+  );
+
+  it("doesn't warn about a number that reads correctly", () => {
+    const resume = {
+      basics: { name: 42, phone: 5550142, location: { postalCode: 28001 } },
+      work: [{ name: 3, startDate: 2020, location: 5, highlights: [1, "b"] }],
+      skills: [{ name: "Tools", keywords: [365] }],
+    };
+    const before = structuredClone(resume);
+    expect(warningsOf(resume)).toEqual([]);
+    expect(resume).toEqual(before);
+  });
+
+  it("warns about a number that isn't in the field's format", () => {
+    expect(
+      warningsOf({
+        basics: { email: 5, url: 7 },
+        work: [{ startDate: 20 }],
+        projects: [{ highlights: 5 }],
+      }),
+    ).toEqual([
+      { path: ["basics", "email"], message: WARNING_MESSAGES.email() },
+      { path: ["basics", "url"], message: WARNING_MESSAGES.url() },
+      { path: ["work", 0, "startDate"], message: WARNING_MESSAGES.date() },
+      { path: ["projects", 0, "highlights"], message: WARNING_MESSAGES.list() },
+    ]);
+  });
+
+  it("never shows Zod's own wording", () => {
+    const wrongValues = [null, 5, true, "text", [], {}, [5, null, {}]];
+    const contents = wrongValues.flatMap((value): unknown[] => {
+      const entries = fieldNames.map((name) => ({ [name]: value }));
+      return [value, [value]].concat(
+        entries,
+        entries.map((entry) => [entry]),
+      );
+    });
+    const inputs = Object.keys(resumeSchema.shape).flatMap((key) =>
+      contents.map((content) => ({ [key]: content })),
+    );
+    const zodMessages = new Set(
+      inputs.flatMap((input) =>
+        (resumeSchema.safeParse(input).error?.issues ?? [])
+          .map(({ message }) => message)
+          .filter((message) => message.startsWith("Invalid input")),
+      ),
+    );
+    const shown = inputs.flatMap((input) =>
+      warningsOf(input).map(({ message }) => message),
+    );
+    expect(zodMessages.size).toBeGreaterThan(0);
+    expect(shown.filter((message) => zodMessages.has(message))).toEqual([]);
+  });
+
+  it("names the format each kind of field expects", () => {
+    expect(
+      warningsOf({
+        basics: { name: true, custom: "text" },
+        work: "Acme",
+        education: [5],
+        projects: [{ skills: [true] }],
+        references: [{ availableOnRequest: "yes" }],
+      }),
+    ).toEqual([
+      { path: ["basics", "name"], message: WARNING_MESSAGES.text() },
+      { path: ["basics", "custom"], message: WARNING_MESSAGES.fields() },
+      { path: ["work"], message: WARNING_MESSAGES.list() },
+      { path: ["education", 0], message: WARNING_MESSAGES.fields() },
+      {
+        path: ["references", 0, "availableOnRequest"],
+        message: WARNING_MESSAGES.yesOrNo(),
+      },
+      { path: ["projects", 0, "skills", 0], message: WARNING_MESSAGES.skill() },
+    ]);
+  });
+
   it("treats empty email, url and date fields as not filled in", () => {
     const resume = {
       basics: { email: "", url: "" },
@@ -292,7 +403,7 @@ describe("validateResume", () => {
   );
 
   it("reports a wrong field inside an entry location object", () => {
-    expect(warningsOf({ work: [{ location: { city: 1 } }] })).toEqual([
+    expect(warningsOf({ work: [{ location: { city: true } }] })).toEqual([
       { path: ["work", 0, "location", "city"], message: expect.any(String) },
     ]);
   });
@@ -309,7 +420,7 @@ describe("validateResume", () => {
   });
 
   it("warns when an entry location is neither text nor an address", () => {
-    expect(warningsOf({ education: [{ location: 5 }] })).toEqual([
+    expect(warningsOf({ education: [{ location: true }] })).toEqual([
       {
         path: ["education", 0, "location"],
         message: WARNING_MESSAGES.location(),

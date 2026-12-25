@@ -154,8 +154,13 @@
   "resume_warning_location": "Verwenden Sie Text oder eine Adresse",
   "resume_warning_markdown_block": "Überschriften, Listen und Tabellen erscheinen im Lebenslauf so, wie Sie sie eingeben. Schreiben Sie stattdessen ganze Sätze.",
   "resume_warning_markdown_heading": "Überschriften und Tabellen erscheinen im Lebenslauf so, wie Sie sie eingeben. Schreiben Sie stattdessen ganze Sätze oder eine Liste.",
-  "resume_warning_not_an_object": "Ein Lebenslauf muss ein JSON-Objekt sein",
-  "resume_warning_unknown_key": "„{key}“ gehört nicht zu JSON Resume. Es bleibt erhalten; verschieben Sie es am besten unter „custom“.",
+  "resume_warning_text": "Verwenden Sie einfachen Text: Buchstaben, Zahlen oder Zeichen",
+  "resume_warning_list": "Verwenden Sie eine Liste mit einzelnen Einträgen",
+  "resume_warning_fields": "Verwenden Sie getrennte Felder, etwa Name und Datum",
+  "resume_warning_skill": "Verwenden Sie den Namen einer Kenntnis",
+  "resume_warning_yes_or_no": "Verwenden Sie Ja oder Nein",
+  "resume_warning_not_an_object": "Das sieht nicht nach einer Lebenslauf-Datei aus.",
+  "resume_warning_unknown_key": "Das Feld „{key}“ wird von dieser App nicht verwendet. Es bleibt in Ihrer Datei, erscheint aber nicht im Lebenslauf.",
 
   "form_warning_count": [
     {
@@ -407,6 +412,7 @@
   "form_location_empty_address": "Leere Adresse",
   "form_location_structured": "Als strukturierte Adresse gespeichert.",
   "form_location_convert": "In Text umwandeln",
+  "form_warning_entry": "Eintrag {number}",
   "form_stored_value_convert": "In Liste umwandeln",
   "form_stored_value_clear": "Löschen",
 
