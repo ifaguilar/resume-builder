@@ -59,7 +59,7 @@ function SectionTitle({
     inputRef.current?.select();
   }
 
-  function finish(commit: boolean) {
+  function finish({ commit, refocus }: { commit: boolean; refocus: boolean }) {
     if (!open.current) {
       return;
     }
@@ -68,7 +68,9 @@ function SectionTitle({
       onRename(text);
     }
     flushSync(() => setEditing(false));
-    pencilRef.current?.focus();
+    if (refocus) {
+      pencilRef.current?.focus();
+    }
   }
 
   if (editing) {
@@ -83,13 +85,13 @@ function SectionTitle({
         onKeyDown={(event) => {
           if (event.key === ENTER_KEY) {
             event.preventDefault();
-            finish(true);
+            finish({ commit: true, refocus: true });
           }
           if (event.key === ESCAPE_KEY) {
-            finish(false);
+            finish({ commit: false, refocus: true });
           }
         }}
-        onBlur={() => finish(true)}
+        onBlur={() => finish({ commit: true, refocus: false })}
       />
     );
   }
