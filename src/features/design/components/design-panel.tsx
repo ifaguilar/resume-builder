@@ -1,6 +1,6 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { useSelector } from "@tanstack/react-form";
-import type { Dispatch, SetStateAction } from "react";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
 
 import { AccentColorField } from "#/features/design/components/accent-color-field";
 import { CvLanguageField } from "#/features/design/components/cv-language-field";
@@ -19,6 +19,19 @@ import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
 
+function PanelSection({
+  title,
+  children,
+  ...props
+}: ComponentProps<"section"> & { title: string }) {
+  return (
+    <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6" {...props}>
+      <h3 className="text-base font-semibold">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
 export function DesignPanel({
   form,
   settings,
@@ -34,34 +47,22 @@ export function DesignPanel({
   return (
     <ScrollArea className="@container/form h-full bg-background">
       <ScrollAreaPrimitive.Content className="flex min-w-0! flex-col gap-4 py-2 @lg/form:py-4">
-        <section
-          data-slot="template"
-          className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6"
-        >
-          <h3 className="text-base font-semibold">
-            {m.design_template_title()}
-          </h3>
+        <PanelSection data-slot="template" title={m.design_template_title()}>
           <TemplateField
             value={settings.templateId}
             onChange={(templateId) =>
               onSettingsChange((current) => ({ ...current, templateId }))
             }
           />
-        </section>
-        <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
-          <h3 className="text-base font-semibold">
-            {m.design_language_title()}
-          </h3>
+        </PanelSection>
+        <PanelSection title={m.design_language_title()}>
           <CvLanguageField
             value={language}
             unsupported={unsupportedCvLanguage({ meta })}
             onChange={(next) => form.setFieldValue("meta.language", next)}
           />
-        </section>
-        <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
-          <h3 className="text-base font-semibold">
-            {m.design_sections_title()}
-          </h3>
+        </PanelSection>
+        <PanelSection title={m.design_sections_title()}>
           <SectionsField
             sections={settings.sections}
             addedSections={settings.addedSections}
@@ -75,9 +76,8 @@ export function DesignPanel({
               })
             }
           />
-        </section>
-        <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
-          <h3 className="text-base font-semibold">{m.design_color_title()}</h3>
+        </PanelSection>
+        <PanelSection title={m.design_color_title()}>
           <AccentColorField
             value={settings.accentColor}
             templateId={settings.templateId}
@@ -89,9 +89,8 @@ export function DesignPanel({
               )
             }
           />
-        </section>
-        <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
-          <h3 className="text-base font-semibold">{m.design_text_title()}</h3>
+        </PanelSection>
+        <PanelSection title={m.design_text_title()}>
           <FontSizeField
             value={settings.fontSize}
             onChange={(fontSize) =>
@@ -104,16 +103,15 @@ export function DesignPanel({
               onSettingsChange((current) => ({ ...current, spacing }))
             }
           />
-        </section>
-        <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6">
-          <h3 className="text-base font-semibold">{m.design_page_title()}</h3>
+        </PanelSection>
+        <PanelSection title={m.design_page_title()}>
           <PageSizeField
             value={settings.pageSize}
             onChange={(pageSize) =>
               onSettingsChange((current) => ({ ...current, pageSize }))
             }
           />
-        </section>
+        </PanelSection>
       </ScrollAreaPrimitive.Content>
     </ScrollArea>
   );
