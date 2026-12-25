@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 
 import { Font, renderToBuffer } from "@react-pdf/renderer";
-import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import {
@@ -10,11 +10,7 @@ import {
   findSplitWords,
 } from "#/features/ats/ats-checks";
 import { LINE_BREAK } from "#/features/ats/constants";
-import {
-  extractText,
-  pagesToText,
-  pagesToWords,
-} from "#/features/ats/extract-text";
+import { pagesToText, pagesToWords } from "#/features/ats/extract-text";
 import { expectedWords } from "#/features/ats/resume-words";
 import {
   FONT_SIZES,
@@ -33,6 +29,8 @@ import {
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
 import { ResumeDocument } from "#/features/templates/resume-document";
+import { mapPages } from "#/shared/lib/pdf-text";
+import { extractText, withPdf } from "#tests/open-pdf";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIXTURE_NAME = /([^/]+)\.json$/;
@@ -76,43 +74,30 @@ async function renderPages(resume: Resume, settings: Settings) {
 }
 
 async function drawnColors(pdf: Uint8Array) {
-  const task = getDocument({ data: new Uint8Array(pdf) });
-  try {
-    const document = await task.promise;
-    const pages = await Promise.all(
-      Array.from({ length: document.numPages }, async (_, index) => {
-        const page = await document.getPage(index + FIRST_PAGE);
-        const { fnArray, argsArray } = await page.getOperatorList();
-        return fnArray.map((fn, at) => ({ fn, color: argsArray[at]?.[0] }));
-      }),
+  const pages = await withPdf(pdf, (document) =>
+    mapPages(document, async (page) => {
+      const { fnArray, argsArray } = await page.getOperatorList();
+      return fnArray.map((fn, at) => ({ fn, color: argsArray[at]?.[0] }));
+    }),
+  );
+  const colorsOf = (operator: number) =>
+    new Set<unknown>(
+      pages.flat().flatMap(({ fn, color }) => (fn === operator ? [color] : [])),
     );
-    const colorsOf = (operator: number) =>
-      new Set<unknown>(
-        pages
-          .flat()
-          .flatMap(({ fn, color }) => (fn === operator ? [color] : [])),
-      );
-    return {
-      fills: colorsOf(OPS.setFillRGBColor),
-      strokes: colorsOf(OPS.setStrokeRGBColor),
-    };
-  } finally {
-    await task.destroy();
-  }
+  return {
+    fills: colorsOf(OPS.setFillRGBColor),
+    strokes: colorsOf(OPS.setStrokeRGBColor),
+  };
 }
 
-async function findText(pdf: Uint8Array, text: string) {
-  const task = getDocument({ data: new Uint8Array(pdf) });
-  try {
-    const document = await task.promise;
+function findText(pdf: Uint8Array, text: string) {
+  return withPdf(pdf, async (document) => {
     const page = await document.getPage(FIRST_PAGE);
     const { items } = await page.getTextContent();
     return items.flatMap((item) =>
       "str" in item && item.str === text ? [item] : [],
     )[0];
-  } finally {
-    await task.destroy();
-  }
+  });
 }
 
 async function textHeight(pdf: Uint8Array, text: string) {
@@ -142,39 +127,25 @@ function glyphTexts(glyphs: unknown): string[] {
 }
 
 async function drawnGlyphTexts(pdf: Uint8Array): Promise<string[]> {
-  const task = getDocument({ data: new Uint8Array(pdf) });
-  try {
-    const document = await task.promise;
-    const pages = await Promise.all(
-      Array.from({ length: document.numPages }, async (_, index) => {
-        const page = await document.getPage(index + FIRST_PAGE);
-        const { fnArray, argsArray } = await page.getOperatorList();
-        return fnArray.flatMap((fn, at) =>
-          fn === OPS.showText ? glyphTexts(argsArray[at]?.[0]) : [],
-        );
-      }),
-    );
-    return pages.flat();
-  } finally {
-    await task.destroy();
-  }
+  const pages = await withPdf(pdf, (document) =>
+    mapPages(document, async (page) => {
+      const { fnArray, argsArray } = await page.getOperatorList();
+      return fnArray.flatMap((fn, at) =>
+        fn === OPS.showText ? glyphTexts(argsArray[at]?.[0]) : [],
+      );
+    }),
+  );
+  return pages.flat();
 }
 
 async function linkTargets(pdf: Uint8Array): Promise<unknown[]> {
-  const task = getDocument({ data: new Uint8Array(pdf) });
-  try {
-    const document = await task.promise;
-    const pages = await Promise.all(
-      Array.from({ length: document.numPages }, async (_, index) => {
-        const page = await document.getPage(index + FIRST_PAGE);
-        const annotations: { url?: unknown }[] = await page.getAnnotations();
-        return annotations.map((annotation) => annotation.url);
-      }),
-    );
-    return pages.flat();
-  } finally {
-    await task.destroy();
-  }
+  const pages = await withPdf(pdf, (document) =>
+    mapPages(document, async (page) => {
+      const annotations: { url?: unknown }[] = await page.getAnnotations();
+      return annotations.map((annotation) => annotation.url);
+    }),
+  );
+  return pages.flat();
 }
 
 async function readTextLayer(resume: Resume, settings: Settings) {

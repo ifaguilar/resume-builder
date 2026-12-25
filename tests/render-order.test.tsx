@@ -4,7 +4,7 @@ import { Font, renderToBuffer } from "@react-pdf/renderer";
 import { beforeAll, expect, it } from "vitest";
 
 import { findMissingWords, findSplitWords } from "#/features/ats/ats-checks";
-import { extractText, pagesToWords } from "#/features/ats/extract-text";
+import { pagesToWords } from "#/features/ats/extract-text";
 import { expectedWords } from "#/features/ats/resume-words";
 import { TEMPLATE_IDS } from "#/features/resume/constants";
 import type { Resume } from "#/features/resume/resume-schema";
@@ -12,6 +12,7 @@ import { DEFAULT_SETTINGS } from "#/features/resume/settings-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { ResumeDocument } from "#/features/templates/resume-document";
+import { extractText } from "#tests/open-pdf";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 

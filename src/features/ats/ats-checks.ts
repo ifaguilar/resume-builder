@@ -4,8 +4,8 @@ import {
   MIN_SPLIT_FRAGMENTS,
   WORD_SEPARATOR,
 } from "#/features/ats/constants";
-import type { ExtractedPage } from "#/features/ats/extract-text";
 import { BULLET } from "#/features/templates/constants";
+import type { PageText } from "#/shared/lib/pdf-text";
 
 export type AtsFinding =
   | { kind: "missing"; word: string; context: string }
@@ -66,7 +66,7 @@ export function findSplitWords(
   return findings;
 }
 
-export function findDetachedBullets(pages: ExtractedPage[]): AtsFinding[] {
+export function findDetachedBullets(pages: PageText[]): AtsFinding[] {
   return pages.flatMap((page, index) =>
     page.lines
       .filter((line) => line === BULLET)
