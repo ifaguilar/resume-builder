@@ -17,6 +17,7 @@ import type { Zoom } from "#/features/pdf-preview/zoom-level";
 import type { Resume } from "#/features/resume/resume-schema";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
+import { createDebouncedSave } from "#/shared/lib/debounced-save";
 
 const VISIBILITY_THRESHOLDS = Array.from(
   { length: PAGE_VISIBILITY_STEPS + 1 },
@@ -29,24 +30,26 @@ function usePageWidth() {
 
   useEffect(() => {
     const element = ref.current;
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    const resize = createDebouncedSave<number>({
+      save: setWidth,
+      delayMs: PAGE_REDRAW_DEBOUNCE_MS,
+    });
     let measured = false;
     const observer = new ResizeObserver(([entry]) => {
       const next = Math.floor(entry?.contentRect.width ?? 0);
-      clearTimeout(timer);
       if (!measured) {
         measured = true;
         setWidth(next);
         return;
       }
-      timer = setTimeout(() => setWidth(next), PAGE_REDRAW_DEBOUNCE_MS);
+      resize.schedule(next);
     });
     if (element) {
       observer.observe(element);
     }
     return () => {
       observer.disconnect();
-      clearTimeout(timer);
+      resize.cancel();
     };
   }, []);
 
