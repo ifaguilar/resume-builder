@@ -1,7 +1,6 @@
 import { fileURLToPath } from "node:url";
 
 import { Font, renderToBuffer } from "@react-pdf/renderer";
-import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
@@ -22,6 +21,8 @@ import { FONT_FAMILY, FONT_FILES } from "#/features/templates/fonts/constants";
 import { loadMeasureFont } from "#/features/templates/fonts/measure-text";
 import { resumeContent } from "#/features/templates/resume-content";
 import { ResumeDocument } from "#/features/templates/resume-document";
+import { mapPages } from "#/shared/lib/pdf-text";
+import { withPdf } from "#tests/open-pdf";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url);
 const FIRST_PAGE = 1;
@@ -74,24 +75,17 @@ function sweepCases(templateId: TemplateId, spacing: Spacing) {
 
 type Line = { y: number; text: string };
 
-async function pageLines(pdf: Uint8Array): Promise<Line[][]> {
-  const task = getDocument({ data: new Uint8Array(pdf) });
-  try {
-    const document = await task.promise;
-    return await Promise.all(
-      Array.from({ length: document.numPages }, async (_, index) => {
-        const page = await document.getPage(index + FIRST_PAGE);
-        const { items } = await page.getTextContent();
-        return items.flatMap((item) =>
-          "str" in item && item.str.trim() !== ""
-            ? [{ y: Number(item.transform[Y]), text: item.str.trim() }]
-            : [],
-        );
-      }),
-    );
-  } finally {
-    await task.destroy();
-  }
+function pageLines(pdf: Uint8Array): Promise<Line[][]> {
+  return withPdf(pdf, (document) =>
+    mapPages(document, async (page) => {
+      const { items } = await page.getTextContent();
+      return items.flatMap((item) =>
+        "str" in item && item.str.trim() !== ""
+          ? [{ y: Number(item.transform[Y]), text: item.str.trim() }]
+          : [],
+      );
+    }),
+  );
 }
 
 function layoutProblems(

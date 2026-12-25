@@ -246,8 +246,7 @@
       user-select: text;
     }
 
-    > :not(.markedContent),
-    .markedContent span:not(.markedContent) {
+    > * {
       z-index: 1;
       --font-height: 0;
       font-size: calc(var(--text-scale-factor) * var(--font-height));
@@ -257,10 +256,6 @@
         scale(var(--min-font-size-inv));
     }
 
-    .markedContent {
-      display: contents;
-    }
-
     ::selection {
       background: color-mix(in srgb, AccentColor, transparent 50%);
       color: transparent;
@@ -268,19 +263,6 @@
 
     br::selection {
       background: transparent;
-    }
-
-    .endOfContent {
-      display: block;
-      position: absolute;
-      inset: 100% 0 0;
-      z-index: 0;
-      cursor: default;
-      user-select: none;
-    }
-
-    &.selecting .endOfContent {
-      top: 0;
     }
   }
 }
