@@ -9,6 +9,17 @@ export const DASH = /[\p{Pd}\u2212]/u;
 export const DIGIT_SEPARATOR = /[.,:/]/;
 export const VISIBLE = /[^\p{M}\p{Cf}]/u;
 
+export const SHORT_WORD_LENGTH = 3;
+export const SIMILAR_SHARE = 0.5;
+export const WORD = /[\p{L}\p{N}]+/gu;
+export const SENTENCE_BREAK = /(?<=[.;!?])\s+/;
+
+export const JOINERS: ReadonlySet<string> = new Set(
+  "at in of for and with en de del y e chez a et du des dans avec bei im für und mit zu von".split(
+    " ",
+  ),
+);
+
 export const RANGE_WORDS =
   "to|until|till|a|al|hasta|à|au|jusqu['’]à|jusqu['’]en|bis";
 export const SINCE_WORDS = "since|from|desde|depuis|seit|ab";
@@ -19,4 +30,10 @@ export const EXTRA_MONTH_NAMES: Record<string, number> = {
   set: 9,
   mrz: 3,
   janner: 1,
+};
+
+export const COUNTRY_ALIASES: Partial<Record<string, readonly string[]>> = {
+  US: ["USA", "United States of America", "EE. UU.", "EEUU", "États-Unis"],
+  GB: ["UK", "Great Britain", "England", "Scotland", "Wales"],
+  NL: ["The Netherlands", "Holland"],
 };

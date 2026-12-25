@@ -573,5 +573,12 @@
   "landing_built_by": "Erstellt von",
   "landing_built_by_label": "Erstellt von {name} (öffnet in einem neuen Tab)",
   "landing_license": "MIT-Lizenz",
-  "landing_language_legend": "Sprache"
+  "landing_language_legend": "Sprache",
+  "fact_check_missing": "Das steht nicht in Ihrem PDF.",
+  "fact_check_reworded": "In Ihrem PDF steht das anders.",
+  "fact_check_shortened": "In Ihrem PDF steht hier mehr.",
+  "fact_check_accent": "In Ihrem PDF steht das mit anderen Akzenten.",
+  "fact_check_month": "Ihr PDF nennt das Jahr, aber nicht diesen Monat.",
+  "fact_check_prefix": "Ihr PDF nennt diese Ländervorwahl nicht.",
+  "fact_check_no_text": "Wir können den Text dieses PDFs nicht lesen. Prüfen Sie dies bitte selbst."
 }
