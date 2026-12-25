@@ -2,7 +2,7 @@ import { cn } from "cn";
 import type { ReactNode, RefObject } from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
-import { PreviewError } from "#/features/pdf-preview/components/preview-error";
+import { CenteredPreviewError } from "#/features/pdf-preview/components/preview-error";
 import { PreviewPage } from "#/features/pdf-preview/components/preview-page";
 import {
   PAGE_REDRAW_DEBOUNCE_MS,
@@ -203,13 +203,7 @@ export default function PdfPreview({
         ) : null}
         {pages ? null : (
           <div className="absolute inset-0">
-            {error ? (
-              <div className="flex h-full items-center justify-center p-4">
-                <PreviewError />
-              </div>
-            ) : (
-              fallback
-            )}
+            {error ? <CenteredPreviewError /> : fallback}
           </div>
         )}
       </div>
