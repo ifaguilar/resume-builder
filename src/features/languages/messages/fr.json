@@ -71,7 +71,7 @@
 
   "preview_title": "Aperçu du CV",
   "preview_loading": "Chargement de l’aperçu…",
-  "preview_error": "L’aperçu n’a pas pu être mis à jour.",
+  "preview_error": "L’aperçu n’a pas pu être mis à jour. Rechargez la page pour réessayer.",
   "preview_page_count": "{current} / {total}",
   "preview_page_indicator": "Page {current} sur {total}",
   "preview_zoom_in": "Zoom avant",

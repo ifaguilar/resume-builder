@@ -71,7 +71,7 @@
 
   "preview_title": "Vorschau des Lebenslaufs",
   "preview_loading": "Vorschau wird geladen…",
-  "preview_error": "Die Vorschau konnte nicht aktualisiert werden.",
+  "preview_error": "Die Vorschau konnte nicht aktualisiert werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
   "preview_page_count": "{current} / {total}",
   "preview_page_indicator": "Seite {current} von {total}",
   "preview_zoom_in": "Vergrößern",

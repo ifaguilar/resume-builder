@@ -71,7 +71,7 @@
 
   "preview_title": "Resume preview",
   "preview_loading": "Loading preview…",
-  "preview_error": "The preview couldn't update.",
+  "preview_error": "The preview couldn't update. Reload the page to try again.",
   "preview_page_count": "{current} / {total}",
   "preview_page_indicator": "Page {current} of {total}",
   "preview_zoom_in": "Zoom in",
