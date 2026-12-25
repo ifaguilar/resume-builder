@@ -154,9 +154,9 @@
   "resume_warning_location": "Use text or an address",
   "resume_warning_markdown_block": "Headings, lists and tables show as typed on the CV. Write plain sentences instead.",
   "resume_warning_markdown_heading": "Headings and tables show as typed on the CV. Write plain sentences or a list instead.",
-  "resume_warning_not_text": "This wasn't saved correctly. Type it again to fix it.",
+  "resume_warning_not_text": "Your file had this in an unexpected format. Type it again to fix it.",
   "resume_warning_not_a_list": "This should be a list of separate items.",
-  "resume_warning_unreadable": "This wasn't saved correctly, so it may not appear on your CV.",
+  "resume_warning_unreadable": "Your file had this in an unexpected format, so it may not appear on your CV.",
   "resume_warning_not_an_object": "This doesn't look like a CV file.",
   "resume_warning_unknown_key": "\"{key}\" isn't a field this app uses. It stays in your file but won't appear on your CV.",
 

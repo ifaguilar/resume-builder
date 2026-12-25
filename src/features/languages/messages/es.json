@@ -154,9 +154,9 @@
   "resume_warning_location": "Usa texto o una dirección",
   "resume_warning_markdown_block": "Los títulos, listas y tablas aparecen en el CV tal como los escribes. Usa frases normales.",
   "resume_warning_markdown_heading": "Los títulos y las tablas aparecen en el CV tal como los escribes. Usa frases normales o una lista.",
-  "resume_warning_not_text": "Esto no se guardó bien. Escríbelo de nuevo para corregirlo.",
+  "resume_warning_not_text": "Esto venía en tu archivo con un formato inesperado. Escríbelo de nuevo para corregirlo.",
   "resume_warning_not_a_list": "Esto debería ser una lista de elementos separados.",
-  "resume_warning_unreadable": "Esto no se guardó bien y puede que no aparezca en tu CV.",
+  "resume_warning_unreadable": "Esto venía en tu archivo con un formato inesperado y puede que no aparezca en tu CV.",
   "resume_warning_not_an_object": "Esto no parece un archivo de CV.",
   "resume_warning_unknown_key": "Esta aplicación no usa el campo «{key}». Se queda en tu archivo, pero no aparecerá en tu CV.",
 
