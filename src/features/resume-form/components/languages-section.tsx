@@ -4,7 +4,6 @@ import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { LANGUAGE_LAYOUT } from "#/features/resume-form/field-layouts";
@@ -64,24 +63,21 @@ export const LanguagesSection = withForm({
     const meta = useSelector(form.store, (state) => state.values.meta);
     const words = cvWords(cvLanguage({ meta }));
     return (
-      <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} step="languages" />
-        <EntrySection
-          form={form}
-          name="languages"
-          messages={ENTRY_MESSAGES.language}
-          title={ENTRY_TITLES.languages}
-          renderFields={(index) => (
-            <LanguageFields
-              key={index}
-              form={form}
-              fields={`languages[${index}]`}
-              suggestions={words.fluencySuggestions}
-              placeholder={m.form_example({ text: words.fluencyExample })}
-            />
-          )}
-        />
-      </div>
+      <EntrySection
+        form={form}
+        name="languages"
+        messages={ENTRY_MESSAGES.language}
+        title={ENTRY_TITLES.languages}
+        renderFields={(index) => (
+          <LanguageFields
+            key={index}
+            form={form}
+            fields={`languages[${index}]`}
+            suggestions={words.fluencySuggestions}
+            placeholder={m.form_example({ text: words.fluencyExample })}
+          />
+        )}
+      />
     );
   },
 });

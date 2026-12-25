@@ -2,7 +2,6 @@ import { useSelector } from "@tanstack/react-form";
 
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { SUMMARY_LENGTH_LIMIT } from "#/features/resume-form/constants";
 import { SUMMARY_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
@@ -52,13 +51,8 @@ export const SummarySection = withForm({
         ? EMPTY_BASICS
         : state.values.basics,
     );
-    return (
-      <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} step="summary" />
-        {isRecordOrMissing(basics) ? (
-          <SummaryFields form={form} fields="basics" />
-        ) : null}
-      </div>
-    );
+    return isRecordOrMissing(basics) ? (
+      <SummaryFields form={form} fields="basics" />
+    ) : null;
   },
 });

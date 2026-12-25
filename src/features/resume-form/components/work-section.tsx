@@ -9,7 +9,6 @@ import {
 import { EntrySection } from "#/features/resume-form/components/entry-section";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
-import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
@@ -117,31 +116,28 @@ export const WorkSection = withForm({
     const meta = useSelector(form.store, (state) => state.values.meta);
     const words = cvWords(cvLanguage({ meta }));
     return (
-      <div className="flex flex-col gap-6">
-        <SectionWarnings store={form.store} step="work" />
-        <EntrySection
-          form={form}
-          name="work"
-          messages={ENTRY_MESSAGES.work}
-          title={ENTRY_TITLES.work}
-          subtitle={(entry) =>
-            entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
-          }
-          otherAdd={{
-            label: m.form_work_add_break(),
-            entry: { type: CAREER_BREAK_TYPE },
-          }}
-          renderFields={(index, entry) => (
-            <WorkEntryFields
-              key={index}
-              form={form}
-              fields={`work[${index}]`}
-              careerBreak={isCareerBreak(entry)}
-              words={words}
-            />
-          )}
-        />
-      </div>
+      <EntrySection
+        form={form}
+        name="work"
+        messages={ENTRY_MESSAGES.work}
+        title={ENTRY_TITLES.work}
+        subtitle={(entry) =>
+          entryYears(entry?.startDate, entry?.endDate, m.form_date_present())
+        }
+        otherAdd={{
+          label: m.form_work_add_break(),
+          entry: { type: CAREER_BREAK_TYPE },
+        }}
+        renderFields={(index, entry) => (
+          <WorkEntryFields
+            key={index}
+            form={form}
+            fields={`work[${index}]`}
+            careerBreak={isCareerBreak(entry)}
+            words={words}
+          />
+        )}
+      />
     );
   },
 });
