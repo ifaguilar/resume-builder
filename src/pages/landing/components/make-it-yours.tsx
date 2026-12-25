@@ -2,25 +2,25 @@ import { cn } from "cn";
 import { MousePointer2Icon } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 
 import { AccentSwatches } from "#/features/design/components/accent-swatches";
+import { OptionCards } from "#/features/design/components/option-cards";
 import {
-  TEMPLATE_IMAGE_HEIGHT,
-  TEMPLATE_IMAGE_WIDTH,
+  CV_LANGUAGE_OPTIONS,
+  PAGE_SIZE_OPTIONS,
   TEMPLATE_OPTIONS,
 } from "#/features/design/constants";
-import { cvLanguageSample } from "#/features/design/cv-language-sample";
 import { CV_LANGUAGES } from "#/features/languages/constants";
 import type { CvLanguage } from "#/features/languages/constants";
-import { languageName } from "#/features/languages/language-name";
 import {
   ACCENT_COLORS,
   DEFAULT_ACCENT_COLOR,
   DEFAULT_TEMPLATE_ID,
 } from "#/features/resume/constants";
 import type { TemplateId } from "#/features/resume/settings-schema";
+import { CV_IMAGE_HEIGHT, CV_IMAGE_WIDTH } from "#/features/sample/constants";
 import { cvImage } from "#/features/sample/cv-images";
 import {
   Eyebrow,
@@ -34,14 +34,6 @@ import {
 } from "#/pages/landing/constants";
 import { useTicker } from "#/pages/landing/use-landing-motion";
 import { m } from "#/paraglide/messages.js";
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-  FieldTitle,
-} from "#/shared/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
 
 const CV_IMAGES = {
   en: cvImage("cv-en"),
@@ -57,16 +49,19 @@ const CV_IMAGE_NAMES = Object.keys(CV_IMAGES).filter(
   (name): name is CvImage => name in CV_IMAGES,
 );
 
+const PAGE_SIZE_CARDS = PAGE_SIZE_OPTIONS.map((option) => ({
+  value: option.value,
+  title: option.title,
+  details: () => option.details().slice(0, 1),
+}));
+
 const STEP_IDS = ["template", "language", "accent", "page"] as const;
 type StepId = (typeof STEP_IDS)[number];
 
 const SETTLED_LANGUAGE: CvLanguage = "es";
-const LETTER_IMAGE_WIDTH = 1224;
-const LETTER_IMAGE_HEIGHT = 1584;
-const A4_IMAGE_WIDTH = 1224;
 const A4_IMAGE_HEIGHT = 1731;
-const LETTER_RATIO = LETTER_IMAGE_WIDTH / LETTER_IMAGE_HEIGHT;
-const A4_RATIO = A4_IMAGE_WIDTH / A4_IMAGE_HEIGHT;
+const LETTER_RATIO = CV_IMAGE_WIDTH / CV_IMAGE_HEIGHT;
+const A4_RATIO = CV_IMAGE_WIDTH / A4_IMAGE_HEIGHT;
 const A4_WIDTH = "97%";
 const FULL_WIDTH = "100%";
 const CURSOR_SCALE = 0.6;
@@ -202,40 +197,16 @@ function TemplateCards({
   template: TemplateId;
   cursor: boolean;
 }) {
-  const id = useId();
   return (
     <div inert aria-hidden className="mt-6 max-w-sm">
-      <RadioGroup value={template} className="grid-cols-2">
-        {TEMPLATE_OPTIONS.map((option) => (
-          <FieldLabel
-            key={option.value}
-            htmlFor={`${id}-${option.value}`}
-            className="relative bg-card"
-          >
-            <Field>
-              <img
-                src={option.image}
-                alt=""
-                width={TEMPLATE_IMAGE_WIDTH}
-                height={TEMPLATE_IMAGE_HEIGHT}
-                loading="lazy"
-                decoding="async"
-                className="rounded-sm bg-white ring-1 ring-neutral-950/10 dark:ring-white/10"
-              />
-              <div className="flex items-center justify-between gap-2">
-                <FieldTitle>{option.title()}</FieldTitle>
-                <RadioGroupItem
-                  value={option.value}
-                  id={`${id}-${option.value}`}
-                />
-              </div>
-            </Field>
-            {cursor && option.value === template ? (
-              <Cursor className="right-1 bottom-1" />
-            ) : null}
-          </FieldLabel>
-        ))}
-      </RadioGroup>
+      <OptionCards
+        options={TEMPLATE_OPTIONS}
+        value={template}
+        className="grid-cols-2"
+        cardClassName="relative bg-card"
+        imageLoading="lazy"
+        pickedMark={cursor ? <Cursor className="right-1 bottom-1" /> : null}
+      />
     </div>
   );
 }
@@ -247,31 +218,15 @@ function LanguageCards({
   language: CvLanguage;
   cursor: boolean;
 }) {
-  const id = useId();
   return (
     <div inert aria-hidden className="mt-6 max-w-md">
-      <RadioGroup value={language} className="grid-cols-1 sm:grid-cols-2">
-        {CV_LANGUAGES.map((option) => (
-          <FieldLabel
-            key={option}
-            htmlFor={`${id}-${option}`}
-            className="relative bg-card"
-          >
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldTitle lang={option}>{languageName(option)}</FieldTitle>
-                <FieldDescription lang={option} className="tabular-nums">
-                  {cvLanguageSample(option)}
-                </FieldDescription>
-              </FieldContent>
-              <RadioGroupItem value={option} id={`${id}-${option}`} />
-            </Field>
-            {cursor && option === language ? (
-              <Cursor className="top-5 right-2" />
-            ) : null}
-          </FieldLabel>
-        ))}
-      </RadioGroup>
+      <OptionCards
+        options={CV_LANGUAGE_OPTIONS}
+        value={language}
+        className="grid-cols-1 sm:grid-cols-2"
+        cardClassName="relative bg-card"
+        pickedMark={cursor ? <Cursor className="top-5 right-2" /> : null}
+      />
     </div>
   );
 }
@@ -287,46 +242,14 @@ function AccentRow({ teal }: { teal: boolean }) {
 }
 
 function PageSizeCards({ a4 }: { a4: boolean }) {
-  const id = useId();
-  const options = [
-    {
-      value: "LETTER",
-      title: m.design_letter_title(),
-      dimensions: m.design_letter_dimensions(),
-    },
-    {
-      value: "A4",
-      title: m.design_a4_title(),
-      dimensions: m.design_a4_dimensions(),
-    },
-  ];
   return (
     <div inert aria-hidden className="mt-6 max-w-md">
-      <RadioGroup
+      <OptionCards
+        options={PAGE_SIZE_CARDS}
         value={a4 ? "A4" : "LETTER"}
         className="grid-cols-1 sm:grid-cols-2"
-      >
-        {options.map((option) => (
-          <FieldLabel
-            key={option.value}
-            htmlFor={`${id}-${option.value}`}
-            className="bg-card"
-          >
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldTitle>{option.title}</FieldTitle>
-                <FieldDescription className="tabular-nums">
-                  {option.dimensions}
-                </FieldDescription>
-              </FieldContent>
-              <RadioGroupItem
-                value={option.value}
-                id={`${id}-${option.value}`}
-              />
-            </Field>
-          </FieldLabel>
-        ))}
-      </RadioGroup>
+        cardClassName="relative bg-card"
+      />
     </div>
   );
 }

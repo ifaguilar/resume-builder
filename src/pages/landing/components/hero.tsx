@@ -13,6 +13,7 @@ import { PDF_EXTENSION } from "#/features/export/constants";
 import { formatPercent } from "#/features/resume-form/completeness-format";
 import { ChecklistMark } from "#/features/resume-form/components/checklist-mark";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
+import { CV_IMAGE_HEIGHT, CV_IMAGE_WIDTH } from "#/features/sample/constants";
 import { cvImage } from "#/features/sample/cv-images";
 import {
   DemoButton,
@@ -39,11 +40,9 @@ import {
   usePlayOnce,
 } from "#/pages/landing/use-landing-motion";
 import { m } from "#/paraglide/messages.js";
+import { ICON_POP_SCALE } from "#/shared/constants";
 
 const HERO_CV = cvImage(HERO_CV_NAME);
-const CV_WIDTH = 1224;
-const CV_HEIGHT = 1584;
-const POP_SCALE = 0.5;
 
 type Entrance = {
   initial: false | TargetAndTransition;
@@ -123,7 +122,7 @@ function CompletenessCard({ entrance }: { entrance: Entrance }) {
           <ChecklistMark done={false} />
           {m.form_suggest_skill()}
           <motion.span
-            initial={reduced ? false : { scale: POP_SCALE, opacity: 0 }}
+            initial={reduced ? false : { scale: ICON_POP_SCALE, opacity: 0 }}
             animate={started ? { scale: 1, opacity: 1 } : undefined}
             transition={{ delay: COUNT_DURATION_S, type: "spring" }}
             className="ml-auto"
@@ -202,8 +201,8 @@ export function Hero() {
               {...HERO_CV}
               sizes={HERO_IMAGE_SIZES}
               alt={m.landing_hero_alt()}
-              width={CV_WIDTH}
-              height={CV_HEIGHT}
+              width={CV_IMAGE_WIDTH}
+              height={CV_IMAGE_HEIGHT}
               fetchPriority="high"
               className="w-full rounded-t-lg bg-white shadow-2xl ring-1 shadow-neutral-950/30 ring-neutral-950/10 lg:rounded-lg dark:shadow-black/60 dark:ring-white/10"
             />
