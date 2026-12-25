@@ -22,6 +22,9 @@
     "sample:image": "node scripts/sample-image.ts"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.128",
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/openai": "^4.0.144",
     "@base-ui/react": "^1.9.0",
     "@dnd-kit/dom": "^0.5.4",
     "@dnd-kit/react": "^0.5.4",
@@ -40,6 +43,7 @@
     "@tiptap/extensions": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
     "@tiptap/react": "^3.35.2",
+    "ai": "^7.1.20",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.93.0",
