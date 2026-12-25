@@ -17,9 +17,7 @@ import {
   PROFILE_LAYOUT,
 } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { CountryField } from "#/features/resume-form/fields/country-field";
 import { StoredValueCard } from "#/features/resume-form/fields/stored-value-card";
-import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -35,38 +33,38 @@ import { m } from "#/paraglide/messages.js";
 import { FieldGroup } from "#/shared/components/ui/field";
 
 const BASICS_FIELDS = {
-  name: () => (
-    <TextField
+  name: (field) => (
+    <field.TextField
       label={m.form_name_label()}
       placeholder={m.form_name_placeholder()}
       autoComplete="name"
     />
   ),
-  label: () => (
-    <TextField
+  label: (field) => (
+    <field.TextField
       label={m.form_headline_label()}
       placeholder={m.form_headline_placeholder()}
       description={m.form_headline_tip()}
     />
   ),
-  email: () => (
-    <TextField
+  email: (field) => (
+    <field.TextField
       label={m.form_email_label()}
       placeholder={m.form_email_placeholder()}
       type="email"
       autoComplete="email"
     />
   ),
-  phone: () => (
-    <TextField
+  phone: (field) => (
+    <field.TextField
       label={m.form_phone_label()}
       type="tel"
       placeholder={m.form_phone_placeholder()}
       autoComplete="tel"
     />
   ),
-  url: () => (
-    <TextField
+  url: (field) => (
+    <field.TextField
       label={m.form_website_label()}
       type="url"
       placeholder={m.form_website_placeholder()}
@@ -76,20 +74,20 @@ const BASICS_FIELDS = {
 } satisfies FieldRenderers<LayoutName<typeof BASICS_LAYOUT>>;
 
 const LOCATION_FIELDS = {
-  city: () => (
-    <TextField
+  city: (field) => (
+    <field.TextField
       label={m.form_city_label()}
       placeholder={m.form_city_placeholder()}
     />
   ),
-  region: () => (
-    <TextField
+  region: (field) => (
+    <field.TextField
       label={m.form_region_label()}
       placeholder={m.form_region_placeholder()}
     />
   ),
-  countryCode: () => (
-    <CountryField
+  countryCode: (field) => (
+    <field.CountryField
       label={m.form_country_label()}
       placeholder={m.form_country_placeholder()}
     />
@@ -97,14 +95,14 @@ const LOCATION_FIELDS = {
 } satisfies FieldRenderers<LayoutName<typeof LOCATION_LAYOUT>>;
 
 const PROFILE_FIELDS = {
-  network: () => (
-    <TextField
+  network: (field) => (
+    <field.TextField
       label={m.form_network_label()}
       placeholder={m.form_network_placeholder()}
     />
   ),
-  url: () => (
-    <TextField
+  url: (field) => (
+    <field.TextField
       label={m.form_profile_url_label()}
       type="url"
       placeholder={m.form_profile_url_placeholder()}
@@ -124,7 +122,7 @@ const BasicsFields = withFieldGroup({
         rows={BASICS_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => BASICS_FIELDS[name]()}
+            {(field) => BASICS_FIELDS[name](field)}
           </group.AppField>
         )}
       />
@@ -140,7 +138,7 @@ const LocationFields = withFieldGroup({
         rows={LOCATION_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => LOCATION_FIELDS[name]()}
+            {(field) => LOCATION_FIELDS[name](field)}
           </group.AppField>
         )}
       />
@@ -156,7 +154,7 @@ const ProfileFields = withFieldGroup({
         rows={PROFILE_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => PROFILE_FIELDS[name]()}
+            {(field) => PROFILE_FIELDS[name](field)}
           </group.AppField>
         )}
       />

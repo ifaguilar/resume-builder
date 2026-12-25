@@ -7,8 +7,6 @@ import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { CERTIFICATE_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { DateField } from "#/features/resume-form/fields/date-field";
-import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -20,23 +18,23 @@ import { m } from "#/paraglide/messages.js";
 const EMPTY_CERTIFICATE: Certificate = {};
 
 const CERTIFICATE_FIELDS = {
-  name: () => (
-    <TextField
+  name: (field) => (
+    <field.TextField
       label={m.form_certificate_name_label()}
       placeholder={m.form_certificate_name_placeholder()}
     />
   ),
-  issuer: () => (
-    <TextField
+  issuer: (field) => (
+    <field.TextField
       label={m.form_certificate_issuer_label()}
       placeholder={m.form_certificate_issuer_placeholder()}
     />
   ),
-  date: () => (
-    <DateField label={m.form_certificate_date_label()} kind="single" />
+  date: (field) => (
+    <field.DateField label={m.form_certificate_date_label()} kind="single" />
   ),
-  url: () => (
-    <TextField
+  url: (field) => (
+    <field.TextField
       label={m.form_certificate_url_label()}
       type="url"
       placeholder={m.form_certificate_url_placeholder()}
@@ -52,7 +50,7 @@ const CertificateFields = withFieldGroup({
         rows={CERTIFICATE_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => CERTIFICATE_FIELDS[name]()}
+            {(field) => CERTIFICATE_FIELDS[name](field)}
           </group.AppField>
         )}
       />

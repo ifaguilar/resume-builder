@@ -9,9 +9,6 @@ import { ENTRY_MESSAGES } from "#/features/resume-form/constants";
 import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { LANGUAGE_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-field";
-import { CefrLevelField } from "#/features/resume-form/fields/cefr-level-field";
-import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -26,20 +23,20 @@ type SuggestionProps = { suggestions: readonly string[]; placeholder: string };
 const NO_SUGGESTIONS: SuggestionProps = { suggestions: [], placeholder: "" };
 
 const LANGUAGE_FIELDS = {
-  language: () => (
-    <TextField
+  language: (field) => (
+    <field.TextField
       label={m.form_language_label()}
       placeholder={m.form_language_placeholder()}
     />
   ),
-  fluency: ({ suggestions, placeholder }) => (
-    <AutocompleteField
+  fluency: (field, { suggestions, placeholder }) => (
+    <field.AutocompleteField
       label={m.form_fluency_label()}
       placeholder={placeholder}
       suggestions={suggestions}
     />
   ),
-  scale: () => <CefrLevelField label={m.form_cefr_level_label()} />,
+  scale: (field) => <field.CefrLevelField label={m.form_cefr_level_label()} />,
 } satisfies FieldRenderers<LayoutName<typeof LANGUAGE_LAYOUT>, SuggestionProps>;
 
 const LanguageFields = withFieldGroup({
@@ -51,7 +48,9 @@ const LanguageFields = withFieldGroup({
         rows={LANGUAGE_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => LANGUAGE_FIELDS[name]({ suggestions, placeholder })}
+            {(field) =>
+              LANGUAGE_FIELDS[name](field, { suggestions, placeholder })
+            }
           </group.AppField>
         )}
       />

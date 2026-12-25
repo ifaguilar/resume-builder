@@ -10,9 +10,6 @@ import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryYears } from "#/features/resume-form/entry-years";
 import { EDUCATION_LAYOUT } from "#/features/resume-form/field-layouts";
 import type { LayoutName } from "#/features/resume-form/field-layouts";
-import { AutocompleteField } from "#/features/resume-form/fields/autocomplete-field";
-import { DateField } from "#/features/resume-form/fields/date-field";
-import { TextField } from "#/features/resume-form/fields/text-field";
 import {
   resumeFormOptions,
   withFieldGroup,
@@ -27,27 +24,27 @@ type SuggestionProps = { suggestions: readonly string[]; placeholder: string };
 const NO_SUGGESTIONS: SuggestionProps = { suggestions: [], placeholder: "" };
 
 const EDUCATION_FIELDS = {
-  institution: () => (
-    <TextField
+  institution: (field) => (
+    <field.TextField
       label={m.form_institution_label()}
       placeholder={m.form_institution_placeholder()}
     />
   ),
-  studyType: ({ suggestions, placeholder }) => (
-    <AutocompleteField
+  studyType: (field, { suggestions, placeholder }) => (
+    <field.AutocompleteField
       label={m.form_degree_label()}
       placeholder={placeholder}
       suggestions={suggestions}
     />
   ),
-  area: () => (
-    <TextField
+  area: (field) => (
+    <field.TextField
       label={m.form_study_area_label()}
       placeholder={m.form_study_area_placeholder()}
     />
   ),
-  endDate: () => (
-    <DateField label={m.form_graduation_date_label()} kind="single" />
+  endDate: (field) => (
+    <field.DateField label={m.form_graduation_date_label()} kind="single" />
   ),
 } satisfies FieldRenderers<
   LayoutName<typeof EDUCATION_LAYOUT>,
@@ -63,7 +60,9 @@ const EducationEntryFields = withFieldGroup({
         rows={EDUCATION_LAYOUT}
         renderField={(name) => (
           <group.AppField name={name}>
-            {() => EDUCATION_FIELDS[name]({ suggestions, placeholder })}
+            {(field) =>
+              EDUCATION_FIELDS[name](field, { suggestions, placeholder })
+            }
           </group.AppField>
         )}
       />
