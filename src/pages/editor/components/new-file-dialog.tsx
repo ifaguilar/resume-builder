@@ -9,7 +9,6 @@ import {
   SparklesIcon,
   Upload,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { RefObject } from "react";
 
@@ -28,6 +27,7 @@ import { blankDraft } from "#/pages/editor/blank-draft";
 import { DEFAULT_EDITOR_VIEW, WIDE_BAR_QUERY } from "#/pages/editor/constants";
 import type { Replacement } from "#/pages/editor/constants";
 import { m } from "#/paraglide/messages.js";
+import { ActionCard } from "#/shared/components/action-card";
 import { DestructiveAction } from "#/shared/components/destructive-action";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import {
@@ -50,13 +50,6 @@ import {
   FieldLabel,
   FieldTitle,
 } from "#/shared/components/ui/field";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "#/shared/components/ui/item";
 import type { DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
@@ -116,46 +109,6 @@ function SectionQuestion({
         </FieldContent>
       </Field>
     </FieldLabel>
-  );
-}
-
-function Choice({
-  icon: Icon,
-  title,
-  description,
-  onClick,
-}: {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  onClick: () => void;
-}) {
-  const titleId = useId();
-  const descriptionId = useId();
-  return (
-    <Item
-      variant="outline"
-      size="sm"
-      render={
-        <button
-          type="button"
-          aria-labelledby={titleId}
-          aria-describedby={descriptionId}
-          onClick={onClick}
-        />
-      }
-      className="text-left hover:bg-muted/50"
-    >
-      <ItemMedia className="size-10 rounded-lg bg-muted text-foreground">
-        <Icon aria-hidden className="size-5" />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle id={titleId}>{title}</ItemTitle>
-        <ItemDescription id={descriptionId} className="line-clamp-none">
-          {description}
-        </ItemDescription>
-      </ItemContent>
-    </Item>
   );
 }
 
@@ -299,20 +252,20 @@ export function NewFileDialog({
               </AlertDialogDescription>
             </AlertDialogHeader>
             <div className="flex flex-col gap-2">
-              <Choice
+              <ActionCard
                 icon={FileTextIcon}
                 title={m.editor_new_blank()}
                 description={m.editor_new_blank_hint()}
                 onClick={chooseBlank}
               />
-              <Choice
+              <ActionCard
                 icon={Upload}
                 title={m.import_json_button()}
                 description={m.editor_new_import_hint()}
                 onClick={picker.pick}
               />
               {onImportPdf ? (
-                <Choice
+                <ActionCard
                   icon={SparklesIcon}
                   title={m.editor_new_pdf()}
                   description={m.editor_new_pdf_hint()}
@@ -320,7 +273,7 @@ export function NewFileDialog({
                 />
               ) : null}
               {sample ? (
-                <Choice
+                <ActionCard
                   icon={RotateCcwIcon}
                   title={m.editor_new_sample()}
                   description={m.editor_new_sample_hint()}
