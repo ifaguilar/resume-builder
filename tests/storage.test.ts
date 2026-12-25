@@ -65,6 +65,12 @@ describe("parseDraft", () => {
     ).toEqual({ resume, settings: DEFAULT_SETTINGS });
   });
 
+  it("keeps every key of the resume, __proto__ included", () => {
+    const resume = '{"__proto__":{"a":1},"extra":[null,{"b":2}]}';
+    const draft = parseDraft(`{"version":1,"resume":${resume}}`);
+    expect(JSON.stringify(draft?.resume)).toBe(resume);
+  });
+
   it.each([
     ["broken JSON", "{"],
     ["null", "null"],
@@ -72,6 +78,7 @@ describe("parseDraft", () => {
     ["no resume", '{"version":1}'],
     ["a resume that isn't an object", '{"version":1,"resume":[]}'],
     ["another version", '{"version":2,"resume":{}}'],
+    ["a version saved as text", '{"version":"1","resume":{}}'],
   ])("rejects %s", (_, text) => {
     expect(parseDraft(text)).toBeUndefined();
   });
