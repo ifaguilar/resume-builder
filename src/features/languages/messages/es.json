@@ -158,7 +158,7 @@
   "resume_warning_list": "Usa una lista, con cada elemento por separado",
   "resume_warning_fields": "Usa campos separados, como un nombre y una fecha",
   "resume_warning_skill": "Usa el nombre de una habilidad",
-  "resume_warning_yes_or_no": "Usa sí (true) o no (false)",
+  "resume_warning_yes_or_no": "Usa sí o no",
   "resume_warning_not_an_object": "Esto no parece un archivo de CV.",
   "resume_warning_unknown_key": "Esta aplicación no usa el campo «{key}». Se queda en tu archivo, pero no aparecerá en tu CV.",
 

@@ -158,7 +158,7 @@
   "resume_warning_list": "Use a list, with each item on its own",
   "resume_warning_fields": "Use separate fields, such as a name and a date",
   "resume_warning_skill": "Use the name of a skill",
-  "resume_warning_yes_or_no": "Use yes (true) or no (false)",
+  "resume_warning_yes_or_no": "Use yes or no",
   "resume_warning_not_an_object": "This doesn't look like a CV file.",
   "resume_warning_unknown_key": "\"{key}\" isn't a field this app uses. It stays in your file but won't appear on your CV.",
 

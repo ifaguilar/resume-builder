@@ -158,7 +158,7 @@
   "resume_warning_list": "Verwenden Sie eine Liste mit einzelnen Einträgen",
   "resume_warning_fields": "Verwenden Sie getrennte Felder, etwa Name und Datum",
   "resume_warning_skill": "Verwenden Sie den Namen einer Kenntnis",
-  "resume_warning_yes_or_no": "Verwenden Sie Ja (true) oder Nein (false)",
+  "resume_warning_yes_or_no": "Verwenden Sie Ja oder Nein",
   "resume_warning_not_an_object": "Das sieht nicht nach einer Lebenslauf-Datei aus.",
   "resume_warning_unknown_key": "Das Feld „{key}“ wird von dieser App nicht verwendet. Es bleibt in Ihrer Datei, erscheint aber nicht im Lebenslauf.",
 
