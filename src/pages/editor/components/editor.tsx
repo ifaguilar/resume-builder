@@ -33,7 +33,12 @@ import { useDraftAutosave } from "#/pages/editor/use-draft-autosave";
 import { m } from "#/paraglide/messages.js";
 import { MotionProvider } from "#/shared/components/motion-provider";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
-import { AI_SETUP_PATH, DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
+import {
+  AI_SETUP_PATH,
+  DEMO_PATH,
+  EDITOR_PATH,
+  IMPORT_PATH,
+} from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
@@ -101,11 +106,11 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
     });
   }
 
-  function openAiSetup() {
+  function openPage(to: typeof AI_SETUP_PATH | typeof IMPORT_PATH) {
     void navigate({
-      to: AI_SETUP_PATH,
+      to,
       search: { view, step },
-      state: { fromEditor: true },
+      state: ({ fromEditor }) => ({ fromEditor: fromEditor || !pageOpen }),
       replace: pageOpen,
     });
   }
@@ -121,7 +126,7 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
             sample={demo?.sample}
             homePath={demo ? DEMO_PATH : EDITOR_PATH}
             triggerRef={newButtonRef}
-            onImportPdf={demo ? undefined : openAiSetup}
+            onImportPdf={demo ? undefined : () => openPage(IMPORT_PATH)}
             onReplace={replace}
           />
         }
@@ -137,7 +142,9 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
         extraSettings={
           demo ? null : (
             <Suspense>
-              <AiKeySetting onSetUp={pageOpen ? undefined : openAiSetup} />
+              <AiKeySetting
+                onSetUp={pageOpen ? undefined : () => openPage(AI_SETUP_PATH)}
+              />
             </Suspense>
           )
         }
