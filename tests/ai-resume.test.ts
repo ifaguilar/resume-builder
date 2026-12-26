@@ -3,12 +3,15 @@ import { z } from "zod";
 
 import { aiResumeSchema } from "#/features/ai-import/ai-resume-schema";
 import type { AiResume } from "#/features/ai-import/ai-resume-schema";
+import { EXAMPLES } from "#/features/ai-import/examples";
 import { toResume } from "#/features/ai-import/to-resume";
 import { checkFacts } from "#/features/fact-check/check-facts";
 import { parseInline } from "#/features/resume/inline-markdown";
 import { resumeSchema } from "#/features/resume/resume-schema";
 import { richTextString } from "#/features/resume/rich-text";
 import { answerFor, answerWith, answerWithJob } from "#tests/ai-answer";
+import { childrenOf } from "#tests/schema-node";
+import type { SchemaNode } from "#tests/schema-node";
 import { pdfOf } from "#tests/source-of";
 import { SOURCE_SAMPLES } from "#tests/source-samples";
 
@@ -33,6 +36,32 @@ describe("a CV read well", () => {
     const { checks } = checkFacts(imported, pdf);
     expect(checks.length).toBeGreaterThan(0);
     expect(checks.filter(({ reason }) => reason !== undefined)).toEqual([]);
+  });
+});
+
+describe("the examples in the instructions", () => {
+  it.each(EXAMPLES)("$cv is read without flags", ({ cv, fields }) => {
+    const answer = aiResumeSchema.parse(answerWith(fields));
+    expect(flagsOf(answer, ...cv.split("\n"))).toEqual([]);
+  });
+
+  it("become the values a CV needs", () => {
+    const [current, grouped, project, , languages] = EXAMPLES.map(
+      ({ fields }) => toResume(answerWith(fields)),
+    );
+
+    expect(current?.work?.[0]?.startDate).toBe("2021-03");
+    expect(current?.work?.[0]?.endDate).toBeUndefined();
+    expect(grouped?.work).toMatchObject([
+      { startDate: "2018-04", endDate: "2020-09" },
+      { startDate: "2016", endDate: "2018-04", type: "part-time" },
+    ]);
+    expect(project?.projects?.[0]?.startDate).toBeUndefined();
+    expect(project?.projects?.[0]?.endDate).toBe("2022");
+    expect(languages?.languages?.[0]?.scale).toEqual({
+      framework: "CEFR",
+      level: "B2",
+    });
   });
 });
 
@@ -205,13 +234,10 @@ describe("an answer that breaks the instructions", () => {
   });
 });
 
-type SchemaNode = z.core.JSONSchema.BaseSchema;
-
 function objectsIn(node: SchemaNode, depth = 1): [SchemaNode, number][] {
-  const children = [...Object.values(node.properties ?? {}), node.items]
-    .flat()
-    .filter((child) => typeof child === "object");
-  const inside = children.flatMap((child) => objectsIn(child, depth + 1));
+  const inside = childrenOf(node).flatMap((child) =>
+    objectsIn(child, depth + 1),
+  );
   return node.type === "object" ? [[node, depth], ...inside] : inside;
 }
 

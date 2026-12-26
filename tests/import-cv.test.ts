@@ -12,6 +12,8 @@ import { CLAUDE } from "#/features/ai/providers/claude";
 import type { AiProvider } from "#/features/ai/providers/provider";
 import { answerWithJob } from "#tests/ai-answer";
 import { FAKED_AI } from "#tests/faked-ai";
+import { childrenOf } from "#tests/schema-node";
+import type { SchemaNode } from "#tests/schema-node";
 
 vi.mock("#/shared/lib/pdfjs", () => ({
   loadDocument: (data: Uint8Array) => Promise.resolve(getDocument({ data })),
@@ -54,6 +56,13 @@ function importWith(
 ) {
   vi.stubGlobal("fetch", fetchMock);
   return importCv(file, { provider, key: KEY }, signal);
+}
+
+function descriptionsIn(node: SchemaNode): string[] {
+  return [
+    ...(node.description === undefined ? [] : [node.description]),
+    ...childrenOf(node).flatMap(descriptionsIn),
+  ];
 }
 
 beforeEach(() => {
@@ -109,6 +118,11 @@ it.each(FAKED_AI)(
     expect(body).toContain(JSON.stringify(INSTRUCTIONS).slice(1, -1));
     for (const field of Object.keys(aiResumeSchema.shape)) {
       expect(body).toContain(`"${field}":{"type":`);
+    }
+    const descriptions = descriptionsIn(z.toJSONSchema(aiResumeSchema));
+    expect(descriptions.length).toBeGreaterThan(0);
+    for (const description of descriptions) {
+      expect(body).toContain(JSON.stringify(description));
     }
     expect(sent).not.toHaveProperty("tools");
     expect(sent.model).toBe(provider.model);
