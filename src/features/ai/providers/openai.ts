@@ -1,6 +1,6 @@
 import logoUrl from "#/features/ai/images/openai.svg?no-inline";
 import { errorOf, HTTP_STATUS } from "#/features/ai/key-problem";
-import type { KeyProblem } from "#/features/ai/key-problem";
+import type { ProviderProblem } from "#/features/ai/key-problem";
 import type { AiProvider } from "#/features/ai/providers/provider";
 import { m } from "#/paraglide/messages.js";
 
@@ -8,7 +8,7 @@ const COMPANY = "OpenAI";
 const INVALID_KEY_CODE = "invalid_api_key";
 const NO_CREDIT_CODES = ["credit_balance_exhausted", "insufficient_quota"];
 
-function keyProblem(status: number, body: unknown): KeyProblem {
+function keyProblem(status: number, body: unknown): ProviderProblem {
   const { code, type } = errorOf(body);
 
   switch (status) {

@@ -1,6 +1,6 @@
 import logoUrl from "#/features/ai/images/gemini.svg?no-inline";
 import { errorOf, HTTP_STATUS } from "#/features/ai/key-problem";
-import type { KeyProblem } from "#/features/ai/key-problem";
+import type { ProviderProblem } from "#/features/ai/key-problem";
 import type { AiProvider } from "#/features/ai/providers/provider";
 import { m } from "#/paraglide/messages.js";
 import { isRecord } from "#/shared/lib/is-record";
@@ -8,7 +8,7 @@ import { isRecord } from "#/shared/lib/is-record";
 const INVALID_KEY_REASON = "API_KEY_INVALID";
 const NO_FREE_TIER_STATUS = "FAILED_PRECONDITION";
 
-function badRequestProblem(body: unknown): KeyProblem {
+function badRequestProblem(body: unknown): ProviderProblem {
   const error = errorOf(body);
   const details: unknown[] = Array.isArray(error.details) ? error.details : [];
   if (
@@ -21,7 +21,7 @@ function badRequestProblem(body: unknown): KeyProblem {
   return error.status === NO_FREE_TIER_STATUS ? "noPermission" : "unavailable";
 }
 
-function keyProblem(status: number, body: unknown): KeyProblem {
+function keyProblem(status: number, body: unknown): ProviderProblem {
   switch (status) {
     case HTTP_STATUS.badRequest:
       return badRequestProblem(body);

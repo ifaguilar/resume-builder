@@ -1,6 +1,6 @@
 import logoUrl from "#/features/ai/images/claude.svg?no-inline";
 import { errorOf, HTTP_STATUS } from "#/features/ai/key-problem";
-import type { KeyProblem } from "#/features/ai/key-problem";
+import type { ProviderProblem } from "#/features/ai/key-problem";
 import type { AiProvider } from "#/features/ai/providers/provider";
 import { m } from "#/paraglide/messages.js";
 
@@ -9,7 +9,7 @@ const API_VERSION = "2023-06-01";
 const BROWSER_BLOCKED = "CORS requests are not allowed";
 const WORKSPACE_HEADER = "anthropic-workspace-id";
 
-function keyProblem(status: number, body: unknown): KeyProblem {
+function keyProblem(status: number, body: unknown): ProviderProblem {
   const { message } = errorOf(body);
   const says = (text: string) =>
     typeof message === "string" && message.includes(text);
