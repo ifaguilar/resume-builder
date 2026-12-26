@@ -1,7 +1,9 @@
 import type { KeyProblem } from "#/features/ai/key-problem";
 
+export type AiProviderId = "claude" | "gemini" | "openai";
+
 export type AiProvider = {
-  id: string;
+  id: AiProviderId;
   name: string;
   company: string;
   product: string;
