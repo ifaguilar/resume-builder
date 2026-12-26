@@ -45,10 +45,8 @@ export async function importCv(
     return result;
   }
   const resume = toResume(result.answer);
-  return {
-    ok: true,
-    resume,
-    pdf: pdf.text,
-    facts: checkFacts(resume, pdf.text),
-  };
+  const facts = checkFacts(resume, pdf.text);
+  return facts.checks.length === 0
+    ? failed("nothingFound")
+    : { ok: true, resume, pdf: pdf.text, facts };
 }

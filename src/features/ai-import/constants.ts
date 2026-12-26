@@ -8,3 +8,7 @@ export const MAX_ANSWER_TOKENS = 32_000;
 export const ANSWER_TIMEOUT_MS = 180_000;
 export const PDF_NAME = "cv.pdf";
 export const PDF_TYPE = "application/pdf";
+export const WORD_TYPES = [
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+];

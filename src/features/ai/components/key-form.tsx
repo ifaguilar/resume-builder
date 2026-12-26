@@ -15,6 +15,7 @@ import { NewTabLink } from "#/features/ai/components/new-tab-link";
 import { ProviderNotice } from "#/features/ai/components/provider-notice";
 import { KEY_FIELD_ID } from "#/features/ai/constants";
 import type { KeyProblem } from "#/features/ai/key-problem";
+import { KEY_PROBLEM_TEXTS } from "#/features/ai/key-problem-texts";
 import type { AiProvider } from "#/features/ai/providers/provider";
 import { providerOfKey } from "#/features/ai/providers/providers";
 import { m } from "#/paraglide/messages.js";
@@ -31,15 +32,8 @@ import {
 type FormProblem = KeyProblem | "missing" | "notKept";
 
 const PROBLEM_TEXT = {
+  ...KEY_PROBLEM_TEXTS,
   missing: m.ai_key_problem_missing,
-  wrong: m.ai_key_problem_wrong,
-  inactive: m.ai_key_problem_inactive,
-  noCredit: m.ai_key_problem_no_credit,
-  noPermission: m.ai_key_problem_no_permission,
-  browserBlocked: m.ai_key_problem_browser_blocked,
-  noWorkspace: m.ai_key_problem_no_workspace,
-  offline: m.ai_key_problem_offline,
-  unavailable: m.ai_key_problem_unavailable,
   notKept: m.ai_key_problem_not_kept,
 } as const satisfies Record<
   Exclude<FormProblem, "otherProvider">,

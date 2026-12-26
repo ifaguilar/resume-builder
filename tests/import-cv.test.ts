@@ -10,7 +10,7 @@ import { importCv } from "#/features/ai-import/import-cv";
 import { INSTRUCTIONS } from "#/features/ai-import/instructions";
 import { CLAUDE } from "#/features/ai/providers/claude";
 import type { AiProvider } from "#/features/ai/providers/provider";
-import { answerWithJob } from "#tests/ai-answer";
+import { answerWith, answerWithJob } from "#tests/ai-answer";
 import { FAKED_AI } from "#tests/faked-ai";
 import { childrenOf } from "#tests/schema-node";
 import type { SchemaNode } from "#tests/schema-node";
@@ -148,6 +148,16 @@ it("asks to check every value of a PDF without text", async () => {
   const result = await importWith(await pdfWith([]));
   const reasons = result.ok ? result.facts.checks.map((c) => c.reason) : [];
   expect(reasons).toEqual(["noText", "noText"]);
+});
+
+it("says so when the PDF holds nothing for a CV", async () => {
+  fetchMock.mockResolvedValue(
+    Response.json(FAKED_AI[0].reply(JSON.stringify(answerWith({})))),
+  );
+  await expect(importWith(await pdfWith(["Invoice 12"]))).resolves.toEqual({
+    ok: false,
+    problem: "nothingFound",
+  });
 });
 
 it.each([

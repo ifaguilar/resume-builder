@@ -1,4 +1,4 @@
-import type { KeyProblem } from "#/features/ai/key-problem";
+import type { ProviderProblem } from "#/features/ai/key-problem";
 
 export type AiProviderId = "claude" | "gemini" | "openai";
 
@@ -15,7 +15,7 @@ export type AiProvider = {
   model: string;
   keyPrefixes: readonly string[];
   headers: (key: string) => Record<string, string>;
-  keyProblem: (status: number, body: unknown) => KeyProblem;
+  keyProblem: (status: number, body: unknown) => ProviderProblem;
   notice: {
     warning: boolean;
     title: () => string;

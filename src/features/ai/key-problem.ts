@@ -1,15 +1,15 @@
 import { isRecord } from "#/shared/lib/is-record";
 
-export type KeyProblem =
+export type ProviderProblem =
   | "wrong"
   | "inactive"
-  | "otherProvider"
   | "noCredit"
   | "noPermission"
   | "browserBlocked"
   | "noWorkspace"
   | "offline"
   | "unavailable";
+export type KeyProblem = ProviderProblem | "otherProvider";
 
 export const HTTP_STATUS = {
   badRequest: 400,
