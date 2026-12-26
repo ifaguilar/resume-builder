@@ -66,6 +66,42 @@ describe("dates", () => {
   });
 });
 
+describe("project dates", () => {
+  const project = {
+    name: "Open Wayfinding Kit",
+    description: null,
+    highlights: [],
+    keywords: [],
+    url: null,
+  };
+
+  it.each([
+    ["Feb 2021", "Present", "2021-02", undefined],
+    ["Feb 2021", "Mar 2022", "2021-02", "2022-03"],
+    [null, "2021", undefined, "2021"],
+  ])("%o to %o are kept", (startDate, endDate, start, end) => {
+    const answer = answerWith({
+      projects: [{ ...project, startDate, endDate }],
+    });
+    const line = [startDate, endDate].filter(Boolean).join(" - ");
+
+    expect(toResume(answer).projects?.[0]).toMatchObject({
+      startDate: start,
+      endDate: end,
+    });
+    expect(flagsOf(answer, "Projects", project.name, line)).toEqual([]);
+  });
+
+  it("are flagged when the PDF shows others", () => {
+    const answer = answerWith({
+      projects: [{ ...project, startDate: "Feb 2020", endDate: "Present" }],
+    });
+    expect(
+      flagsOf(answer, "Projects", project.name, "Feb 2021 - Present"),
+    ).toEqual(["projects.0.startDate: missing"]);
+  });
+});
+
 describe("words with a code of ours", () => {
   it.each([
     ["España", "ES"],
