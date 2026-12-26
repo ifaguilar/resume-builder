@@ -27,6 +27,7 @@ export const SOCIAL_IMAGE = {
 
 export const EDITOR_PATH = "/editor";
 export const AI_SETUP_PATH = "/editor/ai";
+export const IMPORT_PATH = "/editor/import";
 export const DEMO_PATH = "/demo";
 
 export const ENTER_KEY = "Enter";

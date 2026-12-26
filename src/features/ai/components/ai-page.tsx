@@ -6,13 +6,13 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
 import { EDITOR_PATH } from "#/shared/constants";
+import { useFocusOnMount } from "#/shared/lib/use-focus-on-mount";
 
 const editorRoute = getRouteApi("/_editor");
 
@@ -31,11 +31,7 @@ export function AiPage({
   const fromEditor = useLocation({
     select: ({ state }) => state.fromEditor === true,
   });
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    titleRef.current?.focus();
-  }, []);
+  const titleRef = useFocusOnMount<HTMLHeadingElement>();
 
   function goBack() {
     if (fromEditor) {

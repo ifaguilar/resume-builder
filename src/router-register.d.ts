@@ -7,5 +7,6 @@ declare module "@tanstack/react-router" {
 
   interface HistoryState {
     fromEditor?: boolean;
+    forImport?: boolean;
   }
 }

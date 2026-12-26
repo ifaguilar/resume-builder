@@ -1,3 +1,4 @@
+import { getRouteApi, useLocation, useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -8,11 +9,18 @@ import { KeyReady } from "#/features/ai/components/key-ready";
 import { NewTabLink } from "#/features/ai/components/new-tab-link";
 import { ProviderField } from "#/features/ai/components/provider-field";
 import { m } from "#/paraglide/messages.js";
-import { DEMO_PATH } from "#/shared/constants";
+import { DEMO_PATH, IMPORT_PATH } from "#/shared/constants";
+
+const editorRoute = getRouteApi("/_editor");
 
 export function AiSetupPage() {
   const saved = useAiProvider();
   const [chosen, setChosen] = useState(saved);
+  const navigate = useNavigate();
+  const search = editorRoute.useSearch();
+  const forImport = useLocation({
+    select: ({ state }) => state.forImport === true,
+  });
   const readyRef = useRef<HTMLHeadingElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -22,6 +30,19 @@ export function AiSetupPage() {
       removeAiKey();
     });
     inputRef.current?.focus();
+  }
+
+  function continueWithKey() {
+    if (!forImport) {
+      readyRef.current?.focus();
+      return;
+    }
+    void navigate({
+      to: IMPORT_PATH,
+      search,
+      state: ({ fromEditor }) => ({ fromEditor }),
+      replace: true,
+    });
   }
 
   return (
@@ -36,7 +57,7 @@ export function AiSetupPage() {
               key={chosen.id}
               provider={chosen}
               inputRef={inputRef}
-              onSaved={() => readyRef.current?.focus()}
+              onSaved={continueWithKey}
             />
           ) : null}
           <div className="flex flex-col gap-1 border-t pt-6 text-sm">
