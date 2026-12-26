@@ -3,7 +3,6 @@ import { Loader2Icon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ANSWER_TIMEOUT_MINUTES } from "#/features/ai-import/constants";
-import type { AiProvider } from "#/features/ai/providers/provider";
 import { m } from "#/paraglide/messages.js";
 import { Button } from "#/shared/components/ui/button";
 import { MS_PER_SECOND } from "#/shared/constants";
@@ -27,11 +26,9 @@ function useSeconds(): number {
 
 export function ReadingStatus({
   file,
-  provider,
   onCancel,
 }: {
   file: File;
-  provider: AiProvider;
   onCancel: () => void;
 }) {
   const seconds = useSeconds();
@@ -51,7 +48,7 @@ export function ReadingStatus({
             tabIndex={-1}
             className="text-base font-medium outline-none"
           >
-            {m.ai_import_reading(provider)}
+            {m.ai_import_reading()}
           </h3>
           <p className="wrap-anywhere text-muted-foreground">{file.name}</p>
           <p className="text-muted-foreground">

@@ -20,11 +20,11 @@ export const IMPORT_PROBLEM_TEXTS = {
   limit: m.ai_import_problem_limit,
   dailyLimit: m.ai_import_problem_daily_limit,
   spendingLimit: m.ai_import_problem_spending_limit,
-  busy: m.ai_import_problem_busy,
-  tookTooLong: m.ai_import_problem_took_too_long,
-  cutOff: m.ai_import_problem_cut_off,
-  refused: m.ai_import_problem_refused,
-  unreadable: m.ai_import_problem_unreadable,
+  busy: () => m.ai_import_problem_busy(),
+  tookTooLong: () => m.ai_import_problem_took_too_long(),
+  cutOff: () => m.ai_import_problem_cut_off(),
+  refused: () => m.ai_import_problem_refused(),
+  unreadable: () => m.ai_import_problem_unreadable(),
   unavailable: () => m.ai_import_problem_unavailable(),
 } as const satisfies Record<string, (provider: AiProvider) => string>;
 

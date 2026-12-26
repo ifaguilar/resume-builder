@@ -46,13 +46,7 @@ function ImportSteps({ provider }: { provider: AiProvider }) {
   switch (state.step) {
     case "reading": {
       const { file } = state;
-      return (
-        <ReadingStatus
-          file={file}
-          provider={provider}
-          onCancel={() => cancel(file)}
-        />
-      );
+      return <ReadingStatus file={file} onCancel={() => cancel(file)} />;
     }
     case "done":
       return <ImportResult imported={state.imported} onStartOver={startOver} />;
@@ -100,7 +94,7 @@ export function ImportPage() {
     );
   }
   return (
-    <AiPage title={m.ai_import_title()} intro={m.ai_import_intro(provider)}>
+    <AiPage title={m.ai_import_title()} intro={m.ai_import_intro()}>
       <ImportSteps provider={provider} />
     </AiPage>
   );
