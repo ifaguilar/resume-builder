@@ -51,7 +51,7 @@ export function useImportCv() {
     }
   }
 
-  function pick(files: FileList | null) {
+  function pick(files: readonly File[]) {
     const picked = pickedFile(files);
     if (picked === undefined) {
       return;

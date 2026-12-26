@@ -5,9 +5,9 @@ const WORD_NAME = /\.docx?$/i;
 
 type Picked = { file: File } | { problem: ShownProblem } | undefined;
 
-export function pickedFile(files: ArrayLike<File> | null): Picked {
-  const file = files?.[0];
-  if (files === null || file === undefined) {
+export function pickedFile(files: readonly File[]): Picked {
+  const [file] = files;
+  if (file === undefined) {
     return undefined;
   }
   if (files.length > 1) {

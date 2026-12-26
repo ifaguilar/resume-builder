@@ -34,5 +34,4 @@ it("asks for one file when there are several", () => {
 
 it("does nothing without a file", () => {
   expect(pickedFile([])).toBeUndefined();
-  expect(pickedFile(null)).toBeUndefined();
 });

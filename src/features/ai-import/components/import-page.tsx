@@ -1,13 +1,14 @@
 import { getRouteApi, Navigate } from "@tanstack/react-router";
 import { RotateCcwIcon } from "lucide-react";
+import { useDropzone } from "react-dropzone";
 
 import { FileBox } from "#/features/ai-import/components/file-box";
 import { ImportProblemNotice } from "#/features/ai-import/components/import-problem-notice";
 import { ImportResult } from "#/features/ai-import/components/import-result";
 import { ReadingStatus } from "#/features/ai-import/components/reading-status";
+import { FILE_ACCEPT } from "#/features/ai-import/constants";
 import { NEXT_STEPS } from "#/features/ai-import/import-problem";
 import type { NextStep } from "#/features/ai-import/import-problem";
-import { useDropGuard } from "#/features/ai-import/use-drop-guard";
 import { useImportCv } from "#/features/ai-import/use-import-cv";
 import { useAiProvider } from "#/features/ai/ai-key";
 import { AiPage } from "#/features/ai/components/ai-page";
@@ -34,8 +35,13 @@ function CancelledFile({ file, onRead }: { file: File; onRead: () => void }) {
 
 function ImportSteps({ provider }: { provider: AiProvider }) {
   const { state, pick, read, cancel, startOver } = useImportCv();
-  useDropGuard();
-  const box = <FileBox provider={provider} onPick={pick} />;
+  const dropzone = useDropzone({
+    accept: FILE_ACCEPT,
+    multiple: false,
+    onDrop: (accepted, rejected) =>
+      pick([...accepted, ...rejected.map(({ file }) => file)]),
+  });
+  const box = <FileBox provider={provider} dropzone={dropzone} />;
 
   switch (state.step) {
     case "reading": {
