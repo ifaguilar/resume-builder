@@ -142,6 +142,8 @@ export function toResume(answer: AiResume): Resume {
       name: textOf(project.name),
       description: markdownOf(project.description),
       url: linkOf(project.url),
+      startDate: dateOf(project.startDate),
+      endDate: dateOf(project.endDate),
       highlights: highlightsOf(project.highlights),
       keywords: textsOf(project.keywords),
     })),

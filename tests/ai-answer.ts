@@ -107,6 +107,8 @@ export function answerFor(resume: Resume): AiResume {
       highlights: writtenList(project.highlights),
       keywords: writtenList(project.keywords),
       url: writtenLink(project.url),
+      startDate: writtenDate(project.startDate),
+      endDate: writtenDate(project.endDate),
     })),
     languages: (resume.languages ?? []).map(({ language, fluency, scale }) => ({
       language: written(language),

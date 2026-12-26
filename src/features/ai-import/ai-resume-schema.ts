@@ -41,6 +41,8 @@ export const aiResumeSchema = z.strictObject({
       highlights: texts,
       keywords: texts,
       url: text,
+      startDate: text,
+      endDate: text,
     }),
   ),
   languages: z.array(
