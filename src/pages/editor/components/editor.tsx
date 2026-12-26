@@ -26,14 +26,14 @@ import { EditorPanes } from "#/pages/editor/components/editor-panes";
 import { FileMenu } from "#/pages/editor/components/file-menu";
 import { NewFileDialog } from "#/pages/editor/components/new-file-dialog";
 import { PhoneLayout } from "#/pages/editor/components/phone-layout";
-import { AI_SETUP_PATH, DESKTOP_QUERY } from "#/pages/editor/constants";
+import { DESKTOP_QUERY } from "#/pages/editor/constants";
 import type { EditorView, Replacement } from "#/pages/editor/constants";
 import type { EditorDemo } from "#/pages/editor/editor-demo";
 import { useDraftAutosave } from "#/pages/editor/use-draft-autosave";
 import { m } from "#/paraglide/messages.js";
 import { MotionProvider } from "#/shared/components/motion-provider";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
-import { DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
+import { AI_SETUP_PATH, DEMO_PATH, EDITOR_PATH } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
@@ -159,75 +159,74 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
     />
   );
 
-  if (!desktop) {
-    return (
-      <PhoneLayout
-        view={view}
-        onShow={show}
-        header={header}
-        page={page}
-        saveStatus={autosave.status}
-        edit={formPanel}
-        preview={
-          <PreviewPanel
-            form={form}
-            settings={settings}
-            drawerOpen={customize}
-            actions={
-              <PillButton
-                ref={customizeButtonRef}
-                size="sm"
-                onClick={() => show("customize")}
-              >
-                <PaletteIcon data-icon="inline-start" />
-                {m.editor_customize_button()}
-              </PillButton>
-            }
-          />
-        }
-        drawer={
-          <CustomizeDrawer
-            open={customize && !pageOpen}
-            onClose={() => show("preview")}
-            returnFocus={customizeButtonRef}
-          >
-            {designPanel}
-          </CustomizeDrawer>
-        }
-      />
-    );
-  }
+  const panes = desktop ? (
+    <div hidden={pageOpen} className="flex min-h-0 flex-1">
+      <div className="w-1/2 max-w-3xl shrink-0 border-r">
+        <EditorPanes
+          customize={customize}
+          onBack={() => show("edit")}
+          edit={formPanel}
+          design={designPanel}
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <PreviewPanel
+          form={form}
+          settings={settings}
+          actions={
+            <PillButton
+              size="sm"
+              aria-pressed={customize}
+              onClick={() => show(customize ? "edit" : "customize")}
+            >
+              <PaletteIcon data-icon="inline-start" />
+              {m.editor_customize_button()}
+            </PillButton>
+          }
+        />
+      </div>
+    </div>
+  ) : (
+    <PhoneLayout
+      view={view}
+      onShow={show}
+      hidden={pageOpen}
+      saveStatus={autosave.status}
+      edit={formPanel}
+      preview={
+        <PreviewPanel
+          form={form}
+          settings={settings}
+          drawerOpen={customize}
+          actions={
+            <PillButton
+              ref={customizeButtonRef}
+              size="sm"
+              onClick={() => show("customize")}
+            >
+              <PaletteIcon data-icon="inline-start" />
+              {m.editor_customize_button()}
+            </PillButton>
+          }
+        />
+      }
+      drawer={
+        <CustomizeDrawer
+          open={customize && !pageOpen}
+          onClose={() => show("preview")}
+          returnFocus={customizeButtonRef}
+        >
+          {designPanel}
+        </CustomizeDrawer>
+      }
+    />
+  );
 
   return (
     <div className="flex h-dvh flex-col">
       {header}
       {page}
-      <div hidden={pageOpen} className="flex min-h-0 flex-1">
-        <div className="w-1/2 max-w-3xl shrink-0 border-r">
-          <EditorPanes
-            customize={customize}
-            onBack={() => show("edit")}
-            edit={formPanel}
-            design={designPanel}
-          />
-        </div>
-        <div className="min-w-0 flex-1">
-          <PreviewPanel
-            form={form}
-            settings={settings}
-            actions={
-              <PillButton
-                size="sm"
-                aria-pressed={customize}
-                onClick={() => show(customize ? "edit" : "customize")}
-              >
-                <PaletteIcon data-icon="inline-start" />
-                {m.editor_customize_button()}
-              </PillButton>
-            }
-          />
-        </div>
-      </div>
+      {panes}
     </div>
   );
 }
