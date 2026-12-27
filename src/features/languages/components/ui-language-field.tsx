@@ -1,8 +1,9 @@
 import { useId } from "react";
 
 import { languageName } from "#/features/languages/language-name";
+import { changeUiLanguage } from "#/features/languages/ui-language";
 import { m } from "#/paraglide/messages.js";
-import { getLocale, locales, setLocale } from "#/paraglide/runtime.js";
+import { getLocale, locales } from "#/paraglide/runtime.js";
 import { LanguageCode } from "#/shared/components/language-code";
 import { OptionList, OptionRow } from "#/shared/components/option-list";
 
@@ -17,12 +18,7 @@ export function UiLanguageField({
     <OptionList
       legend={legend}
       value={getLocale()}
-      onValueChange={(next) => {
-        const locale = locales.find((item) => item === next);
-        if (locale) {
-          void setLocale(locale);
-        }
-      }}
+      onValueChange={changeUiLanguage}
     >
       {locales.map((locale) => (
         <OptionRow

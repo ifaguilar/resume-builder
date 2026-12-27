@@ -1,22 +1,14 @@
-import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { useId } from "react";
 
 import { parseColorScheme } from "#/features/color-scheme/color-scheme";
 import { COLOR_SCHEMES } from "#/features/color-scheme/constants";
-import type { ColorScheme } from "#/features/color-scheme/constants";
+import { SCHEME_OPTIONS } from "#/features/color-scheme/scheme-options";
 import {
   setColorScheme,
   useColorScheme,
 } from "#/features/color-scheme/use-color-scheme";
 import { m } from "#/paraglide/messages.js";
 import { OptionList, OptionRow } from "#/shared/components/option-list";
-
-const SCHEME_OPTIONS = {
-  light: { label: m.color_scheme_light, Icon: SunIcon },
-  dark: { label: m.color_scheme_dark, Icon: MoonIcon },
-  system: { label: m.color_scheme_system, Icon: MonitorIcon },
-} satisfies Record<ColorScheme, { label: () => string; Icon: LucideIcon }>;
 
 export function ColorSchemeField() {
   const scheme = useColorScheme();

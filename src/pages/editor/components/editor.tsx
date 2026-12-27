@@ -44,17 +44,17 @@ import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
 
-function NoAiKeySetting() {
+function NoAiKeyItem() {
   return null;
 }
 
-const AiKeySetting = lazy(async () => {
+const AiKeyItem = lazy(async () => {
   try {
-    const { AiKeySetting: Setting } =
-      await import("#/pages/editor/components/ai-key-setting");
-    return { default: Setting };
+    const { AiKeyItem: Item } =
+      await import("#/pages/editor/components/ai-key-item");
+    return { default: Item };
   } catch {
-    return { default: NoAiKeySetting };
+    return { default: NoAiKeyItem };
   }
 });
 
@@ -143,7 +143,7 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
         extraSettings={
           demo ? null : (
             <Suspense>
-              <AiKeySetting
+              <AiKeyItem
                 onSetUp={pageOpen ? undefined : () => openPage(AI_SETUP_PATH)}
               />
             </Suspense>
