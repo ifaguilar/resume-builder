@@ -1,18 +1,9 @@
-import { cn } from "cn";
-import {
-  DownloadIcon,
-  FileBracesIcon,
-  FileTextIcon,
-  MinusIcon,
-  PlusIcon,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { DownloadIcon, FileBracesIcon } from "lucide-react";
 import * as motion from "motion/react-m";
 import { useRef } from "react";
 
-import { JSON_EXTENSION, PDF_EXTENSION } from "#/features/export/constants";
+import { ZoomControls } from "#/features/pdf-preview/components/zoom-controls";
 import { cvImage } from "#/features/sample/cv-images";
-import { GainChip } from "#/pages/landing/components/gain-chip";
 import {
   CardText,
   FeatureCard,
@@ -22,61 +13,56 @@ import {
 } from "#/pages/landing/components/section-parts";
 import {
   COUNT_DURATION_S,
-  HEADLINE_GAIN,
+  DIP_PX,
+  DIP_S,
   PREVIEW_IMAGE_SIZES,
   PREVIEW_ZOOM,
   PREVIEW_ZOOM_START,
+  REVEAL_EASE,
   SAMPLE_HEADLINE,
   TYPING_STEP_MS,
 } from "#/pages/landing/constants";
-import { sampleFileName } from "#/pages/landing/sample-file-name";
 import {
-  useCountedText,
+  useCountedNumber,
   usePlayOnce,
   useTypedText,
 } from "#/pages/landing/use-landing-motion";
 import { m } from "#/paraglide/messages.js";
+import { ActionCard } from "#/shared/components/action-card";
+import { Button } from "#/shared/components/ui/button";
 import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "#/shared/components/ui/item";
-import { ICON_POP_SCALE } from "#/shared/constants";
+  Field,
+  FieldDescription,
+  FieldTitle,
+} from "#/shared/components/ui/field";
+import { Input } from "#/shared/components/ui/input";
 
 const PREVIEW_CV = cvImage("cv-en");
 
-function formatZoom(percent: number): string {
-  return m.preview_zoom_percent({ percent: String(percent) });
+const DIP = {
+  shown: { y: 0 },
+  hover: {
+    y: [0, DIP_PX, 0],
+    transition: { duration: DIP_S, ease: REVEAL_EASE },
+  },
+};
+
+function ignore(): void {
+  return undefined;
 }
 
 function HeadlineField() {
   const ref = useRef<HTMLDivElement>(null);
   const { started, reduced } = usePlayOnce(ref);
   const typed = useTypedText(SAMPLE_HEADLINE, started, reduced, TYPING_STEP_MS);
-  const done = typed === SAMPLE_HEADLINE;
   return (
-    <Illustration className="flex h-48 flex-col justify-center px-4 sm:px-6">
+    <Illustration className="flex h-56 flex-col justify-center px-4 sm:px-6">
       <div ref={ref}>
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-medium">{m.form_headline_label()}</span>
-          <motion.span
-            initial={reduced ? false : { scale: ICON_POP_SCALE, opacity: 0 }}
-            animate={done ? { scale: 1, opacity: 1 } : undefined}
-            transition={{ type: "spring" }}
-          >
-            <GainChip points={HEADLINE_GAIN} />
-          </motion.span>
-        </div>
-        <div className="mt-2 flex h-9 items-center rounded-4xl border bg-card px-3 text-sm">
-          {typed}
-          <span className="ml-0.5 h-4 w-px animate-pulse bg-foreground motion-reduce:animate-none" />
-        </div>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {m.form_headline_tip()}
-        </p>
+        <Field className="gap-1.5">
+          <FieldTitle>{m.form_headline_label()}</FieldTitle>
+          <Input readOnly value={typed} />
+          <FieldDescription>{m.form_headline_tip()}</FieldDescription>
+        </Field>
       </div>
     </Illustration>
   );
@@ -85,15 +71,14 @@ function HeadlineField() {
 function PreviewThumbnail() {
   const ref = useRef<HTMLDivElement>(null);
   const { started, reduced } = usePlayOnce(ref);
-  const zoom = useCountedText(
+  const zoom = useCountedNumber(
     PREVIEW_ZOOM_START,
     PREVIEW_ZOOM,
     started,
     reduced,
-    formatZoom,
   );
   return (
-    <Illustration className="relative h-48 overflow-hidden">
+    <Illustration className="relative h-56 overflow-hidden">
       <div ref={ref} className="absolute inset-0">
         <motion.img
           {...PREVIEW_CV}
@@ -106,80 +91,38 @@ function PreviewThumbnail() {
           }
           animate={started ? { scale: 1 } : undefined}
           transition={{ duration: COUNT_DURATION_S, ease: "easeOut" }}
-          className="absolute top-6 left-1/2 w-56 origin-top -translate-x-1/2 rounded-sm bg-white shadow-lg ring-1 ring-neutral-950/10 dark:ring-white/10"
+          className="absolute top-6 left-1/2 w-56 origin-top -translate-x-1/2 rounded-sm bg-white shadow-lg ring-1 ring-black/10 dark:brightness-92"
         />
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-4xl bg-neutral-900 px-2 py-1 text-sm font-medium whitespace-nowrap text-white shadow-lg dark:bg-neutral-800">
-          <MinusIcon className="mx-1 size-4" />
-          <motion.span className="tabular-nums">{zoom}</motion.span>
-          <PlusIcon className="mx-1 size-4" />
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
+          <ZoomControls zoom={zoom} fit={PREVIEW_ZOOM} onZoomChange={ignore} />
         </div>
       </div>
     </Illustration>
   );
 }
 
-function ExportItem({
-  icon: Icon,
-  title,
-  fileName,
-  highlighted,
-}: {
-  icon: LucideIcon;
-  title: string;
-  fileName: string;
-  highlighted: boolean;
-}) {
+function DippingArrow() {
   return (
-    <Item
-      variant="outline"
-      size="sm"
-      className={cn(highlighted ? "bg-muted" : "bg-card")}
-    >
-      <ItemMedia
-        className={cn(
-          "size-9 rounded-lg text-foreground",
-          highlighted ? "bg-card" : "bg-muted",
-        )}
-      >
-        <Icon className="size-4" />
-      </ItemMedia>
-      <ItemContent className="min-w-0">
-        <ItemTitle>{title}</ItemTitle>
-        <ItemDescription className="truncate text-xs">
-          {fileName}
-        </ItemDescription>
-      </ItemContent>
-      <ItemActions>
-        <span
-          className={cn(
-            "flex size-8 items-center justify-center rounded-full border",
-            highlighted
-              ? "border-primary bg-primary text-primary-foreground"
-              : "text-muted-foreground",
-          )}
-        >
-          <DownloadIcon className="size-4" />
-        </span>
-      </ItemActions>
-    </Item>
+    <motion.span variants={DIP} className="flex">
+      <DownloadIcon />
+    </motion.span>
   );
 }
 
 function ExportCards() {
   return (
-    <Illustration className="flex h-48 flex-col justify-center gap-2 px-4 sm:px-6">
-      <ExportItem
-        icon={FileTextIcon}
-        title={m.export_pdf_button()}
-        fileName={sampleFileName(PDF_EXTENSION)}
-        highlighted
-      />
-      <ExportItem
+    <Illustration className="flex h-56 flex-col justify-center gap-3 px-4 sm:px-6">
+      <ActionCard
         icon={FileBracesIcon}
-        title={m.export_json_button()}
-        fileName={sampleFileName(JSON_EXTENSION)}
-        highlighted={false}
+        title={m.form_finish_copy_title()}
+        description={m.form_finish_json_description()}
+        actionIcon={<DippingArrow />}
+        onClick={ignore}
       />
+      <Button className="self-end">
+        <DippingArrow />
+        {m.export_pdf_button()}
+      </Button>
     </Illustration>
   );
 }
@@ -188,7 +131,7 @@ export function HowItWorks() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 lg:py-32 2xl:max-w-7xl">
       <Reveal>
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="max-w-2xl">
           <SectionTitle>{m.landing_how_title()}</SectionTitle>
         </div>
         <ol className="mt-14 grid gap-6 lg:grid-cols-3">

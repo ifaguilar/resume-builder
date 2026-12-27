@@ -249,7 +249,6 @@
   "form_finish_design_description": "Change the template, colors, text size and page.",
   "form_finish_copy_title": "Keep a copy",
   "form_finish_json_description": "Your editable copy. Import it later to keep working.",
-  "form_completeness_gain": "adds {gain}",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",
@@ -564,7 +563,7 @@
   "landing_ats_matches": "Matches the CV",
   "landing_how_title": "From a blank page to a PDF in three steps",
   "landing_how_fill_title": "Fill in",
-  "landing_how_fill_text": "One section at a time, with a tip under each field and a score that shows what to add next.",
+  "landing_how_fill_text": "One section at a time, with tips as you write and a list of anything still missing.",
   "landing_how_preview_title": "Preview",
   "landing_how_preview_text": "The PDF updates as you type. Pick a template, page size and accent color, and reorder or rename sections.",
   "landing_how_download_title": "Download",

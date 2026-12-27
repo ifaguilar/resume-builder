@@ -249,7 +249,6 @@
   "form_finish_design_description": "Changez le modèle, les couleurs, la taille du texte et la page.",
   "form_finish_copy_title": "Gardez une copie",
   "form_finish_json_description": "Votre copie modifiable. Importez-la plus tard pour continuer.",
-  "form_completeness_gain": "ajoute {gain}",
 
   "form_name_label": "Nom complet",
   "form_name_placeholder": "p. ex. Camille Martin",
@@ -564,7 +563,7 @@
   "landing_ats_matches": "Identique au CV",
   "landing_how_title": "D’une page blanche à un PDF en trois étapes",
   "landing_how_fill_title": "Remplissez",
-  "landing_how_fill_text": "Une section à la fois, avec un conseil sous chaque champ et un score qui indique quoi ajouter ensuite.",
+  "landing_how_fill_text": "Une section à la fois, avec des conseils pendant la saisie et la liste de ce qui manque encore.",
   "landing_how_preview_title": "Prévisualisez",
   "landing_how_preview_text": "Le PDF se met à jour pendant la saisie. Choisissez le modèle, le format de page et la couleur d’accent, réordonnez ou renommez les sections.",
   "landing_how_download_title": "Téléchargez",

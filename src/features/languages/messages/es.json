@@ -249,7 +249,6 @@
   "form_finish_design_description": "Cambia la plantilla, los colores, el tamaño del texto y la página.",
   "form_finish_copy_title": "Guarda una copia",
   "form_finish_json_description": "Tu copia editable. Impórtala más adelante para seguir trabajando.",
-  "form_completeness_gain": "suma {gain}",
 
   "form_name_label": "Nombre completo",
   "form_name_placeholder": "p. ej., Ana Torres",
@@ -564,7 +563,7 @@
   "landing_ats_matches": "Coincide con el CV",
   "landing_how_title": "De una página en blanco a un PDF en tres pasos",
   "landing_how_fill_title": "Rellena",
-  "landing_how_fill_text": "Una sección cada vez, con un consejo bajo cada campo y una puntuación que te dice qué añadir después.",
+  "landing_how_fill_text": "Una sección cada vez, con consejos mientras escribes y una lista de lo que aún falta.",
   "landing_how_preview_title": "Previsualiza",
   "landing_how_preview_text": "El PDF se actualiza mientras escribes. Elige la plantilla, el tamaño de página y el color de acento, y reordena o renombra secciones.",
   "landing_how_download_title": "Descarga",

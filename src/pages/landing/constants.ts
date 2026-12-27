@@ -8,7 +8,6 @@ export const WIDE_QUERY = "(min-width: 40rem)";
 export const SAMPLE_NAME = "Elif Marchetti";
 export const SAMPLE_HEADLINE = "Product Designer";
 
-export const HEADLINE_GAIN = 5;
 export const PREVIEW_ZOOM_START = 100;
 export const PREVIEW_ZOOM = 79;
 export const ATS_LINE_COUNT = 16;
@@ -29,6 +28,8 @@ export const VIEW_AMOUNT = 0.5;
 
 export const DRAW_S = 0.42;
 export const DRAW_DELAY_S = 0.26;
+export const DIP_PX = 4;
+export const DIP_S = 0.5;
 export const BLOCK_STAGGER_S = 0.22;
 export const BLOCK_REPLAY_STAGGER_S = 0.16;
 

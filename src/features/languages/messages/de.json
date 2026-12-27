@@ -249,7 +249,6 @@
   "form_finish_design_description": "Ändern Sie Vorlage, Farben, Schriftgröße und Seite.",
   "form_finish_copy_title": "Kopie behalten",
   "form_finish_json_description": "Ihre bearbeitbare Kopie. Importieren Sie sie später, um weiterzuarbeiten.",
-  "form_completeness_gain": "bringt {gain}",
 
   "form_name_label": "Vollständiger Name",
   "form_name_placeholder": "z. B. Lena Schmidt",
@@ -564,7 +563,7 @@
   "landing_ats_matches": "Stimmt mit dem Lebenslauf überein",
   "landing_how_title": "Vom leeren Blatt zum PDF in drei Schritten",
   "landing_how_fill_title": "Ausfüllen",
-  "landing_how_fill_text": "Ein Abschnitt nach dem anderen, mit einem Tipp unter jedem Feld und einem Wert, der zeigt, was als Nächstes fehlt.",
+  "landing_how_fill_text": "Ein Abschnitt nach dem anderen, mit Tipps beim Schreiben und einer Liste dessen, was noch fehlt.",
   "landing_how_preview_title": "Ansehen",
   "landing_how_preview_text": "Das PDF aktualisiert sich beim Tippen. Wählen Sie Vorlage, Seitenformat und Akzentfarbe, ordnen Sie Abschnitte um oder benennen Sie sie um.",
   "landing_how_download_title": "Herunterladen",

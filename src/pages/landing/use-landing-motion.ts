@@ -1,11 +1,4 @@
-import {
-  animate,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
-import type { MotionValue } from "motion/react";
+import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { RefObject } from "react";
 
@@ -17,29 +10,25 @@ export function usePlayOnce(ref: RefObject<Element | null>) {
   return { started: inView || reduced, reduced };
 }
 
-export function useCountedText(
+export function useCountedNumber(
   from: number,
   to: number,
   started: boolean,
   reduced: boolean,
-  format: (value: number) => string,
-): MotionValue<string> {
-  const value = useMotionValue(reduced ? to : from);
+): number {
+  const [value, setValue] = useState(from);
   useEffect(() => {
-    if (!started) {
+    if (!started || reduced) {
       return undefined;
     }
-    if (reduced) {
-      value.set(to);
-      return undefined;
-    }
-    const controls = animate(value, to, {
+    const controls = animate(from, to, {
       duration: COUNT_DURATION_S,
       ease: "easeOut",
+      onUpdate: (current) => setValue(Math.round(current)),
     });
     return () => controls.stop();
-  }, [started, reduced, to, value]);
-  return useTransform(value, (current) => format(Math.round(current)));
+  }, [started, reduced, from, to]);
+  return reduced ? to : value;
 }
 
 export function useTypedText(
