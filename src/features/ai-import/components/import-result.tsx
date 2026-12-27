@@ -26,7 +26,7 @@ export function ImportResult({
   ];
 
   return (
-    <section className="flex flex-col items-start gap-4 rounded-2xl border p-4 text-sm sm:p-6">
+    <section className="flex flex-col items-start gap-4 rounded-2xl border bg-card p-4 text-sm shadow-sm sm:p-6">
       <div className="flex gap-3">
         <CircleCheckIcon
           aria-hidden
@@ -36,7 +36,7 @@ export function ImportResult({
           <h3
             ref={titleRef}
             tabIndex={-1}
-            className="text-base font-medium outline-none"
+            className="text-base font-semibold outline-none"
           >
             {m.ai_import_done()}
           </h3>

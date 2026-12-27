@@ -48,7 +48,7 @@ export function CustomizeDrawer({
           <Drawer.Popup
             initialFocus={titleRef}
             finalFocus={returnFocus}
-            className="pointer-events-auto relative top-(--drawer-swipe-movement-y) flex h-full translate-y-(--drawer-snap-point-offset) flex-col rounded-t-2xl border-t bg-background pb-(--drawer-snap-point-offset) shadow-2xl transition-all duration-500 ease-out outline-none data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:transition-none motion-reduce:transition-none"
+            className="pointer-events-auto relative top-(--drawer-swipe-movement-y) flex h-full translate-y-(--drawer-snap-point-offset) flex-col rounded-t-3xl border-t bg-panel pb-(--drawer-snap-point-offset) shadow-2xl transition-all duration-250 ease-out outline-none data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:transition-none motion-reduce:transition-none"
           >
             <DrawerHeader titleRef={titleRef}>
               {m.editor_customize_title()}

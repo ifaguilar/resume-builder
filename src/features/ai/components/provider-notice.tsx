@@ -12,7 +12,7 @@ export function ProviderNotice({
   return (
     <aside
       className={cn(
-        "flex flex-col gap-2 rounded-2xl border p-4 text-sm",
+        "flex flex-col gap-2 rounded-xl border p-4 text-sm",
         notice.warning && "border-warning/30 bg-warning/5",
       )}
     >

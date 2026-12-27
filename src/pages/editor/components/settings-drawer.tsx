@@ -30,11 +30,11 @@ export function SettingsDrawer({
         </Drawer.Trigger>
       </IconTooltip>
       <Drawer.Portal>
-        <Drawer.Backdrop className="fixed inset-0 bg-black/40 transition-opacity duration-500 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
+        <Drawer.Backdrop className="fixed inset-0 bg-black/40 transition-opacity duration-250 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none dark:bg-black/65" />
         <Drawer.Viewport className="fixed inset-0 flex flex-col justify-end pt-14">
           <Drawer.Popup
             initialFocus={titleRef}
-            className="flex max-h-full translate-y-(--drawer-swipe-movement-y) flex-col rounded-t-2xl border-t bg-background shadow-2xl transition-transform duration-500 ease-out outline-none data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:transition-none motion-reduce:transition-none"
+            className="flex max-h-full translate-y-(--drawer-swipe-movement-y) flex-col rounded-t-3xl border-t bg-panel shadow-2xl transition-transform duration-250 ease-out outline-none data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:transition-none motion-reduce:transition-none"
           >
             <DrawerHeader titleRef={titleRef}>
               {m.settings_button()}

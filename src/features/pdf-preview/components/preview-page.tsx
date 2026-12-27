@@ -32,7 +32,7 @@ export function PreviewPage({
     <div
       ref={ref}
       className={cn(
-        "relative mx-auto overflow-hidden bg-white shadow-md",
+        "relative mx-auto overflow-hidden bg-white shadow-2xl",
         width === undefined && "w-full",
       )}
       style={{

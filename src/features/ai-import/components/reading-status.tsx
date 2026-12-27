@@ -36,7 +36,7 @@ export function ReadingStatus({
   useBlocker({ shouldBlockFn: letThrough, enableBeforeUnload: true });
 
   return (
-    <section className="flex flex-col items-start gap-4 rounded-2xl border p-4 sm:p-6">
+    <section className="flex flex-col items-start gap-4 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <div className="flex w-full gap-3">
         <Loader2Icon
           aria-hidden
@@ -46,7 +46,7 @@ export function ReadingStatus({
           <h3
             ref={titleRef}
             tabIndex={-1}
-            className="text-base font-medium outline-none"
+            className="text-base font-semibold outline-none"
           >
             {m.ai_import_reading()}
           </h3>

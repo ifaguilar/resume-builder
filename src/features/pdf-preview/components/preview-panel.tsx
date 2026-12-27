@@ -93,7 +93,7 @@ export function PreviewPanel({
   }
 
   return (
-    <div data-slot="preview" className="relative h-full bg-muted">
+    <div data-slot="preview" className="relative h-full bg-desk">
       <Suspense
         fallback={
           <>

@@ -52,7 +52,7 @@ export function OptionRow({
   return (
     <Label
       htmlFor={id}
-      className="group/option w-full gap-2.5 rounded-lg px-2.5 py-2 leading-snug font-normal hover:bg-muted has-focus-visible:ring-3 has-focus-visible:ring-ring/50 has-data-checked:bg-muted"
+      className="group/option w-full gap-2.5 rounded-md px-2.5 py-2 leading-snug font-normal hover:bg-muted has-focus-visible:ring-3 has-focus-visible:ring-ring/50 has-data-checked:bg-selected"
     >
       <span
         aria-hidden

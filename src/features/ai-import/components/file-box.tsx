@@ -29,14 +29,14 @@ export function FileBox({
           "aria-labelledby": titleId,
           "aria-describedby": hintId,
           className: cn(
-            "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-10 text-center text-sm transition-colors outline-none hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-            isDragActive && "border-primary bg-muted/50",
+            "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed border-input bg-card px-4 py-10 text-center text-sm transition-colors outline-none hover:border-primary focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+            isDragActive && "border-primary bg-selected",
           ),
         })}
       >
         <input {...getInputProps({ className: "hidden", style: undefined })} />
-        <FileUpIcon aria-hidden className="size-8 text-muted-foreground" />
-        <p id={titleId} className="text-base font-medium">
+        <FileUpIcon aria-hidden className="size-8 text-primary" />
+        <p id={titleId} className="text-base font-semibold">
           {m.ai_import_choose()}
         </p>
         <p className="hidden text-muted-foreground sm:block">

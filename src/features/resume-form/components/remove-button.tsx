@@ -12,7 +12,7 @@ export function RemoveButton({
       variant="ghost"
       size="icon-sm"
       className={cn(
-        "text-destructive hover:bg-destructive/10 hover:text-destructive-hover focus-visible:border-destructive/40 focus-visible:text-destructive-hover focus-visible:ring-destructive/20 dark:hover:bg-destructive/20",
+        "text-destructive hover:bg-destructive/10 hover:text-destructive-hover focus-visible:border-destructive/40 focus-visible:text-destructive-hover focus-visible:ring-destructive/20 dark:hover:bg-destructive/10",
         className,
       )}
       {...props}
