@@ -3,6 +3,7 @@ import { useId } from "react";
 import { languageName } from "#/features/languages/language-name";
 import { m } from "#/paraglide/messages.js";
 import { getLocale, locales, setLocale } from "#/paraglide/runtime.js";
+import { LanguageCode } from "#/shared/components/language-code";
 import { OptionList, OptionRow } from "#/shared/components/option-list";
 
 export function UiLanguageField({
@@ -29,11 +30,7 @@ export function UiLanguageField({
           id={`${id}-${locale}`}
           value={locale}
           lang={locale}
-          icon={
-            <span className="text-xs font-semibold tracking-tight uppercase">
-              {locale}
-            </span>
-          }
+          icon={<LanguageCode code={locale} />}
         >
           {languageName(locale)}
         </OptionRow>

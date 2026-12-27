@@ -9,6 +9,7 @@ import { useExportJson } from "#/features/resume-form/use-export-json";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { cleanFileName } from "#/features/resume/file-name";
 import type { Settings } from "#/features/resume/settings-schema";
+import { CvLanguageMenu } from "#/pages/editor/components/cv-language-menu";
 import {
   SaveFailedAnnouncer,
   SaveStatusMark,
@@ -184,6 +185,7 @@ export function FileMenu({
               <PencilIcon />
               {m.editor_file_rename()}
             </DropdownMenuItem>
+            <CvLanguageMenu form={form} compact={compact} />
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={exportJson}>
               <Download />
