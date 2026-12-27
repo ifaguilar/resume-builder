@@ -1,15 +1,15 @@
 import type {
-  CompletenessItem,
-  CompletenessKind,
-} from "#/features/resume-form/completeness";
+  MissingItem,
+  MissingKind,
+} from "#/features/resume-form/missing-items";
 import type { SectionStepId, StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
 import { getLocale } from "#/paraglide/runtime.js";
 
 export type MissingSection = {
   step: SectionStepId;
-  first: CompletenessItem;
-  kinds: CompletenessKind[];
+  first: MissingItem;
+  kinds: MissingKind[];
 };
 
 const MISSING_TEXT = {
@@ -28,14 +28,14 @@ const MISSING_TEXT = {
   institution: m.form_missing_institution,
   degree: m.form_missing_degree,
   graduation: m.form_missing_graduation,
-} as const satisfies Record<CompletenessKind, () => string>;
+} as const satisfies Record<MissingKind, () => string>;
 
 export function missingBySection(
-  items: readonly CompletenessItem[],
+  items: readonly MissingItem[],
   steps: readonly StepId[],
 ): MissingSection[] {
   return steps.flatMap((step) => {
-    const missing = items.filter((item) => item.step === step && !item.done);
+    const missing = items.filter((item) => item.step === step);
     const [first] = missing;
     return first === undefined
       ? []
@@ -43,7 +43,7 @@ export function missingBySection(
   });
 }
 
-export function missingText(kinds: readonly CompletenessKind[]): string {
+export function missingText(kinds: readonly MissingKind[]): string {
   const locale = getLocale();
   const text = new Intl.ListFormat(locale, { type: "unit" }).format(
     kinds.map((kind) => MISSING_TEXT[kind]()),

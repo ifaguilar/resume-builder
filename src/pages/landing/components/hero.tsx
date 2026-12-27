@@ -10,11 +10,10 @@ import * as motion from "motion/react-m";
 import { useRef } from "react";
 
 import { PDF_EXTENSION } from "#/features/export/constants";
-import { formatPercent } from "#/features/resume-form/completeness-format";
-import { ChecklistMark } from "#/features/resume-form/components/checklist-mark";
-import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { CV_IMAGE_HEIGHT, CV_IMAGE_WIDTH } from "#/features/sample/constants";
 import { cvImage } from "#/features/sample/cv-images";
+import { ChecklistMark } from "#/pages/landing/components/checklist-mark";
+import { GainChip } from "#/pages/landing/components/gain-chip";
 import {
   DemoButton,
   StartButton,
@@ -34,6 +33,7 @@ import {
   HERO_RISE_PX,
   REVEAL_EASE,
 } from "#/pages/landing/constants";
+import { formatPercent } from "#/pages/landing/percent-format";
 import { sampleFileName } from "#/pages/landing/sample-file-name";
 import {
   useCountedText,

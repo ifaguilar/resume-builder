@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { completeness } from "#/features/resume-form/completeness";
 import {
   missingBySection,
   missingText,
 } from "#/features/resume-form/missing-by-section";
+import { missingItems } from "#/features/resume-form/missing-items";
 import type { StepId } from "#/features/resume-form/steps";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
@@ -22,7 +22,7 @@ const STEPS: StepId[] = [
 ];
 
 function missing(resume: unknown, steps = STEPS, added = BOTH) {
-  return missingBySection(completeness(resume, added).items, steps);
+  return missingBySection(missingItems(resume, added), steps);
 }
 
 describe("missingBySection", () => {

@@ -1,12 +1,12 @@
 import { flushSync } from "react-dom";
 
-import type { CompletenessItem } from "#/features/resume-form/completeness";
 import type { EntryRevealers } from "#/features/resume-form/components/entry-reveal-context";
 import { entryRef, fieldTargets } from "#/features/resume-form/field-targets";
+import type { MissingItem } from "#/features/resume-form/missing-items";
 
 function focusTarget(
   section: Element,
-  item: Pick<CompletenessItem, "path" | "target">,
+  item: Pick<MissingItem, "path" | "target">,
 ): HTMLElement | null {
   if (item.target === "add") {
     return section.querySelector<HTMLElement>("[data-add-entry]");
@@ -25,7 +25,7 @@ function focusTarget(
 }
 
 export function revealItem(
-  item: Pick<CompletenessItem, "path">,
+  item: Pick<MissingItem, "path">,
   revealers: EntryRevealers | null,
 ) {
   const entry = entryRef(item.path);
@@ -37,7 +37,7 @@ export function revealItem(
 
 export function focusItem(
   section: Element,
-  item: Pick<CompletenessItem, "path" | "target">,
+  item: Pick<MissingItem, "path" | "target">,
 ) {
   const target = focusTarget(section, item);
   target?.focus({ preventScroll: true });
