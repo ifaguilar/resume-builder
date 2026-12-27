@@ -12,7 +12,7 @@ import editorPhoneLight from "#/pages/landing/images/editor-phone-light.webp";
 import { m } from "#/paraglide/messages.js";
 
 const DESKTOP_SIZE = { width: 2880, height: 1800 };
-const PHONE_SIZE = { width: 1170, height: 2532 };
+const PHONE_SIZE = { width: 1170, height: 2280 };
 
 function SchemeImage({
   light,
