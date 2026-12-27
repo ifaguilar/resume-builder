@@ -15,9 +15,7 @@ type ActionCardProps = {
   icon: LucideIcon;
   title: string;
   description: string;
-  note?: string;
   actionIcon?: ReactNode;
-  busy?: boolean;
   onClick: () => void;
 };
 
@@ -25,14 +23,11 @@ export function ActionCard({
   icon: Icon,
   title,
   description,
-  note,
   actionIcon,
-  busy,
   onClick,
 }: ActionCardProps) {
   const titleId = useId();
   const descriptionId = useId();
-  const noteId = useId();
 
   return (
     <Item
@@ -42,10 +37,7 @@ export function ActionCard({
         <button
           type="button"
           aria-labelledby={titleId}
-          aria-describedby={
-            note === undefined ? descriptionId : `${descriptionId} ${noteId}`
-          }
-          aria-busy={busy}
+          aria-describedby={descriptionId}
           onClick={onClick}
         />
       }
@@ -61,11 +53,6 @@ export function ActionCard({
         <ItemDescription id={descriptionId} className="line-clamp-none">
           {description}
         </ItemDescription>
-        {note === undefined ? null : (
-          <span id={noteId} className="text-xs break-all text-muted-foreground">
-            {note}
-          </span>
-        )}
       </ItemContent>
       {actionIcon === undefined ? null : (
         <ItemActions>

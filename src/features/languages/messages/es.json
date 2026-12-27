@@ -222,7 +222,7 @@
   "form_add_certificates_description": "Certificaciones y licencias, con la entidad emisora y la fecha.",
   "form_finish_title": "Finalizar",
   "form_finish_intro": "Descarga el PDF para enviarlo y guarda el JSON para editarlo más adelante.",
-  "form_finish_pdf_description": "El archivo que envías con tus candidaturas.",
+  "form_finish_copy_title": "Guarda una copia",
   "form_finish_json_description": "Tu copia editable. Impórtala más adelante para seguir trabajando.",
   "form_suggest_email": "Añade tu correo electrónico",
   "form_suggest_phone": "Añade tu número de teléfono",

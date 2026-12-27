@@ -11,6 +11,7 @@ import type { ReactNode, SetStateAction } from "react";
 
 import { DesignPanel } from "#/features/design/components/design-panel";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
+import { DownloadButton } from "#/features/resume-form/components/download-button";
 import { FormPanel } from "#/features/resume-form/components/form-panel";
 import { withPresentSections } from "#/features/resume-form/optional-sections";
 import { useResumeForm } from "#/features/resume-form/use-resume-form";
@@ -19,11 +20,11 @@ import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import type { DraftStorage } from "#/features/storage/draft-storage";
 import { AppHeader } from "#/pages/editor/components/app-header";
-import { DownloadButton } from "#/pages/editor/components/download-button";
 import { FileMenu } from "#/pages/editor/components/file-menu";
 import { NewFileDialog } from "#/pages/editor/components/new-file-dialog";
 import { SaveFailedStrip } from "#/pages/editor/components/save-status";
 import { Workspace } from "#/pages/editor/components/workspace";
+import { WIDE_BAR_QUERY } from "#/pages/editor/constants";
 import type { EditorView, Replacement } from "#/pages/editor/constants";
 import type { EditorDemo } from "#/pages/editor/editor-demo";
 import { useDraftAutosave } from "#/pages/editor/use-draft-autosave";
@@ -35,6 +36,7 @@ import {
   EDITOR_PATH,
   IMPORT_PATH,
 } from "#/shared/constants";
+import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
 
@@ -70,6 +72,7 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
   const navigate = useNavigate();
   const newButtonRef = useRef<HTMLButtonElement>(null);
   const pageOpen = page !== undefined;
+  const compact = !useMediaQuery(WIDE_BAR_QUERY);
   const pageWasOpen = useRef(pageOpen);
 
   useEffect(() => {
@@ -141,7 +144,14 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
           )
         }
         download={
-          pageOpen ? null : <DownloadButton form={form} settings={settings} />
+          pageOpen ? null : (
+            <DownloadButton
+              form={form}
+              settings={settings}
+              variant="outline"
+              compact={compact}
+            />
+          )
         }
       />
     </>

@@ -10,6 +10,7 @@ import { AddSectionPage } from "#/features/resume-form/components/add-section-pa
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
 import { CompletenessMeter } from "#/features/resume-form/components/completeness-meter";
+import { DownloadButton } from "#/features/resume-form/components/download-button";
 import { EducationSection } from "#/features/resume-form/components/education-section";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
 import type { EntryRevealers } from "#/features/resume-form/components/entry-reveal-context";
@@ -236,6 +237,7 @@ export function FormPanel({
         active={active}
         statuses={statuses}
         onSelect={select}
+        last={<DownloadButton form={form} settings={settings} />}
       />
     </div>
   );
