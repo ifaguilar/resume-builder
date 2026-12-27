@@ -6,9 +6,9 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 import { colorSchemeScript } from "#/features/color-scheme/color-scheme-script";
-import { CV_IMAGE_WIDTHS } from "#/features/sample/constants";
+import { DARK_CLASS } from "#/features/color-scheme/constants";
 import { FONT_REGULAR_URL } from "#/features/templates/fonts/constants";
-import { HERO_CV_NAME, HERO_IMAGE_SIZES } from "#/pages/landing/constants";
+import { WIDE_QUERY } from "#/pages/landing/constants";
 import {
   APP_DESCRIPTION,
   APP_NAME,
@@ -18,10 +18,19 @@ import {
 import { htmlHead } from "#/shared/lib/html-head";
 
 const PDF_WORKER_MODULES = /\/src\/features\/templates\//;
-const HERO_IMAGE_SOURCES = CV_IMAGE_WIDTHS.map((width) => ({
-  file: `src/features/sample/images/${HERO_CV_NAME}-${width}.webp`,
-  width,
-}));
+const LANDING_IMAGES_DIR = "src/pages/landing/images";
+const EDITOR_IMAGE_SOURCES = ["light", "dark"].flatMap((scheme) => [
+  {
+    file: `${LANDING_IMAGES_DIR}/editor-${scheme}.webp`,
+    media: WIDE_QUERY,
+    dark: scheme === "dark",
+  },
+  {
+    file: `${LANDING_IMAGES_DIR}/editor-phone-${scheme}.webp`,
+    media: `not all and ${WIDE_QUERY}`,
+    dark: scheme === "dark",
+  },
+]);
 
 const config = defineConfig({
   server: { port: 3000 },
@@ -37,10 +46,10 @@ const config = defineConfig({
       socialImage: SOCIAL_IMAGE,
       script: colorSchemeScript,
       preloadFont: FONT_REGULAR_URL,
-      preloadImage: {
+      preloadImages: {
         path: "/",
-        sources: HERO_IMAGE_SOURCES,
-        sizes: HERO_IMAGE_SIZES,
+        darkClass: DARK_CLASS,
+        sources: EDITOR_IMAGE_SOURCES,
       },
     }),
     tailwindcss(),

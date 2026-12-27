@@ -10,7 +10,11 @@ import {
   DARK_SCHEME_QUERY,
   DEFAULT_COLOR_SCHEME,
 } from "#/features/color-scheme/constants";
-import type { ColorScheme } from "#/features/color-scheme/constants";
+import type {
+  ColorScheme,
+  ResolvedColorScheme,
+} from "#/features/color-scheme/constants";
+import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const listeners = new Set<() => void>();
 let unsavedScheme: ColorScheme | null = null;
@@ -44,6 +48,10 @@ export function setColorScheme(scheme: ColorScheme) {
 
 export function useColorScheme(): ColorScheme {
   return useSyncExternalStore(subscribe, getSnapshot);
+}
+
+export function useResolvedColorScheme(): ResolvedColorScheme {
+  return resolveColorScheme(useColorScheme(), useMediaQuery(DARK_SCHEME_QUERY));
 }
 
 export function useApplyColorScheme() {

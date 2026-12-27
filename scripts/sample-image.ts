@@ -34,6 +34,7 @@ type Shot = {
   mobile: boolean;
   format: "webp" | "png";
   ready: string;
+  open?: string;
 };
 
 const ROOT = new URL("../", import.meta.url);
@@ -57,49 +58,52 @@ const CHROME_EXE = "Google/Chrome/Application/chrome.exe";
 
 const PREVIEW_DRAWN =
   "[...document.querySelectorAll('canvas')].some((canvas) => canvas.width > 0)";
-const FORM_SHOWN = "document.querySelector('input') !== null";
+const WORK_STEP = "/editor?step=work";
+const FIRST_JOB =
+  "document.querySelector('[data-step-section=work] h3 button')";
 const HERO_LOADED =
   "document.querySelector('img[fetchpriority=high]')?.complete === true";
 
-const DESKTOP = { width: 1440, height: 900, scale: 2, mobile: false };
-const PHONE = { width: 390, height: 844, scale: 3, mobile: true };
+const DESKTOP = { width: 1600, height: 1000, scale: 1.8, mobile: false };
+const PHONE = { width: 390, height: 760, scale: 3, mobile: true };
 const SOCIAL = { width: 1200, height: 630, scale: 1, mobile: false };
 
 function imageFile(name: string, folder: URL): URL {
   return new URL(`${name}.webp`, folder);
 }
 
-const SHOTS: readonly Shot[] = [
-  ...(["light", "dark"] as const).flatMap((scheme): Shot[] => [
-    {
-      file: imageFile(`editor-${scheme}`, EDITOR_IMAGES_DIR),
-      path: "/editor",
-      scheme,
-      draft: true,
-      ...DESKTOP,
-      format: "webp",
-      ready: PREVIEW_DRAWN,
-    },
-    {
-      file: imageFile(`editor-phone-${scheme}`, EDITOR_IMAGES_DIR),
-      path: "/editor",
-      scheme,
-      draft: true,
-      ...PHONE,
-      format: "webp",
-      ready: FORM_SHOWN,
-    },
-  ]),
+const EDITOR_SHOTS = (["light", "dark"] as const).flatMap((scheme): Shot[] => [
   {
-    file: SOCIAL_IMAGE,
-    path: "/",
-    scheme: "light",
-    draft: false,
-    ...SOCIAL,
-    format: "png",
-    ready: HERO_LOADED,
+    file: imageFile(`editor-${scheme}`, EDITOR_IMAGES_DIR),
+    path: WORK_STEP,
+    scheme,
+    draft: true,
+    ...DESKTOP,
+    format: "webp",
+    ready: `${FIRST_JOB} && ${PREVIEW_DRAWN}`,
+    open: FIRST_JOB,
   },
-];
+  {
+    file: imageFile(`editor-phone-${scheme}`, EDITOR_IMAGES_DIR),
+    path: WORK_STEP,
+    scheme,
+    draft: true,
+    ...PHONE,
+    format: "webp",
+    ready: FIRST_JOB,
+    open: FIRST_JOB,
+  },
+]);
+
+const SOCIAL_SHOT: Shot = {
+  file: SOCIAL_IMAGE,
+  path: "/",
+  scheme: "light",
+  draft: false,
+  ...SOCIAL,
+  format: "png",
+  ready: HERO_LOADED,
+};
 
 function inSequence<T>(
   items: readonly T[],
@@ -261,6 +265,9 @@ async function capture(page: Page, origin: string, shot: Shot, draft: string) {
     page.isTrue(`document.readyState === 'complete' && ${shot.ready}`),
   );
   await page.isTrue("document.fonts.ready.then(() => true)");
+  if (shot.open) {
+    await page.isTrue(`(${shot.open}.click(), true)`);
+  }
   await sleep(SETTLE_MS);
   const { data } = await page.send("Page.captureScreenshot", {
     format: shot.format,
@@ -270,7 +277,7 @@ async function capture(page: Page, origin: string, shot: Shot, draft: string) {
   console.log(`wrote ${path.basename(fileURLToPath(shot.file))}`);
 }
 
-async function captureApp(): Promise<void> {
+async function captureApp(shots: readonly Shot[]): Promise<void> {
   const outDir = await mkdtemp(path.join(tmpdir(), "resume-builder-build-"));
   const profile = await mkdtemp(path.join(tmpdir(), "resume-builder-chrome-"));
   await build({
@@ -319,7 +326,7 @@ async function captureApp(): Promise<void> {
     await page.send("Emulation.setEmulatedMedia", {
       features: [{ name: "prefers-reduced-motion", value: "reduce" }],
     });
-    await inSequence(SHOTS, (shot) => capture(page, origin, shot, draft));
+    await inSequence(shots, (shot) => capture(page, origin, shot, draft));
     page.close();
   } finally {
     chrome.kill();
@@ -331,4 +338,5 @@ async function captureApp(): Promise<void> {
 }
 
 await renderCvImages();
-await captureApp();
+await captureApp(EDITOR_SHOTS);
+await captureApp([SOCIAL_SHOT]);

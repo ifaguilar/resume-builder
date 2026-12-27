@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { MoonIcon, SunIcon } from "lucide-react";
 
-import { ColorSchemeField } from "#/features/color-scheme/color-scheme-field";
+import { SchemeMenuOptions } from "#/features/color-scheme/scheme-menu-options";
 import { GithubMark } from "#/pages/landing/components/github-mark";
 import { GITHUB_URL } from "#/pages/landing/constants";
 import { useScrolled } from "#/pages/landing/use-landing-motion";
@@ -9,11 +9,10 @@ import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button, buttonVariants } from "#/shared/components/ui/button";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from "#/shared/components/ui/popover";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "#/shared/components/ui/dropdown-menu";
 import { EDITOR_PATH } from "#/shared/constants";
 import { APP_NAME, LOGOMARK_URL } from "#/shared/constants";
 
@@ -31,10 +30,10 @@ export function LandingHeader() {
             <span className="hidden sm:inline">{APP_NAME}</span>
           </span>
         </a>
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href={EDITOR_PATH}
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            className={cn(buttonVariants({ variant: "outline" }))}
           >
             {m.landing_open_editor()}
           </a>
@@ -43,25 +42,26 @@ export function LandingHeader() {
               href={GITHUB_URL}
               target="_blank"
               rel="noreferrer"
-              className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "icon" }),
+              )}
             >
               <GithubMark />
             </a>
           </IconTooltip>
-          <Popover>
+          <DropdownMenu>
             <IconTooltip label={m.color_scheme_legend()}>
-              <PopoverTrigger render={<Button variant="ghost" size="icon" />}>
+              <DropdownMenuTrigger
+                render={<Button variant="outline" size="icon" />}
+              >
                 <SunIcon className="dark:hidden" />
                 <MoonIcon className="hidden dark:block" />
-              </PopoverTrigger>
+              </DropdownMenuTrigger>
             </IconTooltip>
-            <PopoverContent align="end" className="w-56">
-              <PopoverTitle className="sr-only">
-                {m.color_scheme_legend()}
-              </PopoverTitle>
-              <ColorSchemeField />
-            </PopoverContent>
-          </Popover>
+            <DropdownMenuContent align="end" className="w-48">
+              <SchemeMenuOptions />
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </header>
     </div>

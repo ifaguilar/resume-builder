@@ -100,6 +100,8 @@
   --shadow-lg: var(--float-shadow);
   --shadow-2xl: var(--page-shadow);
   --background-image-glow: var(--glow);
+  --background-image-glow-top: var(--glow-top);
+  --background-image-glow-band: var(--glow-band);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -148,6 +150,32 @@
       oklch(0.811 0.166 332.4 / 22%),
       transparent
     );
+  --glow-top:
+    radial-gradient(56% 46% at 50% 82%, oklch(0.577 0.279 301), transparent),
+    radial-gradient(44% 52% at 6% 88%, oklch(0.763 0.214 323), transparent),
+    radial-gradient(44% 54% at 96% 84%, oklch(0.53 0.277 286.3), transparent),
+    linear-gradient(
+      oklch(0.983 0.01 305.4),
+      oklch(0.932 0.041 305.8) 60%,
+      oklch(0.751 0.164 306.5)
+    );
+  --glow-band:
+    radial-gradient(
+      44% 80% at 84% 78%,
+      oklch(0.577 0.279 301 / 62%),
+      transparent
+    ),
+    radial-gradient(
+      34% 70% at 102% 8%,
+      oklch(0.763 0.214 323 / 60%),
+      transparent
+    ),
+    radial-gradient(
+      38% 70% at 58% 112%,
+      oklch(0.53 0.277 286.3 / 40%),
+      transparent
+    ),
+    linear-gradient(oklch(0.979 0.013 306), oklch(0.979 0.013 306));
   --control-shadow: 0 1px 2px oklch(0.185 0.06 302.4 / 8%);
   --card-shadow:
     0 1px 2px oklch(0.185 0.06 302.4 / 5%),
@@ -200,6 +228,28 @@
       oklch(0.674 0.25 330.6 / 20%),
       transparent
     );
+  --glow-top:
+    radial-gradient(52% 44% at 50% 84%, oklch(0.534 0.264 300.2), transparent),
+    radial-gradient(40% 48% at 6% 90%, oklch(0.526 0.213 322.6), transparent),
+    radial-gradient(42% 50% at 96% 86%, oklch(0.424 0.23 283.2), transparent),
+    linear-gradient(var(--desk), var(--desk));
+  --glow-band:
+    radial-gradient(
+      44% 80% at 84% 78%,
+      oklch(0.534 0.264 300.2 / 60%),
+      transparent
+    ),
+    radial-gradient(
+      34% 70% at 102% 8%,
+      oklch(0.526 0.213 322.6 / 55%),
+      transparent
+    ),
+    radial-gradient(
+      38% 70% at 58% 112%,
+      oklch(0.424 0.23 283.2 / 45%),
+      transparent
+    ),
+    linear-gradient(var(--desk), var(--desk));
   --control-shadow: 0 1px 2px --alpha(var(--color-black) / 35%);
   --card-shadow: 0 1px 2px --alpha(var(--color-black) / 35%);
   --main-shadow:

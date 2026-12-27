@@ -1,6 +1,5 @@
 import { AtsBand } from "#/pages/landing/components/ats-band";
 import { ClosingPanel } from "#/pages/landing/components/closing-panel";
-import { EditorShowcase } from "#/pages/landing/components/editor-showcase";
 import { Faq } from "#/pages/landing/components/faq";
 import { Hero } from "#/pages/landing/components/hero";
 import { HowItWorks } from "#/pages/landing/components/how-it-works";
@@ -16,9 +15,8 @@ export function LandingPage() {
     <MotionProvider>
       <TooltipProvider>
         <LandingHeader />
-        <main>
+        <main className="bg-panel">
           <Hero />
-          <EditorShowcase />
           <WhyCards />
           <AtsBand />
           <HowItWorks />
