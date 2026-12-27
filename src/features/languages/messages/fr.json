@@ -188,7 +188,6 @@
 
   "form_steps_label": "Étapes",
   "form_step_count": "{current}/{total}",
-  "form_step_position": "Étape {current} sur {total} : {step}",
   "form_step_next": "Suivant : {step}",
   "form_step_next_short": "Suivant",
   "form_step_back": "Retour",
@@ -219,7 +218,16 @@
   "form_add_languages_description": "Les langues que vous parlez et votre niveau. Affichées dans Compétences.",
   "form_add_certificates_description": "Certifications et licences, avec l’organisme et la date.",
   "form_finish_title": "Terminer",
-  "form_finish_intro": "Téléchargez le PDF à envoyer et gardez le JSON pour le modifier plus tard.",
+  "form_missing_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "1 manquant",
+        "countPlural=*": "{count} manquants"
+      }
+    }
+  ],
   "form_missing_title": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],
@@ -473,8 +481,8 @@
   "demo_tour_done": "Terminé",
   "demo_tour_edit_title": "Modifiez tout",
   "demo_tour_edit_text": "Saisissez un autre titre : le PDF se met à jour pendant la saisie.",
-  "demo_tour_score_title": "Sachez quand il est prêt",
-  "demo_tour_score_text": "Videz un champ et le score baisse. Chaque étape indique ce qui manque.",
+  "demo_tour_sections_title": "Sachez ce qui manque",
+  "demo_tour_sections_text": "Ouvrez ce menu pour voir quelles sections sont incomplètes. Terminer réunit tout au même endroit.",
   "demo_tour_preview_title": "Le vrai PDF",
   "demo_tour_preview_text": "C’est le fichier que vous enverrez. Les logiciels de recrutement lisent son texte dans le bon ordre.",
   "demo_tour_design_title": "À votre image",

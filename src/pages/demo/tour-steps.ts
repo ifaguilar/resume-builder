@@ -3,7 +3,7 @@ import type { EditorView } from "#/pages/editor/constants";
 
 export const TOUR_STEP_IDS = [
   "edit",
-  "score",
+  "sections",
   "preview",
   "design",
   "finish",
@@ -21,7 +21,7 @@ export type TourStep = {
 };
 
 const HEADLINE = '[data-field="basics.label"]';
-const COMPLETENESS = '[data-slot="completeness"]';
+const SECTION_MENU = '[data-slot="section-menu"]';
 const PREVIEW = '[data-slot="preview"]';
 const TEMPLATE = '[data-slot="template"]';
 const DOWNLOAD = 'nav [data-slot="download-pdf"]';
@@ -33,12 +33,12 @@ const EDIT: TourStep = {
   side: "bottom",
   target: HEADLINE,
 };
-const SCORE: TourStep = {
-  id: "score",
+const SECTIONS: TourStep = {
+  id: "sections",
   view: "edit",
   step: "personal",
   side: "bottom",
-  target: COMPLETENESS,
+  target: SECTION_MENU,
 };
 const FINISH: TourStep = {
   id: "finish",
@@ -50,7 +50,7 @@ const FINISH: TourStep = {
 
 const DESKTOP_STEPS: readonly TourStep[] = [
   { ...EDIT, alsoLit: PREVIEW },
-  SCORE,
+  SECTIONS,
   {
     id: "preview",
     view: "edit",
@@ -70,7 +70,7 @@ const DESKTOP_STEPS: readonly TourStep[] = [
 
 const PHONE_STEPS: readonly TourStep[] = [
   EDIT,
-  SCORE,
+  SECTIONS,
   {
     id: "preview",
     view: "preview",

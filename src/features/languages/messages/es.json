@@ -188,7 +188,6 @@
 
   "form_steps_label": "Pasos",
   "form_step_count": "{current}/{total}",
-  "form_step_position": "Paso {current} de {total}: {step}",
   "form_step_next": "Siguiente: {step}",
   "form_step_next_short": "Siguiente",
   "form_step_back": "Volver",
@@ -219,7 +218,16 @@
   "form_add_languages_description": "Los idiomas que hablas y tu nivel. Aparecen en Habilidades.",
   "form_add_certificates_description": "Certificaciones y licencias, con la entidad emisora y la fecha.",
   "form_finish_title": "Finalizar",
-  "form_finish_intro": "Descarga el PDF para enviarlo y guarda el JSON para editarlo más adelante.",
+  "form_missing_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Falta 1",
+        "countPlural=*": "Faltan {count}"
+      }
+    }
+  ],
   "form_missing_title": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],
@@ -473,8 +481,8 @@
   "demo_tour_done": "Listo",
   "demo_tour_edit_title": "Cambia lo que quieras",
   "demo_tour_edit_text": "Escribe otro titular y el PDF se actualiza mientras escribes.",
-  "demo_tour_score_title": "Sabrás cuándo está listo",
-  "demo_tour_score_text": "Borra un campo y la puntuación baja. Cada paso indica lo que falta.",
+  "demo_tour_sections_title": "Sabrás qué falta",
+  "demo_tour_sections_text": "Abre este menú para ver a qué secciones les falta algo. Finalizar lo reúne todo en un solo lugar.",
   "demo_tour_preview_title": "El PDF real",
   "demo_tour_preview_text": "Es el archivo que enviarás. El software de selección lee su texto en el orden correcto.",
   "demo_tour_design_title": "Hazlo tuyo",

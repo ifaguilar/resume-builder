@@ -188,7 +188,6 @@
 
   "form_steps_label": "Schritte",
   "form_step_count": "{current}/{total}",
-  "form_step_position": "Schritt {current} von {total}: {step}",
   "form_step_next": "Weiter: {step}",
   "form_step_next_short": "Weiter",
   "form_step_back": "Zurück",
@@ -219,7 +218,16 @@
   "form_add_languages_description": "Ihre Sprachen und wie gut Sie sie sprechen. Erscheinen unter Kenntnisse.",
   "form_add_certificates_description": "Zertifizierungen und Lizenzen, mit Aussteller und Datum.",
   "form_finish_title": "Abschließen",
-  "form_finish_intro": "Laden Sie das PDF zum Versenden herunter und behalten Sie das JSON, um später weiterzuarbeiten.",
+  "form_missing_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "1 fehlt",
+        "countPlural=*": "{count} fehlen"
+      }
+    }
+  ],
   "form_missing_title": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],
@@ -473,8 +481,8 @@
   "demo_tour_done": "Fertig",
   "demo_tour_edit_title": "Ändern Sie alles",
   "demo_tour_edit_text": "Geben Sie eine neue Berufsbezeichnung ein: Das PDF ändert sich beim Tippen.",
-  "demo_tour_score_title": "Wissen, wann er fertig ist",
-  "demo_tour_score_text": "Leeren Sie ein Feld, sinkt der Wert. Jeder Schritt zeigt, was fehlt.",
+  "demo_tour_sections_title": "Wissen, was fehlt",
+  "demo_tour_sections_text": "Öffnen Sie dieses Menü, um zu sehen, in welchen Abschnitten etwas fehlt. „Abschließen“ zeigt alles auf einen Blick.",
   "demo_tour_preview_title": "Das echte PDF",
   "demo_tour_preview_text": "Diese Datei verschicken Sie. Bewerbungssoftware liest den Text in der richtigen Reihenfolge.",
   "demo_tour_design_title": "Ganz Ihr Stil",

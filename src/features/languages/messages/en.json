@@ -188,7 +188,6 @@
 
   "form_steps_label": "Steps",
   "form_step_count": "{current}/{total}",
-  "form_step_position": "Step {current} of {total}: {step}",
   "form_step_next": "Next: {step}",
   "form_step_next_short": "Next",
   "form_step_back": "Back",
@@ -219,7 +218,16 @@
   "form_add_languages_description": "The languages you speak and how well. Shown in Skills.",
   "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
   "form_finish_title": "Finish",
-  "form_finish_intro": "Download the PDF to send, and keep the JSON to edit later.",
+  "form_missing_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "1 missing",
+        "countPlural=other": "{count} missing"
+      }
+    }
+  ],
   "form_missing_title": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],
@@ -473,8 +481,8 @@
   "demo_tour_done": "Done",
   "demo_tour_edit_title": "Change anything",
   "demo_tour_edit_text": "Type a new headline and the PDF updates as you type.",
-  "demo_tour_score_title": "Know when it's ready",
-  "demo_tour_score_text": "Clear a field and the score drops. Each step lists what's missing.",
+  "demo_tour_sections_title": "Know what's missing",
+  "demo_tour_sections_text": "Open this menu to see which sections are missing something. Finish lists it all in one place.",
   "demo_tour_preview_title": "The real PDF",
   "demo_tour_preview_text": "This is the file you'll send. Hiring software reads its text in the right order.",
   "demo_tour_design_title": "Make it yours",

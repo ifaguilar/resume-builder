@@ -1,7 +1,8 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { evaluate, useSelector } from "@tanstack/react-form";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
-import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
+import { cn } from "cn";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
@@ -9,7 +10,6 @@ import { completeness, fieldGains } from "#/features/resume-form/completeness";
 import type { CompletenessItem } from "#/features/resume-form/completeness";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
-import { CompletenessMeter } from "#/features/resume-form/components/completeness-meter";
 import { DownloadButton } from "#/features/resume-form/components/download-button";
 import { EducationSection } from "#/features/resume-form/components/education-section";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
@@ -20,16 +20,15 @@ import {
   focusItem,
   revealItem,
 } from "#/features/resume-form/components/focus-item";
-import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { LanguagesSection } from "#/features/resume-form/components/languages-section";
 import { ProjectsSection } from "#/features/resume-form/components/projects-section";
 import { RemoveSectionButton } from "#/features/resume-form/components/remove-section-button";
+import { SectionFooter } from "#/features/resume-form/components/section-footer";
+import { SectionHeading } from "#/features/resume-form/components/section-heading";
+import type { SectionRename } from "#/features/resume-form/components/section-heading";
 import { SectionWarnings } from "#/features/resume-form/components/section-warnings";
 import { SkillsSection } from "#/features/resume-form/components/skills-section";
 import { StepChecklist } from "#/features/resume-form/components/step-checklist";
-import { StepHeading } from "#/features/resume-form/components/step-heading";
-import type { SectionRename } from "#/features/resume-form/components/step-heading";
-import { StepNav } from "#/features/resume-form/components/step-nav";
 import { StillMissing } from "#/features/resume-form/components/still-missing";
 import { SummarySection } from "#/features/resume-form/components/summary-section";
 import { useStepStatuses } from "#/features/resume-form/components/use-step-statuses";
@@ -53,6 +52,8 @@ import type { OptionalSectionId } from "#/features/resume/constants";
 import { withSectionTitle } from "#/features/resume/section-settings";
 import type { Settings } from "#/features/resume/settings-schema";
 import { ScrollArea } from "#/shared/components/ui/scroll-area";
+import { DESKTOP_QUERY } from "#/shared/constants";
+import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const STEP_COMPONENTS = {
   personal: BasicsSection,
@@ -81,6 +82,9 @@ const StepBody = memo(function StepBody({
   const Step = STEP_COMPONENTS[step];
   return (
     <>
+      <p className="text-sm text-pretty text-muted-foreground">
+        {STEP_TEXT[step].intro()}
+      </p>
       <StepChecklist
         store={form.store}
         step={step}
@@ -119,7 +123,18 @@ export function FormPanel({
   const panelRef = useRef<HTMLDivElement>(null);
   const shownStep = useRef(active);
   const wantedItem = useRef<CompletenessItem>(undefined);
-  const idPrefix = useId();
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const [shown, setShown] = useState({ step: active, slide: "" });
+  if (shown.step !== active) {
+    const back = steps.indexOf(active) < steps.indexOf(shown.step);
+    setShown({
+      step: active,
+      slide: cn(
+        "animate-in duration-250 fade-in",
+        back ? "slide-in-from-left-4.5" : "slide-in-from-right-4.5",
+      ),
+    });
+  }
   const [revealers] = useState<EntryRevealers>(() => new Map());
   const gains = useSelector(
     form.store,
@@ -144,7 +159,7 @@ export function FormPanel({
       return;
     }
     panel
-      ?.querySelector<HTMLElement>(`[data-step-heading="${active}"]`)
+      ?.querySelector<HTMLElement>('[data-slot="section-menu"]')
       ?.focus({ preventScroll: true });
   }, [active]);
 
@@ -199,36 +214,49 @@ export function FormPanel({
     return renameFor(formStep)?.title ?? STEP_TEXT[formStep].title();
   }
 
+  function footer(className: string) {
+    return (
+      <SectionFooter
+        steps={steps}
+        title={titleOf}
+        active={active}
+        onSelect={select}
+        last={<DownloadButton form={form} settings={settings} />}
+        className={className}
+      />
+    );
+  }
+
   return (
     <div
       ref={panelRef}
       className="@container/form flex h-full flex-col bg-panel"
     >
-      <CompletenessMeter store={form.store} addedSections={addedSections} />
+      <SectionHeading
+        rename={renameFor(active)}
+        steps={steps}
+        title={titleOf}
+        active={active}
+        statuses={statuses}
+        onSelect={select}
+      />
       <EntryRevealContext value={revealers}>
         <FieldGainsContext value={gains}>
           <ScrollArea className="min-h-0 flex-1">
-            <ScrollAreaPrimitive.Content className="min-w-0! px-3 py-4 @lg/form:px-6">
+            <ScrollAreaPrimitive.Content className="min-w-0! px-3 pt-1 pb-6 @lg/form:px-6">
               {FORM_STEPS.map((formStep) => {
-                const headingId = `${idPrefix}-${formStep}`;
                 return (
                   <section
                     key={formStep}
                     data-step-section={formStep}
                     hidden={formStep !== active}
-                    aria-labelledby={headingId}
-                    className="flex flex-col gap-6 pb-6"
+                    aria-label={titleOf(formStep)}
+                    className={cn(
+                      "flex flex-col gap-6 pb-6",
+                      formStep === FINISH_STEP && "gap-8",
+                      formStep === active && shown.slide,
+                    )}
                   >
-                    <StepHeading
-                      step={formStep}
-                      headingId={headingId}
-                      rename={renameFor(formStep)}
-                      gain={
-                        statuses[formStep].gain > 0 ? (
-                          <GainChip points={statuses[formStep].gain} />
-                        ) : null
-                      }
-                    />
                     {formStep === FINISH_STEP ? (
                       <>
                         <StillMissing
@@ -256,18 +284,14 @@ export function FormPanel({
                   </section>
                 );
               })}
+              {desktop ? null : footer("mt-2")}
             </ScrollAreaPrimitive.Content>
           </ScrollArea>
         </FieldGainsContext>
       </EntryRevealContext>
-      <StepNav
-        steps={steps}
-        title={titleOf}
-        active={active}
-        statuses={statuses}
-        onSelect={select}
-        last={<DownloadButton form={form} settings={settings} />}
-      />
+      {desktop
+        ? footer("border-t bg-background px-3 py-3 @lg/form:px-6")
+        : null}
     </div>
   );
 }

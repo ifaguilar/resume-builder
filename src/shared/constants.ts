@@ -30,6 +30,8 @@ export const AI_SETUP_PATH = "/editor/ai";
 export const IMPORT_PATH = "/editor/import";
 export const DEMO_PATH = "/demo";
 
+export const DESKTOP_QUERY = "(min-width: 64rem)";
+
 export const ENTER_KEY = "Enter";
 export const ESCAPE_KEY = "Escape";
 

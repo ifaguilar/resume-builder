@@ -5,7 +5,7 @@ import * as motion from "motion/react-m";
 import { use } from "react";
 import type { ReactNode } from "react";
 
-import { WarningCount } from "#/features/resume-form/components/step-mark";
+import { WarningCount } from "#/features/resume-form/components/warning-count";
 import { NO_BREAK_SPACE } from "#/features/resume-form/constants";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { ReorderMenu } from "#/shared/components/reorder-menu";

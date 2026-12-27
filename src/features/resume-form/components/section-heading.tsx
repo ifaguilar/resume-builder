@@ -1,17 +1,14 @@
 import { PencilIcon } from "lucide-react";
 import { useRef, useState } from "react";
-import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 
-import { STEP_TEXT } from "#/features/resume-form/steps";
-import type { StepId } from "#/features/resume-form/steps";
+import { SectionMenu } from "#/features/resume-form/components/section-menu";
+import type { SectionMenuProps } from "#/features/resume-form/components/section-menu";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
 import { Input } from "#/shared/components/ui/input";
 import { ENTER_KEY, ESCAPE_KEY } from "#/shared/constants";
-
-type HeadingProps = { step: StepId; headingId: string };
 
 export type SectionRename = {
   title: string;
@@ -19,30 +16,10 @@ export type SectionRename = {
   onRename: (text: string) => void;
 };
 
-function StepTitle({
-  step,
-  headingId,
-  children,
-}: HeadingProps & { children: ReactNode }) {
-  return (
-    <h2
-      id={headingId}
-      data-step-heading={step}
-      tabIndex={-1}
-      className="min-w-0 truncate text-lg font-semibold outline-none"
-    >
-      {children}
-    </h2>
-  );
-}
-
-function SectionTitle({
-  step,
-  headingId,
-  title,
-  defaultTitle,
-  onRename,
-}: HeadingProps & SectionRename) {
+function RenamableHeading({
+  rename: { title, defaultTitle, onRename },
+  ...menu
+}: SectionMenuProps & { rename: SectionRename }) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(title);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -80,7 +57,7 @@ function SectionTitle({
         value={text}
         placeholder={defaultTitle}
         aria-label={m.form_section_title_label()}
-        className="-ml-3 h-8 px-3 text-lg font-semibold md:h-8 md:text-lg"
+        className="-ml-3 px-3 text-2xl font-semibold tracking-tight md:text-2xl"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === ENTER_KEY) {
@@ -97,38 +74,34 @@ function SectionTitle({
   }
 
   return (
-    <div className="flex min-w-0 items-center gap-1">
-      <StepTitle step={step} headingId={headingId}>
-        {title}
-      </StepTitle>
+    <>
+      <SectionMenu {...menu} />
       <IconTooltip label={m.form_rename_section()}>
-        <Button ref={pencilRef} variant="ghost" size="icon-sm" onClick={start}>
+        <Button
+          ref={pencilRef}
+          variant="ghost"
+          size="icon-sm"
+          className="shrink-0 text-muted-foreground hover:text-foreground"
+          onClick={start}
+        >
           <PencilIcon aria-hidden />
         </Button>
       </IconTooltip>
-    </div>
+    </>
   );
 }
 
-export function StepHeading({
-  step,
-  headingId,
+export function SectionHeading({
   rename,
-  gain,
-}: HeadingProps & { rename?: SectionRename; gain?: ReactNode }) {
+  ...menu
+}: SectionMenuProps & { rename?: SectionRename }) {
   return (
-    <header className="flex flex-col gap-1">
-      <div className="flex min-h-8 min-w-0 items-center gap-2">
-        {rename === undefined ? (
-          <StepTitle step={step} headingId={headingId}>
-            {STEP_TEXT[step].title()}
-          </StepTitle>
-        ) : (
-          <SectionTitle step={step} headingId={headingId} {...rename} />
-        )}
-        {gain}
-      </div>
-      <p className="text-sm text-muted-foreground">{STEP_TEXT[step].intro()}</p>
-    </header>
+    <div className="flex h-16 shrink-0 items-center gap-1 border-b border-transparent px-3 transition-colors has-[+[data-overflow-y-start]]:border-border @lg/form:px-6">
+      {rename === undefined ? (
+        <SectionMenu {...menu} />
+      ) : (
+        <RenamableHeading rename={rename} {...menu} />
+      )}
+    </div>
   );
 }

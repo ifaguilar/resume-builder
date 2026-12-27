@@ -114,3 +114,18 @@ describe("missing texts", () => {
     expect(m.form_missing_title({ count: 5 })).toBe(several);
   });
 });
+
+describe("missing count", () => {
+  afterEach(() => overwriteGetLocale(() => baseLocale));
+
+  it.each<[Locale, string, string]>([
+    ["en", "1 missing", "3 missing"],
+    ["es", "Falta 1", "Faltan 3"],
+    ["fr", "1 manquant", "3 manquants"],
+    ["de", "1 fehlt", "3 fehlen"],
+  ])("agrees with the number in %s", (locale, one, several) => {
+    overwriteGetLocale(() => locale);
+    expect(m.form_missing_count({ count: 1 })).toBe(one);
+    expect(m.form_missing_count({ count: 3 })).toBe(several);
+  });
+});

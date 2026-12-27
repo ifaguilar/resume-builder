@@ -680,7 +680,7 @@ describe("list keys", () => {
 });
 
 describe("stepStatuses", () => {
-  it("counts warnings per step", () => {
+  it("counts warnings and what's missing per step", () => {
     const statuses = statusesOf(
       { basics: { name: "Ana Torres", summary: "Engineer." }, work: [{}] },
       [
@@ -689,9 +689,9 @@ describe("stepStatuses", () => {
         warningAt(["basics", "summary"]),
       ],
     );
-    expect(statuses.personal).toEqual({ warnings: 1, gain: 20 });
-    expect(statuses.summary).toEqual({ warnings: 2, gain: 0 });
-    expect(statuses.work).toEqual({ warnings: 0, gain: 25 });
+    expect(statuses.personal).toEqual({ warnings: 1, missing: 4 });
+    expect(statuses.summary).toEqual({ warnings: 2, missing: 0 });
+    expect(statuses.work).toEqual({ warnings: 0, missing: 3 });
   });
 
   it("counts warnings for data without a step under personal details", () => {
@@ -699,7 +699,7 @@ describe("stepStatuses", () => {
       warningAt(["volunteer", 0, "startDate"]),
       warningAt(["meta"]),
     ]);
-    expect(statuses.personal).toEqual({ warnings: 2, gain: 20 });
+    expect(statuses.personal).toEqual({ warnings: 2, missing: 4 });
   });
 
   it("leaves Finish without marks", () => {
@@ -707,7 +707,7 @@ describe("stepStatuses", () => {
     expect(resume).toBeDefined();
     expect(statusesOf(resume ?? {}, []).finish).toEqual({
       warnings: 0,
-      gain: 0,
+      missing: 0,
     });
   });
 });
