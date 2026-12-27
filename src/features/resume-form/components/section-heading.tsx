@@ -6,6 +6,7 @@ import { SectionMenu } from "#/features/resume-form/components/section-menu";
 import type { SectionMenuProps } from "#/features/resume-form/components/section-menu";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
+import { PaneBar } from "#/shared/components/pane-bar";
 import { Button } from "#/shared/components/ui/button";
 import { Input } from "#/shared/components/ui/input";
 import { ENTER_KEY, ESCAPE_KEY } from "#/shared/constants";
@@ -96,12 +97,12 @@ export function SectionHeading({
   ...menu
 }: SectionMenuProps & { rename?: SectionRename }) {
   return (
-    <div className="flex h-16 shrink-0 items-center gap-1 border-b border-transparent px-4 transition-colors has-[+[data-overflow-y-start]]:border-border @lg/form:px-6">
+    <PaneBar>
       {rename === undefined ? (
         <SectionMenu {...menu} />
       ) : (
         <RenamableHeading rename={rename} {...menu} />
       )}
-    </div>
+    </PaneBar>
   );
 }

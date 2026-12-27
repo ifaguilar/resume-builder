@@ -6,6 +6,7 @@ import { ViewNav } from "#/pages/editor/components/view-nav";
 import { SHORT_SCREEN_QUERY } from "#/pages/editor/constants";
 import type { EditorView } from "#/pages/editor/constants";
 import { m } from "#/paraglide/messages.js";
+import { PaneBar } from "#/shared/components/pane-bar";
 import { DESKTOP_QUERY } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
@@ -71,14 +72,16 @@ export function Workspace({
                 "animate-in duration-250 fade-in slide-in-from-bottom-2.5",
             )}
           >
-            <h2
-              ref={designTitleRef}
-              tabIndex={-1}
-              className="px-4 pt-4 text-2xl font-semibold tracking-tight outline-none @lg/form:px-6"
-            >
-              {m.editor_view_design()}
-            </h2>
-            <div className="min-h-0 flex-1">{designOpened ? design : null}</div>
+            <PaneBar>
+              <h2
+                ref={designTitleRef}
+                tabIndex={-1}
+                className="text-2xl font-semibold tracking-tight outline-none"
+              >
+                {m.editor_view_design()}
+              </h2>
+            </PaneBar>
+            {designOpened ? design : null}
           </div>
         </div>
         <div
