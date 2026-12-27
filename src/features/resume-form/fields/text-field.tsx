@@ -47,7 +47,7 @@ export function TextField({
         placeholder={placeholder}
         aria-invalid={isInvalid || undefined}
         aria-describedby={describedBy(id, { description, warnings })}
-        className="border-foreground/15 bg-background shadow-xs hover:bg-background aria-invalid:border-warning aria-invalid:ring-warning/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
+        className="aria-invalid:border-warning aria-invalid:ring-warning/20 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
         onChange={(event) =>
           field.handleChange(toOptionalText(event.target.value))
         }

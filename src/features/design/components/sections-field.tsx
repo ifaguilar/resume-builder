@@ -46,8 +46,8 @@ function SectionRow({
     <div
       ref={item?.ref}
       className={cn(
-        "flex flex-wrap items-center gap-2 rounded-lg border bg-background py-1.5 pr-2 pl-1 data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
-        item?.isDragging && "relative z-10 shadow-xl ring-2 ring-primary/30",
+        "flex flex-wrap items-center gap-2 rounded-xl border bg-card py-1.5 pr-2 pl-1 data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
+        item?.isDragging && "relative z-10 shadow-lg ring-2 ring-primary/30",
       )}
     >
       {grip}

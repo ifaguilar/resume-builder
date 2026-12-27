@@ -49,13 +49,15 @@ export function ActionCard({
           onClick={onClick}
         />
       }
-      className="text-left hover:bg-muted/50"
+      className="border-border bg-card p-4 text-left shadow-sm hover:border-selected-line"
     >
-      <ItemMedia className="size-10 rounded-lg bg-muted text-foreground">
+      <ItemMedia className="mt-0.5 self-start text-muted-foreground">
         <Icon aria-hidden className="size-5" />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle id={titleId}>{title}</ItemTitle>
+        <ItemTitle id={titleId} className="font-semibold">
+          {title}
+        </ItemTitle>
         <ItemDescription id={descriptionId} className="line-clamp-none">
           {description}
         </ItemDescription>
@@ -67,7 +69,7 @@ export function ActionCard({
       </ItemContent>
       {actionIcon === undefined ? null : (
         <ItemActions>
-          <span className="flex size-8 items-center justify-center rounded-full border text-muted-foreground transition-colors **:size-4 group-hover/item:border-primary group-hover/item:bg-primary group-hover/item:text-primary-foreground">
+          <span className="flex items-center text-muted-foreground transition-colors **:size-5 group-hover/item:text-primary">
             {actionIcon}
           </span>
         </ItemActions>

@@ -38,7 +38,7 @@ export function CollapsibleEntryHeader({
   return (
     <div className="flex items-center gap-2 pr-3 group-data-open/card:border-b @lg/form:pr-4">
       <h3 className="flex min-w-0 flex-1">
-        <Collapsible.Trigger className="flex min-w-0 flex-1 items-center gap-2 rounded-xl py-4 pl-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset @lg/form:pl-4">
+        <Collapsible.Trigger className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl py-4 pl-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset @lg/form:pl-4">
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate font-semibold">{title}</span>
             <span
@@ -90,11 +90,9 @@ export function EntryCard({
       ref={item?.ref}
       {...fadeIn}
       className={cn(
-        "rounded-xl border bg-background shadow-xs data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:shadow-none data-dnd-placeholder:ring-0 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
-        collapse === undefined
-          ? "bg-muted/40 px-3 py-4 @lg/form:px-4"
-          : "has-[>[data-open]]:bg-muted/40",
-        item?.isDragging && "relative z-10 shadow-xl ring-2 ring-primary/30",
+        "rounded-2xl border bg-card shadow-sm data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:shadow-none data-dnd-placeholder:ring-0 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
+        collapse === undefined && "px-3 py-4 @lg/form:px-4",
+        item?.isDragging && "relative z-10 shadow-lg ring-2 ring-primary/30",
       )}
     >
       {collapse === undefined ? (

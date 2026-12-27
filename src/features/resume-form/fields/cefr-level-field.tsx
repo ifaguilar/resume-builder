@@ -83,7 +83,7 @@ export function CefrLevelField({ label }: { label: string }) {
           name={field.name}
           aria-invalid={isInvalid || undefined}
           aria-describedby={describedBy(id, { warnings })}
-          className="w-full border-foreground/15 bg-background shadow-xs dark:bg-input/30"
+          className="w-full"
           onKeyDown={keepValueOnEscape}
           {...focusProps}
         />

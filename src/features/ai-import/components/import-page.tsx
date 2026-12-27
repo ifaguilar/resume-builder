@@ -23,7 +23,7 @@ const editorRoute = getRouteApi("/_editor");
 function CancelledFile({ file, onRead }: { file: File; onRead: () => void }) {
   const buttonRef = useFocusOnMount<HTMLButtonElement>();
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 text-sm">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4 text-sm">
       <p className="min-w-0 wrap-anywhere">{file.name}</p>
       <Button ref={buttonRef} size="sm" onClick={onRead}>
         <RotateCcwIcon data-icon="inline-start" />

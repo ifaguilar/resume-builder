@@ -181,7 +181,7 @@ export function FormPanel({
   return (
     <div
       ref={panelRef}
-      className="@container/form flex h-full flex-col bg-background"
+      className="@container/form flex h-full flex-col bg-panel"
     >
       <CompletenessMeter store={form.store} addedSections={addedSections} />
       <EntryRevealContext value={revealers}>

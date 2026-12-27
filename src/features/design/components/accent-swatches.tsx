@@ -8,7 +8,7 @@ import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { cn } from "#/shared/lib/utils";
 
 const SWATCH =
-  "flex size-8 shrink-0 items-center justify-center rounded-full border ring-offset-2 ring-offset-background outline-none focus-visible:ring-3 focus-visible:ring-ring data-checked:not-focus-visible:ring-2 data-checked:not-focus-visible:ring-foreground";
+  "flex size-8 shrink-0 items-center justify-center rounded-full border ring-offset-2 ring-offset-panel outline-none focus-visible:ring-3 focus-visible:ring-ring data-checked:not-focus-visible:ring-2 data-checked:not-focus-visible:ring-foreground";
 
 export function AccentSwatches({
   value,
@@ -43,7 +43,7 @@ export function AccentSwatches({
       <IconTooltip label={m.design_accent_custom()}>
         <Radio.Root
           value={CUSTOM_ACCENT}
-          className={cn(SWATCH, "border-input")}
+          className={cn(SWATCH, "border-input bg-card")}
         >
           <PipetteIcon className="size-4" aria-hidden />
         </Radio.Root>

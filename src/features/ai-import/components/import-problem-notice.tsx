@@ -31,7 +31,7 @@ export function ImportProblemNotice({
   const canChangeKey = steps.includes("changeKey");
 
   return (
-    <section className="flex flex-col items-start gap-4 rounded-2xl border border-warning/30 bg-warning/5 p-4 text-sm">
+    <section className="flex flex-col items-start gap-4 rounded-xl border border-warning/30 bg-warning/5 p-4 text-sm">
       <div className="flex gap-2">
         <TriangleAlertIcon
           aria-hidden

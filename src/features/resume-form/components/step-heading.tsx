@@ -80,7 +80,7 @@ function SectionTitle({
         value={text}
         placeholder={defaultTitle}
         aria-label={m.form_section_title_label()}
-        className="-ml-3 h-8 text-lg font-semibold md:text-lg"
+        className="-ml-3 h-8 px-3 text-lg font-semibold md:h-8 md:text-lg"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === ENTER_KEY) {

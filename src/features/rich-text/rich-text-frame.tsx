@@ -29,9 +29,9 @@ export function RichTextFrame({
     <div
       data-slot="rich-text"
       data-invalid={invalid || undefined}
-      className="flex w-full min-w-0 flex-col rounded-xl border border-foreground/15 bg-background text-base shadow-xs transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 data-invalid:border-warning data-invalid:ring-warning/20 md:text-sm dark:bg-input/30 dark:data-invalid:border-warning/50 dark:data-invalid:ring-warning/40"
+      className="flex w-full min-w-0 flex-col rounded-lg border border-input bg-field text-base transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 not-focus-within:not-data-invalid:hover:border-muted-foreground data-invalid:border-warning data-invalid:ring-warning/20 md:text-sm dark:data-invalid:border-warning/50 dark:data-invalid:ring-warning/40"
     >
-      <div className="px-1.5 pt-1.5">
+      <div className="border-b px-1.5 py-1">
         <RichTextToolbar
           editor={editor}
           lists={lists}
@@ -45,8 +45,8 @@ export function RichTextFrame({
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute top-2 right-3 text-muted-foreground",
-              variant === "list" ? "left-8" : "left-3",
+              "pointer-events-none absolute top-2.5 right-3.5 text-muted-foreground",
+              variant === "list" ? "left-8.5" : "left-3.5",
             )}
           >
             {placeholder}

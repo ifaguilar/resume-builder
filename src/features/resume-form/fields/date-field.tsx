@@ -241,7 +241,7 @@ export function DateField({ label, kind, description }: DateFieldProps) {
             <Button
               id={id}
               variant="outline"
-              className="justify-between border-foreground/15 bg-background font-normal tabular-nums shadow-xs hover:bg-background aria-invalid:border-warning aria-invalid:ring-warning/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
+              className="h-11 justify-between border-input bg-field px-3.5 text-base font-normal tabular-nums shadow-none hover:bg-field not-focus-visible:not-aria-invalid:hover:border-muted-foreground aria-expanded:border-ring aria-expanded:bg-field aria-invalid:border-warning aria-invalid:ring-warning/20 md:h-10.5 md:text-sm dark:bg-field dark:hover:bg-field dark:aria-expanded:bg-field dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
               aria-invalid={isInvalid || undefined}
               aria-describedby={describedBy(id, { description, warnings })}
               {...focusProps}

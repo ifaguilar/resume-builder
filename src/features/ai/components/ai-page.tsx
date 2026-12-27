@@ -42,8 +42,8 @@ export function AiPage({
   }
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
-      <div className="flex shrink-0 border-b px-3 py-2 sm:px-6">
+    <main className="flex min-h-0 flex-1 flex-col bg-panel">
+      <div className="flex shrink-0 border-b bg-background px-3 py-2 sm:px-6">
         <Button variant="ghost" size="sm" className="-ml-2" onClick={goBack}>
           <ArrowLeftIcon data-icon="inline-start" />
           {m.ai_setup_back()}
