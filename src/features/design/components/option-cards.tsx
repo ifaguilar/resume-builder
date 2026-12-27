@@ -82,7 +82,7 @@ export function OptionCards<T extends string>({
                   width={TEMPLATE_IMAGE_WIDTH}
                   height={TEMPLATE_IMAGE_HEIGHT}
                   decoding="async"
-                  className="rounded-sm bg-white ring-1 ring-neutral-950/10 dark:ring-white/10"
+                  className="rounded-sm bg-white ring-1 ring-neutral-950/10 dark:ring-white/10 dark:brightness-92"
                 />
                 <div className="flex items-center justify-between gap-2">
                   {title}

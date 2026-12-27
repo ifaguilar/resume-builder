@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 import { PageCountPill } from "#/features/pdf-preview/components/page-count-pill";
 import type { PreviewStatus } from "#/features/pdf-preview/components/pdf-preview";
-import { PreviewBar } from "#/features/pdf-preview/components/preview-bar";
 import {
   CenteredPreviewError,
   PreviewError,
@@ -56,13 +55,9 @@ function PreviewSkeleton() {
 export function PreviewPanel({
   form,
   settings,
-  actions,
-  drawerOpen = false,
 }: {
   form: ResumeForm;
   settings: Settings;
-  actions: ReactNode;
-  drawerOpen?: boolean;
 }) {
   const resume = usePreviewResume(form);
   const [zoom, setZoom] = useState<Zoom>(FIT_ZOOM);
@@ -71,46 +66,34 @@ export function PreviewPanel({
     return (
       <>
         <PageCountPill current={status.current} total={status.total} />
-        <div
-          hidden={drawerOpen}
-          className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto"
-        >
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-col items-center gap-2 *:pointer-events-auto">
           {status.stale ? <PreviewError /> : null}
-          <PreviewBar
-            zoom={
-              <ZoomControls
-                zoom={zoom}
-                fit={status.fit}
-                onZoomChange={setZoom}
-              />
-            }
-          >
-            {actions}
-          </PreviewBar>
+          <ZoomControls zoom={zoom} fit={status.fit} onZoomChange={setZoom} />
         </div>
       </>
     );
   }
 
   return (
-    <div data-slot="preview" className="relative h-full bg-desk">
-      <Suspense
-        fallback={
-          <>
-            <PreviewSkeleton />
-            {overlay(NO_PAGES)}
-          </>
-        }
-      >
-        <PdfPreview
-          resume={resume}
-          settings={settings}
-          zoom={zoom}
-          fallback={<PreviewSkeleton />}
-          overlay={overlay}
-          drawerOpen={drawerOpen}
-        />
-      </Suspense>
+    <div data-slot="preview" className="h-full bg-desk">
+      <div className="relative h-full bg-glow">
+        <Suspense
+          fallback={
+            <>
+              <PreviewSkeleton />
+              {overlay(NO_PAGES)}
+            </>
+          }
+        >
+          <PdfPreview
+            resume={resume}
+            settings={settings}
+            zoom={zoom}
+            fallback={<PreviewSkeleton />}
+            overlay={overlay}
+          />
+        </Suspense>
+      </div>
     </div>
   );
 }

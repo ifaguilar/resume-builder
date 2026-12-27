@@ -1,5 +1,4 @@
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
-import { PaletteIcon } from "lucide-react";
 import {
   lazy,
   Suspense,
@@ -10,9 +9,7 @@ import {
 } from "react";
 import type { ReactNode, SetStateAction } from "react";
 
-import { CustomizeDrawer } from "#/features/design/components/customize-drawer";
 import { DesignPanel } from "#/features/design/components/design-panel";
-import { PillButton } from "#/features/pdf-preview/components/pill-button";
 import { PreviewPanel } from "#/features/pdf-preview/components/preview-panel";
 import { FormPanel } from "#/features/resume-form/components/form-panel";
 import { withPresentSections } from "#/features/resume-form/optional-sections";
@@ -23,15 +20,13 @@ import type { Draft } from "#/features/storage/draft-format";
 import type { DraftStorage } from "#/features/storage/draft-storage";
 import { AppHeader } from "#/pages/editor/components/app-header";
 import { DownloadButton } from "#/pages/editor/components/download-button";
-import { EditorPanes } from "#/pages/editor/components/editor-panes";
 import { FileMenu } from "#/pages/editor/components/file-menu";
 import { NewFileDialog } from "#/pages/editor/components/new-file-dialog";
-import { PhoneLayout } from "#/pages/editor/components/phone-layout";
-import { DESKTOP_QUERY } from "#/pages/editor/constants";
+import { SaveFailedStrip } from "#/pages/editor/components/save-status";
+import { Workspace } from "#/pages/editor/components/workspace";
 import type { EditorView, Replacement } from "#/pages/editor/constants";
 import type { EditorDemo } from "#/pages/editor/editor-demo";
 import { useDraftAutosave } from "#/pages/editor/use-draft-autosave";
-import { m } from "#/paraglide/messages.js";
 import { MotionProvider } from "#/shared/components/motion-provider";
 import { TooltipProvider } from "#/shared/components/ui/tooltip";
 import {
@@ -40,7 +35,6 @@ import {
   EDITOR_PATH,
   IMPORT_PATH,
 } from "#/shared/constants";
-import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
 
@@ -74,9 +68,6 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
   const autosave = useDraftAutosave(form, settings, storage);
   const { view, step } = editorRoute.useSearch();
   const navigate = useNavigate();
-  const customize = view === "customize";
-  const desktop = useMediaQuery(DESKTOP_QUERY);
-  const customizeButtonRef = useRef<HTMLButtonElement>(null);
   const newButtonRef = useRef<HTMLButtonElement>(null);
   const pageOpen = page !== undefined;
   const pageWasOpen = useRef(pageOpen);
@@ -170,66 +161,15 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
     />
   );
 
-  const panes = desktop ? (
-    <div hidden={pageOpen} className="flex min-h-0 flex-1">
-      <div className="w-1/2 max-w-3xl shrink-0 border-r">
-        <EditorPanes
-          customize={customize}
-          onBack={() => show("edit")}
-          edit={formPanel}
-          design={designPanel}
-        />
-      </div>
-      <div className="min-w-0 flex-1">
-        <PreviewPanel
-          form={form}
-          settings={settings}
-          actions={
-            <PillButton
-              size="sm"
-              aria-pressed={customize}
-              onClick={() => show(customize ? "edit" : "customize")}
-            >
-              <PaletteIcon data-icon="inline-start" />
-              {m.editor_customize_button()}
-            </PillButton>
-          }
-        />
-      </div>
-    </div>
-  ) : (
-    <PhoneLayout
+  const panes = (
+    <Workspace
       view={view}
       onShow={show}
       hidden={pageOpen}
-      saveStatus={autosave.status}
+      notice={<SaveFailedStrip store={autosave.status} />}
       edit={formPanel}
-      preview={
-        <PreviewPanel
-          form={form}
-          settings={settings}
-          drawerOpen={customize}
-          actions={
-            <PillButton
-              ref={customizeButtonRef}
-              size="sm"
-              onClick={() => show("customize")}
-            >
-              <PaletteIcon data-icon="inline-start" />
-              {m.editor_customize_button()}
-            </PillButton>
-          }
-        />
-      }
-      drawer={
-        <CustomizeDrawer
-          open={customize && !pageOpen}
-          onClose={() => show("preview")}
-          returnFocus={customizeButtonRef}
-        >
-          {designPanel}
-        </CustomizeDrawer>
-      }
+      design={designPanel}
+      preview={<PreviewPanel form={form} settings={settings} />}
     />
   );
 

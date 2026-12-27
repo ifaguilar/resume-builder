@@ -16,6 +16,7 @@ const REAL_STORE = {
   [DRAFT_BACKUP_STORAGE_KEY]: "older real draft",
 };
 const SIZE = { width: 400, height: 300 };
+const PAGE = { left: 0, top: 0, right: 400, bottom: 300 };
 const PADDING = 6;
 const RADIUS = 4;
 
@@ -38,8 +39,8 @@ describe.each([
     }
   });
 
-  it("opens Customize for its step", () => {
-    expect(viewOf(desktop, "customize")).toBe("customize");
+  it("opens Design for its step", () => {
+    expect(viewOf(desktop, "design")).toBe("design");
   });
 });
 
@@ -53,14 +54,21 @@ describe("tour steps", () => {
 describe("litBox", () => {
   it("adds the padding on every side", () => {
     expect(
-      litBox({ left: 50, top: 60, right: 150, bottom: 90 }, PADDING, SIZE),
+      litBox({ left: 50, top: 60, right: 150, bottom: 90 }, PADDING, PAGE),
     ).toEqual({ left: 44, top: 54, right: 156, bottom: 96 });
   });
 
   it("stays inside the window", () => {
     expect(
-      litBox({ left: 2, top: -40, right: 398, bottom: 900 }, PADDING, SIZE),
+      litBox({ left: 2, top: -40, right: 398, bottom: 900 }, PADDING, PAGE),
     ).toEqual({ left: 0, top: 0, right: 400, bottom: 300 });
+  });
+
+  it("stays inside the area the target scrolls in", () => {
+    const area = { left: 0, top: 100, right: 400, bottom: 240 };
+    expect(
+      litBox({ left: 0, top: 102, right: 400, bottom: 290 }, PADDING, area),
+    ).toEqual(area);
   });
 });
 

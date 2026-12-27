@@ -13,7 +13,7 @@ export function PageCountPill({
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute top-4 right-4 rounded-full border bg-background px-3 py-1 text-xs whitespace-nowrap text-foreground tabular-nums shadow-lg"
+      className="pointer-events-none absolute top-4 right-4 rounded-lg border bg-background px-3 py-1 text-xs whitespace-nowrap text-foreground tabular-nums shadow-lg"
     >
       {m.preview_page_count({ current, total })}
     </span>
