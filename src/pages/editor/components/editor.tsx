@@ -22,6 +22,7 @@ import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import type { DraftStorage } from "#/features/storage/draft-storage";
 import { AppHeader } from "#/pages/editor/components/app-header";
+import { DownloadButton } from "#/pages/editor/components/download-button";
 import { EditorPanes } from "#/pages/editor/components/editor-panes";
 import { FileMenu } from "#/pages/editor/components/file-menu";
 import { NewFileDialog } from "#/pages/editor/components/new-file-dialog";
@@ -147,6 +148,9 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
               />
             </Suspense>
           )
+        }
+        download={
+          pageOpen ? null : <DownloadButton form={form} settings={settings} />
         }
       />
     </>

@@ -384,7 +384,7 @@ export function NewFileDialog({
         <IconTooltip label={m.editor_new_button()}>
           <AlertDialogTrigger
             ref={triggerRef}
-            render={<Button variant="ghost" size="icon-lg" />}
+            render={<Button variant="outline" size="icon" />}
           >
             <FilePlusIcon />
           </AlertDialogTrigger>
@@ -392,7 +392,7 @@ export function NewFileDialog({
       ) : (
         <AlertDialogTrigger
           ref={triggerRef}
-          render={<Button variant="outline" size="sm" />}
+          render={<Button variant="outline" />}
         >
           <FilePlusIcon data-icon="inline-start" />
           {m.editor_new_button()}
