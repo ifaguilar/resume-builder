@@ -12,7 +12,10 @@ export function StartButton() {
   return (
     <a href={EDITOR_PATH} className={cn(buttonVariants({ size: "xl" }))}>
       {hasDraft ? m.landing_continue() : m.landing_start()}
-      <ArrowRightIcon data-icon="inline-end" />
+      <ArrowRightIcon
+        data-icon="inline-end"
+        className="transition-transform duration-300 ease-out group-hover/button:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover/button:translate-x-0"
+      />
     </a>
   );
 }

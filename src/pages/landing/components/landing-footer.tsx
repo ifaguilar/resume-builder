@@ -17,7 +17,7 @@ import { useMediaQuery } from "#/shared/lib/use-media-query";
 export function LandingFooter() {
   const row = useMediaQuery(WIDE_QUERY);
   return (
-    <footer className="border-t">
+    <footer className="border-t bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:justify-between 2xl:max-w-7xl">
         <a
           href={AUTHOR_URL}
@@ -26,9 +26,7 @@ export function LandingFooter() {
           aria-label={m.landing_built_by_label({ name: AUTHOR_NAME })}
           className="flex flex-col items-center gap-2 rounded-lg text-muted-foreground transition-opacity hover:opacity-75 sm:flex-row sm:gap-3"
         >
-          <span className="text-xs font-semibold tracking-widest uppercase">
-            {m.landing_built_by()}
-          </span>
+          <span className="text-sm">{m.landing_built_by()}</span>
           <AuthorLogo />
         </a>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-sm text-muted-foreground">

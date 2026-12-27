@@ -29,6 +29,13 @@ export const ACCENT_STEP_MS = 900;
 export const CROSSFADE_DURATION_S = 0.4;
 export const VIEW_AMOUNT = 0.5;
 
+export const FAN_RISE = "35%";
+export const FAN_RISE_S = 0.7;
+export const FAN_STAGGER_S = 0.06;
+export const FAN_SPREAD_S = 0.4;
+export const FAN_IMAGE_SIZES =
+  "(min-width: 1280px) 320px, (min-width: 1024px) 272px, 60vw";
+
 export const PREVIEW_IMAGE_SIZES = "224px";
 export const STAGE_IMAGE_SIZES =
   "(min-width: 1280px) 448px, (min-width: 1024px) 384px, calc(100vw - 48px)";
