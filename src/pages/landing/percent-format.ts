@@ -1,6 +1,6 @@
-import { PERCENT_SCALE } from "#/features/resume-form/constants";
 import { getLocale } from "#/paraglide/runtime.js";
 
+const PERCENT_SCALE = 100;
 const formats = new Map<string, Intl.NumberFormat>();
 
 function percentFormat(signed: boolean): Intl.NumberFormat {

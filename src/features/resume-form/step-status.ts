@@ -1,4 +1,4 @@
-import { completeness, stepGain } from "#/features/resume-form/completeness";
+import { missingItems } from "#/features/resume-form/missing-items";
 import type { SectionStepId, StepId } from "#/features/resume-form/steps";
 import type { WarningIndex } from "#/features/resume-form/warning-index";
 import type { Resume } from "#/features/resume/resume-schema";
@@ -6,7 +6,7 @@ import type { Settings } from "#/features/resume/settings-schema";
 
 export type StepStatus = {
   warnings: number;
-  gain: number;
+  missing: number;
 };
 export type StepStatuses = Record<StepId, StepStatus>;
 
@@ -15,10 +15,10 @@ export function stepStatuses(
   index: WarningIndex | undefined,
   addedSections: Settings["addedSections"],
 ): StepStatuses {
-  const { items } = completeness(resume, addedSections);
+  const items = missingItems(resume, addedSections);
   const status = (step: SectionStepId): StepStatus => ({
     warnings: index?.byStep[step].count ?? 0,
-    gain: stepGain(items, step),
+    missing: items.filter((item) => item.step === step).length,
   });
   return {
     personal: status("personal"),
@@ -29,6 +29,6 @@ export function stepStatuses(
     projects: status("projects"),
     education: status("education"),
     certificates: status("certificates"),
-    finish: { warnings: 0, gain: 0 },
+    finish: { warnings: 0, missing: 0 },
   };
 }

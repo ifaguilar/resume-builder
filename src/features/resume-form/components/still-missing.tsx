@@ -2,12 +2,12 @@ import { evaluate, useSelector } from "@tanstack/react-form";
 import { ArrowRightIcon } from "lucide-react";
 import { useId } from "react";
 
-import { completeness } from "#/features/resume-form/completeness";
-import type { CompletenessItem } from "#/features/resume-form/completeness";
 import {
   missingBySection,
   missingText,
 } from "#/features/resume-form/missing-by-section";
+import { missingItems } from "#/features/resume-form/missing-items";
+import type { MissingItem } from "#/features/resume-form/missing-items";
 import type { StepId } from "#/features/resume-form/steps";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
@@ -24,13 +24,13 @@ export function StillMissing({
   addedSections: Settings["addedSections"];
   steps: readonly StepId[];
   title: (step: StepId) => string;
-  onOpen: (item: CompletenessItem) => void;
+  onOpen: (item: MissingItem) => void;
 }) {
   const titleId = useId();
   const sections = useSelector(
     store,
     (state) =>
-      missingBySection(completeness(state.values, addedSections).items, steps),
+      missingBySection(missingItems(state.values, addedSections), steps),
     { compare: evaluate },
   );
   const count = sections.reduce((sum, { kinds }) => sum + kinds.length, 0);

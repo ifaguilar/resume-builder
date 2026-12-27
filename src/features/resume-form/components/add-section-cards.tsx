@@ -1,43 +1,18 @@
-import {
-  BriefcaseIcon,
-  FileBadgeIcon,
-  FolderGit2Icon,
-  GraduationCapIcon,
-  LanguagesIcon,
-  PlusIcon,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 
+import { STEP_ICONS } from "#/features/resume-form/step-icons";
 import { STEP_TEXT } from "#/features/resume-form/steps";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import { m } from "#/paraglide/messages.js";
 import { ActionCard } from "#/shared/components/action-card";
 
-const SECTION_CARDS = {
-  work: {
-    icon: BriefcaseIcon,
-    description: m.form_add_work_description,
-  },
-  education: {
-    icon: GraduationCapIcon,
-    description: m.form_add_education_description,
-  },
-  projects: {
-    icon: FolderGit2Icon,
-    description: m.form_add_projects_description,
-  },
-  languages: {
-    icon: LanguagesIcon,
-    description: m.form_add_languages_description,
-  },
-  certificates: {
-    icon: FileBadgeIcon,
-    description: m.form_add_certificates_description,
-  },
-} as const satisfies Record<
-  OptionalSectionId,
-  { icon: LucideIcon; description: () => string }
->;
+const SECTION_DESCRIPTIONS = {
+  work: m.form_add_work_description,
+  education: m.form_add_education_description,
+  projects: m.form_add_projects_description,
+  languages: m.form_add_languages_description,
+  certificates: m.form_add_certificates_description,
+} as const satisfies Record<OptionalSectionId, () => string>;
 
 export function AddSectionCards({
   available,
@@ -51,9 +26,9 @@ export function AddSectionCards({
       {available.map((id) => (
         <li key={id}>
           <ActionCard
-            icon={SECTION_CARDS[id].icon}
+            icon={STEP_ICONS[id]}
             title={STEP_TEXT[id].title()}
-            description={SECTION_CARDS[id].description()}
+            description={SECTION_DESCRIPTIONS[id]()}
             actionIcon={<PlusIcon aria-hidden />}
             onClick={() => onAdd(id)}
           />

@@ -168,7 +168,6 @@
       }
     }
   ],
-  "form_suggestions_label": "Vorschläge",
   "form_example": "z. B. {text}",
   "form_remove_entry_description": "„{name}“ und alle Inhalte werden gelöscht.",
   "form_remove_entry_confirm": "Entfernen",
@@ -188,7 +187,6 @@
 
   "form_steps_label": "Schritte",
   "form_step_count": "{current}/{total}",
-  "form_step_position": "Schritt {current} von {total}: {step}",
   "form_step_next": "Weiter: {step}",
   "form_step_next_short": "Weiter",
   "form_step_back": "Zurück",
@@ -219,7 +217,16 @@
   "form_add_languages_description": "Ihre Sprachen und wie gut Sie sie sprechen. Erscheinen unter Kenntnisse.",
   "form_add_certificates_description": "Zertifizierungen und Lizenzen, mit Aussteller und Datum.",
   "form_finish_title": "Abschließen",
-  "form_finish_intro": "Laden Sie das PDF zum Versenden herunter und behalten Sie das JSON, um später weiterzuarbeiten.",
+  "form_missing_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "1 fehlt",
+        "countPlural=*": "{count} fehlen"
+      }
+    }
+  ],
   "form_missing_title": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],
@@ -249,24 +256,11 @@
   "form_finish_design_description": "Ändern Sie Vorlage, Farben, Schriftgröße und Seite.",
   "form_finish_copy_title": "Kopie behalten",
   "form_finish_json_description": "Ihre bearbeitbare Kopie. Importieren Sie sie später, um weiterzuarbeiten.",
-  "form_suggest_email": "E-Mail-Adresse hinzufügen",
-  "form_suggest_phone": "Telefonnummer hinzufügen",
-  "form_suggest_location": "Stadt oder Land hinzufügen",
   "form_suggest_skill": "Mindestens eine Kenntnis hinzufügen",
-  "form_suggest_position": "{entry}: Position hinzufügen",
-  "form_suggest_company": "{entry}: Unternehmen hinzufügen",
-  "form_suggest_start_date": "{entry}: Startdatum hinzufügen",
   "form_completeness_label": "Vollständigkeit",
   "form_completeness_gain": "bringt {gain}",
-  "form_completeness_done": "erledigt",
-  "form_suggest_name": "Vollständigen Namen hinzufügen",
-  "form_suggest_headline": "Berufsbezeichnung hinzufügen",
   "form_suggest_summary": "Profil schreiben",
   "form_suggest_job": "Berufserfahrung hinzufügen",
-  "form_suggest_education": "Ausbildung hinzufügen",
-  "form_suggest_institution": "{entry}: Hochschule oder Schule hinzufügen",
-  "form_suggest_degree": "{entry}: Abschluss oder Fachrichtung hinzufügen",
-  "form_suggest_graduation": "{entry}: Abschlussdatum hinzufügen",
 
   "form_name_label": "Vollständiger Name",
   "form_name_placeholder": "z. B. Lena Schmidt",
@@ -315,7 +309,6 @@
   "form_category_placeholder": "z. B. Frontend",
   "form_skills_label": "Kenntnisse",
   "form_skills_placeholder": "z. B. React, TypeScript, CSS",
-  "form_skills_tip": "Verwenden Sie dieselben Begriffe wie die Stellenanzeige.",
 
   "form_language_empty": "Noch keine Sprachen.",
   "form_language_add": "Sprache hinzufügen",
@@ -373,7 +366,6 @@
   "form_project_name_placeholder": "z. B. Haushaltsbuch",
   "form_project_description_label": "Beschreibung",
   "form_project_description_placeholder": "z. B. Eine Web-App, mit der Studierende ihre monatlichen Ausgaben verfolgen.",
-  "form_project_description_tip": "Ein Satz: was es ist und für wen.",
   "form_project_url_label": "URL",
   "form_project_url_placeholder": "z. B. https://github.com/lena-schmidt/projekt",
   "form_project_achievements_placeholder": "z. B. In sechs Monaten auf 2.000 monatliche Nutzer gewachsen",
@@ -473,8 +465,8 @@
   "demo_tour_done": "Fertig",
   "demo_tour_edit_title": "Ändern Sie alles",
   "demo_tour_edit_text": "Geben Sie eine neue Berufsbezeichnung ein: Das PDF ändert sich beim Tippen.",
-  "demo_tour_score_title": "Wissen, wann er fertig ist",
-  "demo_tour_score_text": "Leeren Sie ein Feld, sinkt der Wert. Jeder Schritt zeigt, was fehlt.",
+  "demo_tour_sections_title": "Wissen, was fehlt",
+  "demo_tour_sections_text": "Öffnen Sie dieses Menü, um zu sehen, in welchen Abschnitten etwas fehlt. „Abschließen“ zeigt alles auf einen Blick.",
   "demo_tour_preview_title": "Das echte PDF",
   "demo_tour_preview_text": "Diese Datei verschicken Sie. Bewerbungssoftware liest den Text in der richtigen Reihenfolge.",
   "demo_tour_design_title": "Ganz Ihr Stil",

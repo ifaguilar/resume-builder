@@ -1,11 +1,9 @@
 import { useSelector } from "@tanstack/react-form";
 
 import { EntrySection } from "#/features/resume-form/components/entry-section";
-import { FieldGainMark } from "#/features/resume-form/components/field-gain-mark";
 import { FieldRows } from "#/features/resume-form/components/field-rows";
 import type { FieldRenderers } from "#/features/resume-form/components/field-rows";
 import { LabeledGroup } from "#/features/resume-form/components/labeled-group";
-import { LOCATION_GROUP_FIELD } from "#/features/resume-form/constants";
 import {
   BASICS_LAYOUT,
   LOCATION_LAYOUT,
@@ -178,10 +176,7 @@ export const BasicsSection = withForm({
       <FieldGroup className="flex flex-col gap-6">
         <BasicsFields form={form} fields="basics" />
 
-        <LabeledGroup
-          title={m.form_location_title()}
-          mark={<FieldGainMark name={LOCATION_GROUP_FIELD} />}
-        >
+        <LabeledGroup title={m.form_location_title()}>
           <LocationFields form={form} fields="basics.location" />
         </LabeledGroup>
 

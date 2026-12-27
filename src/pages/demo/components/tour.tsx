@@ -9,16 +9,18 @@ import type { Box, Size } from "#/pages/demo/tour-shape";
 import { tourSteps } from "#/pages/demo/tour-steps";
 import type { TourStep, TourStepId } from "#/pages/demo/tour-steps";
 import { visibleElement, whenSettled } from "#/pages/demo/when-settled";
-import { DESKTOP_QUERY } from "#/pages/editor/constants";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { Button } from "#/shared/components/ui/button";
-import { ESCAPE_KEY } from "#/shared/constants";
+import { DESKTOP_QUERY, ESCAPE_KEY } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const TOUR_TEXT = {
   edit: { title: m.demo_tour_edit_title, text: m.demo_tour_edit_text },
-  score: { title: m.demo_tour_score_title, text: m.demo_tour_score_text },
+  sections: {
+    title: m.demo_tour_sections_title,
+    text: m.demo_tour_sections_text,
+  },
   preview: { title: m.demo_tour_preview_title, text: m.demo_tour_preview_text },
   design: {
     title: m.demo_tour_design_title,

@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-import { formatGain } from "#/features/resume-form/completeness-format";
+import { formatGain } from "#/pages/landing/percent-format";
 import { m } from "#/paraglide/messages.js";
 
 export function GainChip({

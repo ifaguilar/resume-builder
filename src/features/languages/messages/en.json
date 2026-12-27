@@ -168,7 +168,6 @@
       }
     }
   ],
-  "form_suggestions_label": "Suggestions",
   "form_example": "e.g. {text}",
   "form_remove_entry_description": "“{name}” and everything in it will be deleted.",
   "form_remove_entry_confirm": "Remove",
@@ -188,7 +187,6 @@
 
   "form_steps_label": "Steps",
   "form_step_count": "{current}/{total}",
-  "form_step_position": "Step {current} of {total}: {step}",
   "form_step_next": "Next: {step}",
   "form_step_next_short": "Next",
   "form_step_back": "Back",
@@ -219,7 +217,16 @@
   "form_add_languages_description": "The languages you speak and how well. Shown in Skills.",
   "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
   "form_finish_title": "Finish",
-  "form_finish_intro": "Download the PDF to send, and keep the JSON to edit later.",
+  "form_missing_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "1 missing",
+        "countPlural=other": "{count} missing"
+      }
+    }
+  ],
   "form_missing_title": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],
@@ -249,24 +256,11 @@
   "form_finish_design_description": "Change the template, colors, text size and page.",
   "form_finish_copy_title": "Keep a copy",
   "form_finish_json_description": "Your editable copy. Import it later to keep working.",
-  "form_suggest_email": "Add your email",
-  "form_suggest_phone": "Add your phone number",
-  "form_suggest_location": "Add your city or country",
   "form_suggest_skill": "Add at least one skill",
-  "form_suggest_position": "{entry}: add the job title",
-  "form_suggest_company": "{entry}: add the company",
-  "form_suggest_start_date": "{entry}: add the start date",
   "form_completeness_label": "CV completeness",
   "form_completeness_gain": "adds {gain}",
-  "form_completeness_done": "done",
-  "form_suggest_name": "Add your full name",
-  "form_suggest_headline": "Add a headline",
   "form_suggest_summary": "Write a summary",
   "form_suggest_job": "Add a job",
-  "form_suggest_education": "Add your education",
-  "form_suggest_institution": "{entry}: add the institution",
-  "form_suggest_degree": "{entry}: add the degree or field of study",
-  "form_suggest_graduation": "{entry}: add the graduation date",
 
   "form_name_label": "Full name",
   "form_name_placeholder": "e.g. Ana Torres",
@@ -315,7 +309,6 @@
   "form_category_placeholder": "e.g. Frontend",
   "form_skills_label": "Skills",
   "form_skills_placeholder": "e.g. React, TypeScript, CSS",
-  "form_skills_tip": "Use the same words as the job posting.",
 
   "form_language_empty": "No languages yet.",
   "form_language_add": "Add language",
@@ -373,7 +366,6 @@
   "form_project_name_placeholder": "e.g. Budget tracker",
   "form_project_description_label": "Description",
   "form_project_description_placeholder": "e.g. A web app that helps students track monthly spending.",
-  "form_project_description_tip": "One sentence: what it is and who it's for.",
   "form_project_url_label": "URL",
   "form_project_url_placeholder": "e.g. https://github.com/ana-torres/project",
   "form_project_achievements_placeholder": "e.g. Grew to 2,000 monthly users in six months",
@@ -473,8 +465,8 @@
   "demo_tour_done": "Done",
   "demo_tour_edit_title": "Change anything",
   "demo_tour_edit_text": "Type a new headline and the PDF updates as you type.",
-  "demo_tour_score_title": "Know when it's ready",
-  "demo_tour_score_text": "Clear a field and the score drops. Each step lists what's missing.",
+  "demo_tour_sections_title": "Know what's missing",
+  "demo_tour_sections_text": "Open this menu to see which sections are missing something. Finish lists it all in one place.",
   "demo_tour_preview_title": "The real PDF",
   "demo_tour_preview_text": "This is the file you'll send. Hiring software reads its text in the right order.",
   "demo_tour_design_title": "Make it yours",

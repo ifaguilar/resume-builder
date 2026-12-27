@@ -5,7 +5,7 @@ import * as motion from "motion/react-m";
 import { use } from "react";
 import type { ReactNode } from "react";
 
-import { WarningCount } from "#/features/resume-form/components/step-mark";
+import { WarningCount } from "#/features/resume-form/components/warning-count";
 import { NO_BREAK_SPACE } from "#/features/resume-form/constants";
 import type { EntryMessages } from "#/features/resume-form/constants";
 import { ReorderMenu } from "#/shared/components/reorder-menu";
@@ -19,8 +19,8 @@ type EntryHeaderProps = {
 
 export function EntryHeader({ title, messages }: EntryHeaderProps) {
   return (
-    <div className="flex items-center justify-between gap-2 border-b pb-3">
-      <h3 className="min-w-0 truncate font-semibold">{title}</h3>
+    <div className="flex items-center justify-between gap-2">
+      <h3 className="min-w-0 truncate text-sm font-semibold">{title}</h3>
       <ReorderMenu label={messages.reorder()} />
     </div>
   );
@@ -36,11 +36,11 @@ export function CollapsibleEntryHeader({
   warnings: number;
 }) {
   return (
-    <div className="flex items-center gap-2 pr-3 group-data-open/card:border-b @lg/form:pr-4">
+    <div className="flex items-center gap-2 pr-3 @lg/form:pr-4">
       <h3 className="flex min-w-0 flex-1">
-        <Collapsible.Trigger className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl py-4 pl-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset @lg/form:pl-4">
+        <Collapsible.Trigger className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl py-4 pl-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate font-semibold">{title}</span>
+            <span className="truncate text-sm font-semibold">{title}</span>
             <span
               aria-hidden={subtitle === "" || undefined}
               className="truncate text-sm text-muted-foreground"
@@ -79,9 +79,7 @@ export function EntryCard({
   const body = (
     <>
       {children}
-      <div className="-mx-3 flex border-t px-3 pt-4 @lg/form:-mx-4 @lg/form:px-4">
-        {remove}
-      </div>
+      <div className="-ml-3 flex">{remove}</div>
     </>
   );
 
@@ -91,7 +89,7 @@ export function EntryCard({
       {...fadeIn}
       className={cn(
         "rounded-2xl border bg-card shadow-sm data-dnd-placeholder:visible! data-dnd-placeholder:border-transparent data-dnd-placeholder:bg-primary/5 data-dnd-placeholder:shadow-none data-dnd-placeholder:ring-0 data-dnd-placeholder:outline-2 data-dnd-placeholder:-outline-offset-2 data-dnd-placeholder:outline-primary/50 data-dnd-placeholder:outline-dashed data-dnd-placeholder:*:invisible",
-        collapse === undefined && "px-3 py-4 @lg/form:px-4",
+        collapse === undefined && "p-4",
         item?.isDragging && "relative z-10 shadow-lg ring-2 ring-primary/30",
       )}
     >
@@ -108,9 +106,7 @@ export function EntryCard({
         >
           {header}
           <Collapsible.Panel hiddenUntilFound>
-            <div className="flex flex-col gap-6 px-3 pt-5 pb-4 @lg/form:px-4">
-              {body}
-            </div>
+            <div className="flex flex-col gap-6 px-4 pt-1 pb-4">{body}</div>
           </Collapsible.Panel>
         </Collapsible.Root>
       )}

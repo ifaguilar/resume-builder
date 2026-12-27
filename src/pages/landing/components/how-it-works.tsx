@@ -11,8 +11,8 @@ import * as motion from "motion/react-m";
 import { useRef } from "react";
 
 import { JSON_EXTENSION, PDF_EXTENSION } from "#/features/export/constants";
-import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { cvImage } from "#/features/sample/cv-images";
+import { GainChip } from "#/pages/landing/components/gain-chip";
 import {
   CardText,
   Eyebrow,

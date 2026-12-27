@@ -45,7 +45,7 @@ The rules are tested, not just followed. In CI, every template renders every tes
 
 ## Features
 
-- A step-by-step form, with CV tips under the key fields and a score that shows what to add next
+- A step-by-step form, with CV tips under the key fields and a list of what's still missing
 - A live PDF preview that updates as you type
 - Letter or A4 pages
 - Two templates, Modern and Classic

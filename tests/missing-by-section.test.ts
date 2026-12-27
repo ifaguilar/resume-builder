@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { completeness } from "#/features/resume-form/completeness";
 import {
   missingBySection,
   missingText,
 } from "#/features/resume-form/missing-by-section";
+import { missingItems } from "#/features/resume-form/missing-items";
 import type { StepId } from "#/features/resume-form/steps";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
@@ -22,7 +22,7 @@ const STEPS: StepId[] = [
 ];
 
 function missing(resume: unknown, steps = STEPS, added = BOTH) {
-  return missingBySection(completeness(resume, added).items, steps);
+  return missingBySection(missingItems(resume, added), steps);
 }
 
 describe("missingBySection", () => {
@@ -112,5 +112,20 @@ describe("missing texts", () => {
     expect(missingText(["headline", "email", "phone"])).toBe(list);
     expect(m.form_missing_title({ count: 1 })).toBe(one);
     expect(m.form_missing_title({ count: 5 })).toBe(several);
+  });
+});
+
+describe("missing count", () => {
+  afterEach(() => overwriteGetLocale(() => baseLocale));
+
+  it.each<[Locale, string, string]>([
+    ["en", "1 missing", "3 missing"],
+    ["es", "Falta 1", "Faltan 3"],
+    ["fr", "1 manquant", "3 manquants"],
+    ["de", "1 fehlt", "3 fehlen"],
+  ])("agrees with the number in %s", (locale, one, several) => {
+    overwriteGetLocale(() => locale);
+    expect(m.form_missing_count({ count: 1 })).toBe(one);
+    expect(m.form_missing_count({ count: 3 })).toBe(several);
   });
 });

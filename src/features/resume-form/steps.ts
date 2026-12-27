@@ -41,11 +41,12 @@ export const STEP_TEXT = {
     title: m.form_certificates_title,
     intro: m.form_certificates_intro,
   },
-  finish: { title: m.form_finish_title, intro: m.form_finish_intro },
+  finish: { title: m.form_finish_title },
 } as const satisfies Record<
-  StepId,
+  SectionStepId,
   { title: () => string; intro: () => string }
->;
+> &
+  Record<typeof FINISH_STEP, { title: () => string }>;
 
 const SECTION_STEPS = {
   summary: "summary",

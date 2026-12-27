@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { FieldGainMark } from "#/features/resume-form/components/field-gain-mark";
 import {
   descriptionIdOf,
   warningsIdOf,
@@ -41,13 +40,12 @@ export function FieldShell({
       data-invalid={isInvalid || undefined}
       className="gap-1.5 data-[invalid=true]:text-warning"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex">
         {htmlFor === undefined ? (
           <FieldTitle>{label}</FieldTitle>
         ) : (
           <FieldLabel htmlFor={htmlFor}>{label}</FieldLabel>
         )}
-        <FieldGainMark name={field.name} />
       </div>
       {children}
       {description ? (

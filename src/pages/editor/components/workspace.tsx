@@ -3,9 +3,10 @@ import { useState } from "react";
 import type { ReactNode, Ref } from "react";
 
 import { ViewNav } from "#/pages/editor/components/view-nav";
-import { DESKTOP_QUERY, SHORT_SCREEN_QUERY } from "#/pages/editor/constants";
+import { SHORT_SCREEN_QUERY } from "#/pages/editor/constants";
 import type { EditorView } from "#/pages/editor/constants";
 import { m } from "#/paraglide/messages.js";
+import { DESKTOP_QUERY } from "#/shared/constants";
 import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 export function Workspace({
@@ -73,7 +74,7 @@ export function Workspace({
             <h2
               ref={designTitleRef}
               tabIndex={-1}
-              className="px-3 pt-4 text-2xl font-semibold tracking-tight outline-none @lg/form:px-6"
+              className="px-4 pt-4 text-2xl font-semibold tracking-tight outline-none @lg/form:px-6"
             >
               {m.editor_view_design()}
             </h2>

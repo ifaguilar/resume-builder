@@ -168,7 +168,6 @@
       }
     }
   ],
-  "form_suggestions_label": "Sugerencias",
   "form_example": "p. ej., {text}",
   "form_remove_entry_description": "Se eliminará «{name}» con todo su contenido.",
   "form_remove_entry_confirm": "Eliminar",
@@ -188,7 +187,6 @@
 
   "form_steps_label": "Pasos",
   "form_step_count": "{current}/{total}",
-  "form_step_position": "Paso {current} de {total}: {step}",
   "form_step_next": "Siguiente: {step}",
   "form_step_next_short": "Siguiente",
   "form_step_back": "Volver",
@@ -219,7 +217,16 @@
   "form_add_languages_description": "Los idiomas que hablas y tu nivel. Aparecen en Habilidades.",
   "form_add_certificates_description": "Certificaciones y licencias, con la entidad emisora y la fecha.",
   "form_finish_title": "Finalizar",
-  "form_finish_intro": "Descarga el PDF para enviarlo y guarda el JSON para editarlo más adelante.",
+  "form_missing_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Falta 1",
+        "countPlural=*": "Faltan {count}"
+      }
+    }
+  ],
   "form_missing_title": [
     {
       "declarations": ["input count", "local countPlural = count: plural"],
@@ -249,24 +256,11 @@
   "form_finish_design_description": "Cambia la plantilla, los colores, el tamaño del texto y la página.",
   "form_finish_copy_title": "Guarda una copia",
   "form_finish_json_description": "Tu copia editable. Impórtala más adelante para seguir trabajando.",
-  "form_suggest_email": "Añade tu correo electrónico",
-  "form_suggest_phone": "Añade tu número de teléfono",
-  "form_suggest_location": "Añade tu ciudad o país",
   "form_suggest_skill": "Añade al menos una habilidad",
-  "form_suggest_position": "{entry}: añade el puesto",
-  "form_suggest_company": "{entry}: añade la empresa",
-  "form_suggest_start_date": "{entry}: añade la fecha de inicio",
   "form_completeness_label": "Completitud del CV",
   "form_completeness_gain": "suma {gain}",
-  "form_completeness_done": "hecho",
-  "form_suggest_name": "Añade tu nombre completo",
-  "form_suggest_headline": "Añade un titular",
   "form_suggest_summary": "Escribe tu perfil",
   "form_suggest_job": "Añade un empleo",
-  "form_suggest_education": "Añade tu formación",
-  "form_suggest_institution": "{entry}: añade la institución",
-  "form_suggest_degree": "{entry}: añade el título o la especialidad",
-  "form_suggest_graduation": "{entry}: añade la fecha de graduación",
 
   "form_name_label": "Nombre completo",
   "form_name_placeholder": "p. ej., Ana Torres",
@@ -315,7 +309,6 @@
   "form_category_placeholder": "p. ej., Frontend",
   "form_skills_label": "Habilidades",
   "form_skills_placeholder": "p. ej., React, TypeScript, CSS",
-  "form_skills_tip": "Usa las mismas palabras que la oferta de empleo.",
 
   "form_language_empty": "Aún no hay idiomas.",
   "form_language_add": "Añadir idioma",
@@ -373,7 +366,6 @@
   "form_project_name_placeholder": "p. ej., Control de gastos",
   "form_project_description_label": "Descripción",
   "form_project_description_placeholder": "p. ej., Una aplicación web que ayuda a estudiantes a controlar sus gastos mensuales.",
-  "form_project_description_tip": "Una frase: qué es y para quién.",
   "form_project_url_label": "URL",
   "form_project_url_placeholder": "p. ej., https://github.com/ana-torres/proyecto",
   "form_project_achievements_placeholder": "p. ej., Llegó a 2000 usuarios mensuales en seis meses",
@@ -473,8 +465,8 @@
   "demo_tour_done": "Listo",
   "demo_tour_edit_title": "Cambia lo que quieras",
   "demo_tour_edit_text": "Escribe otro titular y el PDF se actualiza mientras escribes.",
-  "demo_tour_score_title": "Sabrás cuándo está listo",
-  "demo_tour_score_text": "Borra un campo y la puntuación baja. Cada paso indica lo que falta.",
+  "demo_tour_sections_title": "Sabrás qué falta",
+  "demo_tour_sections_text": "Abre este menú para ver a qué secciones les falta algo. Finalizar lo reúne todo en un solo lugar.",
   "demo_tour_preview_title": "El PDF real",
   "demo_tour_preview_text": "Es el archivo que enviarás. El software de selección lee su texto en el orden correcto.",
   "demo_tour_design_title": "Hazlo tuyo",
