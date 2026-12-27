@@ -1,25 +1,18 @@
 import { LanguagesIcon, SettingsIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { parseColorScheme } from "#/features/color-scheme/color-scheme";
-import { COLOR_SCHEMES } from "#/features/color-scheme/constants";
+import { SchemeMenuOptions } from "#/features/color-scheme/scheme-menu-options";
 import { SCHEME_OPTIONS } from "#/features/color-scheme/scheme-options";
-import {
-  setColorScheme,
-  useColorScheme,
-} from "#/features/color-scheme/use-color-scheme";
+import { useColorScheme } from "#/features/color-scheme/use-color-scheme";
+import { LanguageMenuOptions } from "#/features/languages/components/language-menu-options";
 import { languageName } from "#/features/languages/language-name";
-import { changeUiLanguage } from "#/features/languages/ui-language";
 import { m } from "#/paraglide/messages.js";
-import { getLocale, locales } from "#/paraglide/runtime.js";
+import { getLocale } from "#/paraglide/runtime.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
-import { LanguageCode } from "#/shared/components/language-code";
 import { Button } from "#/shared/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -31,16 +24,12 @@ function SettingList({
   icon,
   label,
   current,
-  value,
-  onChange,
   children,
 }: {
   compact: boolean;
   icon: ReactNode;
   label: string;
   current: string;
-  value: string;
-  onChange: (next: unknown) => void;
   children: ReactNode;
 }) {
   return (
@@ -54,13 +43,7 @@ function SettingList({
         side={compact ? "bottom" : "left"}
         className="w-48"
       >
-        <DropdownMenuRadioGroup
-          aria-label={label}
-          value={value}
-          onValueChange={onChange}
-        >
-          {children}
-        </DropdownMenuRadioGroup>
+        {children}
       </DropdownMenuSubContent>
     </DropdownMenuSub>
   );
@@ -90,41 +73,16 @@ export function SettingsMenu({
           icon={<LanguagesIcon />}
           label={m.languages_ui_language_legend()}
           current={languageName(language)}
-          value={language}
-          onChange={changeUiLanguage}
         >
-          {locales.map((locale) => (
-            <DropdownMenuRadioItem
-              key={locale}
-              value={locale}
-              lang={locale}
-              closeOnClick
-            >
-              <LanguageCode
-                code={locale}
-                className="font-medium text-muted-foreground"
-              />
-              {languageName(locale)}
-            </DropdownMenuRadioItem>
-          ))}
+          <LanguageMenuOptions />
         </SettingList>
         <SettingList
           compact={compact}
           icon={<SchemeIcon />}
           label={m.color_scheme_legend()}
           current={schemeLabel()}
-          value={scheme}
-          onChange={(next) => setColorScheme(parseColorScheme(next))}
         >
-          {COLOR_SCHEMES.map((option) => {
-            const { label, Icon } = SCHEME_OPTIONS[option];
-            return (
-              <DropdownMenuRadioItem key={option} value={option}>
-                <Icon />
-                {label()}
-              </DropdownMenuRadioItem>
-            );
-          })}
+          <SchemeMenuOptions />
         </SettingList>
         {extra}
       </DropdownMenuContent>

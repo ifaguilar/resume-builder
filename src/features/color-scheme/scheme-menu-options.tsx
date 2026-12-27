@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 import { parseColorScheme } from "#/features/color-scheme/color-scheme";
 import { COLOR_SCHEMES } from "#/features/color-scheme/constants";
 import { SCHEME_OPTIONS } from "#/features/color-scheme/scheme-options";
@@ -8,31 +6,27 @@ import {
   useColorScheme,
 } from "#/features/color-scheme/use-color-scheme";
 import { m } from "#/paraglide/messages.js";
-import { OptionList, OptionRow } from "#/shared/components/option-list";
+import {
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "#/shared/components/ui/dropdown-menu";
 
-export function ColorSchemeField() {
-  const scheme = useColorScheme();
-  const id = useId();
-
+export function SchemeMenuOptions() {
   return (
-    <OptionList
-      legend={m.color_scheme_legend()}
-      value={scheme}
+    <DropdownMenuRadioGroup
+      aria-label={m.color_scheme_legend()}
+      value={useColorScheme()}
       onValueChange={(next) => setColorScheme(parseColorScheme(next))}
     >
       {COLOR_SCHEMES.map((option) => {
         const { label, Icon } = SCHEME_OPTIONS[option];
         return (
-          <OptionRow
-            key={option}
-            id={`${id}-${option}`}
-            value={option}
-            icon={<Icon className="size-4" />}
-          >
+          <DropdownMenuRadioItem key={option} value={option}>
+            <Icon />
             {label()}
-          </OptionRow>
+          </DropdownMenuRadioItem>
         );
       })}
-    </OptionList>
+    </DropdownMenuRadioGroup>
   );
 }

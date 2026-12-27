@@ -1,36 +1,34 @@
-import { useId } from "react";
-
 import { languageName } from "#/features/languages/language-name";
 import { changeUiLanguage } from "#/features/languages/ui-language";
 import { m } from "#/paraglide/messages.js";
 import { getLocale, locales } from "#/paraglide/runtime.js";
 import { LanguageCode } from "#/shared/components/language-code";
-import { OptionList, OptionRow } from "#/shared/components/option-list";
+import {
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "#/shared/components/ui/dropdown-menu";
 
-export function UiLanguageField({
-  legend = m.languages_ui_language_legend(),
-}: {
-  legend?: string;
-}) {
-  const id = useId();
-
+export function LanguageMenuOptions() {
   return (
-    <OptionList
-      legend={legend}
+    <DropdownMenuRadioGroup
+      aria-label={m.languages_ui_language_legend()}
       value={getLocale()}
       onValueChange={changeUiLanguage}
     >
       {locales.map((locale) => (
-        <OptionRow
+        <DropdownMenuRadioItem
           key={locale}
-          id={`${id}-${locale}`}
           value={locale}
           lang={locale}
-          icon={<LanguageCode code={locale} />}
+          closeOnClick
         >
+          <LanguageCode
+            code={locale}
+            className="font-medium text-muted-foreground"
+          />
           {languageName(locale)}
-        </OptionRow>
+        </DropdownMenuRadioItem>
       ))}
-    </OptionList>
+    </DropdownMenuRadioGroup>
   );
 }

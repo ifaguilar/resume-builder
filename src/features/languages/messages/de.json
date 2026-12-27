@@ -613,7 +613,6 @@
   "landing_built_by": "Erstellt von",
   "landing_built_by_label": "Erstellt von {name} (öffnet in einem neuen Tab)",
   "landing_license": "MIT-Lizenz",
-  "landing_language_legend": "Sprache",
   "fact_check_missing": "Das steht nicht in Ihrem PDF.",
   "fact_check_reworded": "In Ihrem PDF steht das anders.",
   "fact_check_shortened": "In Ihrem PDF steht hier mehr.",
