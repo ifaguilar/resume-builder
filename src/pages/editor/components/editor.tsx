@@ -22,6 +22,7 @@ import type { Settings } from "#/features/resume/settings-schema";
 import type { Draft } from "#/features/storage/draft-format";
 import type { DraftStorage } from "#/features/storage/draft-storage";
 import { AppHeader } from "#/pages/editor/components/app-header";
+import { DownloadButton } from "#/pages/editor/components/download-button";
 import { EditorPanes } from "#/pages/editor/components/editor-panes";
 import { FileMenu } from "#/pages/editor/components/file-menu";
 import { NewFileDialog } from "#/pages/editor/components/new-file-dialog";
@@ -43,17 +44,17 @@ import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 const editorRoute = getRouteApi("/_editor");
 
-function NoAiKeySetting() {
+function NoAiKeyItem() {
   return null;
 }
 
-const AiKeySetting = lazy(async () => {
+const AiKeyItem = lazy(async () => {
   try {
-    const { AiKeySetting: Setting } =
-      await import("#/pages/editor/components/ai-key-setting");
-    return { default: Setting };
+    const { AiKeyItem: Item } =
+      await import("#/pages/editor/components/ai-key-item");
+    return { default: Item };
   } catch {
-    return { default: NoAiKeySetting };
+    return { default: NoAiKeyItem };
   }
 });
 
@@ -142,11 +143,14 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
         extraSettings={
           demo ? null : (
             <Suspense>
-              <AiKeySetting
+              <AiKeyItem
                 onSetUp={pageOpen ? undefined : () => openPage(AI_SETUP_PATH)}
               />
             </Suspense>
           )
+        }
+        download={
+          pageOpen ? null : <DownloadButton form={form} settings={settings} />
         }
       />
     </>

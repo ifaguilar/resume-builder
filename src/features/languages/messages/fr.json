@@ -94,7 +94,6 @@
   "design_template_title": "Modèle",
   "design_template_modern": "Moderne",
   "design_template_classic": "Classique",
-  "design_language_title": "Langue",
   "design_sections_title": "Sections",
   "design_sections_tip": "Jeunes diplômés : placez Formation en premier.",
   "design_section_summary": "Profil",
@@ -461,7 +460,6 @@
   "demo_tour_finish_title": "Emportez-le",
   "demo_tour_finish_text": "Téléchargez le PDF pour postuler et le JSON pour le modifier plus tard.",
 
-  "ai_setting_title": "IA",
   "ai_setup_back": "Retour à l’éditeur",
   "ai_setup_title": "Configurer l’IA",
   "ai_setup_intro": "Les fonctions d’IA utilisent votre propre clé, pour l’IA de votre choix. Quand vous en utilisez une, votre CV va de ce navigateur directement au fournisseur de cette IA, et à personne d’autre.",
@@ -475,6 +473,7 @@
   "ai_key_check": "Vérifier la clé et continuer",
   "ai_key_checking": "Vérification de la clé…",
   "ai_key_remove": "Supprimer la clé",
+  "ai_key_remove_named": "Supprimer la clé {name}",
   "ai_key_removed": "Clé supprimée.",
   "ai_key_ready_title": "Votre clé {name} fonctionne",
   "ai_key_ready_text": "{company} ne vérifie votre crédit que lorsque vous utilisez une fonction d’IA.",

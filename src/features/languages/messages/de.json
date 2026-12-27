@@ -94,7 +94,6 @@
   "design_template_title": "Vorlage",
   "design_template_modern": "Modern",
   "design_template_classic": "Klassisch",
-  "design_language_title": "Sprache",
   "design_sections_title": "Abschnitte",
   "design_sections_tip": "Berufseinsteiger: Ausbildung an den Anfang stellen.",
   "design_section_summary": "Profil",
@@ -461,7 +460,6 @@
   "demo_tour_finish_title": "Nehmen Sie ihn mit",
   "demo_tour_finish_text": "Laden Sie das PDF für Bewerbungen herunter und das JSON zum späteren Bearbeiten.",
 
-  "ai_setting_title": "KI",
   "ai_setup_back": "Zurück zum Editor",
   "ai_setup_title": "KI einrichten",
   "ai_setup_intro": "KI-Funktionen nutzen Ihren eigenen Schlüssel für die KI Ihrer Wahl. Wenn Sie eine verwenden, geht Ihr Lebenslauf von diesem Browser direkt an den Anbieter dieser KI und an niemanden sonst.",
@@ -475,6 +473,7 @@
   "ai_key_check": "Schlüssel prüfen und weiter",
   "ai_key_checking": "Schlüssel wird geprüft…",
   "ai_key_remove": "Schlüssel entfernen",
+  "ai_key_remove_named": "{name}-Schlüssel entfernen",
   "ai_key_removed": "Schlüssel entfernt.",
   "ai_key_ready_title": "Ihr {name}-Schlüssel funktioniert",
   "ai_key_ready_text": "{company} prüft Ihr Guthaben erst, wenn Sie eine KI-Funktion nutzen.",

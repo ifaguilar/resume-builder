@@ -94,7 +94,6 @@
   "design_template_title": "Template",
   "design_template_modern": "Modern",
   "design_template_classic": "Classic",
-  "design_language_title": "Language",
   "design_sections_title": "Sections",
   "design_sections_tip": "Recent graduates: put Education first.",
   "design_section_summary": "Summary",
@@ -461,7 +460,6 @@
   "demo_tour_finish_title": "Take it with you",
   "demo_tour_finish_text": "Download the PDF to apply, and the JSON to keep editing later.",
 
-  "ai_setting_title": "AI",
   "ai_setup_back": "Back to editor",
   "ai_setup_title": "Set up AI",
   "ai_setup_intro": "AI features use your own key, from the AI you choose. When you use one, your CV goes from this browser straight to that AI's provider, and to nobody else.",
@@ -475,6 +473,7 @@
   "ai_key_check": "Check key and continue",
   "ai_key_checking": "Checking key…",
   "ai_key_remove": "Remove key",
+  "ai_key_remove_named": "Remove {name} key",
   "ai_key_removed": "Key removed.",
   "ai_key_ready_title": "Your {name} key works",
   "ai_key_ready_text": "{company} only checks your credit when you use an AI feature.",

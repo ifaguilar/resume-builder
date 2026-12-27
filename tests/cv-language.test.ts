@@ -54,7 +54,10 @@ describe("languageName", () => {
     ["es", "Español"],
     ["fr", "Français"],
     ["de", "Deutsch"],
-  ] as const)("names %s as %s", (language, expected) => {
+    ["it", "Italiano"],
+    ["pt-BR", "Português (Brasil)"],
+    ["not a language", "not a language"],
+  ])("names %s as %s", (language, expected) => {
     expect(languageName(language)).toBe(expected);
   });
 });

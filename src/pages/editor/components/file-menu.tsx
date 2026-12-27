@@ -1,15 +1,15 @@
 import { useSelector } from "@tanstack/react-form";
-import { ChevronDownIcon, Download, FileDown, PencilIcon } from "lucide-react";
+import { ChevronDownIcon, Download, PencilIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { SetStateAction } from "react";
 import { flushSync } from "react-dom";
 
 import { fileTitle } from "#/features/export/file-name";
 import { useExportJson } from "#/features/resume-form/use-export-json";
-import { useExportPdf } from "#/features/resume-form/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import { cleanFileName } from "#/features/resume/file-name";
 import type { Settings } from "#/features/resume/settings-schema";
+import { CvLanguageMenu } from "#/pages/editor/components/cv-language-menu";
 import {
   SaveFailedAnnouncer,
   SaveStatusMark,
@@ -17,8 +17,6 @@ import {
 import { WIDE_BAR_QUERY } from "#/pages/editor/constants";
 import type { SaveStatus } from "#/pages/editor/use-draft-autosave";
 import { m } from "#/paraglide/messages.js";
-import { NoticeDialog } from "#/shared/components/notice-dialog";
-import { StatusIcon } from "#/shared/components/status-icon";
 import { Button } from "#/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -101,7 +99,6 @@ export function FileMenu({
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
   const status = useValueStore(saveStatus);
   const shownStatus = onlyFailedSaves && status !== "failed" ? "idle" : status;
-  const pdf = useExportPdf(form, settings);
   const { exportJson } = useExportJson(form, settings);
   const [renaming, setRenaming] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -162,14 +159,10 @@ export function FileMenu({
                     <Button variant="ghost" size={compact ? "sm" : "default"} />
                   }
                   aria-label={m.editor_file_menu_label({ name: title })}
-                  aria-busy={pdf.status === "busy"}
                   className="max-w-full min-w-0"
                 />
               }
             >
-              {pdf.status === "idle" ? null : (
-                <StatusIcon status={pdf.status} icon={null} />
-              )}
               <span className="truncate font-medium">{title}</span>
               <SaveStatusMark status={shownStatus} compact={compact} />
               <ChevronDownIcon
@@ -177,7 +170,7 @@ export function FileMenu({
                 className="shrink-0 text-muted-foreground"
               />
             </TooltipTrigger>
-            <TooltipContent>{title}</TooltipContent>
+            <TooltipContent className="wrap-anywhere">{title}</TooltipContent>
           </Tooltip>
           <DropdownMenuContent
             align="center"
@@ -192,11 +185,8 @@ export function FileMenu({
               <PencilIcon />
               {m.editor_file_rename()}
             </DropdownMenuItem>
+            <CvLanguageMenu form={form} compact={compact} />
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => void pdf.exportPdf()}>
-              <FileDown />
-              {m.export_pdf_button()}
-            </DropdownMenuItem>
             <DropdownMenuItem onClick={exportJson}>
               <Download />
               {m.export_json_button()}
@@ -205,7 +195,6 @@ export function FileMenu({
         </DropdownMenu>
       )}
       <SaveFailedAnnouncer status={status} />
-      <NoticeDialog notice={pdf.notice} onClose={pdf.clearNotice} />
     </>
   );
 }

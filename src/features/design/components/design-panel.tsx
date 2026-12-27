@@ -3,17 +3,12 @@ import { useSelector } from "@tanstack/react-form";
 import type { ComponentProps, Dispatch, SetStateAction } from "react";
 
 import { AccentColorField } from "#/features/design/components/accent-color-field";
-import { CvLanguageField } from "#/features/design/components/cv-language-field";
 import { FontSizeField } from "#/features/design/components/font-size-field";
 import { PageSizeField } from "#/features/design/components/page-size-field";
 import { SectionsField } from "#/features/design/components/sections-field";
 import { SpacingField } from "#/features/design/components/spacing-field";
 import { TemplateField } from "#/features/design/components/template-field";
-import {
-  cvLanguage,
-  cvWords,
-  unsupportedCvLanguage,
-} from "#/features/languages/cv-language";
+import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
 import { m } from "#/paraglide/messages.js";
@@ -53,13 +48,6 @@ export function DesignPanel({
             onChange={(templateId) =>
               onSettingsChange((current) => ({ ...current, templateId }))
             }
-          />
-        </PanelSection>
-        <PanelSection title={m.design_language_title()}>
-          <CvLanguageField
-            value={language}
-            unsupported={unsupportedCvLanguage({ meta })}
-            onChange={(next) => form.setFieldValue("meta.language", next)}
           />
         </PanelSection>
         <PanelSection title={m.design_sections_title()}>

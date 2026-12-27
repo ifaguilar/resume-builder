@@ -11,17 +11,19 @@ export function AppHeader({
   newFile,
   fileMenu,
   extraSettings,
+  download,
 }: {
   newFile: ReactNode;
   fileMenu: ReactNode;
   extraSettings: ReactNode;
+  download: ReactNode;
 }) {
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
 
   return (
     <div className="@container/header shrink-0 border-b">
-      <header className="relative flex h-14 items-center justify-between gap-2 px-3 sm:gap-4 @lg/header:px-6">
-        <h1 className="shrink-0">
+      <header className="flex h-14 items-center justify-between gap-2 px-3 sm:gap-4 @lg/header:px-6 @4xl/header:grid @4xl/header:grid-cols-[1fr_minmax(0,auto)_1fr]">
+        <h1 className="shrink-0 whitespace-nowrap">
           <Link
             to="/"
             className="flex rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -33,12 +35,11 @@ export function AppHeader({
             )}
           </Link>
         </h1>
-        <div className="absolute left-1/2 flex w-full max-w-2/5 -translate-x-1/2 justify-center @xl/header:max-w-1/3 @5xl/header:max-w-1/2">
-          {fileMenu}
-        </div>
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex min-w-0 flex-1">{fileMenu}</div>
+        <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
           {newFile}
           <SettingsMenu compact={compact} extra={extraSettings} />
+          {download}
         </div>
       </header>
     </div>

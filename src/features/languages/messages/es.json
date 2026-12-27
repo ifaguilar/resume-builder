@@ -94,7 +94,6 @@
   "design_template_title": "Plantilla",
   "design_template_modern": "Moderna",
   "design_template_classic": "Clásica",
-  "design_language_title": "Idioma",
   "design_sections_title": "Secciones",
   "design_sections_tip": "Si te acabas de graduar, pon Formación primero.",
   "design_section_summary": "Perfil",
@@ -461,7 +460,6 @@
   "demo_tour_finish_title": "Llévatelo",
   "demo_tour_finish_text": "Descarga el PDF para postularte y el JSON para seguir editando.",
 
-  "ai_setting_title": "IA",
   "ai_setup_back": "Volver al editor",
   "ai_setup_title": "Configurar la IA",
   "ai_setup_intro": "Las funciones de IA usan tu propia clave, de la IA que elijas. Cuando usas una, tu CV va de este navegador directamente al proveedor de esa IA, y a nadie más.",
@@ -475,6 +473,7 @@
   "ai_key_check": "Comprobar la clave y continuar",
   "ai_key_checking": "Comprobando la clave…",
   "ai_key_remove": "Quitar la clave",
+  "ai_key_remove_named": "Quitar la clave de {name}",
   "ai_key_removed": "Clave quitada.",
   "ai_key_ready_title": "Tu clave de {name} funciona",
   "ai_key_ready_text": "{company} solo comprueba tu saldo cuando usas una función de IA.",
