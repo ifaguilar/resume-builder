@@ -61,7 +61,7 @@ export function CountryField({ label, placeholder }: CountryFieldProps) {
             placeholder={placeholder}
             aria-invalid={isInvalid || undefined}
             aria-describedby={describedBy(id, { warnings })}
-            className="w-full border-foreground/15 bg-background shadow-xs has-[[data-slot][aria-invalid=true]]:border-warning has-[[data-slot][aria-invalid=true]]:ring-warning/20 dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:ring-warning/40 [&_input]:pr-9"
+            className="w-full has-[[data-slot][aria-invalid=true]]:border-warning has-[[data-slot][aria-invalid=true]]:ring-warning/20 dark:has-[[data-slot][aria-invalid=true]]:ring-warning/40 [&_input]:pr-9"
             showTrigger={false}
             onKeyDown={keepValueOnEscape}
             {...focusProps}

@@ -210,7 +210,7 @@ function KeywordList({ label, placeholder, description }: KeywordsFieldProps) {
             aria-describedby={describedBy(id, { warnings })}
             value={draft}
             placeholder={placeholder}
-            className="h-8 min-w-0 border-foreground/15 bg-background shadow-xs aria-invalid:border-warning aria-invalid:ring-warning/20 dark:bg-input/30 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
+            className="min-w-0 aria-invalid:border-warning aria-invalid:ring-warning/20 dark:aria-invalid:border-warning/50 dark:aria-invalid:ring-warning/40"
             onChange={(event) => handleDraftChange(event.target.value)}
             onKeyDown={handleDraftKeyDown}
             onFocus={focusProps.onFocus}
@@ -279,7 +279,7 @@ function KeywordRow({
         aria-label={label}
         value={text}
         className={cn(
-          "h-8 min-w-0 border-foreground/15 bg-background shadow-xs dark:bg-input/30",
+          "min-w-0",
           item?.isDragging && "border-transparent shadow-none",
         )}
         onChange={(event) => setText(event.target.value)}

@@ -58,7 +58,7 @@ export function AutocompleteField({
       >
         <Autocomplete.InputGroup
           render={
-            <InputGroup className="border-foreground/15 bg-background shadow-xs has-[[data-slot][aria-invalid=true]]:border-warning has-[[data-slot][aria-invalid=true]]:ring-warning/20 dark:bg-input/30 dark:has-[[data-slot][aria-invalid=true]]:ring-warning/40" />
+            <InputGroup className="has-[[data-slot][aria-invalid=true]]:border-warning has-[[data-slot][aria-invalid=true]]:ring-warning/20 dark:has-[[data-slot][aria-invalid=true]]:ring-warning/40" />
           }
         >
           <Autocomplete.Input
@@ -86,14 +86,14 @@ export function AutocompleteField({
             align="start"
             className="isolate z-50"
           >
-            <Autocomplete.Popup className="relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-2xl ring-1 ring-foreground/5 duration-100 data-empty:hidden data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+            <Autocomplete.Popup className="relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100 data-empty:hidden data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
               <PopupScrollArea className="max-h-[min(--spacing(72),var(--available-height))] scroll-py-1">
                 <Autocomplete.List className="p-1">
                   {(suggestion: string) => (
                     <Autocomplete.Item
                       key={suggestion}
                       value={suggestion}
-                      className="relative flex w-full items-center gap-2.5 rounded-xl py-2 pr-8 pl-3 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+                      className="relative flex w-full items-center gap-2.5 rounded-md py-2 pr-8 pl-3 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground"
                     >
                       {suggestion}
                     </Autocomplete.Item>
