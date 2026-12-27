@@ -2,7 +2,7 @@ import { runInNewContext } from "node:vm";
 
 import { describe, expect, it } from "vitest";
 
-import { htmlHeadTags, preloadedImage } from "#/shared/lib/html-head";
+import { htmlHeadTags, preloadedImages } from "#/shared/lib/html-head";
 
 const OPTIONS = {
   title: "Resume Builder",
@@ -11,13 +11,17 @@ const OPTIONS = {
   socialImage: { path: "/og-image.png", width: 1200, height: 630 },
   script: "(() => {})()",
   preloadFont: "/fonts/Inter-Regular.ttf",
-  preloadImage: {
+  preloadImages: {
     path: "/",
+    darkClass: "dark",
     sources: [
-      { file: "src/images/cv-640.webp", width: 640 },
-      { file: "src/images/cv-1224.webp", width: 1224 },
+      {
+        file: "src/images/light.webp",
+        media: "(min-width: 40rem)",
+        dark: false,
+      },
+      { file: "src/images/dark.webp", media: "(min-width: 40rem)", dark: true },
     ],
-    sizes: "(min-width: 1024px) 520px, 100vw",
   },
 };
 
@@ -34,10 +38,13 @@ function asset(fileName: string, originalFileName: string) {
   };
 }
 
-function runScript(code: string, pathname: string): unknown[] {
+function runScript(code: string, pathname: string, theme: string): unknown[] {
   const appended: unknown[] = [];
   const document = {
     createElement: () => ({}),
+    documentElement: {
+      classList: { contains: (name: string) => name === theme },
+    },
     head: { append: (node: unknown) => appended.push(node) },
   };
   runInNewContext(code, { location: { pathname }, document });
@@ -91,43 +98,43 @@ describe("htmlHeadTags", () => {
     });
   });
 
-  it("preloads the hero image from its hashed build files on its own page", () => {
-    const image = preloadedImage(
-      OPTIONS.preloadImage.sources,
+  it("preloads only the picture of the current theme, on its own page", () => {
+    const images = preloadedImages(
+      OPTIONS.preloadImages.sources,
       {
-        "assets/cv-640-a1.webp": asset(
-          "assets/cv-640-a1.webp",
-          "src/images/cv-640.webp",
+        "assets/light-a1.webp": asset(
+          "assets/light-a1.webp",
+          "src/images/light.webp",
         ),
-        "assets/cv-1224-b2.webp": asset(
-          "assets/cv-1224-b2.webp",
-          "src/images/cv-1224.webp",
+        "assets/dark-b2.webp": asset(
+          "assets/dark-b2.webp",
+          "src/images/dark.webp",
         ),
       },
       "/",
     );
-    const script = htmlHeadTags(OPTIONS, true, image).at(-1)?.children;
+    const script = htmlHeadTags(OPTIONS, true, images).at(-1)?.children;
     if (typeof script !== "string") {
       throw new TypeError("Expected an inline script");
     }
-    const code = script;
-    expect(runScript(code, "/")).toEqual([
-      {
-        rel: "preload",
-        as: "image",
-        href: "/assets/cv-1224-b2.webp",
-        imageSrcset:
-          "/assets/cv-640-a1.webp 640w, /assets/cv-1224-b2.webp 1224w",
-        imageSizes: OPTIONS.preloadImage.sizes,
-        fetchPriority: "high",
-      },
+    const link = {
+      rel: "preload",
+      as: "image",
+      media: "(min-width: 40rem)",
+      fetchPriority: "high",
+    };
+    expect(runScript(script, "/", "")).toEqual([
+      { ...link, href: "/assets/light-a1.webp" },
     ]);
-    expect(runScript(code, "/editor")).toEqual([]);
+    expect(runScript(script, "/", "dark")).toEqual([
+      { ...link, href: "/assets/dark-b2.webp" },
+    ]);
+    expect(runScript(script, "/editor", "")).toEqual([]);
   });
 
   it("fails the build when a preloaded image is missing", () => {
-    expect(() => preloadedImage(OPTIONS.preloadImage.sources, {}, "/")).toThrow(
-      "src/images/cv-640.webp",
-    );
+    expect(() =>
+      preloadedImages(OPTIONS.preloadImages.sources, {}, "/"),
+    ).toThrow("src/images/light.webp");
   });
 });

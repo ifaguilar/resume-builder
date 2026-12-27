@@ -1,6 +1,6 @@
 import type { HtmlTagDescriptor, Plugin, Rolldown } from "vite";
 
-type ImageSource = { file: string; width: number };
+type PreloadSource = { file: string; media: string; dark: boolean };
 
 type HtmlHeadOptions = {
   title: string;
@@ -9,14 +9,14 @@ type HtmlHeadOptions = {
   preloadFont: string;
   siteUrl: string;
   socialImage: { path: string; width: number; height: number };
-  preloadImage: {
+  preloadImages: {
     path: string;
-    sources: readonly ImageSource[];
-    sizes: string;
+    darkClass: string;
+    sources: readonly PreloadSource[];
   };
 };
 
-export type PreloadedImage = { href: string; srcSet: string };
+export type PreloadedImage = { href: string; media: string; dark: boolean };
 
 function meta(
   key: "name" | "property",
@@ -34,10 +34,10 @@ export function htmlHeadTags(
     preloadFont,
     siteUrl,
     socialImage,
-    preloadImage,
+    preloadImages,
   }: HtmlHeadOptions,
   isBuild: boolean,
-  image?: PreloadedImage,
+  images: readonly PreloadedImage[] = [],
 ): HtmlTagDescriptor[] {
   const pageUrl = `${siteUrl}/`;
   const imageUrl = `${siteUrl}${socialImage.path}`;
@@ -71,46 +71,38 @@ export function htmlHeadTags(
       injectTo: "head",
     });
   }
-  if (image) {
-    const link = {
-      rel: "preload",
-      as: "image",
-      href: image.href,
-      imageSrcset: image.srcSet,
-      imageSizes: preloadImage.sizes,
-      fetchPriority: "high",
-    };
+  if (images.length > 0) {
+    const { path, darkClass } = preloadImages;
+    const links = images.map(({ href, media, dark }) => ({
+      dark,
+      link: { rel: "preload", as: "image", href, media, fetchPriority: "high" },
+    }));
     tags.push({
       tag: "script",
-      children: `if (location.pathname === ${JSON.stringify(preloadImage.path)}) document.head.append(Object.assign(document.createElement("link"), ${JSON.stringify(link)}));`,
+      children: `if (location.pathname === ${JSON.stringify(path)}) for (const { dark, link } of ${JSON.stringify(links)}) if (dark === document.documentElement.classList.contains(${JSON.stringify(darkClass)})) document.head.append(Object.assign(document.createElement("link"), link));`,
       injectTo: "head",
     });
   }
   return tags;
 }
 
-export function preloadedImage(
-  sources: readonly ImageSource[],
+export function preloadedImages(
+  sources: readonly PreloadSource[],
   bundle: Rolldown.OutputBundle,
   base: string,
-): PreloadedImage {
+): PreloadedImage[] {
   const assets = Object.values(bundle).filter(
     (output) => output.type === "asset",
   );
-  const urls = sources.map(({ file, width }) => {
+  return sources.map(({ file, media, dark }) => {
     const asset = assets.find(({ originalFileNames }) =>
       originalFileNames.includes(file),
     );
     if (!asset) {
       throw new Error(`No built asset for ${file}`);
     }
-    return { url: `${base}${asset.fileName}`, width };
+    return { href: `${base}${asset.fileName}`, media, dark };
   });
-  const largest = urls.reduce((a, b) => (b.width > a.width ? b : a));
-  return {
-    href: largest.url,
-    srcSet: urls.map(({ url, width }) => `${url} ${width}w`).join(", "),
-  };
 }
 
 export function htmlHead(options: HtmlHeadOptions): Plugin {
@@ -123,10 +115,10 @@ export function htmlHead(options: HtmlHeadOptions): Plugin {
       base = config.base;
     },
     transformIndexHtml(_html, { bundle }) {
-      const image = bundle
-        ? preloadedImage(options.preloadImage.sources, bundle, base)
-        : undefined;
-      return htmlHeadTags(options, isBuild, image);
+      const images = bundle
+        ? preloadedImages(options.preloadImages.sources, bundle, base)
+        : [];
+      return htmlHeadTags(options, isBuild, images);
     },
   };
 }
