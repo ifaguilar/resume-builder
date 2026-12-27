@@ -40,7 +40,7 @@ export function DesignPanel({
   const language = cvLanguage({ meta });
 
   return (
-    <ScrollArea className="@container/form h-full bg-panel">
+    <ScrollArea className="@container/form min-h-0 flex-1 bg-panel">
       <ScrollAreaPrimitive.Content className="flex min-w-0! flex-col gap-4 py-2 @lg/form:py-4">
         <PanelSection data-slot="template" title={m.design_template_title()}>
           <TemplateField
