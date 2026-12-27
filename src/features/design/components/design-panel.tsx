@@ -20,7 +20,7 @@ function PanelSection({
   ...props
 }: ComponentProps<"section"> & { title: string }) {
   return (
-    <section className="flex flex-col gap-4 px-3 py-4 @lg/form:px-6" {...props}>
+    <section className="flex flex-col gap-4 px-4 py-4 @lg/form:px-6" {...props}>
       <h3 className="text-base font-semibold">{title}</h3>
       {children}
     </section>

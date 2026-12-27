@@ -96,7 +96,7 @@ export function SectionHeading({
   ...menu
 }: SectionMenuProps & { rename?: SectionRename }) {
   return (
-    <div className="flex h-16 shrink-0 items-center gap-1 border-b border-transparent px-3 transition-colors has-[+[data-overflow-y-start]]:border-border @lg/form:px-6">
+    <div className="flex h-16 shrink-0 items-center gap-1 border-b border-transparent px-4 transition-colors has-[+[data-overflow-y-start]]:border-border @lg/form:px-6">
       {rename === undefined ? (
         <SectionMenu {...menu} />
       ) : (

@@ -105,7 +105,7 @@ export function EntryList({
   }
 
   return (
-    <div ref={listRef} className="flex flex-col gap-4">
+    <div ref={listRef} className="flex flex-col gap-2">
       {count === 0 ? (
         <p className="text-sm text-muted-foreground">{messages.empty()}</p>
       ) : (

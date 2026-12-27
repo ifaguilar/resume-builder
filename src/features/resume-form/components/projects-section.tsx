@@ -26,7 +26,6 @@ const PROJECT_FIELDS = {
     <field.RichTextField
       label={m.form_project_description_label()}
       placeholder={m.form_project_description_placeholder()}
-      description={m.form_project_description_tip()}
       lengthLimit={PROJECT_DESCRIPTION_LENGTH_LIMIT}
     />
   ),

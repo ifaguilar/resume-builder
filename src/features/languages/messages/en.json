@@ -309,7 +309,6 @@
   "form_category_placeholder": "e.g. Frontend",
   "form_skills_label": "Skills",
   "form_skills_placeholder": "e.g. React, TypeScript, CSS",
-  "form_skills_tip": "Use the same words as the job posting.",
 
   "form_language_empty": "No languages yet.",
   "form_language_add": "Add language",
@@ -367,7 +366,6 @@
   "form_project_name_placeholder": "e.g. Budget tracker",
   "form_project_description_label": "Description",
   "form_project_description_placeholder": "e.g. A web app that helps students track monthly spending.",
-  "form_project_description_tip": "One sentence: what it is and who it's for.",
   "form_project_url_label": "URL",
   "form_project_url_placeholder": "e.g. https://github.com/ana-torres/project",
   "form_project_achievements_placeholder": "e.g. Grew to 2,000 monthly users in six months",

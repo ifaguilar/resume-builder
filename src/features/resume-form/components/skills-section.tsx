@@ -35,7 +35,6 @@ const SKILL_FIELDS = {
     <field.KeywordsField
       label={m.form_skills_label()}
       placeholder={m.form_skills_placeholder()}
-      description={m.form_skills_tip()}
     />
   ),
 } satisfies FieldRenderers<LayoutName<typeof SKILL_LAYOUT>>;

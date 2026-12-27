@@ -309,7 +309,6 @@
   "form_category_placeholder": "z. B. Frontend",
   "form_skills_label": "Kenntnisse",
   "form_skills_placeholder": "z. B. React, TypeScript, CSS",
-  "form_skills_tip": "Verwenden Sie dieselben Begriffe wie die Stellenanzeige.",
 
   "form_language_empty": "Noch keine Sprachen.",
   "form_language_add": "Sprache hinzufügen",
@@ -367,7 +366,6 @@
   "form_project_name_placeholder": "z. B. Haushaltsbuch",
   "form_project_description_label": "Beschreibung",
   "form_project_description_placeholder": "z. B. Eine Web-App, mit der Studierende ihre monatlichen Ausgaben verfolgen.",
-  "form_project_description_tip": "Ein Satz: was es ist und für wen.",
   "form_project_url_label": "URL",
   "form_project_url_placeholder": "z. B. https://github.com/lena-schmidt/projekt",
   "form_project_achievements_placeholder": "z. B. In sechs Monaten auf 2.000 monatliche Nutzer gewachsen",

@@ -227,7 +227,7 @@ export function FormPanel({
       />
       <EntryRevealContext value={revealers}>
         <ScrollArea className="min-h-0 flex-1">
-          <ScrollAreaPrimitive.Content className="min-w-0! px-3 pt-1 pb-6 @lg/form:px-6">
+          <ScrollAreaPrimitive.Content className="min-w-0! px-4 pt-1 pb-6 @lg/form:px-6">
             {FORM_STEPS.map((formStep) => {
               return (
                 <section
@@ -268,7 +268,7 @@ export function FormPanel({
         </ScrollArea>
       </EntryRevealContext>
       {desktop
-        ? footer("border-t bg-background px-3 py-3 @lg/form:px-6")
+        ? footer("border-t bg-background px-4 py-3 @lg/form:px-6")
         : null}
     </div>
   );

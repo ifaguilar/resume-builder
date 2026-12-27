@@ -309,7 +309,6 @@
   "form_category_placeholder": "p. ej., Frontend",
   "form_skills_label": "Habilidades",
   "form_skills_placeholder": "p. ej., React, TypeScript, CSS",
-  "form_skills_tip": "Usa las mismas palabras que la oferta de empleo.",
 
   "form_language_empty": "Aún no hay idiomas.",
   "form_language_add": "Añadir idioma",
@@ -367,7 +366,6 @@
   "form_project_name_placeholder": "p. ej., Control de gastos",
   "form_project_description_label": "Descripción",
   "form_project_description_placeholder": "p. ej., Una aplicación web que ayuda a estudiantes a controlar sus gastos mensuales.",
-  "form_project_description_tip": "Una frase: qué es y para quién.",
   "form_project_url_label": "URL",
   "form_project_url_placeholder": "p. ej., https://github.com/ana-torres/proyecto",
   "form_project_achievements_placeholder": "p. ej., Llegó a 2000 usuarios mensuales en seis meses",

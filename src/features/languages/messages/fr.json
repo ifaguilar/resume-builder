@@ -309,7 +309,6 @@
   "form_category_placeholder": "p. ex. Front-end",
   "form_skills_label": "Compétences",
   "form_skills_placeholder": "p. ex. React, TypeScript, CSS",
-  "form_skills_tip": "Reprenez les mots de l’offre d’emploi.",
 
   "form_language_empty": "Aucune langue pour l’instant.",
   "form_language_add": "Ajouter une langue",
@@ -367,7 +366,6 @@
   "form_project_name_placeholder": "p. ex. Suivi de budget",
   "form_project_description_label": "Description",
   "form_project_description_placeholder": "p. ex. Une application web qui aide les étudiants à suivre leurs dépenses mensuelles.",
-  "form_project_description_tip": "Une phrase : ce que c’est et pour qui.",
   "form_project_url_label": "URL",
   "form_project_url_placeholder": "p. ex. https://github.com/camille-martin/projet",
   "form_project_achievements_placeholder": "p. ex. 2 000 utilisateurs mensuels en six mois",

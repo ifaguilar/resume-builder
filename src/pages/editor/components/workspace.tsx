@@ -74,7 +74,7 @@ export function Workspace({
             <h2
               ref={designTitleRef}
               tabIndex={-1}
-              className="px-3 pt-4 text-2xl font-semibold tracking-tight outline-none @lg/form:px-6"
+              className="px-4 pt-4 text-2xl font-semibold tracking-tight outline-none @lg/form:px-6"
             >
               {m.editor_view_design()}
             </h2>
