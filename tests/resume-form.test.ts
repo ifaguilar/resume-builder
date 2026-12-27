@@ -702,10 +702,10 @@ describe("stepStatuses", () => {
     expect(statuses.personal).toEqual({ warnings: 2, gain: 20 });
   });
 
-  it("leaves the add-section step without marks", () => {
+  it("leaves Finish without marks", () => {
     const resume = fixtures["/tests/fixtures/senior.json"];
     expect(resume).toBeDefined();
-    expect(statusesOf(resume ?? {}, []).add).toEqual({
+    expect(statusesOf(resume ?? {}, []).finish).toEqual({
       warnings: 0,
       gain: 0,
     });
@@ -720,26 +720,19 @@ function steps(
 }
 
 describe("shownSteps", () => {
-  it("shows Work and Education by default, then the Add page and Finish", () => {
+  it("shows Work and Education by default, then Finish", () => {
     expect(steps(DEFAULT_SETTINGS.addedSections)).toEqual([
       "personal",
       "summary",
       "skills",
       "work",
       "education",
-      "add",
       "finish",
     ]);
   });
 
   it("shows only the fixed steps when nothing is added", () => {
-    expect(steps([])).toEqual([
-      "personal",
-      "summary",
-      "skills",
-      "add",
-      "finish",
-    ]);
+    expect(steps([])).toEqual(["personal", "summary", "skills", "finish"]);
   });
 
   it("puts Work back in its place when it's added again", () => {
@@ -753,7 +746,6 @@ describe("shownSteps", () => {
       "skills",
       "work",
       "education",
-      "add",
       "finish",
     ]);
   });
@@ -770,7 +762,6 @@ describe("shownSteps", () => {
       "languages",
       "work",
       "education",
-      "add",
       "finish",
     ]);
   });
@@ -794,7 +785,6 @@ describe("shownSteps", () => {
       "work",
       "certificates",
       "languages",
-      "add",
       "finish",
     ]);
     expect(
@@ -807,7 +797,6 @@ describe("shownSteps", () => {
       "work",
       "languages",
       "certificates",
-      "add",
       "finish",
     ]);
   });
@@ -825,16 +814,11 @@ describe("shownSteps", () => {
       "education",
       "projects",
       "languages",
-      "add",
       "finish",
     ]);
   });
 
-  it("drops the Add page once every optional section is added", () => {
-    expect(steps([...OPTIONAL_SECTION_IDS])).not.toContain("add");
-  });
-
-  it("ends with Finish after the last section once nothing is left to add", () => {
+  it("ends with Finish after the last section", () => {
     expect(steps([...OPTIONAL_SECTION_IDS]).slice(-2)).toEqual([
       "certificates",
       "finish",

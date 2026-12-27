@@ -71,6 +71,8 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
   const { view, step } = editorRoute.useSearch();
   const navigate = useNavigate();
   const newButtonRef = useRef<HTMLButtonElement>(null);
+  const designTitleRef = useRef<HTMLHeadingElement>(null);
+  const designWanted = useRef(false);
   const pageOpen = page !== undefined;
   const compact = !useMediaQuery(WIDE_BAR_QUERY);
   const pageWasOpen = useRef(pageOpen);
@@ -81,6 +83,13 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
     }
     pageWasOpen.current = pageOpen;
   }, [pageOpen]);
+
+  useEffect(() => {
+    if (view === "design" && designWanted.current) {
+      designTitleRef.current?.focus();
+    }
+    designWanted.current = false;
+  }, [view]);
 
   function replace(next: Draft, replacement: Replacement) {
     autosave.cancel();
@@ -99,6 +108,11 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
       search: (prev) => ({ ...prev, view: next }),
       replace: true,
     });
+  }
+
+  function openDesign() {
+    designWanted.current = true;
+    show("design");
   }
 
   function openPage(to: typeof AI_SETUP_PATH | typeof IMPORT_PATH) {
@@ -161,6 +175,7 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
       form={form}
       settings={settings}
       onSettingsChange={changeSettings}
+      onOpenDesign={openDesign}
     />
   );
   const designPanel = (
@@ -177,6 +192,7 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
       onShow={show}
       hidden={pageOpen}
       notice={<SaveFailedStrip store={autosave.status} />}
+      designTitleRef={designTitleRef}
       edit={formPanel}
       design={designPanel}
       preview={<PreviewPanel form={form} settings={settings} />}

@@ -9,7 +9,6 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { STEP_TEXT } from "#/features/resume-form/steps";
-import { OPTIONAL_SECTION_IDS } from "#/features/resume/constants";
 import type { OptionalSectionId } from "#/features/resume/constants";
 import { m } from "#/paraglide/messages.js";
 import { ActionCard } from "#/shared/components/action-card";
@@ -40,17 +39,13 @@ const SECTION_CARDS = {
   { icon: LucideIcon; description: () => string }
 >;
 
-export function AddSectionPage({
-  addedSections,
+export function AddSectionCards({
+  available,
   onAdd,
 }: {
-  addedSections: readonly OptionalSectionId[];
+  available: readonly OptionalSectionId[];
   onAdd: (id: OptionalSectionId) => void;
 }) {
-  const available = OPTIONAL_SECTION_IDS.filter(
-    (id) => !addedSections.includes(id),
-  );
-
   return (
     <ul className="flex flex-col gap-2">
       {available.map((id) => (

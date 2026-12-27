@@ -6,7 +6,6 @@ import type { Dispatch, SetStateAction } from "react";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { completeness, fieldGains } from "#/features/resume-form/completeness";
-import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
 import { CompletenessMeter } from "#/features/resume-form/components/completeness-meter";
@@ -34,7 +33,6 @@ import {
   withoutSection,
 } from "#/features/resume-form/optional-sections";
 import {
-  ADD_SECTION_STEP,
   DEFAULT_STEP,
   FINISH_STEP,
   FORM_STEPS,
@@ -97,10 +95,12 @@ export function FormPanel({
   form,
   settings,
   onSettingsChange,
+  onOpenDesign,
 }: {
   form: ResumeForm;
   settings: Settings;
   onSettingsChange: Dispatch<SetStateAction<Settings>>;
+  onOpenDesign: () => void;
 }) {
   const { step } = editorRoute.useSearch();
   const { sections, addedSections } = settings;
@@ -152,7 +152,7 @@ export function FormPanel({
   const remove = useCallback(
     (section: OptionalSectionId) => {
       onSettingsChange((current) => withoutSection(current, section));
-      select(ADD_SECTION_STEP);
+      select(FINISH_STEP);
     },
     [onSettingsChange, select],
   );
@@ -209,13 +209,13 @@ export function FormPanel({
                         ) : null
                       }
                     />
-                    {formStep === ADD_SECTION_STEP ? (
-                      <AddSectionPage
-                        addedSections={settings.addedSections}
+                    {formStep === FINISH_STEP ? (
+                      <FinishPage
+                        form={form}
+                        settings={settings}
                         onAdd={add}
+                        onOpenDesign={onOpenDesign}
                       />
-                    ) : formStep === FINISH_STEP ? (
-                      <FinishPage form={form} settings={settings} />
                     ) : (
                       <StepBody
                         step={formStep}

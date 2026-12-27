@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
 
-import { ADD_SECTION_STEP, STEP_TEXT } from "#/features/resume-form/steps";
+import { STEP_TEXT } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
@@ -119,20 +119,7 @@ export function StepHeading({
   return (
     <header className="flex flex-col gap-1">
       <div className="flex min-h-8 min-w-0 items-center gap-2">
-        {step === ADD_SECTION_STEP ? (
-          <div className="flex min-w-0 items-baseline gap-2">
-            <StepTitle step={step} headingId={headingId}>
-              {STEP_TEXT[step].title()}
-              <span className="sr-only">{` (${m.form_optional()})`}</span>
-            </StepTitle>
-            <span
-              aria-hidden
-              className="shrink-0 text-sm text-muted-foreground"
-            >
-              {m.form_optional()}
-            </span>
-          </div>
-        ) : rename === undefined ? (
+        {rename === undefined ? (
           <StepTitle step={step} headingId={headingId}>
             {STEP_TEXT[step].title()}
           </StepTitle>

@@ -29,7 +29,6 @@ export function stepStatuses(
     projects: status("projects"),
     education: status("education"),
     certificates: status("certificates"),
-    add: { warnings: 0, gain: 0 },
     finish: { warnings: 0, gain: 0 },
   };
 }
