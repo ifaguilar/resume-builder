@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { oneOf } from "#/shared/lib/one-of";
 
-const VIEWS = ["edit", "customize", "preview"] as const;
+const VIEWS = ["edit", "design", "preview"] as const;
 
 describe("oneOf", () => {
   it("keeps a value from the list", () => {

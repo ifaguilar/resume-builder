@@ -38,14 +38,14 @@ export function PhoneLayout({
     >
       <div className="border-b px-3 py-2 @lg/phone:px-6">
         <TabsList
-          aria-label={m.editor_view_tabs()}
+          aria-label={m.editor_view_label()}
           className="w-full group-data-horizontal/tabs:h-10"
         >
           <TabsTrigger value="edit" className="px-3">
-            {m.editor_tab_edit()}
+            {m.editor_view_edit()}
           </TabsTrigger>
           <TabsTrigger value="preview" className="px-3">
-            {m.editor_tab_preview()}
+            {m.editor_view_preview()}
           </TabsTrigger>
         </TabsList>
       </div>

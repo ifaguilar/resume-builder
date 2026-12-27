@@ -5,7 +5,7 @@ export const TOUR_STEP_IDS = [
   "edit",
   "score",
   "preview",
-  "customize",
+  "design",
   "finish",
 ] as const;
 export type TourStepId = (typeof TOUR_STEP_IDS)[number];
@@ -59,8 +59,8 @@ const DESKTOP_STEPS: readonly TourStep[] = [
     target: PREVIEW,
   },
   {
-    id: "customize",
-    view: "customize",
+    id: "design",
+    view: "design",
     step: "personal",
     side: "right",
     target: TEMPLATE,
@@ -80,8 +80,8 @@ const PHONE_STEPS: readonly TourStep[] = [
     popoverInside: true,
   },
   {
-    id: "customize",
-    view: "customize",
+    id: "design",
+    view: "design",
     step: "personal",
     side: "top",
     target: TEMPLATE,

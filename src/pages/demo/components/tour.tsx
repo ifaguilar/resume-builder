@@ -20,9 +20,9 @@ const TOUR_TEXT = {
   edit: { title: m.demo_tour_edit_title, text: m.demo_tour_edit_text },
   score: { title: m.demo_tour_score_title, text: m.demo_tour_score_text },
   preview: { title: m.demo_tour_preview_title, text: m.demo_tour_preview_text },
-  customize: {
-    title: m.demo_tour_customize_title,
-    text: m.demo_tour_customize_text,
+  design: {
+    title: m.demo_tour_design_title,
+    text: m.demo_tour_design_text,
   },
   finish: { title: m.demo_tour_finish_title, text: m.demo_tour_finish_text },
 } as const satisfies Record<

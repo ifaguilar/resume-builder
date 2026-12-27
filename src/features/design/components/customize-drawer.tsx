@@ -51,7 +51,7 @@ export function CustomizeDrawer({
             className="pointer-events-auto relative top-(--drawer-swipe-movement-y) flex h-full translate-y-(--drawer-snap-point-offset) flex-col rounded-t-3xl border-t bg-panel pb-(--drawer-snap-point-offset) shadow-2xl transition-all duration-250 ease-out outline-none data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:transition-none motion-reduce:transition-none"
           >
             <DrawerHeader titleRef={titleRef}>
-              {m.editor_customize_title()}
+              {m.editor_view_design()}
             </DrawerHeader>
             <Drawer.Content className="min-h-0 flex-1">
               {children}

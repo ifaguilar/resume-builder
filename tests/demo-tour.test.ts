@@ -38,8 +38,8 @@ describe.each([
     }
   });
 
-  it("opens Customize for its step", () => {
-    expect(viewOf(desktop, "customize")).toBe("customize");
+  it("opens Design for its step", () => {
+    expect(viewOf(desktop, "design")).toBe("design");
   });
 });
 

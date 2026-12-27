@@ -117,7 +117,7 @@ function PreviewThumbnail() {
           <span className="h-4 w-px bg-white/20" />
           <span className="flex items-center gap-1.5 px-1.5">
             <PaletteIcon className="size-4" />
-            {m.editor_customize_button()}
+            {m.editor_view_design()}
           </span>
         </div>
       </div>

@@ -74,7 +74,7 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
   const autosave = useDraftAutosave(form, settings, storage);
   const { view, step } = editorRoute.useSearch();
   const navigate = useNavigate();
-  const customize = view === "customize";
+  const customize = view === "design";
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const customizeButtonRef = useRef<HTMLButtonElement>(null);
   const newButtonRef = useRef<HTMLButtonElement>(null);
@@ -188,10 +188,10 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
             <PillButton
               size="sm"
               aria-pressed={customize}
-              onClick={() => show(customize ? "edit" : "customize")}
+              onClick={() => show(customize ? "edit" : "design")}
             >
               <PaletteIcon data-icon="inline-start" />
-              {m.editor_customize_button()}
+              {m.editor_view_design()}
             </PillButton>
           }
         />
@@ -213,10 +213,10 @@ function EditorLayout({ draft, storage, demo, page, onReplace }: EditorProps) {
             <PillButton
               ref={customizeButtonRef}
               size="sm"
-              onClick={() => show("customize")}
+              onClick={() => show("design")}
             >
               <PaletteIcon data-icon="inline-start" />
-              {m.editor_customize_button()}
+              {m.editor_view_design()}
             </PillButton>
           }
         />

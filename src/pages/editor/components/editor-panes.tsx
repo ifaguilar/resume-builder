@@ -80,7 +80,7 @@ export function EditorPanes({
             tabIndex={-1}
             className="text-base font-semibold outline-none"
           >
-            {m.editor_customize_title()}
+            {m.editor_view_design()}
           </h2>
         </div>
         <div className="min-h-0 flex-1">{opened ? design : null}</div>

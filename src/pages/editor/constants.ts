@@ -1,7 +1,7 @@
 import { m } from "#/paraglide/messages.js";
 
 export const DRAFT_SAVE_DEBOUNCE_MS = 500;
-export const EDITOR_VIEWS = ["edit", "customize", "preview"] as const;
+export const EDITOR_VIEWS = ["edit", "design", "preview"] as const;
 export type EditorView = (typeof EDITOR_VIEWS)[number];
 export const DEFAULT_EDITOR_VIEW: EditorView = "edit";
 export const PANE_SLIDE_PX = 8;
