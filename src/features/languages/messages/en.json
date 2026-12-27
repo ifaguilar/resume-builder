@@ -220,6 +220,31 @@
   "form_add_certificates_description": "Certifications and licenses, with the issuer and date.",
   "form_finish_title": "Finish",
   "form_finish_intro": "Download the PDF to send, and keep the JSON to edit later.",
+  "form_missing_title": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "thing still missing",
+        "countPlural=other": "things still missing"
+      }
+    }
+  ],
+  "form_missing_name": "full name",
+  "form_missing_headline": "headline",
+  "form_missing_email": "email",
+  "form_missing_phone": "phone number",
+  "form_missing_location": "city or country",
+  "form_missing_summary": "a few lines about you",
+  "form_missing_skill": "at least one skill",
+  "form_missing_job": "at least one job",
+  "form_missing_position": "job title",
+  "form_missing_company": "company",
+  "form_missing_start_date": "start date",
+  "form_missing_education": "at least one degree or course",
+  "form_missing_institution": "institution",
+  "form_missing_degree": "degree or field of study",
+  "form_missing_graduation": "graduation date",
   "form_finish_design_title": "Make it yours",
   "form_finish_design_description": "Change the template, colors, text size and page.",
   "form_finish_copy_title": "Keep a copy",

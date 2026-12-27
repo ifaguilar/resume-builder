@@ -220,6 +220,31 @@
   "form_add_certificates_description": "Zertifizierungen und Lizenzen, mit Aussteller und Datum.",
   "form_finish_title": "Abschließen",
   "form_finish_intro": "Laden Sie das PDF zum Versenden herunter und behalten Sie das JSON, um später weiterzuarbeiten.",
+  "form_missing_title": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Angabe fehlt noch",
+        "countPlural=*": "Angaben fehlen noch"
+      }
+    }
+  ],
+  "form_missing_name": "vollständiger Name",
+  "form_missing_headline": "Berufsbezeichnung",
+  "form_missing_email": "E-Mail-Adresse",
+  "form_missing_phone": "Telefonnummer",
+  "form_missing_location": "Stadt oder Land",
+  "form_missing_summary": "ein paar Zeilen über Sie",
+  "form_missing_skill": "mindestens eine Kenntnis",
+  "form_missing_job": "mindestens eine Stelle",
+  "form_missing_position": "Position",
+  "form_missing_company": "Unternehmen",
+  "form_missing_start_date": "Startdatum",
+  "form_missing_education": "mindestens ein Abschluss oder Kurs",
+  "form_missing_institution": "Hochschule oder Schule",
+  "form_missing_degree": "Abschluss oder Fachrichtung",
+  "form_missing_graduation": "Abschlussdatum",
   "form_finish_design_title": "Ganz Ihr Stil",
   "form_finish_design_description": "Ändern Sie Vorlage, Farben, Schriftgröße und Seite.",
   "form_finish_copy_title": "Kopie behalten",
