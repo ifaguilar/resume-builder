@@ -2,7 +2,6 @@ import { evaluate, useSelector } from "@tanstack/react-form";
 import { cn } from "cn";
 import { use } from "react";
 import type { MouseEvent } from "react";
-import { flushSync } from "react-dom";
 
 import { completeness } from "#/features/resume-form/completeness";
 import type {
@@ -11,7 +10,10 @@ import type {
 } from "#/features/resume-form/completeness";
 import { ChecklistMark } from "#/features/resume-form/components/checklist-mark";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
-import { focusTarget } from "#/features/resume-form/components/focus-target";
+import {
+  focusItem,
+  revealItem,
+} from "#/features/resume-form/components/focus-item";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { ENTRY_TITLES } from "#/features/resume-form/entry-titles";
 import { entryAt, entryRef } from "#/features/resume-form/field-targets";
@@ -76,15 +78,11 @@ export function StepChecklist({
   }
 
   function focusLine(line: ChecklistLine, event: MouseEvent<HTMLElement>) {
-    const entry = entryRef(line.path);
-    const reveal = entry ? revealers?.get(entry.key) : undefined;
-    if (entry && reveal) {
-      flushSync(() => reveal(entry.index));
-    }
+    revealItem(line, revealers);
     const section = event.currentTarget.closest("[data-step-section]");
-    const target = section ? focusTarget(section, line) : null;
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: "center" });
+    if (section) {
+      focusItem(section, line);
+    }
   }
 
   return (

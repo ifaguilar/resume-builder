@@ -6,15 +6,20 @@ import type { Dispatch, SetStateAction } from "react";
 
 import { cvLanguage, cvWords } from "#/features/languages/cv-language";
 import { completeness, fieldGains } from "#/features/resume-form/completeness";
-import { AddSectionPage } from "#/features/resume-form/components/add-section-page";
+import type { CompletenessItem } from "#/features/resume-form/completeness";
 import { BasicsSection } from "#/features/resume-form/components/basics-section";
 import { CertificatesSection } from "#/features/resume-form/components/certificates-section";
 import { CompletenessMeter } from "#/features/resume-form/components/completeness-meter";
+import { DownloadButton } from "#/features/resume-form/components/download-button";
 import { EducationSection } from "#/features/resume-form/components/education-section";
 import { EntryRevealContext } from "#/features/resume-form/components/entry-reveal-context";
 import type { EntryRevealers } from "#/features/resume-form/components/entry-reveal-context";
 import { FieldGainsContext } from "#/features/resume-form/components/field-gains-context";
 import { FinishPage } from "#/features/resume-form/components/finish-page";
+import {
+  focusItem,
+  revealItem,
+} from "#/features/resume-form/components/focus-item";
 import { GainChip } from "#/features/resume-form/components/gain-chip";
 import { LanguagesSection } from "#/features/resume-form/components/languages-section";
 import { ProjectsSection } from "#/features/resume-form/components/projects-section";
@@ -25,6 +30,7 @@ import { StepChecklist } from "#/features/resume-form/components/step-checklist"
 import { StepHeading } from "#/features/resume-form/components/step-heading";
 import type { SectionRename } from "#/features/resume-form/components/step-heading";
 import { StepNav } from "#/features/resume-form/components/step-nav";
+import { StillMissing } from "#/features/resume-form/components/still-missing";
 import { SummarySection } from "#/features/resume-form/components/summary-section";
 import { useStepStatuses } from "#/features/resume-form/components/use-step-statuses";
 import { WorkSection } from "#/features/resume-form/components/work-section";
@@ -33,7 +39,6 @@ import {
   withoutSection,
 } from "#/features/resume-form/optional-sections";
 import {
-  ADD_SECTION_STEP,
   DEFAULT_STEP,
   FINISH_STEP,
   FORM_STEPS,
@@ -96,10 +101,12 @@ export function FormPanel({
   form,
   settings,
   onSettingsChange,
+  onOpenDesign,
 }: {
   form: ResumeForm;
   settings: Settings;
   onSettingsChange: Dispatch<SetStateAction<Settings>>;
+  onOpenDesign: () => void;
 }) {
   const { step } = editorRoute.useSearch();
   const { sections, addedSections } = settings;
@@ -111,6 +118,7 @@ export function FormPanel({
   const defaultTitles = cvWords(cvLanguage({ meta })).sectionTitles;
   const panelRef = useRef<HTMLDivElement>(null);
   const shownStep = useRef(active);
+  const wantedItem = useRef<CompletenessItem>(undefined);
   const idPrefix = useId();
   const [revealers] = useState<EntryRevealers>(() => new Map());
   const gains = useSelector(
@@ -125,9 +133,16 @@ export function FormPanel({
     }
     shownStep.current = active;
     const panel = panelRef.current;
+    const item = wantedItem.current;
+    wantedItem.current = undefined;
     panel
       ?.querySelector("[data-slot=scroll-area-viewport]")
       ?.scrollTo({ top: 0 });
+    const section = panel?.querySelector(`[data-step-section="${active}"]`);
+    if (section && item?.step === active) {
+      focusItem(section, item);
+      return;
+    }
     panel
       ?.querySelector<HTMLElement>(`[data-step-heading="${active}"]`)
       ?.focus({ preventScroll: true });
@@ -148,10 +163,16 @@ export function FormPanel({
     select(section);
   }
 
+  function openItem(item: CompletenessItem) {
+    revealItem(item, revealers);
+    wantedItem.current = item;
+    select(item.step);
+  }
+
   const remove = useCallback(
     (section: OptionalSectionId) => {
       onSettingsChange((current) => withoutSection(current, section));
-      select(ADD_SECTION_STEP);
+      select(FINISH_STEP);
     },
     [onSettingsChange, select],
   );
@@ -208,13 +229,22 @@ export function FormPanel({
                         ) : null
                       }
                     />
-                    {formStep === ADD_SECTION_STEP ? (
-                      <AddSectionPage
-                        addedSections={settings.addedSections}
-                        onAdd={add}
-                      />
-                    ) : formStep === FINISH_STEP ? (
-                      <FinishPage form={form} settings={settings} />
+                    {formStep === FINISH_STEP ? (
+                      <>
+                        <StillMissing
+                          store={form.store}
+                          addedSections={addedSections}
+                          steps={steps}
+                          title={titleOf}
+                          onOpen={openItem}
+                        />
+                        <FinishPage
+                          form={form}
+                          settings={settings}
+                          onAdd={add}
+                          onOpenDesign={onOpenDesign}
+                        />
+                      </>
                     ) : (
                       <StepBody
                         step={formStep}
@@ -236,6 +266,7 @@ export function FormPanel({
         active={active}
         statuses={statuses}
         onSelect={select}
+        last={<DownloadButton form={form} settings={settings} />}
       />
     </div>
   );

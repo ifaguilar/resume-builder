@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { useState } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 import { ViewNav } from "#/pages/editor/components/view-nav";
 import { DESKTOP_QUERY, SHORT_SCREEN_QUERY } from "#/pages/editor/constants";
@@ -13,6 +13,7 @@ export function Workspace({
   onShow,
   hidden,
   notice,
+  designTitleRef,
   edit,
   design,
   preview,
@@ -21,6 +22,7 @@ export function Workspace({
   onShow: (view: EditorView) => void;
   hidden: boolean;
   notice: ReactNode;
+  designTitleRef: Ref<HTMLHeadingElement>;
   edit: ReactNode;
   design: ReactNode;
   preview: ReactNode;
@@ -68,7 +70,11 @@ export function Workspace({
                 "animate-in duration-250 fade-in slide-in-from-bottom-2.5",
             )}
           >
-            <h2 className="px-3 pt-4 text-2xl font-semibold tracking-tight @lg/form:px-6">
+            <h2
+              ref={designTitleRef}
+              tabIndex={-1}
+              className="px-3 pt-4 text-2xl font-semibold tracking-tight outline-none @lg/form:px-6"
+            >
               {m.editor_view_design()}
             </h2>
             <div className="min-h-0 flex-1">{designOpened ? design : null}</div>

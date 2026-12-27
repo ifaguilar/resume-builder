@@ -24,7 +24,7 @@ const HEADLINE = '[data-field="basics.label"]';
 const COMPLETENESS = '[data-slot="completeness"]';
 const PREVIEW = '[data-slot="preview"]';
 const TEMPLATE = '[data-slot="template"]';
-const DOWNLOADS = '[data-step-section="finish"] ul';
+const DOWNLOAD = 'nav [data-slot="download-pdf"]';
 
 const EDIT: TourStep = {
   id: "edit",
@@ -44,8 +44,8 @@ const FINISH: TourStep = {
   id: "finish",
   view: "edit",
   step: "finish",
-  side: "bottom",
-  target: DOWNLOADS,
+  side: "top",
+  target: DOWNLOAD,
 };
 
 const DESKTOP_STEPS: readonly TourStep[] = [

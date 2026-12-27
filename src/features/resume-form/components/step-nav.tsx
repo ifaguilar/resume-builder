@@ -1,17 +1,15 @@
 import { cn } from "cn";
 import { ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import {
   StepMark,
   WarningCount,
 } from "#/features/resume-form/components/step-mark";
 import type { StepStatuses } from "#/features/resume-form/step-status";
-import { ADD_SECTION_STEP } from "#/features/resume-form/steps";
 import type { StepId } from "#/features/resume-form/steps";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
-import { Badge } from "#/shared/components/ui/badge";
 import { Button } from "#/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -48,12 +46,14 @@ export function StepNav({
   active,
   statuses,
   onSelect,
+  last,
 }: {
   steps: readonly StepId[];
   title: (step: StepId) => string;
   active: StepId;
   statuses: StepStatuses;
   onSelect: (step: StepId) => void;
+  last: ReactNode;
 }) {
   const index = steps.indexOf(active);
   const current = index + 1;
@@ -122,31 +122,27 @@ export function StepNav({
                 {stepIndex + 1}
               </span>
               <span className="min-w-0 flex-1 truncate">{title(step)}</span>
-              {step === ADD_SECTION_STEP ? (
-                <Badge
-                  variant="outline"
-                  className="group-focus/dropdown-menu-item:border-transparent group-focus/dropdown-menu-item:bg-accent-foreground/10"
-                >
-                  {m.form_optional()}
-                </Badge>
-              ) : null}
               <StepMark status={statuses[step]} />
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      <StepButton
-        target={steps[index + 1]}
-        word={m.form_step_next_short()}
-        label={m.form_step_next({ step: title(steps[index + 1] ?? active) })}
-        onSelect={onSelect}
-        className="shrink-0"
-      >
-        <span className="hidden @md/form:inline">
-          {m.form_step_next_short()}
-        </span>
-        <ChevronRightIcon aria-hidden data-icon="inline-end" />
-      </StepButton>
+      {current === total ? (
+        last
+      ) : (
+        <StepButton
+          target={steps[index + 1]}
+          word={m.form_step_next_short()}
+          label={m.form_step_next({ step: title(steps[index + 1] ?? active) })}
+          onSelect={onSelect}
+          className="shrink-0"
+        >
+          <span className="hidden @md/form:inline">
+            {m.form_step_next_short()}
+          </span>
+          <ChevronRightIcon aria-hidden data-icon="inline-end" />
+        </StepButton>
+      )}
     </nav>
   );
 }

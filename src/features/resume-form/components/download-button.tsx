@@ -3,22 +3,23 @@ import { DownloadIcon } from "lucide-react";
 import { useExportPdf } from "#/features/resume-form/use-export-pdf";
 import type { ResumeForm } from "#/features/resume-form/use-resume-form";
 import type { Settings } from "#/features/resume/settings-schema";
-import { WIDE_BAR_QUERY } from "#/pages/editor/constants";
 import { m } from "#/paraglide/messages.js";
 import { IconTooltip } from "#/shared/components/icon-tooltip";
 import { NoticeDialog } from "#/shared/components/notice-dialog";
 import { StatusIcon } from "#/shared/components/status-icon";
 import { Button } from "#/shared/components/ui/button";
-import { useMediaQuery } from "#/shared/lib/use-media-query";
 
 export function DownloadButton({
   form,
   settings,
+  variant,
+  compact = false,
 }: {
   form: ResumeForm;
   settings: Settings;
+  variant?: "default" | "outline";
+  compact?: boolean;
 }) {
-  const compact = !useMediaQuery(WIDE_BAR_QUERY);
   const pdf = useExportPdf(form, settings);
   const icon = <StatusIcon status={pdf.status} icon={<DownloadIcon />} />;
 
@@ -27,7 +28,7 @@ export function DownloadButton({
       {compact ? (
         <IconTooltip label={m.export_pdf_button()}>
           <Button
-            variant="outline"
+            variant={variant}
             size="icon"
             aria-busy={pdf.status === "busy"}
             onClick={() => void pdf.exportPdf()}
@@ -37,7 +38,9 @@ export function DownloadButton({
         </IconTooltip>
       ) : (
         <Button
-          variant="outline"
+          data-slot="download-pdf"
+          variant={variant}
+          className="shrink-0"
           aria-busy={pdf.status === "busy"}
           onClick={() => void pdf.exportPdf()}
         >
