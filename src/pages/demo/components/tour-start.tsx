@@ -19,7 +19,7 @@ function TourCard({
   return (
     <section
       aria-labelledby={titleId}
-      className="fixed inset-x-3 bottom-34 z-40 flex flex-col gap-4 rounded-2xl bg-popover p-4 text-sm text-popover-foreground shadow-2xl ring-1 ring-foreground/10 sm:right-6 sm:left-auto sm:w-80 lg:bottom-6"
+      className="fixed inset-x-3 bottom-18 z-40 flex flex-col gap-4 rounded-2xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10 sm:right-6 sm:left-auto sm:w-80 lg:bottom-6"
     >
       <div className="flex flex-col gap-1">
         <h2 id={titleId} className="text-base font-semibold">
@@ -71,16 +71,17 @@ export function TourStart() {
 
   return (
     <>
-      <button
+      <Button
         ref={buttonRef}
-        type="button"
+        variant="ghost"
+        size="sm"
+        className="hover:bg-foreground/8"
         onClick={() => void start()}
-        className="flex shrink-0 items-center gap-1 rounded-md font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <CompassIcon aria-hidden className="size-4" />
+        <CompassIcon aria-hidden data-icon="inline-start" />
         <span className="lg:hidden">{m.demo_tour_start_short()}</span>
         <span className="hidden lg:inline">{m.demo_tour_start()}</span>
-      </button>
+      </Button>
       {offered ? (
         <TourCard onStart={() => void start()} onSkip={dismiss} />
       ) : null}

@@ -222,7 +222,7 @@ export function Tour({
             ref={popupRef}
             initialFocus={nextRef}
             finalFocus={false}
-            className="flex w-80 max-w-(--available-width) flex-col gap-4 rounded-2xl bg-popover p-4 text-sm text-popover-foreground shadow-2xl ring-1 ring-foreground/5 outline-hidden"
+            className="flex w-80 max-w-(--available-width) flex-col gap-4 rounded-2xl bg-popover p-4 text-sm text-popover-foreground shadow-2xl ring-1 ring-foreground/10 outline-hidden"
           >
             <div aria-live="polite" className="flex flex-col gap-1 pr-8">
               <Popover.Title className="text-base font-semibold">
