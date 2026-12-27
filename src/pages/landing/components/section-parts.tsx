@@ -32,10 +32,6 @@ export function Reveal({
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-sm font-semibold text-primary">{children}</p>;
-}
-
 export function SectionTitle({
   className,
   children,
@@ -46,7 +42,7 @@ export function SectionTitle({
   return (
     <h2
       className={cn(
-        "mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl",
+        "text-3xl leading-none font-semibold tracking-tighter text-balance sm:text-4xl sm:leading-none lg:text-5xl lg:leading-none",
         className,
       )}
     >
@@ -68,7 +64,7 @@ export function FeatureCard({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "flex flex-col overflow-hidden rounded-2xl border bg-card transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        "flex flex-col overflow-hidden rounded-3xl border bg-card shadow-sm",
         className,
       )}
       {...props}
@@ -81,7 +77,7 @@ export function Illustration({ className, ...props }: ComponentProps<"div">) {
     <div
       inert
       aria-hidden
-      className={cn("border-b bg-muted/40", className)}
+      className={cn("border-b bg-glow", className)}
       {...props}
     />
   );
@@ -98,11 +94,9 @@ export function CardText({
 }) {
   return (
     <div className="p-6">
-      <h3 className="flex items-center gap-3 text-lg font-semibold">
+      <h3 className="text-xl font-semibold tracking-tight">
         {number === undefined ? null : (
-          <span className="flex size-7 items-center justify-center rounded-full bg-primary text-sm text-primary-foreground">
-            {number}
-          </span>
+          <span className="mr-2.5 text-primary tabular-nums">{number}</span>
         )}
         {title}
       </h3>

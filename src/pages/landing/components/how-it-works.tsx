@@ -15,7 +15,6 @@ import { cvImage } from "#/features/sample/cv-images";
 import { GainChip } from "#/pages/landing/components/gain-chip";
 import {
   CardText,
-  Eyebrow,
   FeatureCard,
   Illustration,
   Reveal,
@@ -190,7 +189,6 @@ export function HowItWorks() {
     <section className="mx-auto max-w-6xl px-6 py-24 lg:py-32 2xl:max-w-7xl">
       <Reveal>
         <div className="mx-auto max-w-2xl text-center">
-          <Eyebrow>{m.landing_how_eyebrow()}</Eyebrow>
           <SectionTitle>{m.landing_how_title()}</SectionTitle>
         </div>
         <ol className="mt-14 grid gap-6 lg:grid-cols-3">

@@ -2,7 +2,6 @@ import { ChevronDownIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import {
-  Eyebrow,
   Reveal,
   SectionTitle,
   TextLink,
@@ -20,15 +19,18 @@ function Question({
   children: ReactNode;
 }) {
   return (
-    <details className="group py-5" open={open}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
+    <details
+      className="group py-5 details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-all motion-safe:details-content:transition-discrete motion-safe:details-content:duration-300 motion-safe:details-content:ease-out"
+      open={open}
+    >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors hover:text-primary">
         {question}
         <ChevronDownIcon
           aria-hidden
           className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
         />
       </summary>
-      <p className="mt-3 max-w-2xl text-pretty text-muted-foreground">
+      <p className="mt-3 max-w-2xl text-pretty text-foreground/75">
         {children}
       </p>
     </details>
@@ -37,13 +39,12 @@ function Question({
 
 export function Faq() {
   return (
-    <section className="border-t bg-muted/40 dark:bg-neutral-900/40">
-      <Reveal className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-24 lg:grid-cols-3 lg:gap-16 lg:py-32 2xl:max-w-7xl">
+    <section>
+      <Reveal className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 pb-24 lg:grid-cols-3 lg:gap-16 lg:pb-32 2xl:max-w-7xl">
         <div>
-          <Eyebrow>{m.landing_faq_eyebrow()}</Eyebrow>
           <SectionTitle>{m.landing_faq_title()}</SectionTitle>
         </div>
-        <div className="divide-y border-y lg:col-span-2">
+        <div className="divide-y divide-foreground/15 border-y border-foreground/15 lg:col-span-2">
           <Question question={m.landing_faq_free_question()} open>
             {m.landing_faq_free_answer()}
           </Question>

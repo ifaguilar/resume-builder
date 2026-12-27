@@ -2,7 +2,6 @@ import { cn } from "cn";
 import { CheckIcon, CircleCheckIcon, ScanTextIcon } from "lucide-react";
 
 import {
-  Eyebrow,
   Lead,
   Reveal,
   SectionTitle,
@@ -24,12 +23,13 @@ export function AtsBand() {
     m.landing_ats_point_words(),
   ];
   return (
-    <section className="border-y bg-muted/40 dark:bg-neutral-900/40">
+    <section className="bg-glow-band">
       <Reveal className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-32 2xl:max-w-7xl">
         <div>
-          <Eyebrow>{m.landing_ats_eyebrow()}</Eyebrow>
           <SectionTitle>{m.landing_ats_title()}</SectionTitle>
-          <Lead className="mt-6">{m.landing_ats_text()}</Lead>
+          <Lead className="mt-6 text-foreground/75">
+            {m.landing_ats_text()}
+          </Lead>
           <ul className="mt-8 grid gap-3">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3">
@@ -45,7 +45,7 @@ export function AtsBand() {
         <div
           inert
           aria-hidden
-          className="overflow-hidden rounded-xl border bg-card shadow-xl"
+          className="overflow-hidden rounded-3xl border bg-card shadow-2xl"
         >
           <div className="flex items-center gap-2 border-b px-4 py-3 text-sm">
             <ScanTextIcon className="size-4 text-muted-foreground" />

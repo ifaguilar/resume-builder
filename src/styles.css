@@ -275,6 +275,7 @@
 
   :root {
     color-scheme: light;
+    interpolate-size: allow-keywords;
     scrollbar-color: --alpha(var(--color-muted-foreground) / 40%) transparent;
   }
 

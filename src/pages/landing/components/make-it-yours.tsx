@@ -22,10 +22,7 @@ import {
 import type { TemplateId } from "#/features/resume/settings-schema";
 import { CV_IMAGE_HEIGHT, CV_IMAGE_WIDTH } from "#/features/sample/constants";
 import { cvImage } from "#/features/sample/cv-images";
-import {
-  Eyebrow,
-  SectionTitle,
-} from "#/pages/landing/components/section-parts";
+import { SectionTitle } from "#/pages/landing/components/section-parts";
 import {
   ACCENT_STEP_MS,
   CROSSFADE_DURATION_S,
@@ -350,7 +347,6 @@ export function MakeItYours() {
 
   return (
     <section className="mx-auto max-w-6xl px-6 pb-24 lg:pb-32 2xl:max-w-7xl">
-      <Eyebrow>{m.landing_make_eyebrow()}</Eyebrow>
       <SectionTitle className="max-w-2xl">
         {m.landing_make_title()}
       </SectionTitle>

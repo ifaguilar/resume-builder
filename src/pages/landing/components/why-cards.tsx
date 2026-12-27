@@ -9,7 +9,6 @@ import {
 import { JSON_EXTENSION } from "#/features/export/constants";
 import {
   CardText,
-  Eyebrow,
   FeatureCard,
   Illustration,
   Reveal,
@@ -112,7 +111,6 @@ export function WhyCards() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 lg:py-32 2xl:max-w-7xl">
       <Reveal>
-        <Eyebrow>{m.landing_why_eyebrow()}</Eyebrow>
         <SectionTitle className="max-w-2xl">
           {m.landing_why_title()}
         </SectionTitle>
