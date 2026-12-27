@@ -7,6 +7,7 @@ import {
   REVEAL_DURATION_S,
   REVEAL_EASE,
   REVEAL_OFFSET_PX,
+  VIEW_AMOUNT,
 } from "#/pages/landing/constants";
 
 const REVEAL_AMOUNT = 0.15;
@@ -60,9 +61,17 @@ export function Lead({ className, ...props }: ComponentProps<"p">) {
   );
 }
 
-export function FeatureCard({ className, ...props }: ComponentProps<"div">) {
+export function FeatureCard({
+  className,
+  ...props
+}: ComponentProps<typeof motion.div>) {
+  const reduced = useReducedMotion() ?? false;
   return (
-    <div
+    <motion.div
+      initial={reduced ? false : "hidden"}
+      whileInView="shown"
+      whileHover={reduced ? undefined : "hover"}
+      viewport={{ once: true, amount: VIEW_AMOUNT }}
       className={cn(
         "flex flex-col overflow-hidden rounded-3xl border bg-card shadow-sm",
         className,
@@ -74,12 +83,9 @@ export function FeatureCard({ className, ...props }: ComponentProps<"div">) {
 
 export function Illustration({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div
-      inert
-      aria-hidden
-      className={cn("border-b bg-glow", className)}
-      {...props}
-    />
+    <div inert aria-hidden className="border-b bg-desk">
+      <div className={cn("bg-glow", className)} {...props} />
+    </div>
   );
 }
 

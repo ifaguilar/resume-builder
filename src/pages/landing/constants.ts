@@ -7,8 +7,6 @@ export const WIDE_QUERY = "(min-width: 40rem)";
 
 export const SAMPLE_NAME = "Elif Marchetti";
 export const SAMPLE_HEADLINE = "Product Designer";
-export const SPLIT_WORD = "A rchitected";
-export const WHOLE_WORD = "Architected";
 
 export const HEADLINE_GAIN = 5;
 export const PREVIEW_ZOOM_START = 100;
@@ -28,6 +26,11 @@ export const CHOICE_CYCLE_MS = 2400;
 export const ACCENT_STEP_MS = 900;
 export const CROSSFADE_DURATION_S = 0.4;
 export const VIEW_AMOUNT = 0.5;
+
+export const DRAW_S = 0.42;
+export const DRAW_DELAY_S = 0.26;
+export const BLOCK_STAGGER_S = 0.22;
+export const BLOCK_REPLAY_STAGGER_S = 0.16;
 
 export const FAN_RISE = "35%";
 export const FAN_RISE_S = 0.7;
