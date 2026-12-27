@@ -75,23 +75,25 @@ export function PreviewPanel({
   }
 
   return (
-    <div data-slot="preview" className="relative h-full bg-desk">
-      <Suspense
-        fallback={
-          <>
-            <PreviewSkeleton />
-            {overlay(NO_PAGES)}
-          </>
-        }
-      >
-        <PdfPreview
-          resume={resume}
-          settings={settings}
-          zoom={zoom}
-          fallback={<PreviewSkeleton />}
-          overlay={overlay}
-        />
-      </Suspense>
+    <div data-slot="preview" className="h-full bg-desk">
+      <div className="relative h-full bg-glow">
+        <Suspense
+          fallback={
+            <>
+              <PreviewSkeleton />
+              {overlay(NO_PAGES)}
+            </>
+          }
+        >
+          <PdfPreview
+            resume={resume}
+            settings={settings}
+            zoom={zoom}
+            fallback={<PreviewSkeleton />}
+            overlay={overlay}
+          />
+        </Suspense>
+      </div>
     </div>
   );
 }

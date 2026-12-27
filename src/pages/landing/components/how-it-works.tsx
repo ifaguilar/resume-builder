@@ -4,7 +4,6 @@ import {
   FileBracesIcon,
   FileTextIcon,
   MinusIcon,
-  PaletteIcon,
   PlusIcon,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -114,11 +113,6 @@ function PreviewThumbnail() {
           <MinusIcon className="mx-1 size-4" />
           <motion.span className="tabular-nums">{zoom}</motion.span>
           <PlusIcon className="mx-1 size-4" />
-          <span className="h-4 w-px bg-white/20" />
-          <span className="flex items-center gap-1.5 px-1.5">
-            <PaletteIcon className="size-4" />
-            {m.editor_view_design()}
-          </span>
         </div>
       </div>
     </Illustration>
