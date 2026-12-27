@@ -1,16 +1,16 @@
 export type Box = { left: number; top: number; right: number; bottom: number };
 export type Size = { width: number; height: number };
 
-function clamp(value: number, max: number): number {
-  return Math.min(Math.max(value, 0), max);
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
 }
 
-export function litBox(box: Box, padding: number, { width, height }: Size) {
+export function litBox(box: Box, padding: number, within: Box) {
   return {
-    left: clamp(box.left - padding, width),
-    top: clamp(box.top - padding, height),
-    right: clamp(box.right + padding, width),
-    bottom: clamp(box.bottom + padding, height),
+    left: clamp(box.left - padding, within.left, within.right),
+    top: clamp(box.top - padding, within.top, within.bottom),
+    right: clamp(box.right + padding, within.left, within.right),
+    bottom: clamp(box.bottom + padding, within.top, within.bottom),
   } satisfies Box;
 }
 

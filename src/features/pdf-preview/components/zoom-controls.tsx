@@ -53,7 +53,7 @@ export function ZoomControls({
   const percent = zoomPercent(zoom, fit);
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center rounded-full border bg-background p-1 shadow-lg">
       <StepButton
         label={m.preview_zoom_out()}
         target={zoomOut(zoom, fit)}

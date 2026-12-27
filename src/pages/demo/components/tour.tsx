@@ -35,6 +35,7 @@ const POPOVER_GAP_PX = 12;
 const POPOVER_INSIDE_GAP_PX = 80;
 const FOCUSABLE =
   'a[href], button, input, select, textarea, [contenteditable="true"], [tabindex]';
+const SCROLL_AREA = '[data-slot="scroll-area"]';
 const FOCUS_GUARD = "data-base-ui-focus-guard";
 
 type Shown = { index: number; target: HTMLElement };
@@ -42,10 +43,16 @@ type Shape = { target: Box; alsoLit: Box | undefined; size: Size };
 
 function measure(target: HTMLElement, { alsoLit }: TourStep): Shape {
   const size = { width: window.innerWidth, height: window.innerHeight };
+  const page = { left: 0, top: 0, right: size.width, bottom: size.height };
+  const scrollArea = target.closest(SCROLL_AREA)?.getBoundingClientRect();
   const other = alsoLit ? visibleElement(alsoLit) : undefined;
   return {
-    target: litBox(target.getBoundingClientRect(), LIT_PADDING_PX, size),
-    alsoLit: other && litBox(other.getBoundingClientRect(), 0, size),
+    target: litBox(
+      target.getBoundingClientRect(),
+      LIT_PADDING_PX,
+      scrollArea ?? page,
+    ),
+    alsoLit: other && litBox(other.getBoundingClientRect(), 0, page),
     size,
   };
 }

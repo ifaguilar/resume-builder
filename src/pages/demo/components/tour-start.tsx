@@ -19,7 +19,7 @@ function TourCard({
   return (
     <section
       aria-labelledby={titleId}
-      className="fixed inset-x-3 bottom-18 z-40 flex flex-col gap-4 rounded-2xl bg-popover p-4 text-sm text-popover-foreground shadow-2xl ring-1 ring-foreground/10 sm:right-6 sm:left-auto sm:w-80 lg:bottom-6"
+      className="fixed inset-x-3 bottom-34 z-40 flex flex-col gap-4 rounded-2xl bg-popover p-4 text-sm text-popover-foreground shadow-2xl ring-1 ring-foreground/10 sm:right-6 sm:left-auto sm:w-80 lg:bottom-6"
     >
       <div className="flex flex-col gap-1">
         <h2 id={titleId} className="text-base font-semibold">
