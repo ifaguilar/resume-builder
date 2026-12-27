@@ -3,7 +3,6 @@ import { CV_LANGUAGES } from "#/features/languages/constants";
 import type { CvLanguage } from "#/features/languages/constants";
 import { languageName } from "#/features/languages/language-name";
 import { ACCENT_COLORS } from "#/features/resume/constants";
-import type { CvSectionId } from "#/features/resume/constants";
 import type { PageSize, TemplateId } from "#/features/resume/settings-schema";
 import modernImage from "#/features/sample/images/cv-en-640.webp";
 import classicImage from "#/features/sample/images/cv-en-classic-640.webp";
@@ -55,12 +54,3 @@ export const PAGE_SIZE_OPTIONS = [
     details: () => [m.design_a4_dimensions(), m.design_a4_regions()],
   },
 ] as const satisfies readonly CardOption<PageSize>[];
-
-export const SECTION_NAMES = {
-  summary: m.design_section_summary,
-  skills: m.design_section_skills,
-  experience: m.design_section_experience,
-  projects: m.design_section_projects,
-  education: m.design_section_education,
-  certificates: m.design_section_certificates,
-} as const satisfies Record<CvSectionId, () => string>;

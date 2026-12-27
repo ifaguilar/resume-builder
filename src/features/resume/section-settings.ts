@@ -16,20 +16,6 @@ export function sectionTitleSetting(
   return title === "" || title === defaultTitle ? undefined : title;
 }
 
-export function titleFieldText({
-  text,
-  value,
-  previousValue,
-  focused,
-}: {
-  text: string;
-  value: string | undefined;
-  previousValue: string | undefined;
-  focused: boolean;
-}): string {
-  return value === previousValue || focused ? text : (value ?? "");
-}
-
 export function sectionSetting(
   id: CvSectionId,
   visible: boolean,

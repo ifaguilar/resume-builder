@@ -53,8 +53,8 @@ export function DesignPanel({
         <PanelSection title={m.design_sections_title()}>
           <SectionsField
             sections={settings.sections}
+            titles={cvWords(language).sectionTitles}
             addedSections={settings.addedSections}
-            defaultTitles={cvWords(language).sectionTitles}
             onChange={(change) =>
               onSettingsChange((current) => {
                 const sections = change(current.sections);
